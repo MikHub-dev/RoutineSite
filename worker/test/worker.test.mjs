@@ -5,7 +5,7 @@ import worker from "../src/index.js";
 const kv = new Map();
 const env = {
   ALLOWED_ORIGINS: "https://mikhub-dev.github.io", SEL: "mathsite:", ADMIN_PASSWORD: "secret-test",
-  EMPREINTES: '{"5e":["489c1aecd78964bf6e285c1425430f40b6a14f6cc4ba1f9ffd2bc2f48b203a24"],"seconde":["8f29042f5b26a90537a0cec56715742c14a0e793fd534ed7b5478796565bc56f"]}',
+  EMPREINTES: '{"5e":["654d4fa909495b0710821b8082beebf52b06171c7f472707a81d0cef502248ee"],"seconde":["94e8298f0ac4d1e3465d9f8681ce4917e8b8cd088f26be28ddbef9bf6a7d4c81"]}',
   SUIVI: {
     async get(k) { return kv.get(k) ?? null; },
     async put(k, v) { kv.set(k, v); },
@@ -20,55 +20,55 @@ const appel = async (chemin, corps, origine = "https://mikhub-dev.github.io") =>
   return { statut: r.status, corps: await r.json() };
 };
 
-let r = await appel("/valider", { classe: "5e", code: "marcza", routine: "probabilites", jour: 3 });
+let r = await appel("/valider", { classe: "5e", code: "essaic", routine: "probabilites", jour: 3 });
 assert.equal(r.statut, 200); assert.deepEqual(r.corps.jours.probabilites, [3]);
-r = await appel("/valider", { classe: "5e", code: "MARCZA", routine: "technologie", jour: 12 });
+r = await appel("/valider", { classe: "5e", code: "ESSAIC", routine: "technologie", jour: 12 });
 assert.deepEqual(r.corps.jours, { probabilites: [3], technologie: [12], parole: [] });
-r = await appel("/valider", { classe: "seconde", code: "MARCZA", routine: "probabilites", jour: 1 });
+r = await appel("/valider", { classe: "seconde", code: "ESSAIC", routine: "probabilites", jour: 1 });
 assert.equal(r.statut, 403, "un code d'une autre classe est refusé");
-r = await appel("/valider", { classe: "seconde", code: "MIKAZA", routine: "probabilites", jour: 101 });
+r = await appel("/valider", { classe: "seconde", code: "ESSAIS", routine: "probabilites", jour: 101 });
 assert.equal(r.statut, 400, "jour hors limites");
-r = await appel("/valider", { classe: "seconde", code: "MIKAZA", routine: "probabilites", jour: 1 });
+r = await appel("/valider", { classe: "seconde", code: "ESSAIS", routine: "probabilites", jour: 1 });
 assert.equal(r.statut, 200);
-r = await appel("/etat", { classe: "5e", code: "MARCZA" });
+r = await appel("/etat", { classe: "5e", code: "ESSAIC" });
 assert.deepEqual(r.corps.jours, { probabilites: [3], technologie: [12], parole: [] });
-r = await appel("/valider", { classe: "5e", code: "MARCZA", routine: "probabilites", jour: 3 }, "https://autre.example");
+r = await appel("/valider", { classe: "5e", code: "ESSAIC", routine: "probabilites", jour: 3 }, "https://autre.example");
 assert.equal(r.statut, 403, "origine non autorisée");
 
 r = await appel("/admin/etat", { motdepasse: "faux" }); assert.equal(r.statut, 401);
 r = await appel("/admin/etat", { motdepasse: "secret-test" });
 assert.equal(r.statut, 200); assert.equal(r.corps.eleves.length, 2);
-const marcza = r.corps.eleves.find(e => e.code === "MARCZA");
-assert.equal(marcza.classe, "5e"); assert.deepEqual(marcza.jours.probabilites.map(j => j.n), [3]);
+const essaic = r.corps.eleves.find(e => e.code === "ESSAIC");
+assert.equal(essaic.classe, "5e"); assert.deepEqual(essaic.jours.probabilites.map(j => j.n), [3]);
 assert.ok(!JSON.stringify(r.corps).includes("secret-test"));
 
-r = await appel("/admin/reinitialiser", { motdepasse: "faux", empreinte: marcza.empreinte, routine: "probabilites", jour: 3 });
+r = await appel("/admin/reinitialiser", { motdepasse: "faux", empreinte: essaic.empreinte, routine: "probabilites", jour: 3 });
 assert.equal(r.statut, 401, "sans mot de passe, pas de remise à zéro");
-r = await appel("/admin/reinitialiser", { motdepasse: "secret-test", empreinte: marcza.empreinte, routine: "probabilites", jour: 3 });
+r = await appel("/admin/reinitialiser", { motdepasse: "secret-test", empreinte: essaic.empreinte, routine: "probabilites", jour: 3 });
 assert.deepEqual(r.corps, { ok: true, supprimes: 1 });
-r = await appel("/etat", { classe: "5e", code: "MARCZA" });
+r = await appel("/etat", { classe: "5e", code: "ESSAIC" });
 assert.deepEqual(r.corps.jours, { probabilites: [], technologie: [12], parole: [] }, "le jour est de nouveau « non fait »");
-r = await appel("/admin/reinitialiser", { motdepasse: "secret-test", empreinte: marcza.empreinte, routine: "technologie", jour: "tous" });
+r = await appel("/admin/reinitialiser", { motdepasse: "secret-test", empreinte: essaic.empreinte, routine: "technologie", jour: "tous" });
 assert.equal(r.corps.supprimes, 1);
 
 // ---------- Fluidité verbale ----------
 const ex1 = { texte: "lanterne rouge soleil", aParle: true, reconnue: true, duree: 60, mots: 31, differents: 29, delai: 2, silenceFinal: 1.7, pauses: 23, blancs: 7, plusLongue: 5.6, totalPauses: 44.1, remplissage: 0, auto: { rythme: 12, continuite: 6, richesse: 10, liens: null } };
-r = await appel("/parole/enregistrer", { classe: "seconde", code: "MIKAZA", jour: 1, seance: "1763211000000", bilan: "BILAN JOUR 1", ex1 });
+r = await appel("/parole/enregistrer", { classe: "seconde", code: "ESSAIS", jour: 1, seance: "1763211000000", bilan: "BILAN JOUR 1", ex1 });
 assert.equal(r.statut, 200, "séance enregistrée");
-r = await appel("/parole/enregistrer", { classe: "seconde", code: "MARCZA", jour: 1, seance: "1763211000000", ex1 });
+r = await appel("/parole/enregistrer", { classe: "seconde", code: "ESSAIC", jour: 1, seance: "1763211000000", ex1 });
 assert.equal(r.statut, 403, "code d'une autre classe refusé");
-r = await appel("/parole/enregistrer", { classe: "seconde", code: "MIKAZA", jour: 0, seance: "1763211000000", ex1 });
+r = await appel("/parole/enregistrer", { classe: "seconde", code: "ESSAIS", jour: 0, seance: "1763211000000", ex1 });
 assert.equal(r.statut, 400, "jour invalide");
-r = await appel("/parole/enregistrer", { classe: "seconde", code: "MIKAZA", jour: 1, seance: "abc", ex1 });
+r = await appel("/parole/enregistrer", { classe: "seconde", code: "ESSAIS", jour: 1, seance: "abc", ex1 });
 assert.equal(r.statut, 400, "séance invalide");
-r = await appel("/parole/enregistrer", { classe: "seconde", code: "MIKAZA", jour: 1, seance: "1763211000000", bilan: "BILAN JOUR 1 (mis à jour)", ex1, ex2: { texte: "une horloge", aParle: true, duree: 120, mots: 250, differents: 150, auto: { continuite: 10 } } });
+r = await appel("/parole/enregistrer", { classe: "seconde", code: "ESSAIS", jour: 1, seance: "1763211000000", bilan: "BILAN JOUR 1 (mis à jour)", ex1, ex2: { texte: "une horloge", aParle: true, duree: 120, mots: 250, differents: 150, auto: { continuite: 10 } } });
 assert.equal(r.statut, 200, "la même séance est mise à jour, pas dupliquée");
-r = await appel("/parole/etat", { classe: "seconde", code: "mikaza" });
+r = await appel("/parole/etat", { classe: "seconde", code: "essais" });
 assert.equal(r.corps.seances.length, 1); assert.equal(r.corps.seances[0].ex1.blancs, 7); assert.equal(r.corps.seances[0].ex2.mots, 250);
 assert.ok(!("bilan" in r.corps.seances[0]), "le texte complet du bilan n'est pas renvoyé à l'élève");
-r = await appel("/parole/etat", { classe: "5e", code: "MARCZA" });
+r = await appel("/parole/etat", { classe: "5e", code: "ESSAIC" });
 assert.equal(r.corps.seances.length, 0, "chaque élève ne voit que ses séances");
-r = await appel("/valider", { classe: "seconde", code: "MIKAZA", routine: "parole", jour: 1 });
+r = await appel("/valider", { classe: "seconde", code: "ESSAIS", routine: "parole", jour: 1 });
 assert.equal(r.statut, 200); assert.deepEqual(r.corps.jours.parole, [1]);
 
 r = await appel("/admin/parole", { motdepasse: "faux" }); assert.equal(r.statut, 401);
@@ -83,14 +83,14 @@ r = await appel("/admin/parole/noter", { motdepasse: "secret-test", cle: cleSean
 assert.equal(r.statut, 200);
 assert.equal(r.corps.notes.ex1.liens, 10, "une note est bornée à son maximum");
 assert.equal(r.corps.notes.ex2.debit, null, "une valeur non numérique devient « non noté »");
-r = await appel("/parole/etat", { classe: "seconde", code: "MIKAZA" });
+r = await appel("/parole/etat", { classe: "seconde", code: "ESSAIS" });
 assert.equal(r.corps.seances[0].notes.ex1.rythme, 9); assert.equal(r.corps.seances[0].retour, "Bon début.");
-r = await appel("/parole/enregistrer", { classe: "seconde", code: "MIKAZA", jour: 1, seance: "1763211000000", bilan: "BILAN encore mis à jour", ex1 });
-r = await appel("/parole/etat", { classe: "seconde", code: "MIKAZA" });
+r = await appel("/parole/enregistrer", { classe: "seconde", code: "ESSAIS", jour: 1, seance: "1763211000000", bilan: "BILAN encore mis à jour", ex1 });
+r = await appel("/parole/etat", { classe: "seconde", code: "ESSAIS" });
 assert.equal(r.corps.seances[0].notes.ex1.rythme, 9, "réenregistrer une séance ne perd pas les notes");
 r = await appel("/admin/parole/supprimer", { motdepasse: "secret-test", cle: cleSeance });
 assert.deepEqual(r.corps, { ok: true, supprimees: 1 });
-r = await appel("/parole/etat", { classe: "seconde", code: "MIKAZA" }); assert.equal(r.corps.seances.length, 0);
+r = await appel("/parole/etat", { classe: "seconde", code: "ESSAIS" }); assert.equal(r.corps.seances.length, 0);
 
 // ---------- Archivage audio (dépôt GitHub privé) ----------
 const appelsGitHub = []; let depotEstPrive = true; let reponsePut = 201;
@@ -100,14 +100,14 @@ globalThis.fetch = async (url, opt = {}) => {
   return new Response(JSON.stringify({ content: {} }), { status: reponsePut });
 };
 const audioB64 = Buffer.from("x".repeat(3000)).toString("base64");
-const enreg = { classe: "seconde", code: "MIKAZA", jour: 1, seance: "1763299000000", bilan: "B", ex1 };
-const audio = (extra = {}) => ({ classe: "seconde", code: "MIKAZA", jour: 1, seance: "1763299000000", exo: "ex1", mime: "audio/webm;codecs=opus", duree: 60, audio: audioB64, ...extra });
+const enreg = { classe: "seconde", code: "ESSAIS", jour: 1, seance: "1763299000000", bilan: "B", ex1 };
+const audio = (extra = {}) => ({ classe: "seconde", code: "ESSAIS", jour: 1, seance: "1763299000000", exo: "ex1", mime: "audio/webm;codecs=opus", duree: 60, audio: audioB64, ...extra });
 await appel("/parole/enregistrer", enreg);
 
 r = await appel("/parole/audio", audio());
 assert.equal(r.statut, 503, "archivage non configuré : refusé proprement");
 env.GITHUB_TOKEN = "ghp_test"; env.AUDIO_REPO = "MikHub-dev/RoutineSite-audio";
-r = await appel("/parole/audio", audio({ code: "MARCZA" })); assert.equal(r.statut, 403, "code d'une autre classe refusé");
+r = await appel("/parole/audio", audio({ code: "ESSAIC" })); assert.equal(r.statut, 403, "code d'une autre classe refusé");
 r = await appel("/parole/audio", audio({ mime: "text/html" })); assert.equal(r.statut, 400, "format non audio refusé");
 r = await appel("/parole/audio", audio({ exo: "ex9" })); assert.equal(r.statut, 400, "exercice invalide");
 r = await appel("/parole/audio", audio({ audio: "pas du base64 !!" })); assert.equal(r.statut, 400);
@@ -123,9 +123,9 @@ depotEstPrive = true;
 r = await appel("/parole/audio", audio());
 assert.equal(r.statut, 200);
 const put = appelsGitHub.find(a => a.methode === "PUT");
-assert.match(put.url, /api\.github\.com\/repos\/MikHub-dev\/RoutineSite-audio\/contents\/audio\/seconde\/MIKAZA\/jour-001\/1763299000000-ex1-\d{8}T\d{6}\.webm$/);
+assert.match(put.url, /api\.github\.com\/repos\/MikHub-dev\/RoutineSite-audio\/contents\/audio\/seconde\/ESSAIS\/jour-001\/1763299000000-ex1-\d{8}T\d{6}\.webm$/);
 assert.equal(put.corps.content, audioB64); assert.equal(put.auth, "Bearer ghp_test");
-r = await appel("/parole/etat", { classe: "seconde", code: "MIKAZA" });
+r = await appel("/parole/etat", { classe: "seconde", code: "ESSAIS" });
 assert.ok(!JSON.stringify(r.corps).includes("RoutineSite-audio"), "l'élève ne voit pas l'emplacement de l'archive");
 r = await appel("/admin/parole", { motdepasse: "secret-test" });
 const sa = r.corps.seances.find(s => s.seance === "1763299000000");
@@ -159,14 +159,14 @@ const PWD = { motdepasse: "secret-test" };
 const seanceA = "1763400000000", seanceB = "1763400000001";
 const audioOctets = "x".repeat(3000);
 const audioB = Buffer.from(audioOctets).toString("base64");
-const aud = (seance, jour, exo) => ({ classe: "seconde", code: "MIKAZA", jour, seance, exo, mime: "audio/webm", duree: 60, audio: audioB });
-for (const [s, j] of [[seanceA, 1], [seanceB, 2]]) await appel("/parole/enregistrer", { classe: "seconde", code: "MIKAZA", jour: j, seance: s, bilan: "B" + j, ex1 });
+const aud = (seance, jour, exo) => ({ classe: "seconde", code: "ESSAIS", jour, seance, exo, mime: "audio/webm", duree: 60, audio: audioB });
+for (const [s, j] of [[seanceA, 1], [seanceB, 2]]) await appel("/parole/enregistrer", { classe: "seconde", code: "ESSAIS", jour: j, seance: s, bilan: "B" + j, ex1 });
 await appel("/parole/audio", aud(seanceA, 1, "ex1")); await appel("/parole/audio", aud(seanceA, 1, "ex2")); await appel("/parole/audio", aud(seanceB, 2, "ex1"));
-await appel("/valider", { classe: "seconde", code: "MIKAZA", routine: "parole", jour: 1 });
-await appel("/valider", { classe: "seconde", code: "MIKAZA", routine: "parole", jour: 2 });
+await appel("/valider", { classe: "seconde", code: "ESSAIS", routine: "parole", jour: 1 });
+await appel("/valider", { classe: "seconde", code: "ESSAIS", routine: "parole", jour: 2 });
 assert.equal(depotFichiers.size, 3);
 r = await appel("/admin/etat", PWD);
-const emp = r.corps.eleves.find(e => e.code === "MIKAZA").empreinte;
+const emp = r.corps.eleves.find(e => e.code === "ESSAIS").empreinte;
 
 // accès à l'archive : mot de passe obligatoire
 r = await appel("/admin/parole/archive", { motdepasse: "faux" }); assert.equal(r.statut, 401, "archive : mot de passe obligatoire");
@@ -179,8 +179,8 @@ const lire = async (corps, origine = "https://mikhub-dev.github.io") => worker.f
 let resp = await lire({ motdepasse: "faux", chemin: cheminA }); assert.equal(resp.status, 401, "lecture d'un audio : mot de passe obligatoire");
 resp = await lire({ chemin: cheminA }); assert.equal(resp.status, 401);
 resp = await lire({ motdepasse: "secret-test", chemin: "../../etc/passwd" }); assert.equal(resp.status, 400, "chemin hors archive refusé");
-resp = await lire({ motdepasse: "secret-test", chemin: "audio/seconde/MIKAZA/jour-001/../../../x.webm" }); assert.equal(resp.status, 400);
-resp = await lire({ motdepasse: "secret-test", chemin: "audio/seconde/MIKAZA/jour-009/inconnu.webm" }); assert.equal(resp.status, 404);
+resp = await lire({ motdepasse: "secret-test", chemin: "audio/seconde/ESSAIS/jour-001/../../../x.webm" }); assert.equal(resp.status, 400);
+resp = await lire({ motdepasse: "secret-test", chemin: "audio/seconde/ESSAIS/jour-009/inconnu.webm" }); assert.equal(resp.status, 404);
 resp = await lire({ motdepasse: "secret-test", chemin: cheminA });
 assert.equal(resp.status, 200); assert.equal(resp.headers.get("Content-Type"), "audio/webm"); assert.equal(resp.headers.get("Cache-Control"), "no-store");
 assert.equal(Buffer.from(await resp.arrayBuffer()).toString(), audioOctets, "le fichier est servi tel quel");
@@ -200,7 +200,7 @@ r = await appel("/admin/reinitialiser", { ...PWD, empreinte: emp, routine: "paro
 prive = false;
 r = await appel("/admin/parole/reinitialiser", { ...PWD, empreinte: emp, jour: 1, audios: "supprimer" });
 assert.equal(r.statut, 503); assert.equal(depotFichiers.size, 3, "aucun audio supprimé");
-r = await appel("/parole/etat", { classe: "seconde", code: "MIKAZA" }); assert.equal(r.corps.seances.length, 2, "aucune séance effacée");
+r = await appel("/parole/etat", { classe: "seconde", code: "ESSAIS" }); assert.equal(r.corps.seances.length, 2, "aucune séance effacée");
 prive = true; await env.SUIVI.delete("audio:prive:MikHub-dev/RoutineSite-audio");
 
 // jour 1, en GARDANT les audios
@@ -212,9 +212,9 @@ assert.equal(chemins.filter(c => c.includes("jour-001") && c.endsWith(".webm")).
 const snap = chemins.find(c => /jour-001\/reinitialisation-\d{8}T\d{6}\.json$/.test(c));
 assert.ok(snap, "les données de la séance sont sauvegardées avec les audios");
 assert.equal(JSON.parse(depotFichiers.get(snap).octets.toString()).seances[0].ex1.mots, 31);
-r = await appel("/parole/etat", { classe: "seconde", code: "MIKAZA" });
+r = await appel("/parole/etat", { classe: "seconde", code: "ESSAIS" });
 assert.deepEqual(r.corps.seances.map(s => s.jour), [2], "le jour 2 n'est pas touché");
-r = await appel("/etat", { classe: "seconde", code: "MIKAZA" }); assert.deepEqual(r.corps.jours.parole, [2], "le jour 1 est de nouveau « non fait »");
+r = await appel("/etat", { classe: "seconde", code: "ESSAIS" }); assert.deepEqual(r.corps.jours.parole, [2], "le jour 1 est de nouveau « non fait »");
 r = await appel("/admin/parole/archive", PWD); assert.equal(r.corps.fichiers.length, 4, "l'archive garde audios et sauvegarde des données");
 
 // jour 2, en SUPPRIMANT les audios
@@ -222,18 +222,18 @@ r = await appel("/admin/parole/reinitialiser", { ...PWD, empreinte: emp, jour: 2
 assert.equal(r.statut, 200); assert.equal(r.corps.audiosSupprimes, 1); assert.equal(r.corps.audiosConserves, 0);
 assert.ok(![...depotFichiers.keys()].some(c => c.includes("jour-002")), "l'audio du jour 2 est supprimé de l'archive");
 assert.equal([...depotFichiers.keys()].filter(c => c.includes("jour-001")).length, 3, "le jour 1 n'est pas touché");
-r = await appel("/parole/etat", { classe: "seconde", code: "MIKAZA" }); assert.equal(r.corps.seances.length, 0);
-r = await appel("/etat", { classe: "seconde", code: "MIKAZA" }); assert.deepEqual(r.corps.jours.parole, []);
+r = await appel("/parole/etat", { classe: "seconde", code: "ESSAIS" }); assert.equal(r.corps.seances.length, 0);
+r = await appel("/etat", { classe: "seconde", code: "ESSAIS" }); assert.deepEqual(r.corps.jours.parole, []);
 
 // échec GitHub en cours de route : le suivi n'est pas effacé
-await appel("/parole/enregistrer", { classe: "seconde", code: "MIKAZA", jour: 5, seance: "1763500000000", bilan: "B5", ex1 });
+await appel("/parole/enregistrer", { classe: "seconde", code: "ESSAIS", jour: 5, seance: "1763500000000", bilan: "B5", ex1 });
 await appel("/parole/audio", aud("1763500000000", 5, "ex1"));
 const fetchOk = globalThis.fetch;
 globalThis.fetch = async (url, opt = {}) => (opt.method === "DELETE") ? new Response("{}", { status: 500 }) : fetchOk(url, opt);
 r = await appel("/admin/parole/reinitialiser", { ...PWD, empreinte: emp, jour: 5, audios: "supprimer" });
 assert.equal(r.statut, 502);
 globalThis.fetch = fetchOk;
-r = await appel("/parole/etat", { classe: "seconde", code: "MIKAZA" }); assert.equal(r.corps.seances.length, 1, "séance conservée si la suppression a échoué");
+r = await appel("/parole/etat", { classe: "seconde", code: "ESSAIS" }); assert.equal(r.corps.seances.length, 1, "séance conservée si la suppression a échoué");
 r = await appel("/admin/parole/reinitialiser", { ...PWD, empreinte: emp, jour: "tous", audios: "supprimer" });
 assert.equal(r.statut, 200); assert.ok(![...depotFichiers.keys()].some(c => c.includes("jour-005")), "« tous » supprime aussi les audios restants");
 r = await appel("/admin/parole", PWD);   // mot de passe correct : remet le compteur d'échecs à zéro
