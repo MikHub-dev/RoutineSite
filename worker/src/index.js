@@ -1,4 +1,4 @@
-// Version : 1.12 (mur : notes et avancement des évaluations MathSite ajoutés par le serveur, d'après evaluations-data.js ; 1.11 : mur : retrait unique des réussites MorphoSite de test de PAPA et MARC ; 1.10 : mur : rattrapage des réussites passées déjà gardées sur le serveur, date d'origine ; 1.9 : mur des réussites de la famille : routes /mur/…, réussites de RoutineSite publiées par le serveur ; 1.8 : jetons de passage /fz/jeton et /fz/ouvrir : le code ZF ne passe plus dans les liens entre le portail et les sites ; 1.7 : les réponses de l'espace enseignant portent le prénom de l'élève, « prenom », à afficher à la place du code ZF ; 1.6 : progression des jeux des 6 sites FamZakSites liée au code ZF ; 1.5 : réponses écrites de Probabilités et Technologie corrigées par Claude via une GitHub Action ; 1.4 : séances de « Fluidité verbale » : archivage audio privé, accès et remise à zéro réservés à l'enseignant, analyse et notes automatiques par Workers AI)
+// Version : 1.13 (examen FFJM chronométré de MathSite : routes /examen/… et /admin/examen…, voir examen.js ; 1.12 : mur : notes et avancement des évaluations MathSite ajoutés par le serveur, d'après evaluations-data.js ; 1.11 : mur : retrait unique des réussites MorphoSite de test de PAPA et MARC ; 1.10 : mur : rattrapage des réussites passées déjà gardées sur le serveur, date d'origine ; 1.9 : mur des réussites de la famille : routes /mur/…, réussites de RoutineSite publiées par le serveur ; 1.8 : jetons de passage /fz/jeton et /fz/ouvrir : le code ZF ne passe plus dans les liens entre le portail et les sites ; 1.7 : les réponses de l'espace enseignant portent le prénom de l'élève, « prenom », à afficher à la place du code ZF ; 1.6 : progression des jeux des 6 sites FamZakSites liée au code ZF ; 1.5 : réponses écrites de Probabilités et Technologie corrigées par Claude via une GitHub Action ; 1.4 : séances de « Fluidité verbale » : archivage audio privé, accès et remise à zéro réservés à l'enseignant, analyse et notes automatiques par Workers AI)
 // Worker « routinesite-suivi » : suivi des jours faits par élève pour RoutineSite.
 //
 // Routes (toutes en POST, JSON) :
@@ -28,6 +28,14 @@
 //   /admin/reponses/modifier { motdepasse, cle, note, texte } -> l'enseignant corrige ou valide la correction affichée à l'élève
 //   /admin/reponses/relancer { motdepasse, cle }              -> redemande une correction à Claude
 //   /admin/reponses/supprimer { motdepasse, cle }             -> supprime un envoi du suivi
+//
+// Examen FFJM chronométré (MathSite > DM > Pratiquer > Préparations aux concours ; code dans examen.js) :
+//   /examen/etat        { classe, code }                      -> les 21 sujets (ouverts ou non, statut), compte à rebours, profil
+//   /examen/commencer   { classe, code, n }                   -> lance le chrono de 20 min et renvoie l'énoncé
+//   /examen/brouillon   { classe, code, n, reponse, raisonnement } -> garde le brouillon pendant le chrono
+//   /examen/rendre      { classe, code, n, reponse, raisonnement } -> verdict Bravo / À refaire, copie déposée pour Claude
+//   /examen/resultat    { classe, code, n }                   -> verdict, retour de Claude, méthodes après un Bravo
+//   /admin/examen       { motdepasse }                        -> toutes les copies ; /admin/examen/relancer et /valider { motdepasse, cle }
 //
 // Progression des jeux (quiz, badges, défis) des sites FamZakSites, liée au code ZF (fichier famzak-progres.js des sites) :
 //   /progres/lire       { classe, code }                      -> { progres: { <site>: { <clé>: valeur } }, dates: [ISO…] }
@@ -64,6 +72,7 @@
 
 import { CRITERES, analyserSeance, signature } from "./analyse.js";
 import { MUR_TITRES } from "./mur-titres.js";
+import { routeExamen } from "./examen.js";
 
 const ROUTINES = ["probabilites", "technologie", "parole"];
 const CLASSES = ["5e", "seconde", "famille"];
@@ -120,6 +129,10 @@ export default {
       if (chemin === "/admin/reponses/modifier") return await adminReponsesModifier(env, request, corps, cors);
       if (chemin === "/admin/reponses/relancer") return await adminReponsesRelancer(env, request, corps, cors);
       if (chemin === "/admin/reponses/supprimer") return await adminReponsesSupprimer(env, request, corps, cors);
+      if (chemin.startsWith("/examen/") || chemin.startsWith("/admin/examen")) {
+        const r = await routeExamen(chemin, env, ctx, request, corps, cors, OUTILS_EXAMEN);
+        if (r) return r;
+      }
     } catch (e) {
       return json({ erreur: "Erreur du serveur" }, 500, cors);
     }
@@ -861,6 +874,14 @@ async function memeTexte(a, b) {
   for (let i = 0; i < x.length; i++) diff |= x.charCodeAt(i) ^ y.charCodeAt(i);
   return diff === 0;
 }
+
+// Outils prêtés au module de l'examen FFJM (examen.js)
+const OUTILS_EXAMEN = {
+  identifier: (...a) => identifier(...a), archiveUtilisable: (...a) => archiveUtilisable(...a), appelGitHub: (...a) => appelGitHub(...a),
+  parametreBranche: e => parametreBranche(e), texteBorne: (s, m) => texteBorne(s, m), versBase64: t => versBase64(t), depuisBase64: b => depuisBase64(b),
+  prenomDe: (...a) => prenomDe(...a), nomAffiche: (...a) => nomAffiche(...a), murAjouter: (...a) => murAjouter(...a),
+  verifierMotDePasse: (...a) => verifierMotDePasse(...a), toutesLesCles: (...a) => toutesLesCles(...a), json: (...a) => json(...a)
+};
 
 // ---------- Outils ----------
 function normaliser(s) { return String(s || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); }
