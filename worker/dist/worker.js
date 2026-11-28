@@ -1,4 +1,4 @@
-// src/analyse.js
+// worker/src/analyse.js
 var MODELE_DEFAUT = "@cf/mistralai/mistral-small-3.1-24b-instruct";
 var MODELE_EMBED_DEFAUT = "@cf/baai/bge-m3";
 var DELAI_MS = 25e3;
@@ -143,8 +143,8 @@ function construirePrompt(seance, historique) {
   });
   const h = resumeHistorique(historique);
   L.push("", h.length ? "S\xE9ances pr\xE9c\xE9dentes :\n" + h.join("\n") : "C'est la premi\xE8re s\xE9ance de l'\xE9l\xE8ve.");
-  const dernier = historique.slice().reverse().find((s) => s.analyse && Array.isArray(s.analyse.axes) && s.analyse.axes.length);
-  if (dernier) L.push("", "Axes donn\xE9s la derni\xE8re fois (dis si c'est am\xE9lior\xE9) : " + dernier.analyse.axes.join(" | "));
+  const dernier2 = historique.slice().reverse().find((s) => s.analyse && Array.isArray(s.analyse.axes) && s.analyse.axes.length);
+  if (dernier2) L.push("", "Axes donn\xE9s la derni\xE8re fois (dis si c'est am\xE9lior\xE9) : " + dernier2.analyse.axes.join(" | "));
   return [{ role: "system", content: SYSTEME }, { role: "user", content: L.join("\n") }];
 }
 function texteDeSortie(s) {
@@ -316,7 +316,515 @@ async function analyserSeance(env, seance, historique) {
   return { analyse, notesAuto: complet ? notes : null };
 }
 
-// src/index.js
+// worker/src/mur-titres.js
+var MUR_TITRES = { "qflash-axiomisation-v1": { "titre": "Axiomisation", "n": 42 }, "famzak:quiz:quantum:qflash-axiomisation-v1:toutes": { "titre": "Quiz \xB7 Axiomisation" }, "famzak:quiz:quantum:qflash-axiomisation-v1:postulats": { "titre": "Quiz \xB7 Postulats (Axiomisation)" }, "famzak:quiz:quantum:qflash-axiomisation-v1:complements": { "titre": "Quiz \xB7 Compl\xE9ments (Axiomisation)" }, "famzak:quiz:quantum:qflash-axiomisation-v1:fondements-logiques": { "titre": "Quiz \xB7 Fondements logiques (Axiomisation)" }, "famzak:quiz:quantum:qflash-axiomisation-v1:espace-de-hilbert": { "titre": "Quiz \xB7 Espace de Hilbert (Axiomisation)" }, "famzak:quiz:quantum:qflash-axiomisation-v1:operateurs": { "titre": "Quiz \xB7 Op\xE9rateurs (Axiomisation)" }, "famzak:quiz:quantum:qflash-axiomisation-v1:theoremes-cles": { "titre": "Quiz \xB7 Th\xE9or\xE8mes cl\xE9s (Axiomisation)" }, "famzak:quiz:quantum:qflash-axiomisation-v1:distributions-et-analyse": { "titre": "Quiz \xB7 Distributions et analyse (Axiomisation)" }, "famzak:quiz:quantum:qflash-axiomisation-v1:debats-et-alternatives": { "titre": "Quiz \xB7 D\xE9bats et alternatives (Axiomisation)" }, "qflash-informatique-v1": { "titre": "Fiches informatiques", "n": 70 }, "famzak:quiz:quantum:qflash-informatique-v1:toutes": { "titre": "Quiz \xB7 Fiches informatiques" }, "famzak:quiz:quantum:qflash-informatique-v1:fondements": { "titre": "Quiz \xB7 Fondements (Fiches informatiques)" }, "famzak:quiz:quantum:qflash-informatique-v1:materiel": { "titre": "Quiz \xB7 Mat\xE9riel (Fiches informatiques)" }, "famzak:quiz:quantum:qflash-informatique-v1:portes-et-circuits": { "titre": "Quiz \xB7 Portes et circuits (Fiches informatiques)" }, "famzak:quiz:quantum:qflash-informatique-v1:correction-d-erreurs": { "titre": "Quiz \xB7 Correction d\u2019erreurs (Fiches informatiques)" }, "famzak:quiz:quantum:qflash-informatique-v1:algorithmes": { "titre": "Quiz \xB7 Algorithmes (Fiches informatiques)" }, "famzak:quiz:quantum:qflash-informatique-v1:complexite": { "titre": "Quiz \xB7 Complexit\xE9 (Fiches informatiques)" }, "famzak:quiz:quantum:qflash-informatique-v1:logiciel-et-cloud": { "titre": "Quiz \xB7 Logiciel et cloud (Fiches informatiques)" }, "famzak:quiz:quantum:qflash-informatique-v1:cryptographie": { "titre": "Quiz \xB7 Cryptographie (Fiches informatiques)" }, "famzak:quiz:quantum:qflash-informatique-v1:infrastructure": { "titre": "Quiz \xB7 Infrastructure (Fiches informatiques)" }, "famzak:quiz:quantum:qflash-informatique-v1:applications": { "titre": "Quiz \xB7 Applications (Fiches informatiques)" }, "qflash-outils-maths-v1": { "titre": "Fiches math\xE9matiques", "n": 100 }, "famzak:quiz:quantum:qflash-outils-maths-v1:toutes": { "titre": "Quiz \xB7 Fiches math\xE9matiques" }, "famzak:quiz:quantum:qflash-outils-maths-v1:complexes": { "titre": "Quiz \xB7 Complexes (Fiches math\xE9matiques)" }, "famzak:quiz:quantum:qflash-outils-maths-v1:algebre-lineaire": { "titre": "Quiz \xB7 Alg\xE8bre lin\xE9aire (Fiches math\xE9matiques)" }, "famzak:quiz:quantum:qflash-outils-maths-v1:dirac-et-hilbert": { "titre": "Quiz \xB7 Dirac et Hilbert (Fiches math\xE9matiques)" }, "famzak:quiz:quantum:qflash-outils-maths-v1:operateurs": { "titre": "Quiz \xB7 Op\xE9rateurs (Fiches math\xE9matiques)" }, "famzak:quiz:quantum:qflash-outils-maths-v1:produit-tensoriel": { "titre": "Quiz \xB7 Produit tensoriel (Fiches math\xE9matiques)" }, "famzak:quiz:quantum:qflash-outils-maths-v1:mesure-et-probabilites": { "titre": "Quiz \xB7 Mesure et probabilit\xE9s (Fiches math\xE9matiques)" }, "famzak:quiz:quantum:qflash-outils-maths-v1:dynamique": { "titre": "Quiz \xB7 Dynamique (Fiches math\xE9matiques)" }, "famzak:quiz:quantum:qflash-outils-maths-v1:analyse": { "titre": "Quiz \xB7 Analyse (Fiches math\xE9matiques)" }, "famzak:quiz:quantum:qflash-outils-maths-v1:qubits-et-portes": { "titre": "Quiz \xB7 Qubits et portes (Fiches math\xE9matiques)" }, "famzak:quiz:quantum:qflash-outils-maths-v1:intrication": { "titre": "Quiz \xB7 Intrication (Fiches math\xE9matiques)" }, "famzak:quiz:quantum:qflash-outils-maths-v1:matrice-densite": { "titre": "Quiz \xB7 Matrice densit\xE9 (Fiches math\xE9matiques)" }, "famzak:quiz:quantum:qflash-outils-maths-v1:information": { "titre": "Quiz \xB7 Information (Fiches math\xE9matiques)" }, "famzak:quiz:quantum:qflash-outils-maths-v1:algorithmes": { "titre": "Quiz \xB7 Algorithmes (Fiches math\xE9matiques)" }, "famzak:quiz:quantum:qflash-outils-maths-v1:correction-d-erreurs": { "titre": "Quiz \xB7 Correction d\u2019erreurs (Fiches math\xE9matiques)" }, "famzak:quiz:quantum:qflash-outils-maths-v1:groupes-et-symetries": { "titre": "Quiz \xB7 Groupes et sym\xE9tries (Fiches math\xE9matiques)" }, "famzak:quiz:quantum:qflash-outils-maths-v1:constantes": { "titre": "Quiz \xB7 Constantes (Fiches math\xE9matiques)" }, "qflash-quantique-v1": { "titre": "Fiches quantiques", "n": 50 }, "famzak:quiz:quantum:qflash-quantique-v1:toutes": { "titre": "Quiz \xB7 Fiches quantiques" }, "famzak:quiz:quantum:qflash-quantique-v1:fondations": { "titre": "Quiz \xB7 Fondations (Fiches quantiques)" }, "famzak:quiz:quantum:qflash-quantique-v1:formalisme": { "titre": "Quiz \xB7 Formalisme (Fiches quantiques)" }, "famzak:quiz:quantum:qflash-quantique-v1:mesure": { "titre": "Quiz \xB7 Mesure (Fiches quantiques)" }, "famzak:quiz:quantum:qflash-quantique-v1:particules": { "titre": "Quiz \xB7 Particules (Fiches quantiques)" }, "famzak:quiz:quantum:qflash-quantique-v1:intrication": { "titre": "Quiz \xB7 Intrication (Fiches quantiques)" }, "famzak:quiz:quantum:qflash-quantique-v1:technologies": { "titre": "Quiz \xB7 Technologies (Fiches quantiques)" }, "famzak:quiz:quantum:defi-confinement": { "titre": "D\xE9fi : d\xE9montrer le confinement" }, "famzak:quiz:culturegsite:video:aron-crise": { "titre": "Vid\xE9o : \xAB 1974 - Raymond Aron et le concept de crise \xBB" }, "famzak:quiz:culturegsite:video:aron-europe": { "titre": "Vid\xE9o : \xAB Raymond Aron analyse la puissance am\xE9ricaine et l'avenir de l'Europe \xBB" }, "famzak:quiz:culturegsite:video:aron-histoire": { "titre": "Vid\xE9o : \xAB Raymond Aron, cours du cycle Philosophie et Histoire \xE0 la Sorbonne \xBB" }, "famzak:quiz:culturegsite:video:aron-politique": { "titre": "Vid\xE9o : \xAB Raymond Aron, entretien (Parti pris) : la politique est amorale et immorale \xBB" }, "famzak:quiz:culturegsite:video:aron-portrait": { "titre": "Vid\xE9o : \xAB Raymond Aron analyse la crise de 1974, le marxisme et la politique mondiale \xBB" }, "famzak:quiz:culturegsite:video:raufer-securite": { "titre": "Vid\xE9o : \xAB La s\xE9curit\xE9 n'int\xE9resse pas Emmanuel Macron \xBB \u2013 Entretien avec Xavier Raufer" }, "famzak:quiz:culturegsite:video:realisme": { "titre": "Vid\xE9o : \xAB Comprendre le r\xE9alisme g\xE9opolitique \u2013 Jacques Sapir et Pierre-Yves Rougeyron \xBB" }, "famzak:quiz:culturegsite:satellites-quantiques": { "titre": "\u{1F6F0}\uFE0F Internet quantique par satellite" }, "famzak:quiz:culturegsite:analyse-financiere": { "titre": "\u{1F50E} Lire les comptes d'une entreprise" }, "famzak:quiz:culturegsite:economie-marches": { "titre": "\u{1F30D} \xC9conomie et march\xE9s" }, "famzak:quiz:culturegsite:entreprise-entrepreneuriat": { "titre": "\u{1F3ED} Entreprise et entrepreneuriat" }, "famzak:quiz:culturegsite:finance-personnelle": { "titre": "\u{1F4B6} Finance personnelle" }, "famzak:quiz:culturegsite:ses-economie": { "titre": "\u{1F4C8} Science \xE9conomique : produire et \xE9changer" }, "famzak:quiz:culturegsite:ses-science-politique": { "titre": "\u{1F3DB}\uFE0F Science politique : s&#x27;organiser et d\xE9cider collectivement" }, "famzak:quiz:culturegsite:ses-sociologie": { "titre": "\u{1F465} Sociologie : vivre en soci\xE9t\xE9" }, "famzak:quiz:iasite:fondations": { "titre": "Fondations" }, "famzak:quiz:iasite:donnees": { "titre": "Donn\xE9es & tokens" }, "famzak:quiz:iasite:reseau": { "titre": "Le r\xE9seau" }, "famzak:quiz:iasite:apprentissage": { "titre": "Apprentissage" }, "famzak:quiz:iasite:generation": { "titre": "G\xE9n\xE9ration" }, "famzak:quiz:iasite:assistant": { "titre": "Assistant" }, "famzak:quiz:iasite:agents": { "titre": "Agents & MCP" }, "famzak:quiz:iasite:physique": { "titre": "Physique & hasard" }, "famzak:quiz:iasite:echelles": { "titre": "\xC9chelles" }, "famzak:quiz:iasite:attention": { "titre": "Le parcours de l'attention" }, "famzak:morpho:01-thermometre-connecte": { "titre": "Construire un thermom\xE8tre connect\xE9" }, "famzak:morpho:02-suggestions-amis": { "titre": "Construire les suggestions d&#x27;amis d&#x27;un r\xE9seau social" }, "famzak:morpho:03-compilateur": { "titre": "Construire un programme que la machine v\xE9rifie" }, "famzak:morpho:04-moteur-de-recherche": { "titre": "Construire un moteur de recherche" }, "famzak:morpho:05-jeu-video-3d": { "titre": "Faire bouger un personnage de jeu vid\xE9o 3D" }, "famzak:morpho:06-drone": { "titre": "Construire un drone" }, "famzak:morpho:07-reseau-vasculaire": { "titre": "Lire la forme d&#x27;un r\xE9seau de vaisseaux sanguins" }, "famzak:morpho:08-gps": { "titre": "Construire un r\xE9cepteur GPS" }, "famzak:morpho:09-epidemie": { "titre": "Simuler une \xE9pid\xE9mie" }, "famzak:morpho:10-prevision-meteo": { "titre": "Pr\xE9voir la m\xE9t\xE9o" }, "famzak:morpho:11-tournee-livraison": { "titre": "Optimiser une tourn\xE9e de livraison" }, "famzak:morpho:12-ia-qui-apprend": { "titre": "Apprendre \xE0 une IA \xE0 reconna\xEEtre un chiffre" }, "famzak:morpho:13-thermostat": { "titre": "R\xE9gler un thermostat" }, "famzak:morpho:14-assurance-inondation": { "titre": "Fixer le prix d&#x27;une assurance inondation" }, "famzak:morpho:15-risque-boursier": { "titre": "Mesurer le risque d&#x27;une action en bourse" }, "famzak:morpho:16-test-medical": { "titre": "Interpr\xE9ter un test m\xE9dical" }, "famzak:morpho:17-route-braess": { "titre": "Ouvrir une nouvelle route en ville" }, "famzak:morpho:18-qr-code": { "titre": "Cr\xE9er un QR code qui r\xE9siste aux taches" }, "famzak:morpho:19-rsa": { "titre": "\xC9changer un secret devant tout le monde" }, "famzak:morpho:20-compresser-musique": { "titre": "Compresser une chanson en MP3" }, "famzak:morpho:21-satellite": { "titre": "Garder un satellite en orbite sans carburant" }, "famzak:morpho:22-isoler-un-mur": { "titre": "Choisir l&#x27;\xE9paisseur d&#x27;un mur bien isol\xE9" }, "famzak:morpho:23-scanner-medical": { "titre": "Voir l&#x27;int\xE9rieur d&#x27;un corps sans l&#x27;ouvrir" }, "famzak:morpho:24-hasard-quantique": { "titre": "Tirer \xE0 pile ou face avec un qubit" }, "famzak:morpho:25-simuler-une-molecule": { "titre": "Simuler une mol\xE9cule avec des qubits" }, "famzak:morpho:26-menace-quantique": { "titre": "\xC9valuer la menace quantique sur nos codes secrets" }, "famzak:morpho:27-chiffrement-post-quantique": { "titre": "Prot\xE9ger ses messages contre l&#x27;ordinateur quantique" }, "famzak:morpho:28-prouver-sans-reveler": { "titre": "Prouver qu&#x27;on a 18 ans sans dire son \xE2ge" }, "famzak:morpho:29-prix-d-une-option": { "titre": "Calculer le juste prix d&#x27;une option" }, "famzak:morpho:30-ecrire-par-la-pensee": { "titre": "\xC9crire un texte par la pens\xE9e" }, "famzak:morpho:31-voyage-vers-mars": { "titre": "Envoyer une sonde vers Mars" }, "famzak:morpho:32-ia-qui-complete": { "titre": "Comprendre comment une IA compl\xE8te une phrase" }, "ffjm:ffjm-1987-quarts-fiche-C2": { "titre": "Gagner, c\u2019est spormidable" }, "ffjm:ffjm-1987-quarts-fiche-D": { "titre": "L\u2019escalier des diff\xE9rences" }, "ffjm:ffjm-1987-quarts-fiche-L1": { "titre": "Bonne ann\xE9e !" }, "ffjm:ffjm-1987-quarts-fiche-L2": { "titre": "Le motard qui monte au nez\u2026 du peloton" }, "ffjm:ffjm-1987-quarts-fiche-O1": { "titre": "Tirez le premier ?" }, "ffjm:ffjm-1987-quarts-fiche-O2": { "titre": "Des p\u2019tits cubes\u2026" }, "ffjm:ffjm-1987-quarts-fiche-O3": { "titre": "Le cent milli\xE8me ?" }, "ffjm:ffjm-1987-quarts-fiche-O4": { "titre": "Suites logiques" }, "ffjm:ffjm-1987-quarts-fiche-O5": { "titre": "Nombres secrets" }, "ffjm:ffjm-1987-quarts-fiche-O6": { "titre": "Si ou alors ?" }, "ffjm:ffjm-1988-quarts-fiche-C5": { "titre": "L\u2019encyclop\xE9die" }, "ffjm:ffjm-1988-quarts-fiche-C6": { "titre": "Addition tournante" }, "ffjm:ffjm-1988-quarts-fiche-D2": { "titre": "Et toujours un carr\xE9 !" }, "ffjm:ffjm-1988-quarts-fiche-D3": { "titre": "Triangles en tous genres" }, "ffjm:ffjm-1988-quarts-fiche-D4": { "titre": "Le poids des ans" }, "ffjm:ffjm-1988-quarts-fiche-D5": { "titre": "Nombres conjoints" }, "ffjm:ffjm-1988-quarts-fiche-D6": { "titre": "\xC0 la rivi\xE8re !" }, "ffjm:ffjm-1988-quarts-fiche-E1": { "titre": "Les neuf fils du docteur Septembre" }, "ffjm:ffjm-1988-quarts-fiche-E2": { "titre": "La moquette" }, "ffjm:ffjm-1988-quarts-fiche-E5": { "titre": "De quoi avons-nous l\u2019aire ?" }, "ffjm:ffjm-1988-quarts-fiche-E6": { "titre": "Addition" }, "ffjm:ffjm-1988-quarts-fiche-I1": { "titre": "Les trois factorielles" }, "ffjm:ffjm-1988-quarts-fiche-I2": { "titre": "Les diviseurs" }, "ffjm:ffjm-1988-quarts-fiche-I4": { "titre": "Un sac de monnaie" }, "ffjm:ffjm-1988-quarts-fiche-I5": { "titre": "Radio-crochet" }, "ffjm:ffjm-1988-quarts-fiche-I6": { "titre": "Les r\xE9gions" }, "ffjm:ffjm-1988-quarts-fiche-L1": { "titre": "L\u2019ailier de g\xE9nie" }, "ffjm:ffjm-1988-quarts-fiche-L2": { "titre": "Moto-macho" }, "ffjm:ffjm-1988-quarts-fiche-L3": { "titre": "Les boulons" }, "ffjm:ffjm-1988-quarts-fiche-L5": { "titre": "La multiplication" }, "ffjm:ffjm-1988-quarts-fiche-L6": { "titre": "Les deux amis" }, "ffjm:ffjm-1989-quarts-fiche-1": { "titre": "Succession difficile" }, "ffjm:ffjm-1989-quarts-fiche-10": { "titre": "La liste de Maximilien" }, "ffjm:ffjm-1989-quarts-fiche-2": { "titre": "Rectangle \xE0 reconstituer" }, "ffjm:ffjm-1989-quarts-fiche-3": { "titre": "Op\xE9rations crois\xE9es" }, "ffjm:ffjm-1989-quarts-fiche-4": { "titre": "Saute-mouton" }, "ffjm:ffjm-1989-quarts-fiche-5": { "titre": "Les m\xE8tres du myst\xE8re" }, "ffjm:ffjm-1989-quarts-fiche-6": { "titre": "Sans calculatrice" }, "ffjm:ffjm-1989-quarts-fiche-7": { "titre": "Les polygones" }, "ffjm:ffjm-1989-quarts-fiche-8": { "titre": "Les trois cercles" }, "ffjm:ffjm-1989-quarts-fiche-9": { "titre": "Sophie et Germain factorisent" }, "ffjm:ffjm-1990-quarts-fiche-C5": { "titre": "Le matricule" }, "ffjm:ffjm-1990-quarts-fiche-C6": { "titre": "Triangle patriotique" }, "ffjm:ffjm-1990-quarts-fiche-G1": { "titre": "Un bon chr\xE9tien" }, "ffjm:ffjm-1990-quarts-fiche-G3": { "titre": "Le bal des batraciens" }, "ffjm:ffjm-1990-quarts-fiche-G4": { "titre": "Le cadeau cambodgien" }, "ffjm:ffjm-1990-quarts-fiche-G5": { "titre": "Les rouges et les noirs" }, "ffjm:ffjm-1990-quarts-fiche-G6": { "titre": "Il pleut des carr\xE9s" }, "ffjm:ffjm-1990-quarts-fiche-L1": { "titre": "Les allumettes" }, "ffjm:ffjm-1990-quarts-fiche-L3": { "titre": "Rien \xE0 d\xE9clarer ?" }, "ffjm:ffjm-1990-quarts-fiche-L4": { "titre": "Le num\xE9ro manquant" }, "ffjm:ffjm-1990-quarts-fiche-L5": { "titre": "Les derniers seront les premiers" }, "ffjm:ffjm-1990-quarts-fiche-L6": { "titre": "L\u2019\xE9toile noire" }, "ffjm:ffjm-1990-quarts-fiche-LC1": { "titre": "Mon quartier" }, "ffjm:ffjm-1990-quarts-fiche-LC2": { "titre": "L\u2019hexagone magique" }, "ffjm:ffjm-1990-quarts-fiche-LC3": { "titre": "La plan\xE8te Krypton" }, "ffjm:ffjm-1990-quarts-fiche-LC5": { "titre": "Le ravitaillement" }, "ffjm:ffjm-1990-quarts-fiche-LC6": { "titre": "Carr\xE9 de six" }, "ffjm:ffjm-1991-quarts-fiche-4": { "titre": "Les r\xE9gions" }, "ffjm:ffjm-1991-quarts-fiche-5": { "titre": "Le facteur X" }, "ffjm:ffjm-1991-quarts-fiche-6": { "titre": "Le li\xE8vre et la tortue" }, "ffjm:ffjm-1991-quarts-fiche-7": { "titre": "Le pantalon d\u2019Achille" }, "ffjm:ffjm-1991-quarts-fiche-8": { "titre": "Quel punch !" }, "ffjm:ffjm-1992-quarts-fiche-4": { "titre": "La t\xEAte contre les murs" }, "ffjm:ffjm-1992-quarts-fiche-5": { "titre": "Presque carr\xE9ment" }, "ffjm:ffjm-1992-quarts-fiche-6": { "titre": "Le ch\xE2teau de cartes" }, "ffjm:ffjm-1992-quarts-fiche-7": { "titre": "Le pin\u2019s tourneur" }, "ffjm:ffjm-1992-quarts-fiche-8": { "titre": "Que de 8 !" }, "ffjm:ffjm-1992-quarts-fiche-9": { "titre": "Am\xE9d\xE9e c\xE8de ses d\xE9s" }, "ffjm:ffjm-1993-quarts-fiche-10": { "titre": "Cubes en carr\xE9" }, "ffjm:ffjm-1993-quarts-fiche-11": { "titre": "Le code secret" }, "ffjm:ffjm-1993-quarts-fiche-12": { "titre": "Comme la Lune" }, "ffjm:ffjm-1993-quarts-fiche-5": { "titre": "Le jeu du retourne-verre" }, "ffjm:ffjm-1993-quarts-fiche-6": { "titre": "Les couleurs de la discorde" }, "ffjm:ffjm-1993-quarts-fiche-7": { "titre": "\xC9change : le bon proc\xE9d\xE9" }, "ffjm:ffjm-1993-quarts-fiche-8": { "titre": "Sens uniques g\xE9n\xE9ralis\xE9s" }, "ffjm:ffjm-1993-quarts-fiche-9": { "titre": "I.N.S.E.E. ou I.N.S.E.E. pas ?" }, "ffjm:ffjm-1995-quarts-fiche-10": { "titre": "La quadrichromie nette" }, "ffjm:ffjm-1995-quarts-fiche-11": { "titre": "La montre de Nicolas" }, "ffjm:ffjm-1995-quarts-fiche-12": { "titre": "Le num\xE9ro de code" }, "ffjm:ffjm-1995-quarts-fiche-13": { "titre": "Une pile de fractions" }, "ffjm:ffjm-1995-quarts-fiche-14": { "titre": "Une op\xE9ration volcanique" }, "ffjm:ffjm-1995-quarts-fiche-15": { "titre": "Les feux rouges" }, "ffjm:ffjm-1995-quarts-fiche-16": { "titre": "Le th\xE9or\xE8me discret" }, "ffjm:ffjm-1995-quarts-fiche-9": { "titre": "Troncadivisible" }, "ffjm:ffjm-1996-quarts-fiche-10": { "titre": "Le diamant" }, "ffjm:ffjm-1996-quarts-fiche-11": { "titre": "Encyclonum\xE9riste" }, "ffjm:ffjm-1996-quarts-fiche-12": { "titre": "La somme fatidique" }, "ffjm:ffjm-1996-quarts-fiche-13": { "titre": "Tout \xE0 10 F au B.H.B." }, "ffjm:ffjm-1996-quarts-fiche-15": { "titre": "D\xE9flation galopante" }, "ffjm:ffjm-1996-quarts-fiche-9": { "titre": "Quotient = ruesivid" }, "ffjm:ffjm-1997-quarts-fiche-9": { "titre": "Les 7 nombres" }, "ffjm:ffjm-1998-quarts-fiche-10": { "titre": "Curvica triangulaire" }, "ffjm:ffjm-1998-quarts-fiche-11": { "titre": "La pyramide de nombres" }, "ffjm:ffjm-1998-quarts-fiche-12": { "titre": "Mots crois\xE9s" }, "ffjm:ffjm-1998-quarts-fiche-13": { "titre": "Un angle tr\xE8s occup\xE9" }, "ffjm:ffjm-1998-quarts-fiche-14": { "titre": "L\u2019\xE9trange surface" }, "ffjm:ffjm-1998-quarts-fiche-15": { "titre": "Triangle presque \xE9quiangle" }, "ffjm:ffjm-1998-quarts-fiche-16": { "titre": "Passera, passera pas ?" }, "ffjm:ffjm-1998-quarts-fiche-9": { "titre": "Aire maximale" }, "ffjm:ffjm-1999-quarts-fiche-10": { "titre": "Cryptarithme" }, "ffjm:ffjm-1999-quarts-fiche-11": { "titre": "Le champ des six reines" }, "ffjm:ffjm-1999-quarts-fiche-12": { "titre": "Les quadrilat\xE8res" }, "ffjm:ffjm-1999-quarts-fiche-13": { "titre": "Les dominos" }, "ffjm:ffjm-1999-quarts-fiche-14": { "titre": "Le jouet de Francis" }, "ffjm:ffjm-1999-quarts-fiche-15": { "titre": "Les d\xE9s de la FFJM" }, "ffjm:ffjm-1999-quarts-fiche-16": { "titre": "Le fossile de l\u2019ann\xE9e" }, "ffjm:ffjm-1999-quarts-fiche-9": { "titre": "Le pousse-pousse de Francine" }, "ffjm:ffjm-2000-quarts-fiche-10": { "titre": "T\xE9l\xE9phone" }, "ffjm:ffjm-2000-quarts-fiche-11": { "titre": "Le masque inca" }, "ffjm:ffjm-2000-quarts-fiche-12": { "titre": "La fraction" }, "ffjm:ffjm-2000-quarts-fiche-13": { "titre": "Le couple parfait" }, "ffjm:ffjm-2000-quarts-fiche-14": { "titre": "Le carr\xE9 et le rectangle" }, "ffjm:ffjm-2000-quarts-fiche-15": { "titre": "Les briques de Mark Ov" }, "ffjm:ffjm-2000-quarts-fiche-16": { "titre": "Le carr\xE9 dans la petite larme" }, "ffjm:ffjm-2000-quarts-fiche-9": { "titre": "Cha\xEEne de dominos" }, "ffjm:ffjm-2001-quarts-fiche-10": { "titre": "Quelle famille" }, "ffjm:ffjm-2001-quarts-fiche-11": { "titre": "Un ch\xE2teau m\xE9di\xE9val" }, "ffjm:ffjm-2001-quarts-fiche-12": { "titre": "Esprit de suite" }, "ffjm:ffjm-2001-quarts-fiche-13": { "titre": "Mi-carr\xE9, mi-cube" }, "ffjm:ffjm-2001-quarts-fiche-14": { "titre": "La petite grenouille et les pav\xE9s" }, "ffjm:ffjm-2001-quarts-fiche-15": { "titre": "Cadres autor\xE9f\xE9rents" }, "ffjm:ffjm-2001-quarts-fiche-16": { "titre": "Le cerf-volant aux 4 lunules" }, "ffjm:ffjm-2001-quarts-fiche-9": { "titre": "Billes en t\xEAte" }, "ffjm:ffjm-2002-quarts-fiche-11": { "titre": "Bon pour un 421" }, "ffjm:ffjm-2002-quarts-fiche-12": { "titre": "La cible" }, "ffjm:ffjm-2002-quarts-fiche-13": { "titre": "Le parall\xE9logramme" }, "ffjm:ffjm-2002-quarts-fiche-14": { "titre": "Rectangle de hasard" }, "ffjm:ffjm-2002-quarts-fiche-15": { "titre": "Le v\xE9lo sans cha\xEEne" }, "ffjm:ffjm-2002-quarts-fiche-16": { "titre": "Le retour de Pent\u2019X" }, "ffjm:ffjm-2002-quarts-fiche-17": { "titre": "Le polygone myst\xE9rieux" }, "ffjm:ffjm-2002-quarts-fiche-18": { "titre": "Le terrain du p\xE8re C. Cussion" }, "ffjm:ffjm-2003-quarts-fiche-11": { "titre": "Souvenir, souvenir\u2026" }, "ffjm:ffjm-2003-quarts-fiche-12": { "titre": "7 une chance" }, "ffjm:ffjm-2003-quarts-fiche-13": { "titre": "La vieille calculatrice" }, "ffjm:ffjm-2003-quarts-fiche-14": { "titre": "T\xE9l\xE9phone au carr\xE9" }, "ffjm:ffjm-2003-quarts-fiche-15": { "titre": "Bicyclette partag\xE9e" }, "ffjm:ffjm-2003-quarts-fiche-16": { "titre": "Sauvetage dans l\u2019espace" }, "ffjm:ffjm-2003-quarts-fiche-17": { "titre": "Le tapis persan" }, "ffjm:ffjm-2003-quarts-fiche-18": { "titre": "L\u2019\xE9tang d\u2019Ares" }, "ffjm:ffjm-2004-quarts-fiche-11": { "titre": "Triangle d\u2019op\xE9rations" }, "ffjm:ffjm-2004-quarts-fiche-12": { "titre": "Les nombres de l\u2019ann\xE9e" }, "ffjm:ffjm-2004-quarts-fiche-13": { "titre": "Vive la politesse !" }, "ffjm:ffjm-2004-quarts-fiche-14": { "titre": "Le terrain du P\xE8re Oxyde" }, "ffjm:ffjm-2004-quarts-fiche-15": { "titre": "Somme d\u2019impairs cubique" }, "ffjm:ffjm-2004-quarts-fiche-16": { "titre": "Le terrain d\u2019\xC9ric" }, "ffjm:ffjm-2004-quarts-fiche-17": { "titre": "Solitaire \xE0 trois rang\xE9es" }, "ffjm:ffjm-2004-quarts-fiche-18": { "titre": "Multiplication polyglotte" }, "ffjm:ffjm-2005-quarts-fiche-11": { "titre": "Les pions d\u2019Alice" }, "ffjm:ffjm-2005-quarts-fiche-12": { "titre": "Arrosage imparfait" }, "ffjm:ffjm-2005-quarts-fiche-13": { "titre": "Un long circuit" }, "ffjm:ffjm-2005-quarts-fiche-14": { "titre": "Quatre-cent-vingt-et-un" }, "ffjm:ffjm-2005-quarts-fiche-15": { "titre": "T\xE9l\xE9com" }, "ffjm:ffjm-2005-quarts-fiche-16": { "titre": "Le cheval de Trois" }, "ffjm:ffjm-2005-quarts-fiche-17": { "titre": "Les cubes de Rama et Nujean" }, "ffjm:ffjm-2005-quarts-fiche-18": { "titre": "Qui veut gagner un million ?" }, "ffjm:ffjm-2006-quarts-fiche-11": { "titre": "Les r\xE9gions" }, "ffjm:ffjm-2006-quarts-fiche-12": { "titre": "La terrasse" }, "ffjm:ffjm-2006-quarts-fiche-13": { "titre": "Moyennes \xE0 la carte" }, "ffjm:ffjm-2006-quarts-fiche-14": { "titre": "Les deux nombres de l\u2019ann\xE9e" }, "ffjm:ffjm-2006-quarts-fiche-15": { "titre": "D\u2019une ann\xE9e \xE0 l\u2019autre" }, "ffjm:ffjm-2006-quarts-fiche-16": { "titre": "Trois points int\xE9rieurs" }, "ffjm:ffjm-2006-quarts-fiche-17": { "titre": "Quatre figures et c\u2019est tout" }, "ffjm:ffjm-2006-quarts-fiche-18": { "titre": "Les cartes du mage Hic" }, "ffjm:ffjm-2007-quarts-fiche-11": { "titre": "Les momies" }, "ffjm:ffjm-2007-quarts-fiche-12": { "titre": "Les montres" }, "ffjm:ffjm-2007-quarts-fiche-13": { "titre": "Le nombre de Paul" }, "ffjm:ffjm-2007-quarts-fiche-14": { "titre": "De 1 \xE0 16" }, "ffjm:ffjm-2007-quarts-fiche-15": { "titre": "Enl\xE8ve allumettes" }, "ffjm:ffjm-2007-quarts-fiche-16": { "titre": "Auto-commentaire" }, "ffjm:ffjm-2007-quarts-fiche-17": { "titre": "Avec deux lettres" }, "ffjm:ffjm-2007-quarts-fiche-18": { "titre": "Le lotissement du bonheur" }, "ffjm:ffjm-2008-quarts-fiche-11": { "titre": "Jeu de nombres" }, "ffjm:ffjm-2008-quarts-fiche-12": { "titre": "Bateau sur l\u2019eau" }, "ffjm:ffjm-2008-quarts-fiche-13": { "titre": "D\xE9coupage" }, "ffjm:ffjm-2008-quarts-fiche-14": { "titre": "Dans l\u2019ordre" }, "ffjm:ffjm-2008-quarts-fiche-15": { "titre": "Le t\xE9l\xE9si\xE8ge" }, "ffjm:ffjm-2008-quarts-fiche-16": { "titre": "Les nombres premiers" }, "ffjm:ffjm-2008-quarts-fiche-17": { "titre": "Dames chinoises en solitaire" }, "ffjm:ffjm-2008-quarts-fiche-18": { "titre": "Les ruches d\u2019Abella" }, "ffjm:ffjm-2009-quarts-fiche-11": { "titre": "Le 2010e" }, "ffjm:ffjm-2009-quarts-fiche-12": { "titre": "Un sept renversant" }, "ffjm:ffjm-2009-quarts-fiche-13": { "titre": "Les thermom\xE8tres" }, "ffjm:ffjm-2009-quarts-fiche-14": { "titre": "En carr\xE9s" }, "ffjm:ffjm-2009-quarts-fiche-15": { "titre": "La suite de Fibo et de G\xE9o" }, "ffjm:ffjm-2009-quarts-fiche-16": { "titre": "Dans les deux sens" }, "ffjm:ffjm-2009-quarts-fiche-17": { "titre": "Ah les vaches !" }, "ffjm:ffjm-2009-quarts-fiche-18": { "titre": "Les boulets de canon mon\xE9gasques" }, "ffjm:ffjm-2010-quarts-fiche-11": { "titre": "Moiti\xE9s de somme" }, "ffjm:ffjm-2010-quarts-fiche-12": { "titre": "Le quadrilat\xE8re" }, "ffjm:ffjm-2010-quarts-fiche-13": { "titre": "En sept coups de scie" }, "ffjm:ffjm-2010-quarts-fiche-14": { "titre": "L\u2019anagramme sextuple" }, "ffjm:ffjm-2010-quarts-fiche-15": { "titre": "Le grand nombre" }, "ffjm:ffjm-2010-quarts-fiche-16": { "titre": "Les trois carr\xE9s" }, "ffjm:ffjm-2010-quarts-fiche-17": { "titre": "Les nombres de Michel" }, "ffjm:ffjm-2010-quarts-fiche-18": { "titre": "La farce du concierge" }, "ffjm:ffjm-2011-quarts-fiche-11": { "titre": "Les cent multiples" }, "ffjm:ffjm-2011-quarts-fiche-12": { "titre": "Quelle heure est-il ?" }, "ffjm:ffjm-2011-quarts-fiche-13": { "titre": "Bon jeu !" }, "ffjm:ffjm-2011-quarts-fiche-14": { "titre": "Qui perd triple" }, "ffjm:ffjm-2011-quarts-fiche-15": { "titre": "Huit en deux" }, "ffjm:ffjm-2011-quarts-fiche-16": { "titre": "Un homme \xE0 la mer" }, "ffjm:ffjm-2011-quarts-fiche-17": { "titre": "L\u2019\xE2ge de Matt Usalem" }, "ffjm:ffjm-2011-quarts-fiche-18": { "titre": "La for\xEAt de Triena" }, "ffjm:ffjm-2012-quarts-fiche-11": { "titre": "Les carr\xE9s de Mathias" }, "ffjm:ffjm-2012-quarts-fiche-12": { "titre": "Le coll\xE8ge de l\u2019ann\xE9e" }, "ffjm:ffjm-2012-quarts-fiche-13": { "titre": "Carr\xE9ment givr\xE9 !" }, "ffjm:ffjm-2012-quarts-fiche-14": { "titre": "Polygones autor\xE9f\xE9rents" }, "ffjm:ffjm-2012-quarts-fiche-15": { "titre": "Mini-p\xE9ri" }, "ffjm:ffjm-2012-quarts-fiche-16": { "titre": "Multiplication premi\xE8re" }, "ffjm:ffjm-2012-quarts-fiche-17": { "titre": "Les divisions de l\u2019ann\xE9e" }, "ffjm:ffjm-2012-quarts-fiche-18": { "titre": "Une boule dans un t\xE9tra\xE8dre" }, "ffjm:ffjm-2013-quarts-fiche-11": { "titre": "Distance de freinage" }, "ffjm:ffjm-2013-quarts-fiche-12": { "titre": "Le nombre du Mage Hic" }, "ffjm:ffjm-2013-quarts-fiche-13": { "titre": "Le serpent de l\u2019ann\xE9e" }, "ffjm:ffjm-2013-quarts-fiche-14": { "titre": "Recouvrement de triangles" }, "ffjm:ffjm-2013-quarts-fiche-15": { "titre": "La sph\xE8re entre les deux cubes" }, "ffjm:ffjm-2013-quarts-fiche-16": { "titre": "Tourne hexagone" }, "ffjm:ffjm-2013-quarts-fiche-17": { "titre": "Tangram magique" }, "ffjm:ffjm-2013-quarts-fiche-18": { "titre": "Cinq quarts de pizza" }, "ffjm:ffjm-2014-quarts-fiche-11": { "titre": "Les amis" }, "ffjm:ffjm-2014-quarts-fiche-12": { "titre": "En toute transparence" }, "ffjm:ffjm-2014-quarts-fiche-13": { "titre": "La rose des vents" }, "ffjm:ffjm-2014-quarts-fiche-14": { "titre": "Les deux rectangles" }, "ffjm:ffjm-2014-quarts-fiche-15": { "titre": "Les nombres de l\u2019ann\xE9e" }, "ffjm:ffjm-2014-quarts-fiche-16": { "titre": "L\u2019enclos" }, "ffjm:ffjm-2014-quarts-fiche-17": { "titre": "Le panneau routier" }, "ffjm:ffjm-2014-quarts-fiche-18": { "titre": "La monnaie de Maths-Pays" }, "ffjm:ffjm-2015-quarts-fiche-11": { "titre": "La bande de Marius" }, "ffjm:ffjm-2015-quarts-fiche-12": { "titre": "Deux arcs de cercle" }, "ffjm:ffjm-2015-quarts-fiche-13": { "titre": "Le coloriage du bateau" }, "ffjm:ffjm-2015-quarts-fiche-14": { "titre": "Le lima\xE7on magique" }, "ffjm:ffjm-2015-quarts-fiche-15": { "titre": "Les nombres de l\u2019ann\xE9e" }, "ffjm:ffjm-2015-quarts-fiche-16": { "titre": "Moyenne de carr\xE9s" }, "ffjm:ffjm-2015-quarts-fiche-17": { "titre": "Le nombre du bonheur" }, "ffjm:ffjm-2015-quarts-fiche-18": { "titre": "Les polygones de Pytha Gore" }, "ffjm:ffjm-2016-quarts-fiche-11": { "titre": "Les quotients" }, "ffjm:ffjm-2016-quarts-fiche-12": { "titre": "La voyante" }, "ffjm:ffjm-2016-quarts-fiche-13": { "titre": "L\u2019\xE2ge du capitaine" }, "ffjm:ffjm-2016-quarts-fiche-14": { "titre": "Le nombre de Mathias" }, "ffjm:ffjm-2016-quarts-fiche-15": { "titre": "Les deux puces" }, "ffjm:ffjm-2016-quarts-fiche-16": { "titre": "Deux sph\xE8res dans un cube" }, "ffjm:ffjm-2016-quarts-fiche-17": { "titre": "Cubez les chiffres" }, "ffjm:ffjm-2016-quarts-fiche-18": { "titre": "(T\xE9tra et octa)\xE8dres" }, "ffjm:ffjm-2017-quarts-fiche-11": { "titre": "L\u2019anniversaire" }, "ffjm:ffjm-2017-quarts-fiche-12": { "titre": "Devine labyrinthe" }, "ffjm:ffjm-2017-quarts-fiche-13": { "titre": "Devine nombres" }, "ffjm:ffjm-2017-quarts-fiche-14": { "titre": "Les cartes num\xE9rot\xE9es" }, "ffjm:ffjm-2017-quarts-fiche-15": { "titre": "Sommes et produits" }, "ffjm:ffjm-2017-quarts-fiche-16": { "titre": "Entre chien et chat" }, "ffjm:ffjm-2017-quarts-fiche-17": { "titre": "Palindromie carr\xE9e" }, "ffjm:ffjm-2017-quarts-fiche-18": { "titre": "Compte nombres" }, "ffjm:ffjm-2018-quarts-fiche-11": { "titre": "Le bateau" }, "ffjm:ffjm-2018-quarts-fiche-12": { "titre": "Course automobile" }, "ffjm:ffjm-2018-quarts-fiche-13": { "titre": "Un multiple singulier" }, "ffjm:ffjm-2018-quarts-fiche-14": { "titre": "Le petit bois" }, "ffjm:ffjm-2018-quarts-fiche-15": { "titre": "La pyramide de Mick Erinos" }, "ffjm:ffjm-2018-quarts-fiche-16": { "titre": "Le terrain du p\xE8re Fide" }, "ffjm:ffjm-2018-quarts-fiche-17": { "titre": "Successeur et double" }, "ffjm:ffjm-2018-quarts-fiche-18": { "titre": "Somme des cubes" }, "ffjm:ffjm-2019-quarts-fiche-11": { "titre": "Les disques" }, "ffjm:ffjm-2019-quarts-fiche-12": { "titre": "Dissection d\u2019un rectangle" }, "ffjm:ffjm-2019-quarts-fiche-13": { "titre": "L\u2019hexagone" }, "ffjm:ffjm-2019-quarts-fiche-14": { "titre": "Un carr\xE9 qui tourne rond" }, "ffjm:ffjm-2019-quarts-fiche-15": { "titre": "Aidez D\xE9d\xE9" }, "ffjm:ffjm-2019-quarts-fiche-16": { "titre": "Concat\xE9nation" }, "ffjm:ffjm-2019-quarts-fiche-17": { "titre": "Rectangle de carr\xE9s" }, "ffjm:ffjm-2019-quarts-fiche-18": { "titre": "La suite de Mathias" }, "ffjm:ffjm-2020-quarts-fiche-11": { "titre": "Deux fois OOUUI\u2026" }, "ffjm:ffjm-2020-quarts-fiche-12": { "titre": "Deux fois trois" }, "ffjm:ffjm-2020-quarts-fiche-13": { "titre": "Les pions tricolores" }, "ffjm:ffjm-2020-quarts-fiche-14": { "titre": "La roue" }, "ffjm:ffjm-2020-quarts-fiche-15": { "titre": "Aires et p\xE9rim\xE8tres" }, "ffjm:ffjm-2020-quarts-fiche-16": { "titre": "La derni\xE8re carte" }, "ffjm:ffjm-2020-quarts-fiche-17": { "titre": "Un grand verger" }, "ffjm:ffjm-2020-quarts-fiche-18": { "titre": "Les quatre produits serr\xE9s" }, "ffjm:ffjm-2021-quarts-fiche-11": { "titre": "Les rectangles" }, "ffjm:ffjm-2021-quarts-fiche-12": { "titre": "Les fractions" }, "ffjm:ffjm-2021-quarts-fiche-13": { "titre": "Les pi\xE8ces de Picsou" }, "ffjm:ffjm-2021-quarts-fiche-14": { "titre": "Le pr\xE9 du P\xE8re Drau" }, "ffjm:ffjm-2021-quarts-fiche-15": { "titre": "Un rectangle \xE0 reconstituer" }, "ffjm:ffjm-2021-quarts-fiche-16": { "titre": "La somme de l\u2019ann\xE9e" }, "ffjm:ffjm-2021-quarts-fiche-17": { "titre": "Cinq points et des plans" }, "ffjm:ffjm-2021-quarts-fiche-18": { "titre": "Les c\xE8dres de l\u2019arboretum" }, "ffjm:ffjm-2022-quarts-fiche-11": { "titre": "La loterie" }, "ffjm:ffjm-2022-quarts-fiche-12": { "titre": "Que d\u2019\xE9lastiques !" }, "ffjm:ffjm-2022-quarts-fiche-13": { "titre": "Les tuyaux" }, "ffjm:ffjm-2022-quarts-fiche-14": { "titre": "Quatorze nombres effac\xE9s" }, "ffjm:ffjm-2022-quarts-fiche-15": { "titre": "L\u2019\xE2ge de Dominique" }, "ffjm:ffjm-2022-quarts-fiche-16": { "titre": "Il est g\xE9n\xE9reux, Laux !" }, "ffjm:ffjm-2022-quarts-fiche-17": { "titre": "Perdu dans la for\xEAt" }, "ffjm:ffjm-2022-quarts-fiche-18": { "titre": "La rosace de Papy Francis" }, "ffjm:ffjm-2023-quarts-fiche-11": { "titre": "Les dominos" }, "ffjm:ffjm-2023-quarts-fiche-12": { "titre": "Le cube de Cun\xE9gonde" }, "ffjm:ffjm-2023-quarts-fiche-13": { "titre": "\xC9clipse" }, "ffjm:ffjm-2023-quarts-fiche-14": { "titre": "Parall\xE9l\xE9pip\xE8des" }, "ffjm:ffjm-2023-quarts-fiche-15": { "titre": "Le collier" }, "ffjm:ffjm-2023-quarts-fiche-16": { "titre": "Les p\xE9pites d\u2019or" }, "ffjm:ffjm-2023-quarts-fiche-17": { "titre": "Kal\xE9idoscope" }, "ffjm:ffjm-2023-quarts-fiche-18": { "titre": "Le potager du P\xE8re Sil" }, "ffjm:ffjm-2024-quarts-fiche-11": { "titre": "Dr\xF4le de calcul" }, "ffjm:ffjm-2024-quarts-fiche-12": { "titre": "Les trap\xE8zes de l\u2019ann\xE9e" }, "ffjm:ffjm-2024-quarts-fiche-13": { "titre": "Optimisons\u2026" }, "ffjm:ffjm-2024-quarts-fiche-14": { "titre": "Une \xE9galit\xE9 lumineuse" }, "ffjm:ffjm-2024-quarts-fiche-15": { "titre": "Mosa\xEFque" }, "ffjm:ffjm-2024-quarts-fiche-16": { "titre": "Pyramide de cubes" }, "ffjm:ffjm-2024-quarts-fiche-17": { "titre": "Jeu de billes" }, "ffjm:ffjm-2024-quarts-fiche-18": { "titre": "Un nombre bien myst\xE9rieux" }, "ffjm:ffjm-2025-quarts-fiche-11": { "titre": "Les trois carr\xE9s" }, "ffjm:ffjm-2025-quarts-fiche-12": { "titre": "Moyennons" }, "ffjm:ffjm-2025-quarts-fiche-13": { "titre": "Les scores du concours" }, "ffjm:ffjm-2025-quarts-fiche-14": { "titre": "Atteindre 2025" }, "ffjm:ffjm-2025-quarts-fiche-15": { "titre": "Des urnes et des boules" }, "ffjm:ffjm-2025-quarts-fiche-16": { "titre": "Un cube \xE0 Sion" }, "ffjm:ffjm-2025-quarts-fiche-17": { "titre": "Poup\xE9es russes" }, "ffjm:ffjm-2025-quarts-fiche-18": { "titre": "Tic-Tac-Toc" }, "ffjm:ffjm-2026-quarts-fiche-11": { "titre": "Les \xE2ges crois\xE9s" }, "ffjm:ffjm-2026-quarts-fiche-12": { "titre": "L\u2019escalier roulant" }, "ffjm:ffjm-2026-quarts-fiche-13": { "titre": "Jetons \xE0 retourner" }, "ffjm:ffjm-2026-quarts-fiche-14": { "titre": "Rapporteur" }, "ffjm:ffjm-2026-quarts-fiche-15": { "titre": "Sa revue pr\xE9f\xE9r\xE9e" }, "ffjm:ffjm-2026-quarts-fiche-16": { "titre": "Michel astique sa voiture" }, "ffjm:ffjm-2026-quarts-fiche-17": { "titre": "Une dr\xF4le de tablette" }, "ffjm:ffjm-2026-quarts-fiche-18": { "titre": "Le bois du P\xE8re Lucien" } };
+
+// worker/src/examen.js
+var EXAMEN = {
+  debut: "2026-11-28",
+  // jour 0 : n°21 et n°20
+  fin: { "5e": "2026-12-15", seconde: "2026-12-16" },
+  // dernier jour (inclus, jusqu'à 23 h 59 heure de Paris)
+  nb: 21,
+  dureeMs: 20 * 60 * 1e3,
+  margeMs: 30 * 1e3,
+  // délai réseau toléré après les 20 minutes
+  attenteVerifMs: 15e3,
+  maxTexte: 4e3
+};
+var CLASSES_EXAMEN = ["5e", "seconde"];
+var CLE_EXAMEN = /^exam:[0-9a-f]{64}:\d{1,2}$/;
+var jourParis = (d) => new Intl.DateTimeFormat("fr-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
+var decaler = (jour, n) => {
+  const d = /* @__PURE__ */ new Date(jour + "T12:00:00Z");
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+};
+var ouverture = (n) => decaler(EXAMEN.debut, Math.floor((EXAMEN.nb - n) / 2));
+function finDuJourParis(jour) {
+  const midi = /* @__PURE__ */ new Date(jour + "T12:00:00Z");
+  const h = Number(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Paris", hour: "2-digit", hourCycle: "h23" }).format(midi));
+  const decalage = h - 12;
+  return Date.parse(jour + "T23:59:59.999Z") - decalage * 36e5;
+}
+var finExamen = (classe) => finDuJourParis(EXAMEN.fin[classe]);
+function normaliserReponse(s) {
+  return String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[   ]/g, " ").replace(/\s+/g, " ").trim();
+}
+function nombresDe(s) {
+  const t = normaliserReponse(s).replace(/(\d) (?=\d{3}(\D|$))/g, "$1");
+  return (t.match(/\d+(?:[.,]\d+)?/g) || []).map((x) => parseFloat(x.replace(",", ".")));
+}
+function reponseJuste(p, reponse) {
+  const t = normaliserReponse(reponse);
+  if (!t) return false;
+  if ((p.formes || []).some((f) => t.replace(/\s/g, "") === normaliserReponse(f).replace(/\s/g, ""))) return true;
+  const a = p.attendu;
+  if (typeof a === "number") {
+    const nb = nombresDe(t);
+    return nb.length > 0 && (nb[0] === a || nb[nb.length - 1] === a);
+  }
+  if (a && Array.isArray(a.mots)) {
+    const mots = t.split(/[^a-z]+/);
+    return a.mots.some((m) => mots.some((x) => x === m || x === m + "s")) && !(a.interdits || []).some((m) => mots.some((x) => x === m || x === m + "s"));
+  }
+  if (a && Array.isArray(a.ordre)) {
+    const pos = a.ordre.map((nom) => t.search(new RegExp("\\b" + nom + "\\b")));
+    return pos.every((x) => x >= 0) && pos.every((x, i) => i === 0 || x > pos[i - 1]);
+  }
+  return false;
+}
+function formesInterdites(p) {
+  const a = p.attendu;
+  if (typeof a !== "number" || a < 10) return [];
+  const s = String(a), espace = s.replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+  return [.../* @__PURE__ */ new Set([s, espace, espace.replace(/ /g, "\u202F"), espace.replace(/ /g, "\xA0")])];
+}
+function contientReponse(texte, interdites) {
+  const t = String(texte || "");
+  return interdites.some((f) => new RegExp("(^|[^\\d])" + f.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "($|[^\\d])").test(t));
+}
+function profilEnPourcents(notes, dispo) {
+  const cles = ["claude", "gemini", "copilot"].filter((k) => dispo[k]);
+  const v = cles.map((k) => Math.max(0, Math.min(10, Number(notes && notes[k]) || 0)));
+  const somme = v.reduce((s, x) => s + x, 0);
+  if (!cles.length) return null;
+  const base = somme > 0 ? v.map((x) => x / somme * 100) : v.map(() => 100 / cles.length);
+  const res = {};
+  cles.forEach((k, i) => {
+    res[k] = base[i];
+  });
+  return arrondir100(res);
+}
+function profilGlobal(profils) {
+  const somme = { claude: 0, gemini: 0, copilot: 0 }, nb = { claude: 0, gemini: 0, copilot: 0 };
+  profils.forEach((p) => Object.keys(somme).forEach((k) => {
+    if (p && typeof p[k] === "number") {
+      somme[k] += p[k];
+      nb[k]++;
+    }
+  }));
+  const moy = {};
+  Object.keys(somme).forEach((k) => {
+    if (nb[k]) moy[k] = somme[k] / nb[k];
+  });
+  const total = Object.values(moy).reduce((s, x) => s + x, 0);
+  if (!total) return null;
+  Object.keys(moy).forEach((k) => {
+    moy[k] = moy[k] / total * 100;
+  });
+  return arrondir100(moy);
+}
+function arrondir100(o) {
+  const cles = Object.keys(o);
+  const r = {};
+  let reste = 100;
+  const tri = cles.map((k) => ({ k, e: Math.floor(o[k]), f: o[k] - Math.floor(o[k]) }));
+  tri.forEach((x) => {
+    r[x.k] = x.e;
+    reste -= x.e;
+  });
+  tri.sort((a, b) => b.f - a.f).slice(0, reste).forEach((x) => {
+    r[x.k]++;
+  });
+  return r;
+}
+async function routeExamen(chemin, env, ctx, request, c, cors, h) {
+  const R = {
+    "/examen/etat": examenEtat,
+    "/examen/commencer": examenCommencer,
+    "/examen/brouillon": examenBrouillon,
+    "/examen/rendre": examenRendre,
+    "/examen/resultat": examenResultat,
+    "/admin/examen": adminExamen,
+    "/admin/examen/relancer": adminExamenRelancer,
+    "/admin/examen/valider": adminExamenValider
+  };
+  const f = R[chemin];
+  return f ? await f(env, c, cors, h, request) : null;
+}
+async function eleveExamen(env, c, h) {
+  if (!CLASSES_EXAMEN.includes(c.classe)) return null;
+  return await h.identifier(env, c.classe, c.code);
+}
+async function donnees(env, classe, h) {
+  const cle = `examen:donnees:${classe}`;
+  const memo = await env.SUIVI.get(cle);
+  if (memo) {
+    try {
+      return JSON.parse(memo);
+    } catch (e) {
+    }
+  }
+  const a = await h.archiveUtilisable(env, {});
+  if (a.refus) return null;
+  const r = await h.appelGitHub(env, "GET", `/repos/${a.depot}/contents/examen-ffjm/${classe}.json${h.parametreBranche(env)}`, null, "application/vnd.github.raw+json");
+  if (!r.ok) return null;
+  const texte = await r.text();
+  let d;
+  try {
+    d = JSON.parse(texte);
+  } catch (e) {
+    return null;
+  }
+  if (!d || !Array.isArray(d.problemes) || d.problemes.length !== EXAMEN.nb) return null;
+  await env.SUIVI.put(cle, texte, { expirationTtl: 3600 });
+  return d;
+}
+var probleme = (d, n) => d.problemes.find((p) => p.n === n);
+var numero = (x) => {
+  const n = Number(x);
+  return Number.isInteger(n) && n >= 1 && n <= EXAMEN.nb ? n : null;
+};
+var etatVide = (eleve, classe, n) => ({ classe, code: eleve.code, n, statut: "a_faire", essais: [] });
+async function lireEtat(env, empreinte, n) {
+  return JSON.parse(await env.SUIVI.get(`exam:${empreinte}:${n}`) || "null");
+}
+async function ecrireEtat(env, empreinte, v) {
+  await env.SUIVI.put(`exam:${empreinte}:${v.n}`, JSON.stringify(v));
+}
+var dernier = (v) => v && v.essais.length ? v.essais[v.essais.length - 1] : null;
+var enCours = (e) => !!(e && !e.fin);
+async function cloreEssai(env, h, eleve, v, e, p, reponse, raisonnement, auto) {
+  e.fin = (/* @__PURE__ */ new Date()).toISOString();
+  e.reponse = h.texteBorne(String(reponse || ""), 300).trim();
+  e.raisonnement = h.texteBorne(String(raisonnement || ""), EXAMEN.maxTexte).trim();
+  e.auto = !!auto;
+  e.verdict = reponseJuste(p, e.reponse) ? "bravo" : "a_refaire";
+  e.retour = { statut: "en_cours", depuis: e.fin };
+  if (e.verdict === "bravo") v.statut = "bravo";
+  const d = await deposerCopie(env, h, eleve, v, e, p, 0);
+  if (!d.ok) e.retour = { statut: d.statut === "non_configure" ? "non_configure" : "echec", erreur: d.erreur || "" };
+  if (e.verdict === "bravo") {
+    try {
+      await h.murAjouter(
+        env,
+        eleve.empreinte,
+        v.classe,
+        eleve.code,
+        "mathsite",
+        `examen-ffjm:${v.n}`,
+        `a r\xE9ussi \xAB ${p.titre} \xBB \xE0 l'examen FFJM`,
+        "Examen FFJM \xB7 Pr\xE9parations aux concours",
+        false
+      );
+    } catch (err) {
+    }
+  }
+}
+var cheminCopie = (v, e) => `examen/copies/${v.classe}/${v.code}/n-${String(v.n).padStart(2, "0")}/essai-${e.essai}.json`;
+var cheminRetour = (v, e) => "examen/retours/" + cheminCopie(v, e).slice("examen/copies/".length);
+async function deposerCopie(env, h, eleve, v, e, p, relance) {
+  const a = await h.archiveUtilisable(env, {});
+  if (a.refus) return { ok: false, statut: "non_configure" };
+  const chemin = cheminCopie(v, e);
+  const precedents = v.essais.filter((x) => x !== e && x.fin).map((x) => ({ essai: x.essai, reponse: x.reponse, raisonnement: x.raisonnement, verdict: x.verdict }));
+  const contenu = JSON.stringify({
+    classe: v.classe,
+    prenom: await h.prenomDe(env, v.classe, v.code),
+    n: v.n,
+    titre: p.titre,
+    essai: e.essai,
+    verdict: e.verdict,
+    auto: e.auto,
+    reponse: e.reponse,
+    raisonnement: e.raisonnement,
+    precedents,
+    relance,
+    date: e.fin
+  }, null, 2);
+  let sha;
+  if (relance) {
+    const r0 = await h.appelGitHub(env, "GET", `/repos/${a.depot}/contents/${chemin}${h.parametreBranche(env)}`);
+    if (r0.ok) sha = (await r0.json().catch(() => ({}))).sha;
+  }
+  const r = await h.appelGitHub(env, "PUT", `/repos/${a.depot}/contents/${chemin}`, {
+    message: `Examen FFJM ${await h.nomAffiche(env, v.classe, v.code)} n\xB0${v.n} essai ${e.essai}${relance ? ` (relance ${relance})` : ""}`,
+    content: h.versBase64(contenu),
+    ...sha ? { sha } : {},
+    ...env.AUDIO_BRANCH ? { branch: env.AUDIO_BRANCH } : {}
+  });
+  if (r.ok || r.status === 422 && !relance) {
+    e.relance = relance;
+    return { ok: true };
+  }
+  return { ok: false, statut: "echec", erreur: `GitHub ${r.status}` };
+}
+async function recupererRetour(env, h, v, e, p, force) {
+  if (!e || !e.retour || e.retour.statut !== "en_cours") return false;
+  const maintenant = Date.now();
+  if (!force && e.retour.verifieLe && maintenant - Date.parse(e.retour.verifieLe) < EXAMEN.attenteVerifMs) return false;
+  e.retour.verifieLe = new Date(maintenant).toISOString();
+  const a = await h.archiveUtilisable(env, {});
+  if (a.refus) return true;
+  try {
+    const r = await h.appelGitHub(env, "GET", `/repos/${a.depot}/contents/${cheminRetour(v, e)}${h.parametreBranche(env)}`);
+    if (r.ok) {
+      const d = JSON.parse(h.depuisBase64((await r.json()).content || ""));
+      if ((Number(d.relance) || 0) >= (e.relance || 0)) {
+        if (d.statut !== "ok" || !d.retour) e.retour = { statut: "echec", erreur: h.texteBorne(d.erreur, 300) };
+        else e.retour = { statut: "pret", ...retourValide(d.retour, e, p, h), le: d.date || (/* @__PURE__ */ new Date()).toISOString() };
+      }
+    }
+  } catch (err) {
+  }
+  return true;
+}
+function retourValide(o, e, p, h) {
+  const t = (s, max) => h.texteBorne(typeof s === "string" ? s : "", max).trim();
+  const liste = (x, n, max) => (Array.isArray(x) ? x : []).slice(0, n).map((s) => t(s, max)).filter(Boolean);
+  const r = {
+    texte: t(o.texte, 6e3),
+    erreurs: t(o.erreurs, 3e3),
+    pattern: t(o.pattern, 300) || p.pattern,
+    methodesPossibles: liste(o.methodesPossibles, 5, 400),
+    pistes: liste(o.pistes, 5, 400),
+    aVerifier: t(o.aVerifier, 600)
+  };
+  if (e.verdict === "a_refaire") {
+    const interdites = formesInterdites(p);
+    let retire = false;
+    for (const k of ["texte", "erreurs"]) if (contientReponse(r[k], interdites)) {
+      r[k] = "";
+      retire = true;
+    }
+    r.methodesPossibles = r.methodesPossibles.filter((x) => !contientReponse(x, interdites) || !(retire = true));
+    r.pistes = r.pistes.filter((x) => !contientReponse(x, interdites) || !(retire = true));
+    if (retire) r.aVerifier = (r.aVerifier ? r.aVerifier + " " : "") + "Une partie du retour donnait la r\xE9ponse : elle a \xE9t\xE9 retir\xE9e.";
+  } else {
+    const dispo = { claude: !!p.methodes.claude, gemini: !!p.methodes.gemini, copilot: !!p.methodes.copilot };
+    r.profil = profilEnPourcents(o.ressemblance || o.profil, dispo);
+  }
+  return r;
+}
+function vueSujet(v, n, aujourdhui, maintenant, p) {
+  const ouvre = ouverture(n);
+  const base = { n, ouvre };
+  if (aujourdhui < ouvre) return { ...base, statut: "verrouille" };
+  base.titre = p ? p.titre : "";
+  const e = dernier(v);
+  if (!v || !e) return { ...base, statut: "a_faire" };
+  base.essais = v.essais.filter((x) => x.fin).length;
+  if (v.statut === "bravo") return { ...base, statut: "bravo", apresReprise: base.essais > 1 };
+  if (enCours(e)) return { ...base, statut: "en_cours", resteMs: Math.max(0, Date.parse(e.debut) + EXAMEN.dureeMs - maintenant) };
+  if (e.jour === aujourdhui) return { ...base, statut: "attente", revient: decaler(aujourdhui, 1) };
+  return { ...base, statut: "a_refaire" };
+}
+async function cloreLesExpires(env, h, eleve, d, maintenant) {
+  for (let n = 1; n <= EXAMEN.nb; n++) {
+    const v = await lireEtat(env, eleve.empreinte, n);
+    const e = dernier(v);
+    if (!enCours(e) || maintenant <= Date.parse(e.debut) + EXAMEN.dureeMs + EXAMEN.margeMs) continue;
+    const b = e.brouillon || {};
+    await cloreEssai(env, h, eleve, v, e, probleme(d, n), b.reponse, b.raisonnement, true);
+    await ecrireEtat(env, eleve.empreinte, v);
+  }
+}
+async function examenEtat(env, c, cors, h) {
+  const eleve = await eleveExamen(env, c, h);
+  if (!eleve) return h.json({ erreur: "Code inconnu pour l'examen" }, 403, cors);
+  const d = await donnees(env, c.classe, h);
+  if (!d) return h.json({ erreur: "Examen indisponible pour le moment" }, 503, cors);
+  const maintenant = Date.now(), aujourdhui = jourParis(new Date(maintenant));
+  await cloreLesExpires(env, h, eleve, d, maintenant);
+  const sujets = [], profils = [];
+  for (let n = EXAMEN.nb; n >= 1; n--) {
+    const v = await lireEtat(env, eleve.empreinte, n);
+    const p = probleme(d, n);
+    sujets.push(vueSujet(v, n, aujourdhui, maintenant, p));
+    const e = dernier(v);
+    if (v && v.statut === "bravo" && e && e.retour && e.retour.profil) profils.push(e.retour.profil);
+  }
+  return h.json({
+    ok: true,
+    prenom: await h.prenomDe(env, c.classe, eleve.code),
+    classe: c.classe,
+    debut: EXAMEN.debut,
+    fin: new Date(finExamen(c.classe)).toISOString(),
+    maintenant: new Date(maintenant).toISOString(),
+    termine: maintenant > finExamen(c.classe),
+    dureeMs: EXAMEN.dureeMs,
+    sujets,
+    profil: profilGlobal(profils),
+    nbProfils: profils.length
+  }, 200, cors);
+}
+async function examenCommencer(env, c, cors, h) {
+  const eleve = await eleveExamen(env, c, h);
+  if (!eleve) return h.json({ erreur: "Code inconnu pour l'examen" }, 403, cors);
+  const n = numero(c.n);
+  if (!n) return h.json({ erreur: "Sujet invalide" }, 400, cors);
+  const d = await donnees(env, c.classe, h);
+  if (!d) return h.json({ erreur: "Examen indisponible pour le moment" }, 503, cors);
+  const maintenant = Date.now(), aujourdhui = jourParis(new Date(maintenant));
+  if (aujourdhui < ouverture(n)) return h.json({ erreur: "Ce sujet n'est pas encore ouvert" }, 403, cors);
+  const p = probleme(d, n);
+  const v = await lireEtat(env, eleve.empreinte, n) || etatVide(eleve, c.classe, n);
+  let e = dernier(v);
+  if (v.statut === "bravo") return h.json({ erreur: "Tu as d\xE9j\xE0 r\xE9ussi ce sujet" }, 409, cors);
+  if (enCours(e) && maintenant > Date.parse(e.debut) + EXAMEN.dureeMs + EXAMEN.margeMs) {
+    await cloreEssai(env, h, eleve, v, e, p, (e.brouillon || {}).reponse, (e.brouillon || {}).raisonnement, true);
+    await ecrireEtat(env, eleve.empreinte, v);
+    return h.json({ erreur: "Le temps de ce sujet est \xE9coul\xE9 : ta copie est partie en correction", fini: true }, 409, cors);
+  }
+  if (!enCours(e)) {
+    if (maintenant > finExamen(c.classe)) return h.json({ erreur: "L'examen est termin\xE9" }, 403, cors);
+    if (e && e.jour === aujourdhui) return h.json({ erreur: "Ce sujet revient demain : prends le temps de r\xE9fl\xE9chir aux pistes" }, 409, cors);
+    e = { essai: v.essais.length + 1, jour: aujourdhui, debut: new Date(maintenant).toISOString(), fin: null, brouillon: { reponse: "", raisonnement: "" } };
+    v.essais.push(e);
+    await ecrireEtat(env, eleve.empreinte, v);
+  }
+  return h.json({
+    ok: true,
+    n,
+    titre: p.titre,
+    question: p.question,
+    enonce: p.enonce,
+    regle: n >= 9 ? d.regle : "",
+    essai: e.essai,
+    debut: e.debut,
+    finChrono: new Date(Date.parse(e.debut) + EXAMEN.dureeMs).toISOString(),
+    maintenant: new Date(maintenant).toISOString(),
+    brouillon: e.brouillon || { reponse: "", raisonnement: "" }
+  }, 200, cors);
+}
+async function examenBrouillon(env, c, cors, h) {
+  const eleve = await eleveExamen(env, c, h);
+  if (!eleve) return h.json({ erreur: "Code inconnu pour l'examen" }, 403, cors);
+  const n = numero(c.n);
+  if (!n) return h.json({ erreur: "Sujet invalide" }, 400, cors);
+  const v = await lireEtat(env, eleve.empreinte, n);
+  const e = dernier(v);
+  if (!enCours(e)) return h.json({ erreur: "Aucun chrono en cours pour ce sujet" }, 409, cors);
+  if (Date.now() > Date.parse(e.debut) + EXAMEN.dureeMs + EXAMEN.margeMs) return h.json({ erreur: "Temps \xE9coul\xE9" }, 409, cors);
+  e.brouillon = { reponse: h.texteBorne(String(c.reponse || ""), 300), raisonnement: h.texteBorne(String(c.raisonnement || ""), EXAMEN.maxTexte), le: (/* @__PURE__ */ new Date()).toISOString() };
+  await ecrireEtat(env, eleve.empreinte, v);
+  return h.json({ ok: true, le: e.brouillon.le }, 200, cors);
+}
+async function examenRendre(env, c, cors, h) {
+  const eleve = await eleveExamen(env, c, h);
+  if (!eleve) return h.json({ erreur: "Code inconnu pour l'examen" }, 403, cors);
+  const n = numero(c.n);
+  if (!n) return h.json({ erreur: "Sujet invalide" }, 400, cors);
+  const d = await donnees(env, c.classe, h);
+  if (!d) return h.json({ erreur: "Examen indisponible pour le moment" }, 503, cors);
+  const v = await lireEtat(env, eleve.empreinte, n);
+  const e = dernier(v);
+  if (!enCours(e)) {
+    if (e && e.fin) return h.json({ ok: true, deja: true, verdict: e.verdict, essai: e.essai }, 200, cors);
+    return h.json({ erreur: "Aucun chrono en cours pour ce sujet" }, 409, cors);
+  }
+  const enRetard = Date.now() > Date.parse(e.debut) + EXAMEN.dureeMs + EXAMEN.margeMs;
+  const src = enRetard ? e.brouillon || {} : c;
+  await cloreEssai(env, h, eleve, v, e, probleme(d, n), src.reponse, src.raisonnement, enRetard);
+  await ecrireEtat(env, eleve.empreinte, v);
+  return h.json({ ok: true, verdict: e.verdict, essai: e.essai, auto: e.auto, dureeMs: Date.parse(e.fin) - Date.parse(e.debut) }, 200, cors);
+}
+async function examenResultat(env, c, cors, h) {
+  const eleve = await eleveExamen(env, c, h);
+  if (!eleve) return h.json({ erreur: "Code inconnu pour l'examen" }, 403, cors);
+  const n = numero(c.n);
+  if (!n) return h.json({ erreur: "Sujet invalide" }, 400, cors);
+  const d = await donnees(env, c.classe, h);
+  if (!d) return h.json({ erreur: "Examen indisponible pour le moment" }, 503, cors);
+  const v = await lireEtat(env, eleve.empreinte, n);
+  const faits = v ? v.essais.filter((x) => x.fin) : [];
+  if (!faits.length) return h.json({ erreur: "Aucune copie rendue pour ce sujet" }, 404, cors);
+  const e = faits[faits.length - 1], p = probleme(d, n);
+  if (await recupererRetour(env, h, v, e, p)) await ecrireEtat(env, eleve.empreinte, v);
+  const r = e.retour || {};
+  const vue = {
+    ok: true,
+    n,
+    titre: p.titre,
+    essai: e.essai,
+    verdict: e.verdict,
+    auto: !!e.auto,
+    reponse: e.reponse,
+    raisonnement: e.raisonnement,
+    dureeMs: Date.parse(e.fin) - Date.parse(e.debut),
+    aujourdhui: jourParis(/* @__PURE__ */ new Date()),
+    jourEssai: e.jour,
+    retour: { statut: r.statut === "pret" ? "pret" : r.statut === "en_cours" ? "en_cours" : "indisponible" }
+  };
+  if (r.statut === "pret") {
+    Object.assign(vue.retour, { texte: r.texte, pattern: r.pattern });
+    if (e.verdict === "a_refaire") Object.assign(vue.retour, { erreurs: r.erreurs, methodesPossibles: r.methodesPossibles, pistes: r.pistes });
+    else vue.retour.profil = r.profil || null;
+  }
+  if (e.verdict === "a_refaire" && r.statut !== "pret") vue.retour.pattern = p.pattern;
+  if (v.statut === "bravo") {
+    vue.methodes = { claude: p.methodes.claude, gemini: p.methodes.gemini, copilot: p.methodes.copilot || null };
+    vue.titresMethodes = p.titresMethodes || {};
+    vue.reponseOfficielle = p.reponse;
+  }
+  return h.json(vue, 200, cors);
+}
+async function adminExamen(env, c, cors, h, request) {
+  const refus = await h.verifierMotDePasse(env, request, c.motdepasse, cors);
+  if (refus) return refus;
+  const liste = [];
+  for (const cle of await h.toutesLesCles(env, "exam:")) {
+    if (!CLE_EXAMEN.test(cle)) continue;
+    const v = JSON.parse(await env.SUIVI.get(cle) || "null");
+    if (!v) continue;
+    const prenom = await h.prenomDe(env, v.classe, v.code);
+    liste.push({
+      cle,
+      prenom,
+      classe: v.classe,
+      n: v.n,
+      statut: v.statut,
+      essais: v.essais.map((e) => ({ essai: e.essai, jour: e.jour, debut: e.debut, fin: e.fin, verdict: e.verdict || null, auto: !!e.auto, reponse: e.reponse || "", raisonnement: e.raisonnement || "", retour: e.retour || null, valideParEnseignant: !!e.valideParEnseignant }))
+    });
+  }
+  liste.sort((a, b) => String(a.prenom).localeCompare(String(b.prenom)) || b.n - a.n);
+  return h.json({ ok: true, examen: liste }, 200, cors);
+}
+async function adminExamenRelancer(env, c, cors, h, request) {
+  const refus = await h.verifierMotDePasse(env, request, c.motdepasse, cors);
+  if (refus) return refus;
+  if (typeof c.cle !== "string" || !CLE_EXAMEN.test(c.cle)) return h.json({ erreur: "Copie invalide" }, 400, cors);
+  const v = JSON.parse(await env.SUIVI.get(c.cle) || "null");
+  const faits = v ? v.essais.filter((x) => x.fin) : [];
+  const e = faits[faits.length - 1];
+  if (!e) return h.json({ erreur: "Copie introuvable" }, 404, cors);
+  const d = await donnees(env, v.classe, h);
+  if (!d) return h.json({ erreur: "Examen indisponible" }, 503, cors);
+  const relance = (e.relance || 0) + 1;
+  const dep = await deposerCopie(env, h, { empreinte: c.cle.split(":")[1], code: v.code }, v, e, probleme(d, v.n), relance);
+  if (!dep.ok) return h.json({ erreur: `D\xE9p\xF4t priv\xE9 : ${dep.erreur || dep.statut}` }, 502, cors);
+  e.retour = { statut: "en_cours", depuis: (/* @__PURE__ */ new Date()).toISOString() };
+  await env.SUIVI.put(c.cle, JSON.stringify(v));
+  return h.json({ ok: true }, 200, cors);
+}
+async function adminExamenValider(env, c, cors, h, request) {
+  const refus = await h.verifierMotDePasse(env, request, c.motdepasse, cors);
+  if (refus) return refus;
+  if (typeof c.cle !== "string" || !CLE_EXAMEN.test(c.cle)) return h.json({ erreur: "Copie invalide" }, 400, cors);
+  const v = JSON.parse(await env.SUIVI.get(c.cle) || "null");
+  const faits = v ? v.essais.filter((x) => x.fin) : [];
+  const e = faits[faits.length - 1];
+  if (!e) return h.json({ erreur: "Copie introuvable" }, 404, cors);
+  e.verdict = "bravo";
+  e.valideParEnseignant = true;
+  v.statut = "bravo";
+  const d = await donnees(env, v.classe, h);
+  const eleve = { empreinte: c.cle.split(":")[1], code: v.code };
+  if (d) {
+    const p = probleme(d, v.n);
+    const dep = await deposerCopie(env, h, eleve, v, e, p, (e.relance || 0) + 1);
+    e.retour = dep.ok ? { statut: "en_cours", depuis: (/* @__PURE__ */ new Date()).toISOString() } : { statut: "echec", erreur: dep.erreur || "" };
+    try {
+      await h.murAjouter(env, eleve.empreinte, v.classe, v.code, "mathsite", `examen-ffjm:${v.n}`, `a r\xE9ussi \xAB ${p.titre} \xBB \xE0 l'examen FFJM`, "Examen FFJM \xB7 Pr\xE9parations aux concours", false);
+    } catch (err) {
+    }
+  }
+  await env.SUIVI.put(c.cle, JSON.stringify(v));
+  return h.json({ ok: true }, 200, cors);
+}
+
+// worker/src/index.js
 var ROUTINES = ["probabilites", "technologie", "parole"];
 var CLASSES = ["5e", "seconde", "famille"];
 var MAX_ECHECS = 10;
@@ -343,6 +851,8 @@ var src_default = {
     if (!corps || typeof corps !== "object") return json({ erreur: "Requ\xEAte invalide" }, 400, cors);
     const chemin = new URL(request.url).pathname.replace(/\/+$/, "");
     try {
+      if (chemin === "/fz/jeton") return await fzJeton(env, corps, cors);
+      if (chemin === "/fz/ouvrir") return await fzOuvrir(env, corps, cors);
       if (chemin === "/valider") return await valider(env, corps, cors);
       if (chemin === "/etat") return await etatEleve(env, corps, cors);
       if (chemin === "/admin/etat") return await adminEtat(env, request, corps, cors);
@@ -358,6 +868,10 @@ var src_default = {
       if (chemin === "/admin/parole/noter") return await adminParoleNoter(env, request, corps, cors);
       if (chemin === "/admin/parole/analyser") return await adminParoleAnalyser(env, ctx, request, corps, cors);
       if (chemin === "/admin/parole/supprimer") return await adminParoleSupprimer(env, request, corps, cors);
+      if (chemin === "/mur/publier") return await murPublier(env, corps, cors);
+      if (chemin === "/mur/lire") return await murLire(env, corps, cors);
+      if (chemin === "/mur/bravo") return await murBravo(env, corps, cors);
+      if (chemin === "/mur/cacher") return await murCacher(env, corps, cors);
       if (chemin === "/progres/lire") return await progresLire(env, corps, cors);
       if (chemin === "/progres/ecrire") return await progresEcrire(env, corps, cors);
       if (chemin === "/admin/progres") return await adminProgres(env, request, corps, cors);
@@ -367,12 +881,51 @@ var src_default = {
       if (chemin === "/admin/reponses/modifier") return await adminReponsesModifier(env, request, corps, cors);
       if (chemin === "/admin/reponses/relancer") return await adminReponsesRelancer(env, request, corps, cors);
       if (chemin === "/admin/reponses/supprimer") return await adminReponsesSupprimer(env, request, corps, cors);
+      if (chemin.startsWith("/examen/") || chemin.startsWith("/admin/examen")) {
+        const r = await routeExamen(chemin, env, ctx, request, corps, cors, OUTILS_EXAMEN);
+        if (r) return r;
+      }
     } catch (e) {
       return json({ erreur: "Erreur du serveur" }, 500, cors);
     }
     return json({ erreur: "Route inconnue" }, 404, cors);
   }
 };
+var DUREE_JETON_MS = 5 * 60 * 1e3;
+var b64url = (u) => btoa(String.fromCharCode(...u)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+var deB64url = (t) => Uint8Array.from(atob(String(t).replace(/-/g, "+").replace(/_/g, "/")), (ch) => ch.charCodeAt(0));
+async function cleJeton(env) {
+  const k = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("famzak-jeton:" + env.ADMIN_PASSWORD));
+  return crypto.subtle.importKey("raw", k, "AES-GCM", false, ["encrypt", "decrypt"]);
+}
+async function fzJeton(env, c, cors) {
+  if (!env.ADMIN_PASSWORD) return json({ erreur: "Jetons indisponibles" }, 503, cors);
+  const eleve = await identifier(env, c.classe, c.code);
+  if (!eleve) return json({ erreur: "Code inconnu" }, 403, cors);
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const texte = new TextEncoder().encode(JSON.stringify({ k: c.classe, c: eleve.code, e: Date.now() + DUREE_JETON_MS }));
+  const chiffre = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await cleJeton(env), texte));
+  const tout = new Uint8Array(iv.length + chiffre.length);
+  tout.set(iv);
+  tout.set(chiffre, iv.length);
+  return json({ ok: true, jeton: b64url(tout) }, 200, cors);
+}
+async function fzOuvrir(env, c, cors) {
+  if (!env.ADMIN_PASSWORD) return json({ erreur: "Jetons indisponibles" }, 503, cors);
+  if (typeof c.jeton !== "string" || c.jeton.length > 400) return json({ erreur: "Jeton invalide" }, 400, cors);
+  let d;
+  try {
+    const tout = deB64url(c.jeton);
+    const clair = await crypto.subtle.decrypt({ name: "AES-GCM", iv: tout.slice(0, 12) }, await cleJeton(env), tout.slice(12));
+    d = JSON.parse(new TextDecoder().decode(clair));
+  } catch (e) {
+    return json({ erreur: "Jeton invalide" }, 403, cors);
+  }
+  if (!d || !(d.e > Date.now())) return json({ erreur: "Jeton expir\xE9" }, 403, cors);
+  const eleve = await identifier(env, d.k, d.c);
+  if (!eleve) return json({ erreur: "Code inconnu" }, 403, cors);
+  return json({ ok: true, classe: d.k, code: eleve.code }, 200, cors);
+}
 async function valider(env, c, cors) {
   const eleve = await identifier(env, c.classe, c.code);
   if (!eleve) return json({ erreur: "Code inconnu" }, 403, cors);
@@ -382,6 +935,10 @@ async function valider(env, c, cors) {
   const cle = `fait:${eleve.empreinte}:${c.routine}:${n}`;
   if (!await env.SUIVI.get(cle)) {
     await env.SUIVI.put(cle, JSON.stringify({ code: eleve.code, classe: c.classe, date: (/* @__PURE__ */ new Date()).toISOString() }));
+    try {
+      await murApresJourFait(env, eleve, c.classe, c.routine, n);
+    } catch (e) {
+    }
   }
   return json({ ok: true, jours: await joursDe(env, eleve.empreinte) }, 200, cors);
 }
@@ -424,7 +981,7 @@ async function progresLire(env, c, cors) {
     } catch (e) {
     }
   }
-  return json({ ok: true, progres, dates: dates.sort() }, 200, cors);
+  return json({ ok: true, progres, dates: dates.sort(), prenom: await prenomDe(env, c.classe, eleve.code) }, 200, cors);
 }
 async function progresEcrire(env, c, cors) {
   const eleve = await identifier(env, c.classe, c.code);
@@ -466,7 +1023,7 @@ async function adminProgres(env, request, c, cors) {
     const e = eleves[empreinte] || (eleves[empreinte] = { empreinte, code: v.code, classe: v.classe, sites: {} });
     e.sites[site] = { maj: v.maj, valeurs: v.valeurs };
   }
-  return json({ ok: true, eleves: Object.values(eleves) }, 200, cors);
+  return json({ ok: true, eleves: await avecPrenoms(env, Object.values(eleves)) }, 200, cors);
 }
 async function adminEtat(env, request, c, cors) {
   const refus = await verifierMotDePasse(env, request, c.motdepasse, cors);
@@ -479,7 +1036,7 @@ async function adminEtat(env, request, c, cors) {
     const e = eleves[empreinte] || (eleves[empreinte] = { empreinte, code: valeur.code, classe: valeur.classe, jours: Object.fromEntries(ROUTINES.map((r) => [r, []])) });
     if (e.jours[routine]) e.jours[routine].push({ n: Number(n), date: valeur.date });
   }
-  const liste = Object.values(eleves).sort((a, b) => a.classe.localeCompare(b.classe) || a.code.localeCompare(b.code));
+  const liste = (await avecPrenoms(env, Object.values(eleves))).sort((a, b) => a.classe.localeCompare(b.classe) || String(a.prenom || a.code).localeCompare(String(b.prenom || b.code)));
   liste.forEach((e) => ROUTINES.forEach((r) => e.jours[r].sort((x, y) => x.n - y.n)));
   return json({ ok: true, eleves: liste }, 200, cors);
 }
@@ -625,7 +1182,7 @@ async function paroleAudio(env, c, cors) {
   const horodatage = maintenant.toISOString().replace(/[-:]/g, "").slice(0, 15);
   const chemin = `audio/${c.classe}/${eleve.code}/jour-${String(jour).padStart(3, "0")}/${c.seance}-${c.exo}-${horodatage}.${ext}`;
   const r = await appelGitHub(env, "PUT", `/repos/${depot}/contents/${chemin}`, {
-    message: `Audio ${eleve.code} jour ${jour} ${c.exo}`,
+    message: `Audio ${await nomAffiche(env, c.classe, eleve.code)} jour ${jour} ${c.exo}`,
     content: c.audio,
     ...env.AUDIO_BRANCH ? { branch: env.AUDIO_BRANCH } : {}
   });
@@ -660,7 +1217,7 @@ async function adminParoleArchive(env, request, c, cors) {
     const [, classe, code, jour, nom] = x.path.split("/");
     return { chemin: x.path, classe, code, jour: Number(jour.slice(5)), nom, taille: x.size || 0 };
   });
-  return json({ ok: true, fichiers, tronque: !!d.truncated }, 200, cors);
+  return json({ ok: true, fichiers: await avecPrenoms(env, fichiers), tronque: !!d.truncated }, 200, cors);
 }
 async function adminParoleAudio(env, request, c, cors) {
   const refus = await verifierMotDePasse(env, request, c.motdepasse, cors);
@@ -744,7 +1301,7 @@ async function adminParoleReinitialiser(env, request, c, cors) {
           if (!liste.some((s) => (s.audios || []).length)) continue;
           const chemin = `audio/${ident.classe}/${ident.code}/jour-${String(jour).padStart(3, "0")}/reinitialisation-${horodatage}.json`;
           const contenu = JSON.stringify({ reinitialiseLe: (/* @__PURE__ */ new Date()).toISOString(), classe: ident.classe, code: ident.code, jour: Number(jour), seances: liste }, null, 2);
-          const r = await appelGitHub(env, "PUT", `/repos/${a.depot}/contents/${chemin}`, { message: `Sauvegarde avant remise \xE0 z\xE9ro ${ident.code} jour ${jour}`, content: versBase64(contenu), ...env.AUDIO_BRANCH ? { branch: env.AUDIO_BRANCH } : {} });
+          const r = await appelGitHub(env, "PUT", `/repos/${a.depot}/contents/${chemin}`, { message: `Sauvegarde avant remise \xE0 z\xE9ro ${await nomAffiche(env, ident.classe, ident.code)} jour ${jour}`, content: versBase64(contenu), ...env.AUDIO_BRANCH ? { branch: env.AUDIO_BRANCH } : {} });
           if (!r.ok) throw new Error(`GitHub ${r.status}`);
           rapport.instantanes.push(chemin);
         }
@@ -842,7 +1399,7 @@ async function paroleEtat(env, c, cors) {
 async function adminParole(env, request, c, cors) {
   const refus = await verifierMotDePasse(env, request, c.motdepasse, cors);
   if (refus) return refus;
-  return json({ ok: true, seances: await seancesDe(env, "parole:") }, 200, cors);
+  return json({ ok: true, seances: await avecPrenoms(env, await seancesDe(env, "parole:")) }, 200, cors);
 }
 async function adminParoleNoter(env, request, c, cors) {
   const refus = await verifierMotDePasse(env, request, c.motdepasse, cors);
@@ -891,7 +1448,7 @@ async function deposerEnvoi(env, depot, v, relance = 0) {
     if (r0.ok) sha = (await r0.json().catch(() => ({}))).sha;
   }
   const r = await appelGitHub(env, "PUT", `/repos/${depot}/contents/${chemin}`, {
-    message: `R\xE9ponses ${v.code} ${v.routine} jour ${v.jour} (envoi ${v.envoi}${relance ? `, relance ${relance}` : ""})`,
+    message: `R\xE9ponses ${await nomAffiche(env, v.classe, v.code)} ${v.routine} jour ${v.jour} (envoi ${v.envoi}${relance ? `, relance ${relance}` : ""})`,
     content: versBase64(contenu),
     ...sha ? { sha } : {},
     ...env.AUDIO_BRANCH ? { branch: env.AUDIO_BRANCH } : {}
@@ -941,6 +1498,10 @@ async function recupererCorrection(env, cle, v, force = false) {
             v.correctionAuto = c;
             v.correction = { justes: c.justes, total: c.total, texte: c.texte, questions: c.questions };
             v.corrigeLe = d.date || (/* @__PURE__ */ new Date()).toISOString();
+            try {
+              await murApresCorrection(env, v);
+            } catch (e) {
+            }
           } else {
             v.statut = "echec";
             v.erreur = "Correction illisible";
@@ -989,7 +1550,13 @@ async function reponsesEnvoyer(env, c, cors) {
   const essai = (await toutesLesCles(env, `rep:${eleve.empreinte}:${c.routine}:${jour}:`)).length + 1;
   const v = { code: eleve.code, classe: c.classe, routine: c.routine, jour, envoi: c.envoi, essai, date: (/* @__PURE__ */ new Date()).toISOString(), reponses, statut: "en_cours", relance: 0 };
   const cleFait = `fait:${eleve.empreinte}:${c.routine}:${jour}`;
-  if (!await env.SUIVI.get(cleFait)) await env.SUIVI.put(cleFait, JSON.stringify({ code: eleve.code, classe: c.classe, date: v.date }));
+  if (!await env.SUIVI.get(cleFait)) {
+    await env.SUIVI.put(cleFait, JSON.stringify({ code: eleve.code, classe: c.classe, date: v.date }));
+    try {
+      await murApresJourFait(env, eleve, c.classe, c.routine, jour);
+    } catch (e) {
+    }
+  }
   const a = await archiveUtilisable(env, cors);
   if (a.refus) {
     v.statut = "non_configure";
@@ -1038,7 +1605,7 @@ async function adminReponses(env, request, c, cors) {
     envois.push({ cle, ...v });
   }
   envois.sort((x, y) => String(x.date).localeCompare(String(y.date)));
-  return json({ ok: true, envois }, 200, cors);
+  return json({ ok: true, envois: await avecPrenoms(env, envois) }, 200, cors);
 }
 async function adminReponsesModifier(env, request, c, cors) {
   const refus = await verifierMotDePasse(env, request, c.motdepasse, cors);
@@ -1100,8 +1667,51 @@ async function memeTexte(a, b) {
   for (let i = 0; i < x.length; i++) diff |= x.charCodeAt(i) ^ y.charCodeAt(i);
   return diff === 0;
 }
+var OUTILS_EXAMEN = {
+  identifier: (...a) => identifier(...a),
+  archiveUtilisable: (...a) => archiveUtilisable(...a),
+  appelGitHub: (...a) => appelGitHub(...a),
+  parametreBranche: (e) => parametreBranche(e),
+  texteBorne: (s, m) => texteBorne(s, m),
+  versBase64: (t) => versBase64(t),
+  depuisBase64: (b) => depuisBase64(b),
+  prenomDe: (...a) => prenomDe(...a),
+  nomAffiche: (...a) => nomAffiche(...a),
+  murAjouter: (...a) => murAjouter(...a),
+  verifierMotDePasse: (...a) => verifierMotDePasse(...a),
+  toutesLesCles: (...a) => toutesLesCles(...a),
+  json: (...a) => json(...a)
+};
 function normaliser(s) {
   return String(s || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+}
+var octets = (b) => Uint8Array.from(atob(b), (ch) => ch.charCodeAt(0));
+var memoPrenoms = /* @__PURE__ */ new Map();
+async function prenomDe(env, classe, code) {
+  const propre = normaliser(code);
+  if (!CLASSES.includes(classe) || !propre) return null;
+  const cle = `${classe}:${propre}`;
+  if (memoPrenoms.has(cle)) return memoPrenoms.get(cle);
+  let prenom = null;
+  try {
+    const v = JSON.parse(env.PRENOMS || "{}")[await sha256(`${env.SEL}${classe}:${propre}`)];
+    if (v) {
+      const [iv, texte] = v.split(".");
+      const k = await crypto.subtle.importKey("raw", await crypto.subtle.digest("SHA-256", new TextEncoder().encode("famzak-prenom:" + propre)), "AES-GCM", false, ["decrypt"]);
+      prenom = new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: octets(iv) }, k, octets(texte)));
+    }
+  } catch (e) {
+    prenom = null;
+  }
+  memoPrenoms.set(cle, prenom);
+  return prenom;
+}
+async function avecPrenoms(env, liste) {
+  for (const x of liste) if (x && x.code) x.prenom = await prenomDe(env, x.classe, x.code);
+  return liste;
+}
+async function nomAffiche(env, classe, code) {
+  return await prenomDe(env, classe, code) || `\xE9l\xE8ve ${(await sha256(`${env.SEL}${classe}:${normaliser(code)}`)).slice(0, 6)}`;
 }
 async function identifier(env, classe, code) {
   if (!CLASSES.includes(classe)) return null;
@@ -1129,8 +1739,456 @@ async function sha256(texte) {
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(texte));
   return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
 }
-function json(donnees, statut, cors) {
-  return new Response(JSON.stringify(donnees), { status: statut, headers: { "Content-Type": "application/json", ...cors } });
+function json(donnees2, statut, cors) {
+  return new Response(JSON.stringify(donnees2), { status: statut, headers: { "Content-Type": "application/json", ...cors } });
+}
+var MUR_SITES = ["routinesite", "mathsite", "quantumsite", "culturegsite", "iasite", "morphosite"];
+var MUR_MAX = 500;
+var MUR_MAX_JOUR = 40;
+var MUR_DEFI = 25;
+var MUR_MODULES = {
+  probabilites: [
+    "Le langage des probabilit\xE9s",
+    "Combiner des \xE9v\xE9nements",
+    "Exp\xE9riences \xE0 plusieurs \xE9preuves",
+    "Fr\xE9quences, simulation, tableaux crois\xE9s",
+    "Probabilit\xE9s conditionnelles",
+    "Ind\xE9pendance et r\xE9p\xE9tition",
+    "Variables al\xE9atoires",
+    "D\xE9nombrement",
+    "Loi binomiale",
+    "Sommes et grands nombres"
+  ],
+  technologie: [
+    "L'ordinateur",
+    "Coder l'information",
+    "R\xE9seaux et Internet",
+    "Le Web",
+    "Donn\xE9es et objets connect\xE9s",
+    "Transmission et infrastructures",
+    "Cybers\xE9curit\xE9",
+    "Au c\u0153ur de la machine",
+    "Intelligence artificielle",
+    "Perspectives et synth\xE8se"
+  ]
+};
+var MUR_ROUTINES = { probabilites: "Probabilit\xE9s en 100 jours", technologie: "Technologie num\xE9rique en 100 jours", parole: "Fluidit\xE9 verbale en 100 jours" };
+var MUR_PALIERS_JOURS = [[1, "\u{1F331} Premier pas"], [10, "\u{1F949} 10 jours"], [30, "\u{1F948} 30 jours"], [50, "\u{1F947} Mi-parcours"], [100, "\u{1F3C6} 100 jours"]];
+var MUR_PALIERS_SERIE = [[3, "\u{1F525} S\xE9rie de 3 jours"], [7, "\u26A1 S\xE9rie de 7 jours"], [30, "\u{1F48E} S\xE9rie de 30 jours"]];
+var murTexte = (s, max) => String(typeof s === "string" ? s : "").replace(/[\u0000-\u001f\u007f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
+var murJourParis = (d) => new Intl.DateTimeFormat("fr-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
+var murDecaler = (jour, n) => {
+  const d = /* @__PURE__ */ new Date(jour + "T12:00:00Z");
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+};
+async function murFil(env) {
+  try {
+    return JSON.parse(await env.SUIVI.get("mur:fil")) || [];
+  } catch (e) {
+    return [];
+  }
+}
+async function murEcrireFil(env, fil) {
+  fil.sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  await env.SUIVI.put("mur:fil", JSON.stringify(fil.slice(0, MUR_MAX)));
+}
+async function murDejaRattrapees(env) {
+  try {
+    return new Set(JSON.parse(await env.SUIVI.get("murvu:rattrapage")) || []);
+  } catch (e) {
+    return /* @__PURE__ */ new Set();
+  }
+}
+function murDate(d) {
+  if (typeof d !== "string" || !/^\d{4}-\d{2}-\d{2}/.test(d)) return null;
+  const t = Date.parse(d.length === 10 ? d + "T12:00:00Z" : d);
+  if (!(t > Date.parse("2024-01-01")) || t > Date.now() + 6e4) return null;
+  return new Date(Math.min(t, Date.now())).toISOString();
+}
+async function murAjouter(env, empreinte, classe, code, site, cle, texte, detail, grande, date, sansQuota) {
+  const vu = `murvu:${empreinte}:${site}:${cle}`;
+  if (await env.SUIVI.get(vu)) return null;
+  if ((await murDejaRattrapees(env)).has(`${empreinte}:${site}:${cle}`)) return null;
+  const quota = `murjour:${empreinte}:${murJourParis(/* @__PURE__ */ new Date())}`;
+  const nb = Number(await env.SUIVI.get(quota)) || 0;
+  if (nb >= MUR_MAX_JOUR && !sansQuota) return null;
+  const prenom = await prenomDe(env, classe, code);
+  if (!prenom) return null;
+  const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  const fil = await murFil(env);
+  fil.unshift({ id, e: empreinte, prenom, site, cle, texte, detail: detail || "", date: murDate(date) || (/* @__PURE__ */ new Date()).toISOString(), bravos: [], cache: false, grande: !!grande });
+  await murEcrireFil(env, fil);
+  await env.SUIVI.put(vu, id);
+  await env.SUIVI.put(quota, String(nb + 1), { expirationTtl: 172800 });
+  return id;
+}
+async function murPublier(env, c, cors) {
+  const eleve = await identifier(env, c.classe, c.code);
+  if (!eleve) return json({ erreur: "Code inconnu" }, 403, cors);
+  if (!MUR_SITES.includes(c.site) || c.site === "routinesite") return json({ erreur: "Site inconnu" }, 400, cors);
+  const cle = murTexte(c.cle, 120), texte = murTexte(c.texte, 180), detail = murTexte(c.detail, 120);
+  if (!cle || !/^[\w:.\-]+$/.test(cle)) return json({ erreur: "Cl\xE9 invalide" }, 400, cors);
+  if (texte.length < 4) return json({ erreur: "Texte invalide" }, 400, cors);
+  const id = await murAjouter(env, eleve.empreinte, c.classe, eleve.code, c.site, cle, texte, detail, c.grande === true, c.date);
+  return json({ ok: true, id, deja: !id }, 200, cors);
+}
+function murVue(r, moi) {
+  return {
+    id: r.id,
+    prenom: r.prenom,
+    site: r.site,
+    texte: r.texte,
+    detail: r.detail,
+    date: r.date,
+    grande: !!r.grande,
+    bravos: r.bravos.length,
+    jaiDitBravo: r.bravos.includes(moi),
+    moi: r.e === moi,
+    cache: !!r.cache
+  };
+}
+function murSerie(dates) {
+  const ens = new Set(dates || []);
+  let j = murJourParis(/* @__PURE__ */ new Date());
+  if (!ens.has(j)) j = murDecaler(j, -1);
+  let n = 0;
+  while (ens.has(j)) {
+    n++;
+    j = murDecaler(j, -1);
+  }
+  return n;
+}
+function murRecord(dates) {
+  let record = 0, cours = 0, prec = null;
+  [...new Set(dates || [])].sort().forEach((j) => {
+    cours = prec && murDecaler(prec, 1) === j ? cours + 1 : 1;
+    record = Math.max(record, cours);
+    prec = j;
+  });
+  return record;
+}
+async function murDatesDe(env, empreinte, classe, code) {
+  let s = null;
+  try {
+    s = JSON.parse(await env.SUIVI.get(`serie:${empreinte}`));
+  } catch (e) {
+  }
+  if (s && Array.isArray(s.dates)) return s;
+  const dates = /* @__PURE__ */ new Set();
+  for (const nom of await toutesLesCles(env, `fait:${empreinte}:`)) {
+    try {
+      const v = JSON.parse(await env.SUIVI.get(nom));
+      if (v && v.date) dates.add(murJourParis(new Date(v.date)));
+    } catch (e) {
+    }
+  }
+  s = { prenom: await prenomDe(env, classe, code), dates: [...dates].sort().slice(-400) };
+  await env.SUIVI.put(`serie:${empreinte}`, JSON.stringify(s));
+  return s;
+}
+async function murApresJourFait(env, eleve, classe, routine, n) {
+  const s = await murDatesDe(env, eleve.empreinte, classe, eleve.code);
+  const recordAvant = murRecord(s.dates);
+  const aujourdhui = murJourParis(/* @__PURE__ */ new Date());
+  if (!s.dates.includes(aujourdhui)) {
+    s.dates.push(aujourdhui);
+    s.dates = s.dates.sort().slice(-400);
+  }
+  if (!s.prenom) s.prenom = await prenomDe(env, classe, eleve.code);
+  await env.SUIVI.put(`serie:${eleve.empreinte}`, JSON.stringify(s));
+  const nomRoutine = MUR_ROUTINES[routine] || routine;
+  const ajouter = (cle, texte, detail, grande) => murAjouter(env, eleve.empreinte, classe, eleve.code, "routinesite", cle, texte, detail, grande);
+  const record = murRecord(s.dates);
+  for (const [p, nom] of MUR_PALIERS_SERIE) if (record >= p && recordAvant < p) await ajouter(`serie:${p}`, `a obtenu le badge ${nom}`, "Jours d'affil\xE9e, toutes routines", p >= 7);
+  const faits = (await joursDe(env, eleve.empreinte))[routine] || [];
+  for (const [p, nom] of MUR_PALIERS_JOURS) if (faits.length === p) await ajouter(`jours:${routine}:${p}`, `a obtenu le badge ${nom}`, nomRoutine, p >= 30);
+  const modules = MUR_MODULES[routine];
+  if (modules) {
+    const m = Math.ceil(n / 10), debut = (m - 1) * 10 + 1;
+    let complet = true;
+    for (let j = debut; j < debut + 10; j++) if (!faits.includes(j)) {
+      complet = false;
+      break;
+    }
+    if (complet) await ajouter(`module:${routine}:${m}`, `a fini le module ${m} \xAB ${modules[m - 1]} \xBB`, nomRoutine, true);
+  }
+}
+async function murApresCorrection(env, v) {
+  const c = v.correction || {};
+  if (!(c.total > 0) || c.justes / c.total < 0.75) return;
+  const eleve = await identifier(env, v.classe, v.code);
+  if (!eleve) return;
+  const texte = c.justes === c.total ? `a tout juste au jour ${v.jour} : [[${c.justes}/${c.total}]]` : `a eu [[${c.justes}/${c.total}]] au jour ${v.jour}`;
+  await murAjouter(env, eleve.empreinte, v.classe, eleve.code, "routinesite", `correction:${v.routine}:${v.jour}`, texte, MUR_ROUTINES[v.routine] || v.routine, c.justes === c.total);
+}
+async function murLire(env, c, cors) {
+  const eleve = await identifier(env, c.classe, c.code);
+  if (!eleve) return json({ erreur: "Code inconnu" }, 403, cors);
+  try {
+    await murRattrapage(env);
+  } catch (e) {
+  }
+  try {
+    await murNettoyage(env);
+  } catch (e) {
+  }
+  try {
+    await murMathSite(env);
+  } catch (e) {
+  }
+  const limite = Math.min(MUR_MAX, Math.max(1, Number(c.limite) || 100));
+  const fil = await murFil(env);
+  const visibles = fil.filter((r) => !r.cache || r.e === eleve.empreinte);
+  await murDatesDe(env, eleve.empreinte, c.classe, eleve.code);
+  const series = [];
+  for (const nom of await toutesLesCles(env, "serie:")) {
+    let s = null;
+    try {
+      s = JSON.parse(await env.SUIVI.get(nom));
+    } catch (e) {
+    }
+    if (s && s.prenom) series.push({ prenom: s.prenom, jours: murSerie(s.dates), record: murRecord(s.dates), moi: nom === `serie:${eleve.empreinte}` });
+  }
+  series.sort((a, b) => b.jours - a.jours || a.prenom.localeCompare(b.prenom));
+  const auj = murJourParis(/* @__PURE__ */ new Date()), jourSemaine = ((/* @__PURE__ */ new Date(auj + "T12:00:00Z")).getUTCDay() + 6) % 7, lundi = murDecaler(auj, -jourSemaine);
+  const parPrenom = {}, parSite = {};
+  let semaine = 0, mois = 0;
+  for (const r of fil) {
+    if (r.cache) continue;
+    const j = murJourParis(new Date(r.date));
+    if (j >= lundi) {
+      semaine++;
+      parPrenom[r.prenom] = (parPrenom[r.prenom] || 0) + 1;
+    }
+    if (j.slice(0, 7) === auj.slice(0, 7)) {
+      mois++;
+      parSite[r.site] = (parSite[r.site] || 0) + 1;
+    }
+  }
+  return json({
+    ok: true,
+    moi: await prenomDe(env, c.classe, eleve.code),
+    reussites: visibles.slice(0, limite).map((r) => murVue(r, eleve.empreinte)),
+    series,
+    defi: { but: MUR_DEFI, fait: semaine, parPrenom, fin: murDecaler(lundi, 6) },
+    mois: { total: mois, parSite }
+  }, 200, cors);
+}
+async function murBravo(env, c, cors) {
+  const eleve = await identifier(env, c.classe, c.code);
+  if (!eleve) return json({ erreur: "Code inconnu" }, 403, cors);
+  const fil = await murFil(env);
+  const r = fil.find((x) => x.id === c.id);
+  if (!r) return json({ erreur: "R\xE9ussite introuvable" }, 404, cors);
+  const i = r.bravos.indexOf(eleve.empreinte);
+  if (i >= 0) r.bravos.splice(i, 1);
+  else r.bravos.push(eleve.empreinte);
+  await murEcrireFil(env, fil);
+  return json({ ok: true, bravos: r.bravos.length, jaiDitBravo: i < 0 }, 200, cors);
+}
+async function murCacher(env, c, cors) {
+  const eleve = await identifier(env, c.classe, c.code);
+  if (!eleve) return json({ erreur: "Code inconnu" }, 403, cors);
+  const fil = await murFil(env);
+  const r = fil.find((x) => x.id === c.id);
+  if (!r) return json({ erreur: "R\xE9ussite introuvable" }, 404, cors);
+  if (r.e !== eleve.empreinte) return json({ erreur: "Seul l'auteur peut cacher sa r\xE9ussite" }, 403, cors);
+  r.cache = c.cache !== false;
+  await murEcrireFil(env, fil);
+  return json({ ok: true, cache: r.cache }, 200, cors);
+}
+var MATHSITE_DONNEES = "https://mikhub-dev.github.io/MathSite/evaluations-data.js";
+var MATHSITE_CLASSES = { "5e": "5e", seconde: "Seconde" };
+var MATHSITE_MIN = 5;
+function mathsiteLire(js) {
+  const d = {};
+  const re = /^window\.(\w+) = /gm, pos = [];
+  let m;
+  while (m = re.exec(js)) pos.push([m[1], re.lastIndex, m.index]);
+  pos.forEach(([nom, debut], i) => {
+    const fin = i + 1 < pos.length ? pos[i + 1][2] : js.length;
+    try {
+      d[nom] = JSON.parse(js.slice(debut, fin).trim().replace(/;$/, ""));
+    } catch (e) {
+    }
+  });
+  return d;
+}
+var mathsiteNombre = (x) => String(Math.round(x * 100) / 100).replace(".", ",");
+var mathsiteSur20 = (n, total) => Math.round((n.note * 20 / total + (n.bonus && typeof n.bonus.points === "number" ? n.bonus.points : 0)) * 10) / 10;
+async function murCodeDe(env, e, classe) {
+  for (const pre of [`fait:${e}:`, `rep:${e}:`, `prog:${e}:`]) {
+    for (const nom of await toutesLesCles(env, pre)) {
+      let v = null;
+      try {
+        v = JSON.parse(await env.SUIVI.get(nom));
+      } catch (x) {
+      }
+      if (v && v.code && v.classe === classe) {
+        const el = await identifier(env, classe, v.code);
+        if (el && el.empreinte === e) return el.code;
+      }
+    }
+  }
+  return null;
+}
+async function murMathSite(env, forcer) {
+  if (!forcer && await env.SUIVI.get("mur:mathsite")) return 0;
+  await env.SUIVI.put("mur:mathsite", "1", { expirationTtl: 3600 });
+  const r = await fetch(env.MATHSITE_DONNEES || MATHSITE_DONNEES, { cf: { cacheTtl: 300 } });
+  if (!r.ok) return 0;
+  const d = mathsiteLire(await r.text());
+  const E = d.EVALUATIONS || {}, N = d.EVAL_NOTES || {}, EL = d.EVAL_ELEVES || {};
+  let ajoutes = 0;
+  for (const annee of Object.keys(E)) for (const classe of Object.keys(MATHSITE_CLASSES)) {
+    const liste = (E[annee] || {})[classe] || [], notes = (N[annee] || {})[classe] || {}, label = MATHSITE_CLASSES[classe];
+    for (const e of (EL[annee] || {})[classe] || []) {
+      const noteDe = (ev) => {
+        const n = notes[ev.id];
+        return n && n.notes && n.notes[e] || null;
+      };
+      const faites = liste.filter(noteDe);
+      if (!faites.length) continue;
+      const code = await murCodeDe(env, e, classe);
+      if (!code) continue;
+      const ajouter = async (cle, texte, detail, grande, date) => {
+        if (await murAjouter(env, e, classe, code, "mathsite", cle, texte, detail, grande, date, true)) ajoutes++;
+      };
+      for (const ev of faites) {
+        const n20 = mathsiteSur20(noteDe(ev), ev.total);
+        if (n20 >= 10) await ajouter(`eval:${annee}:${classe}:${ev.id}`, `a obtenu [[${mathsiteNombre(n20)}/20]] \xE0 l'\xE9valuation \xAB ${ev.titre} \xBB`, `${label}${ev.chapitre ? " \xB7 " + ev.chapitre : ""}`, n20 >= 16, ev.date || "");
+      }
+      const dates = faites.map((ev) => notes[ev.id] && notes[ev.id].publieLe || ev.date || "").filter(Boolean).sort();
+      let max = 0;
+      for (const j of [...new Set(dates)]) {
+        const f = dates.filter((x) => x <= j).length, t = liste.filter((ev) => (ev.date || "") <= j).length;
+        if (t < MATHSITE_MIN) continue;
+        const p = Math.min(100, Math.floor(f / t * 10) * 10);
+        if (p > max) {
+          max = p;
+          await ajouter(`avancement:${annee}:${classe}:${p}`, `a fait [[${p} %]] des \xE9valuations : ${f} sur ${t} \xE0 faire`, `${label} \xB7 Avancement des \xE9valuations`, p % 50 === 0, j);
+        }
+      }
+    }
+  }
+  return ajoutes;
+}
+var MUR_NETTOYAGE = "1";
+var MUR_A_RETIRER = [{ site: "morphosite", prenoms: ["PAPA", "MARC"] }];
+async function murNettoyage(env) {
+  if (await env.SUIVI.get("mur:nettoyage") === MUR_NETTOYAGE) return 0;
+  const fil = await murFil(env);
+  const garder = fil.filter((r) => !MUR_A_RETIRER.some((x) => r.site === x.site && x.prenoms.includes(r.prenom)));
+  if (garder.length !== fil.length) await murEcrireFil(env, garder);
+  await env.SUIVI.put("mur:nettoyage", MUR_NETTOYAGE);
+  return fil.length - garder.length;
+}
+var MUR_RATTRAPAGE = "1";
+async function murRattrapage(env) {
+  if (await env.SUIVI.get("mur:rattrapage") === MUR_RATTRAPAGE) return 0;
+  await env.SUIVI.put("mur:rattrapage", MUR_RATTRAPAGE);
+  const cands = [];
+  const ajouter = (e, classe, code, site, cle, texte, detail, date, grande) => cands.push({ e, classe, code, site, cle, texte, detail: detail || "", date, grande: !!grande });
+  const lireJSON = async (nom) => {
+    try {
+      return JSON.parse(await env.SUIVI.get(nom));
+    } catch (x) {
+      return null;
+    }
+  };
+  const parEleve = {};
+  for (const nom of await toutesLesCles(env, "fait:")) {
+    const [, e, routine, n] = nom.split(":");
+    const v = await lireJSON(nom);
+    if (!v || !v.date) continue;
+    const x = parEleve[e] || (parEleve[e] = { code: v.code, classe: v.classe, routines: {} });
+    (x.routines[routine] || (x.routines[routine] = [])).push({ n: Number(n), date: v.date });
+  }
+  for (const [e, x] of Object.entries(parEleve)) {
+    const toutes = [];
+    for (const [routine, jours] of Object.entries(x.routines)) {
+      jours.sort((a, b) => a.date.localeCompare(b.date));
+      toutes.push(...jours);
+      const nomRoutine = MUR_ROUTINES[routine] || routine;
+      for (const [p, nom] of MUR_PALIERS_JOURS) if (jours.length >= p) ajouter(e, x.classe, x.code, "routinesite", `jours:${routine}:${p}`, `a obtenu le badge ${nom}`, nomRoutine, jours[p - 1].date, p >= 30);
+      const modules = MUR_MODULES[routine];
+      if (modules) for (let m = 1; m <= 10; m++) {
+        const dix = jours.filter((j) => j.n > (m - 1) * 10 && j.n <= m * 10);
+        if (dix.length === 10) ajouter(e, x.classe, x.code, "routinesite", `module:${routine}:${m}`, `a fini le module ${m} \xAB ${modules[m - 1]} \xBB`, nomRoutine, dix[dix.length - 1].date, true);
+      }
+    }
+    const dernier2 = {};
+    toutes.forEach((j) => {
+      const d = murJourParis(new Date(j.date));
+      if (!dernier2[d] || j.date > dernier2[d]) dernier2[d] = j.date;
+    });
+    let cours = 0, prec = null;
+    const atteint = {};
+    Object.keys(dernier2).sort().forEach((d) => {
+      cours = prec && murDecaler(prec, 1) === d ? cours + 1 : 1;
+      prec = d;
+      for (const [p] of MUR_PALIERS_SERIE) if (cours >= p && !atteint[p]) atteint[p] = dernier2[d];
+    });
+    for (const [p, nom] of MUR_PALIERS_SERIE) if (atteint[p]) ajouter(e, x.classe, x.code, "routinesite", `serie:${p}`, `a obtenu le badge ${nom}`, "Jours d'affil\xE9e, toutes routines", atteint[p], p >= 7);
+  }
+  for (const nom of await toutesLesCles(env, "rep:")) {
+    const v = await lireJSON(nom);
+    const c = v && v.statut === "corrige" && v.correction;
+    if (!c || !(c.total > 0) || c.justes / c.total < 0.75) continue;
+    const e = nom.split(":")[1];
+    const texte = c.justes === c.total ? `a tout juste au jour ${v.jour} : [[${c.justes}/${c.total}]]` : `a eu [[${c.justes}/${c.total}]] au jour ${v.jour}`;
+    ajouter(e, v.classe, v.code, "routinesite", `correction:${v.routine}:${v.jour}`, texte, MUR_ROUTINES[v.routine] || v.routine, v.corrigeLe || v.date, c.justes === c.total);
+  }
+  for (const nom of await toutesLesCles(env, "prog:")) {
+    const [, e, site] = nom.split(":");
+    const v = await lireJSON(nom);
+    if (!v || !v.valeurs || !MUR_SITES.includes(site) || site === "routinesite") continue;
+    const maj = v.maj || (/* @__PURE__ */ new Date()).toISOString();
+    for (const [k, val] of Object.entries(v.valeurs)) {
+      const t = MUR_TITRES[k];
+      let m;
+      if (m = /^famzak:quiz:(.+)$/.exec(k)) {
+        if (!val || !(val.total >= 3) || val.score !== val.total) continue;
+        ajouter(e, v.classe, v.code, site, "quiz:" + m[1], t ? `a fait un sans-faute au quiz \xAB ${t.titre} \xBB` : "a fait un sans-faute \xE0 un quiz", `[[${val.score}/${val.total}]]`, val.date || maj);
+      } else if (/^qflash-/.test(k) && t && t.n) {
+        const ok = val && typeof val === "object" ? Object.values(val).filter((x) => x === "ok").length : 0;
+        if (t.n >= 5 && ok >= t.n) ajouter(e, v.classe, v.code, site, "fiches:" + k, `conna\xEEt maintenant les ${t.n} fiches \xAB ${t.titre} \xBB`, "Toutes marqu\xE9es \xAB Je la connais \xBB", maj, true);
+      } else if (k === "famzak:iasite:etapes-vues") {
+        if (Array.isArray(val) && val.length >= 15) ajouter(e, v.classe, v.code, site, "etapes:15", "a parcouru les 15 \xE9tapes du micro-GPT", "Construire une IA de z\xE9ro", maj, true);
+      } else if ((m = /^famzak:morpho:(.+)$/.exec(k)) && m[1] !== "mode-devine") {
+        if (!val || !val.fini) continue;
+        const d = Object.values(val.devine || {}), justes = d.filter(Boolean).length;
+        ajouter(e, v.classe, v.code, site, "projet:" + m[1], `a termin\xE9 le projet \xAB ${t ? t.titre : m[1]} \xBB${d.length ? ` en devinant juste ${justes} fois sur ${d.length}` : ""}`, "Projet concret", maj);
+      } else if (k === "famzak:mathsite:ffjm" && val && typeof val === "object") {
+        for (const [f, r] of Object.entries(val)) {
+          if (!r || !r.ok) continue;
+          const sec = Number(r.sec) || 0, duree = sec ? (Math.floor(sec / 60) ? Math.floor(sec / 60) + " min " : "") + sec % 60 + " s" : "";
+          const tf = MUR_TITRES["ffjm:" + f];
+          ajouter(e, v.classe, v.code, site, "ffjm:" + f, tf ? `a r\xE9ussi le d\xE9fi chronom\xE9tr\xE9 \xAB ${tf.titre} \xBB` : "a r\xE9ussi un d\xE9fi chronom\xE9tr\xE9 FFJM", duree ? `En [[${duree}]]` : "Concours FFJM", r.date || maj);
+        }
+      }
+    }
+  }
+  const fil = await murFil(env);
+  const deja = new Set(fil.map((r) => r.cle ? `${r.e}:${r.site}:${r.cle}` : `${r.e}:${r.site}:${r.texte}`));
+  const vus = await murDejaRattrapees(env);
+  let ajoutes = 0;
+  for (const x of cands) {
+    const id1 = `${x.e}:${x.site}:${x.cle}`;
+    if (deja.has(id1) || deja.has(`${x.e}:${x.site}:${x.texte}`) || vus.has(id1)) continue;
+    const prenom = await prenomDe(env, x.classe, x.code);
+    if (!prenom) continue;
+    deja.add(id1);
+    vus.add(id1);
+    ajoutes++;
+    fil.push({ id: Date.parse(x.date).toString(36) + Math.random().toString(36).slice(2, 7), e: x.e, prenom, site: x.site, cle: x.cle, texte: murTexte(x.texte, 180), detail: murTexte(x.detail, 120), date: murDate(x.date) || (/* @__PURE__ */ new Date()).toISOString(), bravos: [], cache: false, grande: x.grande });
+  }
+  if (ajoutes) {
+    await murEcrireFil(env, fil);
+    await env.SUIVI.put("murvu:rattrapage", JSON.stringify([...vus]));
+  }
+  return ajoutes;
 }
 export {
   src_default as default

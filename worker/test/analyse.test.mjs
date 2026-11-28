@@ -37,7 +37,7 @@ const vec = m => themes[m] || [0.05, 0.05, ((m.length * 7) % 10) / 10];
 const reponseModele = () => ({ ex1: { liens, justification: "Bons liens." }, ex2: { debut: 4, fil: 4, developpement: 1, justification: "Histoire claire." }, analyse: "Tu enchaînes bien.", axes: ["Commence plus vite", "Repars du dernier mot", "Finis fort", "quatrième"], consigne: "Refais l'exercice 1 sans pause de plus de 4 s." });
 const env = {
   ALLOWED_ORIGINS: "https://mikhub-dev.github.io", SEL: "mathsite:", ADMIN_PASSWORD: "secret-test",
-  EMPREINTES: '{"5e":["489c1aecd78964bf6e285c1425430f40b6a14f6cc4ba1f9ffd2bc2f48b203a24"],"seconde":["8f29042f5b26a90537a0cec56715742c14a0e793fd534ed7b5478796565bc56f"]}',
+  EMPREINTES: '{"5e":["654d4fa909495b0710821b8082beebf52b06171c7f472707a81d0cef502248ee"],"seconde":["94e8298f0ac4d1e3465d9f8681ce4917e8b8cd088f26be28ddbef9bf6a7d4c81"]}',
   SUIVI: {
     async get(k) { return kv.get(k) ?? null; }, async put(k, v) { kv.set(k, v); }, async delete(k) { kv.delete(k); },
     async list({ prefix }) { return { keys: [...kv.keys()].filter(k => k.startsWith(prefix)).map(name => ({ name })), list_complete: true }; }
@@ -63,7 +63,7 @@ const appel = async (chemin, corps, e = env) => {
   const r = await worker.fetch(new Request("https://w.example" + chemin, { method: "POST", headers: { "Content-Type": "application/json", Origin: "https://mikhub-dev.github.io", "CF-Connecting-IP": "9.9.9.9" }, body: JSON.stringify(corps) }), e, ctx);
   return { statut: r.status, corps: await r.json() };
 };
-const ELEVE = { classe: "seconde", code: "MIKAZA" }, PWD = { motdepasse: "secret-test" };
+const ELEVE = { classe: "seconde", code: "ESSAIS" }, PWD = { motdepasse: "secret-test" };
 const ex1 = (texte = "lanterne lumière nuit horloge temps heure", extra = {}) => ({ texte, aParle: true, reconnue: true, duree: 60, mots: 26, differents: 24, delai: 1.9, silenceFinal: 1.5, pauses: 20, blancs: 7, plusLongue: 5, motCle: "lanterne", auto: { rythme: 9, continuite: 6, richesse: 10, liens: null }, ...extra });
 const ex2 = (texte = "Il était une fois une horloge. Alors un jour, elle s'arrête. Puis enfin elle repart.") => ({ texte, aParle: true, reconnue: true, duree: 120, mots: 240, differents: 130, delai: 1, silenceFinal: 1, pauses: 12, blancs: 1, plusLongue: 2.5, debit: 130, hauteurSt: 3, tendanceDb: -1, remplissage: 2, motImpose: true, motCle: "horloge", auto: { continuite: 13, debit: 10, structure: null, voix: 10 } });
 const etat = async () => (await appel("/parole/etat", ELEVE)).corps;
@@ -125,7 +125,7 @@ assert.equal(r.statut, 200); assert.equal(r.corps.statut, "en_cours"); await fin
 s = await seanceN("1763000000004"); assert.equal(s.analyse.statut, "ok"); assert.equal(s.notesAuto.ex1.liens, 7);
 r = await appel("/parole/analyser", { ...ELEVE, jour: 3, seance: "1763000000004" });
 assert.equal(r.corps.statut, "ok", "analyse déjà à jour : pas de nouvel appel"); await finir();
-r = await appel("/parole/analyser", { classe: "seconde", code: "MARCZA", jour: 3, seance: "1763000000004" });
+r = await appel("/parole/analyser", { classe: "seconde", code: "ESSAIC", jour: 3, seance: "1763000000004" });
 assert.equal(r.statut, 403, "code d'une autre classe refusé");
 r = await appel("/parole/analyser", { ...ELEVE, jour: 9, seance: "1763000000099" });
 assert.equal(r.statut, 404, "séance inconnue");
