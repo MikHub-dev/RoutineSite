@@ -58,6 +58,11 @@ La dernière commande affiche l'adresse du Worker, de la forme
 | `POST /admin/reponses/modifier` | l'enseignant | modifie le score ou le texte de correction affiché à l'élève |
 | `POST /admin/reponses/relancer` | l'enseignant | redemande une correction à Claude |
 | `POST /admin/reponses/supprimer` | l'enseignant | supprime un envoi du suivi |
+| `POST /am/quiz` | l'élève (MathSite) | enregistre la note d'un quiz des « Préparations aux autres matières » |
+| `POST /am/envoyer` | l'élève (MathSite) | rend un exercice, déposé dans le dépôt privé pour être corrigé par Claude |
+| `POST /am/etat` | l'élève (MathSite) | « Mes résultats » : notes des quiz, exercices et corrections de Claude |
+| `POST /admin/am` | l'enseignant | tous les quiz et exercices, par prénom |
+| `POST /admin/am/modifier`, `/relancer`, `/supprimer` | l'enseignant | corrige la note ou le texte, redemande à Claude, supprime |
 
 - Les codes ne sont jamais écrits dans le dépôt : seules leurs empreintes (SHA-256) figurent dans `wrangler.toml`.
 - Après 10 mots de passe erronés depuis une même adresse, l'accès enseignant est bloqué 15 minutes.
