@@ -1,0 +1,966 @@
+/* espace-enseignant.js — espace enseignant de FamZakSites, en arborescence : élève > site > activité.
+   Version : 1.0 (01/12/2026). Remplace l'ancienne page enseignant.html de RoutineSite (qui renvoie ici).
+   Un seul lien y mène : « Espace enseignant » dans le menu du portail https://famzak.github.io/.
+
+   Données (toutes derrière le mot de passe enseignant, sauf les notes publiques de MathSite) :
+   - Worker « routinesite-suivi » : /admin/etat (jours faits), /admin/reponses (Probabilités et Technologie corrigés
+     par Claude), /admin/parole (Fluidité verbale), /admin/am (MathSite, autres matières), /admin/examen (examen FFJM),
+     /admin/progres (jeux des autres sites, gardés sous le code ZF).
+   - MathSite/evaluations-data.js : notes des évaluations (même empreinte que RoutineSite).
+   - worker/src/mur-titres.js : titres des quiz, fiches et projets (clé de stockage -> titre).
+   Le code ZF n'est jamais affiché : on montre le prénom. */
+
+const CLE_ADMIN = "routinesite:admin";
+const NOMS = { probabilites: "Probabilités en 100 jours", technologie: "Technologie numérique en 100 jours" };
+const NOMS_ALL = { ...NOMS, parole: "Fluidité verbale en 100 jours" };
+const FICHIERS = { probabilites: "data/probabilites.json", technologie: "data/technologie.json" };
+const ORDRE_ELEVES = ["MARC", "MIKAEL", "PAPA", "VIKA", "MAXIME"];
+const COULEURS_ELEVES = { MARC: "#7fe0c0", MIKAEL: "#7aa2ff", PAPA: "#6fd6ee", VIKA: "#ff8fb8", MAXIME: "#ffb26b" };
+const MATHSITE_DONNEES = "../MathSite/evaluations-data.js";
+const MATHSITE_URL = "https://mikhub-dev.github.io/MathSite/";
+const TITRES_URL = "worker/src/mur-titres.js";
+
+// Les 6 sites du portail, dans l'ordre du portail, avec leurs activités (sous-branches).
+const SITES = [
+  { id: "routinesite", nom: "RoutineSite", couleur: "#ffb26b", signe: "30'", activites: [
+    { id: "probabilites", nom: "Routine · Probabilités", ico: "◷" },
+    { id: "technologie", nom: "Routine · Technologie numérique", ico: "◷" },
+    { id: "parole", nom: "Routine · Fluidité verbale", ico: "◷" }
+  ] },
+  { id: "mathsite", nom: "MathSite", couleur: "#7aa2ff", signe: "Ω", activites: [
+    { id: "evaluations", nom: "Évaluations", ico: "✎" },
+    { id: "examen", nom: "Concours · Examen FFJM", ico: "⏱" },
+    { id: "defis", nom: "Concours · Défis chronométrés", ico: "⏱" },
+    { id: "am-quiz", nom: "Autres matières · Quiz", ico: "?" },
+    { id: "am-exos", nom: "Autres matières · Exercices", ico: "✎" }
+  ] },
+  { id: "culturegsite", nom: "CultureGSite", couleur: "#7fe0c0", signe: "G", activites: [
+    { id: "quiz", nom: "Quiz des fiches et des cours", ico: "?" },
+    { id: "quiz-videos", nom: "Quiz des vidéos", ico: "?" }
+  ] },
+  { id: "iasite", nom: "IASite", couleur: "#ff8fb8", signe: "∇", activites: [
+    { id: "etapes", nom: "Parcours · Micro-GPT en 15 étapes", ico: "➜" },
+    { id: "quiz", nom: "Quiz des chapitres", ico: "?" }
+  ] },
+  { id: "quantumsite", nom: "QuantumSite", couleur: "#6fd6ee", signe: "ψ", activites: [
+    { id: "quiz", nom: "Quiz", ico: "?" },
+    { id: "fiches", nom: "Fiches « Je la connais »", ico: "▦" }
+  ] },
+  { id: "morphosite", nom: "MorphoSite", couleur: "#b79bff", signe: "φ", activites: [
+    { id: "projets", nom: "Projets", ico: "◆" }
+  ] }
+];
+const OUTILS = [
+  { id: "catalogue", nom: "Exercices et corrigés (RoutineSite)", ico: "▤" },
+  { id: "grille", nom: "Grille de la fluidité verbale", ico: "▤" },
+  { id: "archive", nom: "Archive audio", ico: "♪" },
+  { id: "mathsite", nom: "Correction des évaluations MathSite", ico: "✎" }
+];
+
+const lireMdp = () => { try { return sessionStorage.getItem(CLE_ADMIN) || ""; } catch (e) { return ""; } };
+const ecrireMdp = m => { try { m ? sessionStorage.setItem(CLE_ADMIN, m) : sessionStorage.removeItem(CLE_ADMIN); } catch (e) {} };
+const dateFr = iso => { const d = new Date(iso); return isNaN(d) ? String(iso || "") : d.toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" }); };
+const jourFr = iso => { if (!iso) return ""; const d = new Date(String(iso).length <= 10 ? iso + "T12:00:00" : iso); return isNaN(d) ? String(iso) : d.toLocaleDateString("fr-FR", { day: "numeric", month: "short", year: "numeric" }); };
+const virgule = n => String(Math.round(n * 10) / 10).replace(".", ",");
+const pluriel = (n, mot, motP) => `${n} ${n > 1 ? (motP || mot + "s") : mot}`;
+const empDe = x => (x && (x.empreinte || (typeof x.cle === "string" && x.cle.split(":")[1]))) || "";
+
+// ---------- État ----------
+let D = null;                  // données chargées
+let ELEVES = [];               // élèves construits (voir construire)
+let CHOIX = "";                // nœud affiché : "accueil", "e/<eleve>", "s/<eleve>/<site>", "a/<eleve>/<site>/<activite>", "o/<outil>"
+const OUVERTS = new Set();     // branches dépliées
+let ENVOIS = {}, SEANCES = {};
+
+// Nom affiché d'un élève : son prénom (renvoyé par le serveur), jamais son code ZF.
+function nomEleve(x) {
+  if (x && x.prenom) return x.prenom;
+  const emp = empDe(x);
+  return emp ? `Élève ${emp.slice(0, 6)}` : "Élève";
+}
+
+// ---------- Connexion ----------
+function pageConnexion(erreur) {
+  document.getElementById("quitter").hidden = true;
+  document.getElementById("actualiser").hidden = true;
+  document.getElementById("contenu").innerHTML = `
+    <h1 class="titre">Espace enseignant</h1>
+    <p class="sous-titre">Résultats de chaque élève sur les 6 sites FamZakSites, et vos actions. Même mot de passe que l'espace enseignant de MathSite.</p>
+    <section class="vignette" style="max-width:520px">
+      <label class="code-label" for="mdp">Mot de passe</label>
+      <form class="champ-ligne" onsubmit="connecter(); return false;">
+        <input class="input" id="mdp" type="password" autocomplete="current-password" style="text-transform:none;letter-spacing:0">
+        <button class="btn" type="submit">Entrer</button>
+      </form>
+      <p class="erreur" id="erreur" role="alert">${esc(erreur || "")}</p>
+    </section>`;
+  const m = document.getElementById("mdp"); if (m) m.focus();
+}
+async function connecter() {
+  const m = document.getElementById("mdp").value;
+  if (!m) return;
+  ecrireMdp(m);
+  await demarrer();
+}
+const erreurRoute = (e, route) => e.statut === 404 ? `Le Worker n'a pas encore été mis à jour (route ${route} absente) : republiez-le, voir worker/LISEZMOI.md.` : e.message;
+
+// ---------- Chargement ----------
+async function charger() {
+  const mdp = lireMdp();
+  const etat = await appelerSuivi("/admin/etat", { motdepasse: mdp }, 20000);   // vérifie aussi le mot de passe
+  const appel = (route, cle) => appelerSuivi(route, { motdepasse: mdp }, 25000).then(r => cle ? r[cle] : r);
+  const [rep, am, ex, par, prog, ms, titres, cat] = await Promise.allSettled([
+    appel("/admin/reponses", "envois"), appel("/admin/am"), appel("/admin/examen", "examen"), appel("/admin/parole", "seances"),
+    appel("/admin/progres", "eleves"), chargerMathSite(), chargerTitres(), chargerCatalogue()
+  ]);
+  const val = (r, route) => r.status === "fulfilled" ? [r.value, ""] : [null, route ? erreurRoute(r.reason, route) : (r.reason && r.reason.message) || "indisponible"];
+  const d = { etat: etat.eleves || [], erreurs: {} };
+  [d.envois, d.erreurs.envois] = val(rep, "/admin/reponses");
+  [d.am, d.erreurs.am] = val(am, "/admin/am");
+  [d.examen, d.erreurs.examen] = val(ex, "/admin/examen");
+  [d.parole, d.erreurs.parole] = val(par, "/admin/parole");
+  [d.progres, d.erreurs.progres] = val(prog, "/admin/progres");
+  [d.mathsite, d.erreurs.mathsite] = val(ms);
+  d.titres = titres.status === "fulfilled" ? titres.value : {};
+  d.catalogue = cat.status === "fulfilled" ? cat.value : {};
+  return d;
+}
+// Notes des évaluations MathSite : fichier public du site, lu comme le fait le Worker (mur des réussites).
+async function chargerMathSite() {
+  const r = await fetch(MATHSITE_DONNEES, { cache: "no-cache" });
+  if (!r.ok) throw new Error("notes de MathSite introuvables");
+  const js = await r.text(), d = {}, re = /^window\.(\w+) = /gm, pos = [];
+  let m;
+  while ((m = re.exec(js))) pos.push([m[1], re.lastIndex, m.index]);
+  pos.forEach(([nom, debut], i) => {
+    const fin = i + 1 < pos.length ? pos[i + 1][2] : js.length;
+    try { d[nom] = JSON.parse(js.slice(debut, fin).trim().replace(/;$/, "")); } catch (e) {}
+  });
+  return d;
+}
+async function chargerTitres() {
+  try {
+    const t = await (await fetch(TITRES_URL)).text();
+    return JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1));
+  } catch (e) { return {}; }
+}
+let catalogueMemo = null;
+async function chargerCatalogue() {
+  if (catalogueMemo) return catalogueMemo;
+  const cat = {};
+  for (const r of Object.keys(FICHIERS)) {
+    try {
+      const d = await (await fetch(FICHIERS[r])).json();
+      if (!Array.isArray(d.modules) || !Array.isArray(d.jours)) throw new Error("format");
+      cat[r] = d;
+    } catch (e) { cat[r] = null; }
+  }
+  if (Object.values(cat).every(Boolean)) catalogueMemo = cat;
+  return cat;
+}
+
+// ---------- Élèves : tout ce qu'on sait d'un élève, rangé par site ----------
+function construire(d) {
+  const parCle = new Map();
+  const eleve = (x, emp) => {
+    const prenom = x.prenom || "";
+    const cle = prenom || "emp-" + emp.slice(0, 10);
+    let e = parCle.get(cle);
+    if (!e) {
+      e = { cle, prenom, nom: prenom || `Élève ${emp.slice(0, 6)}`, classes: new Set(), empreintes: new Set(),
+        etats: [], envois: [], seances: [], amQuiz: [], amExos: [], examen: [], prog: {} };
+      parCle.set(cle, e);
+    }
+    if (emp) e.empreintes.add(emp);
+    if (x.classe) e.classes.add(x.classe);
+    return e;
+  };
+  d.etat.forEach(x => eleve(x, x.empreinte).etats.push(x));
+  (d.envois || []).forEach(x => eleve(x, empDe(x)).envois.push(x));
+  (d.parole || []).forEach(x => eleve(x, empDe(x)).seances.push(x));
+  if (d.am) { d.am.quiz.forEach(x => eleve(x, empDe(x)).amQuiz.push(x)); d.am.exercices.forEach(x => eleve(x, empDe(x)).amExos.push(x)); }
+  (d.examen || []).forEach(x => eleve(x, empDe(x)).examen.push(x));
+  (d.progres || []).forEach(x => {
+    const e = eleve(x, x.empreinte);
+    for (const [site, v] of Object.entries(x.sites || {})) {
+      const p = e.prog[site] || (e.prog[site] = { maj: "", valeurs: {} });
+      Object.assign(p.valeurs, v.valeurs || {});
+      if (String(v.maj || "") > p.maj) p.maj = v.maj || "";
+    }
+  });
+  ENVOIS = Object.fromEntries((d.envois || []).map(e => [e.cle, e]));
+  SEANCES = Object.fromEntries((d.parole || []).map(s => [s.cle, s]));
+  const rang = e => { const i = ORDRE_ELEVES.indexOf(e.prenom); return i < 0 ? 99 : i; };
+  return [...parCle.values()].sort((a, b) => rang(a) - rang(b) || a.nom.localeCompare(b.nom));
+}
+
+// Évaluations MathSite d'un élève (par ses empreintes), de la plus récente à la plus ancienne.
+function evaluationsDe(e) {
+  const m = D.mathsite;
+  if (!m) return [];
+  const E = m.EVALUATIONS || {}, N = m.EVAL_NOTES || {}, EL = m.EVAL_ELEVES || {}, liste = [];
+  for (const annee of Object.keys(E)) for (const classe of Object.keys(E[annee] || {})) {
+    const inscrits = (EL[annee] || {})[classe] || [];
+    const emp = [...e.empreintes].find(x => inscrits.includes(x));
+    if (!emp) continue;
+    for (const ev of E[annee][classe] || []) {
+      const n = (((N[annee] || {})[classe] || {})[ev.id] || {});
+      const note = n.notes && n.notes[emp];
+      liste.push({ annee, classe, ev, note: note || null, publieLe: n.publieLe || "",
+        sur20: note && ev.total ? Math.round((note.note * 20 / ev.total + (note.bonus && typeof note.bonus.points === "number" ? note.bonus.points : 0)) * 10) / 10 : null });
+    }
+  }
+  return liste.sort((a, b) => String(b.ev.date || "").localeCompare(String(a.ev.date || "")));
+}
+
+// Valeurs de progression d'un site, filtrées par préfixe de clé.
+const valeursDe = (e, site, filtre) => Object.entries((e.prog[site] || {}).valeurs || {}).filter(([k, v]) => v != null && filtre(k, v));
+const estQuiz = v => v && typeof v === "object" && Number.isFinite(v.score) && Number.isFinite(v.total);
+function quizDe(e, site, quel) {
+  return valeursDe(e, site, (k, v) => estQuiz(v) && quel(k)).map(([k, v]) => ({ cle: k, titre: titreDe(k), ...v }))
+    .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")) || a.titre.localeCompare(b.titre));
+}
+function titreDe(k) {
+  const t = D.titres[k];
+  if (t && t.titre) return t.titre;
+  const bout = String(k).split(":").filter(Boolean).pop().replace(/^qflash-/, "").replace(/-v\d+$/, "").replace(/[-_]+/g, " ");
+  return bout.charAt(0).toUpperCase() + bout.slice(1);
+}
+const QUIZ_FILTRES = {
+  "culturegsite/quiz": k => !/^famzak:quiz:culturegsite:video:/.test(k),
+  "culturegsite/quiz-videos": k => /^famzak:quiz:culturegsite:video:/.test(k),
+  "iasite/quiz": k => /^famzak:quiz:iasite:/.test(k),
+  "quantumsite/quiz": k => /^famzak:quiz:quantum:/.test(k)
+};
+const fichesDe = e => valeursDe(e, "quantumsite", (k, v) => /^qflash-/.test(k) && typeof v === "object")
+  .map(([k, v]) => { const t = D.titres[k] || {}; const ok = Object.values(v).filter(x => x === "ok").length; return { cle: k, titre: titreDe(k), n: t.n || Object.keys(v).length, ok, vues: Object.keys(v).length }; })
+  .sort((a, b) => a.titre.localeCompare(b.titre));
+const etapesDe = e => { const v = ((e.prog.iasite || {}).valeurs || {})["famzak:iasite:etapes-vues"]; return Array.isArray(v) ? v : []; };
+const projetsDe = e => valeursDe(e, "morphosite", (k, v) => /^famzak:morpho:/.test(k) && k !== "famzak:morpho:mode-devine" && typeof v === "object")
+  .map(([k, v]) => { const dv = Object.values(v.devine || {}); return { cle: k, titre: titreDe(k), vues: (v.vues || []).length, fini: !!v.fini, devines: dv.length, justes: dv.filter(Boolean).length }; })
+  .sort((a, b) => (b.fini - a.fini) || a.titre.localeCompare(b.titre));
+const defisDe = e => { const v = ((e.prog.mathsite || {}).valeurs || {})["famzak:mathsite:ffjm"]; return v && typeof v === "object" ? Object.entries(v).map(([f, r]) => ({ fiche: f, titre: (D.titres["ffjm:" + f] || {}).titre || titreDe(f), ...r })).sort((a, b) => String(b.date || "").localeCompare(String(a.date || ""))) : []; };
+const copiesRendues = e => e.examen.flatMap(c => c.essais.filter(x => x.fin).map(x => ({ ...x, copie: c }))).sort((a, b) => String(b.fin).localeCompare(String(a.fin)));
+const joursDe = (e, routine) => e.etats.reduce((s, x) => s + ((x.jours || {})[routine] || []).length, 0);
+
+// Résumé d'une activité : nombre affiché dans l'arbre, et alertes (rouge : à traiter ; ambre : à relire).
+function resume(e, site, act) {
+  const r = { n: 0, rouge: 0, ambre: 0, texte: "" };
+  const probleme = s => ["echec", "non_configure", "echec_depot", "en_retard"].includes(s);
+  if (site === "routinesite") {
+    r.n = joursDe(e, act);
+    if (act === "parole") {
+      r.rouge = e.seances.filter(s => s.analyse && s.analyse.verifier && !s.notes).length;
+      r.ambre = e.seances.filter(s => !s.notes && !s.notesAuto).length;
+      r.texte = `${r.n}/100 jours · ${pluriel(e.seances.length, "séance")}`;
+    } else {
+      const env = e.envois.filter(x => x.routine === act);
+      r.rouge = env.filter(x => probleme(x.statut)).length;
+      r.ambre = env.filter(x => x.statut === "corrige" && !x.valideLe).length;
+      r.texte = `${r.n}/100 jours · ${pluriel(env.length, "envoi")}`;
+    }
+  } else if (site === "mathsite") {
+    if (act === "evaluations") { const l = evaluationsDe(e), notees = l.filter(x => x.note); r.n = notees.length; r.texte = l.length ? `${notees.length} notée${notees.length > 1 ? "s" : ""} sur ${l.length}` : "aucune"; }
+    if (act === "examen") { const l = copiesRendues(e); r.n = l.length; r.rouge = l.filter(x => !x.retour || probleme(x.retour.statut)).length; r.texte = pluriel(r.n, "copie"); }
+    if (act === "defis") { const l = defisDe(e); r.n = l.filter(x => x.ok).length; r.texte = `${r.n} réussi${r.n > 1 ? "s" : ""}`; }
+    if (act === "am-quiz") { r.n = e.amQuiz.length; r.texte = pluriel(r.n, "quiz", "quiz"); }
+    if (act === "am-exos") { r.n = e.amExos.length; r.rouge = e.amExos.filter(x => probleme(x.statut)).length; r.ambre = e.amExos.filter(x => x.statut === "corrige" && !x.valideLe).length; r.texte = pluriel(r.n, "exercice"); }
+  } else if (QUIZ_FILTRES[site + "/" + act]) {
+    r.n = quizDe(e, site, QUIZ_FILTRES[site + "/" + act]).length; r.texte = pluriel(r.n, "quiz", "quiz");
+  } else if (act === "fiches") { const l = fichesDe(e); r.n = l.length; r.texte = pluriel(r.n, "paquet"); }
+  else if (act === "etapes") { r.n = etapesDe(e).length; r.texte = `${r.n}/15 étapes`; }
+  else if (act === "projets") { const l = projetsDe(e); r.n = l.length; const f = l.filter(x => x.fini).length; r.texte = `${f} fini${f > 1 ? "s" : ""} sur ${l.length}`; }
+  return r;
+}
+function cumul(e, site) {
+  const sites = site ? SITES.filter(s => s.id === site) : SITES, t = { n: 0, rouge: 0, ambre: 0 };
+  sites.forEach(s => s.activites.forEach(a => { const r = resume(e, s.id, a.id); t.n += r.n; t.rouge += r.rouge; t.ambre += r.ambre; }));
+  return t;
+}
+const puces = r => `${r.rouge ? `<span class="puce rouge" title="${pluriel(r.rouge, "élément")} à traiter"></span>` : ""}${r.ambre ? `<span class="puce ambre" title="${pluriel(r.ambre, "élément")} à relire"></span>` : ""}`;
+const avatar = e => `<span class="avatar" style="background:${COULEURS_ELEVES[e.prenom] || "#9aa3b2"}">${esc(e.nom.slice(0, 2).replace(/^É/, "E"))}</span>`;
+const pastille = s => `<span class="pastille" style="background:${s.couleur}">${esc(s.signe)}</span>`;
+const site = id => SITES.find(s => s.id === id);
+const activite = (s, id) => s.activites.find(a => a.id === id);
+const eleveDe = cle => ELEVES.find(e => e.cle === cle);
+
+// ---------- Arbre ----------
+function noeud(id, niveau, contenu, enfants, ouvert) {
+  const aEnfants = !!enfants;
+  return `<li class="niv-${niveau}" role="treeitem" aria-selected="${CHOIX === id}"${aEnfants ? ` aria-expanded="${ouvert}"` : ""}>
+    <div class="noeud${CHOIX === id ? " choisi" : ""}">
+      <button type="button" class="pli${aEnfants ? "" : " vide"}" aria-expanded="${ouvert}" aria-label="Déplier" onclick="plier('${id}')" ${aEnfants ? "" : "tabindex=-1"}>▶</button>
+      <button type="button" class="etiq" onclick="choisir('${id}')">${contenu}</button>
+    </div>${aEnfants && ouvert ? `<ul role="group">${enfants}</ul>` : ""}</li>`;
+}
+function arbreHtml() {
+  const eleves = ELEVES.map(e => {
+    const ide = `e/${e.cle}`, t = cumul(e);
+    const sites = SITES.map(s => {
+      const ids = `s/${e.cle}/${s.id}`, ts = cumul(e, s.id);
+      const acts = s.activites.map(a => {
+        const r = resume(e, s.id, a.id);
+        return noeud(`a/${e.cle}/${s.id}/${a.id}`, "act", `<span class="ico">${a.ico}</span><span class="t">${esc(a.nom)}</span>${puces(r)}<span class="compte">${r.n || ""}</span>`);
+      }).join("");
+      return noeud(ids, "site", `${pastille(s)}<span class="t">${esc(s.nom)}</span>${puces(ts)}<span class="compte">${ts.n || ""}</span>`, acts, OUVERTS.has(ids));
+    }).join("");
+    return noeud(ide, "eleve", `${avatar(e)}<span class="t">${esc(e.nom)}</span>${puces(t)}<span class="compte total" title="Total des résultats sur les 6 sites">${t.n}</span>`, sites, OUVERTS.has(ide));
+  }).join("");
+  const outils = OUTILS.map(o => noeud(`o/${o.id}`, "act", `<span class="ico">${o.ico}</span><span class="t">${esc(o.nom)}</span>`)).join("");
+  return `<ul class="arbre" role="tree" aria-label="Élèves, sites et activités">
+    ${noeud("accueil", "site", `<span class="pastille" style="background:#e6e6e6">≡</span><span class="t">Tous les élèves</span>`)}
+    ${eleves || `<li class="small" style="padding:6px">Aucun élève n'a encore d'activité.</li>`}
+    ${noeud("outils", "site", `<span class="pastille" style="background:#9aa3b2">⚙</span><span class="t">Outils de l'enseignant</span>`, outils, OUVERTS.has("outils"))}
+  </ul>
+  <p class="ee-legende"><span><span class="puce rouge"></span>à traiter</span><span><span class="puce ambre"></span>à relire</span><span>nombre : résultats</span></p>`;
+}
+function plier(id) {
+  if (OUVERTS.has(id)) OUVERTS.delete(id); else OUVERTS.add(id);
+  dessinerArbre();
+}
+// Choisir un nœud : on déplie son chemin, on l'affiche, on retient le choix dans l'adresse.
+function choisir(id, garderDefilement) {
+  CHOIX = id;
+  const p = id.split("/");
+  if (p[0] === "e" || p[0] === "s" || p[0] === "a") { OUVERTS.add(`e/${p[1]}`); if (p[2]) OUVERTS.add(`s/${p[1]}/${p[2]}`); if (p[0] !== "a") OUVERTS.add(id); }
+  if (p[0] === "o" || id === "outils") OUVERTS.add("outils");
+  try { history.replaceState(null, "", "#" + id); } catch (e) {}
+  dessinerArbre();
+  dessinerPanneau();
+  const arbre = document.querySelector(".ee-arbre");
+  if (arbre) arbre.classList.toggle("replie", window.matchMedia("(max-width: 860px)").matches && (p[0] === "a" || p[0] === "o"));
+  majReplier();
+  if (!garderDefilement && window.matchMedia("(max-width: 860px)").matches && p[0] !== "accueil") {
+    document.getElementById("panneau").scrollIntoView({ block: "start" });
+  } else if (!garderDefilement) window.scrollTo({ top: 0 });
+}
+function dessinerArbre() {
+  const z = document.getElementById("arbre-zone"); if (z) z.innerHTML = arbreHtml();
+}
+function replierArbre() { const a = document.querySelector(".ee-arbre"); if (a) a.classList.toggle("replie"); majReplier(); }
+function majReplier() { const a = document.querySelector(".ee-arbre"), b = document.getElementById("replier"); if (a && b) b.textContent = a.classList.contains("replie") ? "Afficher" : "Masquer"; }
+
+// ---------- Page ----------
+async function demarrer() {
+  if (!URL_SUIVI) { document.getElementById("contenu").innerHTML = `<h1 class="titre">Espace enseignant</h1><section class="vignette"><p>Le suivi n'est pas encore activé (URL_SUIVI dans commun.js).</p></section>`; return; }
+  if (!lireMdp()) return pageConnexion();
+  document.getElementById("contenu").innerHTML = `<p class="aide">Chargement des résultats de tous les sites…</p>`;
+  try { D = await charger(); }
+  catch (e) {
+    if (e.statut === 401 || e.statut === 429) { ecrireMdp(""); return pageConnexion(e.message); }
+    document.getElementById("contenu").innerHTML = `<p class="erreur">Le serveur de suivi ne répond pas : ${esc(e.message)}. <button class="lien" onclick="demarrer()">Réessayer</button></p>`;
+    return;
+  }
+  ELEVES = construire(D);
+  document.getElementById("quitter").hidden = false;
+  document.getElementById("actualiser").hidden = false;
+  document.getElementById("contenu").innerHTML = `
+    <div class="ee">
+      <aside class="ee-arbre" aria-label="Arborescence">
+        <div class="ee-arbre-tete"><h2>Arborescence</h2><button type="button" class="lien ee-replier" id="replier" onclick="replierArbre()">Masquer</button></div>
+        <div id="arbre-zone"></div>
+      </aside>
+      <section class="ee-panneau" id="panneau" aria-live="polite"></section>
+    </div>`;
+  let id = decodeURIComponent((location.hash || "").slice(1));
+  if (!valide(id)) id = "accueil";
+  choisir(id, true);
+}
+function valide(id) {
+  const p = id.split("/");
+  if (id === "accueil" || id === "outils") return true;
+  if (p[0] === "o") return OUTILS.some(o => o.id === p[1]);
+  if (!eleveDe(p[1])) return false;
+  if (p[0] === "e") return p.length === 2;
+  const s = site(p[2]); if (!s) return false;
+  if (p[0] === "s") return p.length === 3;
+  return p[0] === "a" && !!activite(s, p[3]);
+}
+// Après une action : on recharge les données, on garde le nœud affiché et on montre le message.
+async function recharger(message, cible) {
+  try { D = await charger(); }
+  catch (e) {
+    if (e.statut === 401) { ecrireMdp(""); return pageConnexion("Session expirée : saisissez de nouveau le mot de passe."); }
+    alert("Actualisation impossible : " + e.message); return;
+  }
+  ELEVES = construire(D);
+  if (!valide(CHOIX)) CHOIX = "accueil";
+  dessinerArbre(); dessinerPanneau();
+  const m = document.getElementById("message"); if (m && message) m.textContent = message;
+  const el = cible && document.getElementById(cible); if (el) el.scrollIntoView({ block: "center" });
+}
+function filAriane(morceaux) {
+  return `<nav class="fil-ariane" aria-label="Chemin">${morceaux.map(([t, id], i) => i === morceaux.length - 1 ? `<b>${esc(t)}</b>` : `<button type="button" onclick="choisir('${id}')">${esc(t)}</button> ›`).join(" ")}</nav>
+    <p class="message ee-message" id="message" role="status"></p>`;
+}
+function dessinerPanneau() {
+  const z = document.getElementById("panneau"); if (!z) return;
+  const p = CHOIX.split("/");
+  let h;
+  if (CHOIX === "accueil") h = accueilHtml();
+  else if (CHOIX === "outils") h = outilsHtml();
+  else if (p[0] === "o") h = outilHtml(p[1]);
+  else {
+    const e = eleveDe(p[1]);
+    if (p[0] === "e") h = eleveHtml(e);
+    else if (p[0] === "s") h = siteHtml(e, site(p[2]));
+    else h = activiteHtml(e, site(p[2]), activite(site(p[2]), p[3]));
+  }
+  z.innerHTML = h;
+  if (p[0] === "a" && p[3] === "parole") Object.keys(SEANCES).forEach(majTotaux);
+}
+
+// ---------- Vues : tous les élèves, un élève, un site ----------
+function erreursHtml() {
+  const libelles = { envois: "Probabilités et Technologie", am: "MathSite, autres matières", examen: "Examen FFJM", parole: "Fluidité verbale", progres: "Jeux des autres sites", mathsite: "Évaluations MathSite" };
+  const l = Object.entries(D.erreurs).filter(([, v]) => v);
+  return l.length ? `<div class="bloc-ee"><p class="erreur" style="margin:0">Certaines données n'ont pas pu être chargées :</p><ul class="small">${l.map(([k, v]) => `<li><b>${esc(libelles[k] || k)}</b> : ${esc(v)}</li>`).join("")}</ul></div>` : "";
+}
+function accueilHtml() {
+  return `${filAriane([["Tous les élèves", "accueil"]])}
+    <h1 class="ee-titre">Tous les élèves</h1>
+    <p class="ee-sous">Choisissez un élève dans l'arborescence, puis un site et une activité : vous y trouvez ses résultats et vos actions (relire, corriger, redemander à Claude, remettre un jour à « non fait »…). Une pastille rouge signale ce qui attend une action, une pastille ambre une correction de Claude pas encore relue.</p>
+    ${erreursHtml()}
+    <div class="cartes">${ELEVES.map(e => {
+      const t = cumul(e);
+      return `<div class="carte"><h3>${avatar(e)}${esc(e.nom)}<span class="compte">${[...e.classes].map(nomClasse).join(", ")} · <b class="total">${pluriel(t.n, "résultat")}</b></span></h3>
+        <ul>${SITES.map(s => { const r = cumul(e, s.id); return `<li><button type="button" onclick="choisir('s/${e.cle}/${s.id}')">${pastille(s)}${esc(s.nom)}${puces(r)}<span class="compte">${r.n ? pluriel(r.n, "résultat") : "—"}</span></button></li>`; }).join("")}</ul>
+        ${t.rouge ? `<p class="small" style="color:var(--rouge);margin:8px 0 0">${pluriel(t.rouge, "élément")} à traiter</p>` : ""}</div>`;
+    }).join("") || `<p class="aide">Aucun élève n'a encore d'activité.</p>`}</div>`;
+}
+function eleveHtml(e) {
+  return `${filAriane([["Tous les élèves", "accueil"], [e.nom, `e/${e.cle}`]])}
+    <h1 class="ee-titre">${avatar(e)}${esc(e.nom)}</h1>
+    <p class="ee-sous">${[...e.classes].map(nomClasse).join(", ") || "Classe inconnue"} · <b class="total">${pluriel(cumul(e).n, "résultat")}</b> au total sur les 6 sites du portail.</p>
+    <div class="cartes">${SITES.map(s => carteSite(e, s)).join("")}</div>`;
+}
+function carteSite(e, s) {
+  return `<div class="carte"><h3>${pastille(s)}<button type="button" class="lien" style="font-size:16px;font-weight:600" onclick="choisir('s/${e.cle}/${s.id}')">${esc(s.nom)}</button></h3>
+    <ul>${s.activites.map(a => { const r = resume(e, s.id, a.id); return `<li><button type="button" onclick="choisir('a/${e.cle}/${s.id}/${a.id}')"><span class="ico">${a.ico}</span>${esc(a.nom)}${puces(r)}<span class="compte">${esc(r.texte || "—")}</span></button></li>`; }).join("")}</ul></div>`;
+}
+function siteHtml(e, s) {
+  return `${filAriane([["Tous les élèves", "accueil"], [e.nom, `e/${e.cle}`], [s.nom, `s/${e.cle}/${s.id}`]])}
+    <h1 class="ee-titre">${pastille(s)}${esc(s.nom)} · ${esc(e.nom)}</h1>
+    <p class="ee-sous">Choisissez une activité.</p>
+    <div class="cartes">${carteSite(e, s)}</div>`;
+}
+
+// ---------- Vue d'une activité ----------
+function activiteHtml(e, s, a) {
+  const tete = `${filAriane([["Tous les élèves", "accueil"], [e.nom, `e/${e.cle}`], [s.nom, `s/${e.cle}/${s.id}`], [a.nom, `a/${e.cle}/${s.id}/${a.id}`]])}
+    <h1 class="ee-titre">${pastille(s)}${esc(a.nom)}</h1>
+    <p class="ee-sous">${esc(e.nom)} · ${esc(s.nom)}${(e.prog[s.id] || {}).maj ? ` · dernière mise à jour ${esc(dateFr(e.prog[s.id].maj))}` : ""}</p>`;
+  const cle = s.id + "/" + a.id;
+  const vues = {
+    "routinesite/probabilites": () => routineHtml(e, "probabilites"),
+    "routinesite/technologie": () => routineHtml(e, "technologie"),
+    "routinesite/parole": () => paroleHtml(e),
+    "mathsite/evaluations": () => evaluationsHtml(e),
+    "mathsite/examen": () => examenHtml(e),
+    "mathsite/defis": () => defisHtml(e),
+    "mathsite/am-quiz": () => amQuizHtml(e),
+    "mathsite/am-exos": () => amExosHtml(e),
+    "iasite/etapes": () => etapesHtml(e),
+    "quantumsite/fiches": () => fichesHtml(e),
+    "morphosite/projets": () => projetsHtml(e)
+  };
+  return tete + (vues[cle] ? vues[cle]() : quizHtml(e, s.id, QUIZ_FILTRES[cle]));
+}
+const vide = texte => `<div class="bloc-ee"><p class="aide" style="margin:0">${texte}</p></div>`;
+const erreurBloc = cle => D.erreurs[cle] ? `<div class="bloc-ee"><p class="erreur" style="margin:0">${esc(D.erreurs[cle])}</p></div>` : "";
+const lecture = `<p class="small">Résultats enregistrés par le site sous le code ZF de l'élève (meilleur score). Pas d'action enseignant pour ces jeux.</p>`;
+const classeNote = n20 => n20 >= 14 ? "note-bonne" : n20 >= 10 ? "note-moyenne" : "note-faible";
+
+// RoutineSite : grille des 100 jours + corrections de Claude
+const appelRemise = (empreinte, nom, routine, jour) => {
+  const j = jour === "tous" ? "'tous'" : jour;
+  return routine === "parole" ? `reinitParole('${empreinte}','${esc(nom)}',${j})` : `remettre('${empreinte}','${esc(nom)}','${routine}',${j})`;
+};
+function grilleJours(e, routine) {
+  if (!e.etats.length) return vide("Aucun jour fait pour l'instant.");
+  return e.etats.map(x => {
+    const faits = new Map(((x.jours || {})[routine] || []).map(j => [j.n, j.date]));
+    const nom = nomEleve(x);
+    const cases = Array.from({ length: 100 }, (_, i) => {
+      const n = i + 1;
+      return faits.has(n)
+        ? `<button class="case fait" title="Jour ${n} fait le ${esc(dateFr(faits.get(n)))} — cliquer pour remettre à « non fait »" onclick="${appelRemise(x.empreinte, nom, routine, n)}">${n}</button>`
+        : `<button class="case" disabled title="Jour ${n} : non fait">${n}</button>`;
+    }).join("");
+    return `<div class="bloc-ee"><h2 class="grille-titre"><span>Jours faits : ${faits.size}/100${e.etats.length > 1 ? ` <small class="small">(${esc(nomClasse(x.classe))})</small>` : ""}</span>
+      <span class="small">${FICHIERS[routine] ? `<button class="lien" onclick="choisir('o/catalogue')">Exercices et corrigés</button>` : ""}${faits.size ? ` · <button class="lien" onclick="${appelRemise(x.empreinte, nom, routine, "tous")}">Tout remettre à « non fait »</button>` : ""}</span></h2>
+      <p class="small" style="margin:0 0 8px">Une case verte est un jour fait. Cliquez dessus pour la remettre à « non fait » : l'élève devra refaire ce jour.</p>
+      <div class="grille">${cases}</div></div>`;
+  }).join("");
+}
+function routineHtml(e, routine) {
+  const env = e.envois.filter(x => x.routine === routine);
+  const aRelire = env.filter(x => x.statut === "corrige" && !x.valideLe).length;
+  return grilleJours(e, routine) + `<div class="bloc-ee ecrit-ens"><h2>Corrections de Claude</h2>
+    <p class="small">Chaque envoi est corrigé automatiquement par Claude d'après le corrigé du jour. Modifiez le texte ou le score puis « Enregistrer » : l'élève voit votre version, marquée « relue par ton enseignant ».</p>
+    ${D.erreurs.envois ? `<p class="erreur">${esc(D.erreurs.envois)}</p>` : env.length ? `<p class="aide">${pluriel(env.length, "envoi")} · ${aRelire} correction${aRelire > 1 ? "s" : ""} pas encore relue${aRelire > 1 ? "s" : ""}.</p>${env.slice().reverse().map(envoiHtml).join("")}` : `<p class="aide">Aucun envoi pour l'instant.</p>`}</div>`;
+}
+async function remettre(empreinte, nom, routine, jour) {
+  const quoi = jour === "tous" ? `tous les jours de « ${NOMS_ALL[routine]} »` : `le jour ${jour} de « ${NOMS_ALL[routine]} »`;
+  if (!confirm(`Remettre ${quoi} à « non fait » pour ${nom} ?`)) return;
+  try { await appelerSuivi("/admin/reinitialiser", { motdepasse: lireMdp(), empreinte, routine, jour }); }
+  catch (e) {
+    if (e.statut === 401) { ecrireMdp(""); return pageConnexion("Session expirée : saisissez de nouveau le mot de passe."); }
+    alert("Échec : " + e.message); return;
+  }
+  await recharger(`✓ ${nom} : ${quoi} remis à « non fait ».`);
+}
+
+// ---------- Probabilités et Technologie : corrections de Claude ----------
+const STATUTS = {
+  corrige: ["corrige", "corrigé"], en_cours: ["attente", "correction en cours"], echec: ["probleme", "échec de la correction"],
+  non_configure: ["probleme", "correction non configurée"], echec_depot: ["probleme", "dépôt privé inaccessible"]
+};
+const idEnvoi = cle => cle.replace(/[^a-z0-9]/gi, "_");
+function envoiHtml(e) {
+  const [cls, lib] = STATUTS[e.statut] || ["probleme", e.statut];
+  const c = e.correction || {}, auto = e.correctionAuto || {};
+  const id = idEnvoi(e.cle);
+  return `<div class="seance-p" id="env-${id}">
+    <h3>Jour ${e.jour} · essai ${e.essai || 1}<small>${esc(dateFr(e.date))}</small>
+      <span class="statut ${cls}">${esc(lib)}${e.valideLe ? " · relue" : ""}</span></h3>
+    <p class="small"><a class="lien" href="corrige.html?r=${e.routine}&j=${e.jour}" target="_blank" rel="noopener">Énoncés et corrigé du jour</a>${e.erreur ? ` · ${esc(e.erreur)}` : ""}</p>
+    ${auto.aVerifier ? `<p class="alerte">⚠ Claude signale : ${esc(auto.aVerifier)}</p>` : ""}
+    <h4>Réponses de l'élève</h4>
+    ${(e.reponses || []).map((r, i) => `<pre><b>Exercice ${i + 1} :</b> ${esc(r)}</pre>`).join("")}
+    <h4>Correction affichée à l'élève</h4>
+    ${(c.questions || auto.questions || []).length ? `<p class="small">${(c.questions || auto.questions).map(q => `Ex. ${q.exercice}·${esc(q.question)} : ${esc(q.verdict)}`).join(" · ")}</p>` : ""}
+    <p class="score-ligne">Réponses justes : <input type="number" step="0.5" min="0" id="j-${id}" value="${c.justes ?? ""}"> sur <input type="number" min="1" id="t-${id}" value="${c.total ?? ""}"></p>
+    <textarea class="texte-corr" id="x-${id}" placeholder="${e.statut === "en_cours" ? "Correction en cours… (vous pouvez aussi l'écrire vous-même)" : "Texte de correction"}">${esc(c.texte || "")}</textarea>
+    <div class="barre">
+      <button class="btn" onclick="enregistrerEnvoi('${e.cle}')">Enregistrer</button>
+      <button class="btn btn--secondaire" onclick="relancerEnvoi('${e.cle}')">Redemander à Claude</button>
+      <button class="lien" onclick="supprimerEnvoi('${e.cle}')">Supprimer</button>
+    </div></div>`;
+}
+async function action(route, corps, ok, cible) {
+  try { await appelerSuivi(route, { motdepasse: lireMdp(), ...corps }, 20000); }
+  catch (e) {
+    if (e.statut === 401) { ecrireMdp(""); return pageConnexion("Session expirée : saisissez de nouveau le mot de passe."); }
+    alert("Échec : " + e.message); return;
+  }
+  await recharger(ok, cible);
+}
+function enregistrerEnvoi(cle) {
+  const id = idEnvoi(cle);
+  return action("/admin/reponses/modifier", { cle, texte: document.getElementById("x-" + id).value,
+    justes: document.getElementById("j-" + id).value, total: document.getElementById("t-" + id).value }, "✓ Correction enregistrée : l'élève voit votre version.", "env-" + id);
+}
+function relancerEnvoi(cle) {
+  if (!confirm("Redemander une correction à Claude pour cet envoi ? La correction actuelle sera remplacée quand la nouvelle arrivera.")) return;
+  return action("/admin/reponses/relancer", { cle }, "✓ Correction redemandée à Claude (quelques minutes).", "env-" + idEnvoi(cle));
+}
+function supprimerEnvoi(cle) {
+  if (!confirm("Supprimer cet envoi du suivi ? (Le fichier reste dans le dépôt privé.)")) return;
+  return action("/admin/reponses/supprimer", { cle }, "✓ Envoi supprimé.");
+}
+
+// ---------- MathSite : évaluations ----------
+function evaluationsHtml(e) {
+  if (D.erreurs.mathsite) return erreurBloc("mathsite");
+  const l = evaluationsDe(e);
+  if (!l.length) return vide("Cet élève n'est inscrit dans aucune classe des évaluations MathSite.");
+  const notees = l.filter(x => x.sur20 != null);
+  const moy = notees.length ? notees.reduce((s, x) => s + x.sur20, 0) / notees.length : null;
+  return `<div class="bloc-ee"><h2>Notes${moy != null ? ` · moyenne <span class="${classeNote(moy)}">${virgule(moy)} / 20</span>` : ""}</h2>
+    <p class="small">${notees.length} évaluation${notees.length > 1 ? "s" : ""} notée${notees.length > 1 ? "s" : ""} sur ${l.length}. Pour lancer la correction des copies reçues ou imprimer une copie : <button class="lien" onclick="choisir('o/mathsite')">Correction des évaluations MathSite</button>.</p>
+    <div class="defile"><table class="tab-ee"><tr><th>Date</th><th>Évaluation</th><th>Note</th><th>Commentaire</th></tr>
+    ${l.map(x => `<tr><td>${esc(jourFr(x.ev.date))}</td><td>${esc(x.ev.titre)}<br><small class="small">${esc(x.ev.chapitre || "")}${x.ev.chapitre ? " · " : ""}${esc(nomClasse(x.classe))}</small></td>
+      <td>${x.sur20 != null ? `<span class="${classeNote(x.sur20)}">${virgule(x.sur20)} / 20</span><br><small class="small">${virgule(x.note.note)} / ${x.ev.total}</small>` : `<span class="small">pas de note</span>`}</td>
+      <td class="small">${esc((x.note && x.note.commentaire) || "")}</td></tr>`).join("")}</table></div></div>`;
+}
+
+// ---------- MathSite : examen FFJM ----------
+const EX_STATUTS = {
+  pret: ["corrige", "retour prêt"], en_cours: ["attente", "retour en cours"], echec: ["probleme", "échec du retour de Claude"],
+  non_configure: ["probleme", "retour non configuré"]
+};
+const EX_VERDICTS = { bravo: "Bravo", a_refaire: "À refaire" };
+function examenHtml(e) {
+  if (D.erreurs.examen) return erreurBloc("examen");
+  const l = copiesRendues(e);
+  if (!l.length) return vide("Aucune copie pour l'instant. Elles apparaissent ici dès que l'élève rend un sujet (MathSite > DM > Pratiquer > Préparations aux concours).");
+  const bravo = e.examen.filter(c => c.statut === "bravo").length;
+  return `<div class="bloc-ee ecrit-ens"><h2>${pluriel(l.length, "copie rendue", "copies rendues")} · ${bravo} sujet${bravo > 1 ? "s" : ""} réussi${bravo > 1 ? "s" : ""}</h2>
+    <p class="small">Le verdict (Bravo / À refaire) est donné tout de suite par le serveur ; Claude rédige ensuite le retour. « Redemander à Claude » relance le retour du dernier essai d'un sujet ; « Valider comme juste » transforme le dernier essai en Bravo (réponse juste écrite autrement).</p>
+    ${l.map(examenEssaiHtml).join("")}</div>`;
+}
+function examenEssaiHtml(e) {
+  const c = e.copie, r = e.retour || {};
+  const [cls, lib] = EX_STATUTS[r.statut] || ["probleme", r.statut || "pas de retour"];
+  const dernier = c.essais.filter(x => x.fin).slice(-1)[0] === c.essais.find(x => x.essai === e.essai && x.fin);
+  const liste = t => (t || []).map(x => `<li>${esc(x)}</li>`).join("");
+  return `<div class="seance-p" id="env-${idEnvoi(c.cle)}-${e.essai}">
+    <h3>${c.classe === "5e" ? "5e" : "Seconde"} · sujet n°${c.n} · essai ${e.essai}<small>${esc(dateFr(e.fin))}</small>
+      <span class="statut ${e.verdict === "bravo" ? "corrige" : "attente"}">${esc(EX_VERDICTS[e.verdict] || e.verdict || "")}${e.valideParEnseignant ? " · validé par vous" : ""}</span>
+      <span class="statut ${cls}">${esc(lib)}</span></h3>
+    ${e.auto ? `<p class="small">Copie rendue automatiquement à la fin des 20 minutes.</p>` : ""}
+    ${r.erreur ? `<p class="small">Erreur : ${esc(r.erreur)}</p>` : ""}
+    ${r.aVerifier ? `<p class="alerte">⚠ Claude signale : ${esc(r.aVerifier)}</p>` : ""}
+    <h4>Réponse de l'élève</h4><pre>${esc(e.reponse || "(vide)")}</pre>
+    <h4>Raisonnement</h4><pre>${esc(e.raisonnement || "(vide)")}</pre>
+    ${r.statut === "pret" ? `<h4>Retour affiché à l'élève</h4><pre>${esc(r.texte || "")}</pre>
+      ${r.erreurs ? `<p class="small"><b>Erreurs :</b> ${esc(r.erreurs)}</p>` : ""}
+      ${(r.pistes || []).length ? `<p class="small"><b>Pistes :</b></p><ul class="small">${liste(r.pistes)}</ul>` : ""}` : ""}
+    ${dernier ? `<div class="barre">
+      <button class="btn btn--secondaire" onclick="examenRelancer('${c.cle}', ${e.essai})">Redemander à Claude</button>
+      ${e.verdict !== "bravo" ? `<button class="lien" onclick="examenValider('${c.cle}', ${e.essai})">Valider comme juste</button>` : ""}
+    </div>` : ""}</div>`;
+}
+function examenRelancer(cle, essai) {
+  if (!confirm("Redemander à Claude le retour de cette copie ? Le retour actuel sera remplacé quand le nouveau arrivera (quelques minutes).")) return;
+  return action("/admin/examen/relancer", { cle }, "✓ Retour redemandé à Claude (quelques minutes). L'élève le verra en rouvrant le sujet.", `env-${idEnvoi(cle)}-${essai}`);
+}
+function examenValider(cle, essai) {
+  if (!confirm("Valider cette copie comme juste ? Le dernier essai devient un Bravo et Claude rédige un nouveau retour.")) return;
+  return action("/admin/examen/valider", { cle }, "✓ Copie validée : Bravo, nouveau retour demandé à Claude.", `env-${idEnvoi(cle)}-${essai}`);
+}
+
+// ---------- MathSite : défis chronométrés FFJM (jeu, sur l'appareil puis le serveur) ----------
+const duree = sec => { sec = Number(sec) || 0; return sec ? (Math.floor(sec / 60) ? Math.floor(sec / 60) + " min " : "") + (sec % 60) + " s" : "—"; };
+function defisHtml(e) {
+  if (D.erreurs.progres) return erreurBloc("progres");
+  const l = defisDe(e);
+  if (!l.length) return vide("Aucun défi chronométré tenté pour l'instant.");
+  return `<div class="bloc-ee"><h2>${l.filter(x => x.ok).length} défi(s) réussi(s) sur ${l.length} tenté(s)</h2>${lecture}
+    <div class="defile"><table class="tab-ee"><tr><th>Défi</th><th>Résultat</th><th>Temps</th><th>Essais</th><th>Date</th></tr>
+    ${l.map(x => `<tr><td>${esc(x.titre)}</td><td>${x.ok ? `<span class="note-bonne">réussi</span>` : `<span class="small">pas encore</span>`}</td><td>${esc(duree(x.sec))}</td><td>${x.essais ?? "—"}</td><td>${esc(jourFr(x.date))}</td></tr>`).join("")}</table></div></div>`;
+}
+
+// ---------- MathSite : autres matières ----------
+const AM_NOMS = { maths: "Maths", svt: "SVT", latin: "Latin" };
+const AM_STATUTS = { ...STATUTS, en_retard: ["probleme", "correction en retard"] };
+function amQuizHtml(e) {
+  if (D.erreurs.am) return erreurBloc("am");
+  const qs = e.amQuiz;
+  if (!qs.length) return vide("Aucun quiz pour l'instant (MathSite > Pratiquer > Préparations aux autres matières).");
+  const moy = qs.reduce((a, q) => a + q.note, 0) / qs.length;
+  return `<div class="bloc-ee"><h2>${pluriel(qs.length, "quiz", "quiz")} · moyenne <span class="${classeNote(moy)}">${virgule(moy)} / 20</span></h2>
+    <p class="small">Les quiz se corrigent tout seuls ; leur note est gardée ici.</p>
+    <div class="defile"><table class="tab-ee"><tr><th>Date</th><th>Quiz</th><th>Score</th><th>Note</th><th>Questions ratées</th><th></th></tr>
+    ${qs.slice().reverse().map(q => `<tr><td>${esc(dateFr(q.date))}</td><td>${esc(AM_NOMS[q.matiere] || q.matiere)} ${q.quiz} <small class="small">${esc(q.titre || "")}</small></td>
+      <td>${q.justes} / ${q.total}</td><td><span class="${classeNote(q.note)}">${virgule(q.note)} / 20</span></td><td>${q.erreurs && q.erreurs.length ? q.erreurs.join(", ") : "aucune"}</td>
+      <td><button class="lien" onclick="amSupprimer('${q.cle}')">Supprimer</button></td></tr>`).join("")}</table></div></div>`;
+}
+function amExosHtml(e) {
+  if (D.erreurs.am) return erreurBloc("am");
+  const l = e.amExos;
+  if (!l.length) return vide("Aucun exercice rendu pour l'instant.");
+  const aRelire = l.filter(x => x.statut === "corrige" && !x.valideLe).length;
+  return `<div class="bloc-ee ecrit-ens"><h2>${pluriel(l.length, "exercice rendu", "exercices rendus")} · ${aRelire} correction${aRelire > 1 ? "s" : ""} pas encore relue${aRelire > 1 ? "s" : ""}</h2>
+    <p class="small">Chaque exercice est corrigé par Claude (note sur 20, points forts, manquements). Changez la note ou le texte puis « Enregistrer » : l'élève voit votre version, marquée « relue par ton professeur ».</p>
+    ${l.slice().reverse().map(amExerciceHtml).join("")}</div>`;
+}
+function amExerciceHtml(e) {
+  const [cls, lib] = AM_STATUTS[e.statut] || ["probleme", e.statut];
+  const c = e.correction || {}, auto = e.correctionAuto || {};
+  const id = idEnvoi(e.cle);
+  const liste = t => (t || []).map(x => `<li>${esc(x)}</li>`).join("");
+  return `<div class="seance-p" id="env-${id}">
+    <h3>${esc(AM_NOMS[e.matiere] || e.matiere)} · exercice ${e.exercice} · essai ${e.essai || 1}<small>${esc(dateFr(e.date))}</small>
+      <span class="statut ${cls}">${esc(lib)}${e.valideLe ? " · relue" : ""}</span></h3>
+    <p class="small">${esc(e.titre || "")}${e.erreur ? ` · ${esc(e.erreur)}` : ""}</p>
+    ${auto.aVerifier ? `<p class="alerte">⚠ Claude signale : ${esc(auto.aVerifier)}</p>` : ""}
+    <h4>Réponse de l'élève</h4><pre>${esc(e.reponse || "")}</pre>
+    ${e.statut === "corrige" ? `<h4>Correction affichée à l'élève</h4>
+      ${(c.questions || []).length ? `<p class="small">${c.questions.map(q => `Q${esc(q.question)} : ${esc(q.verdict)}`).join(" · ")}</p>` : ""}
+      ${(c.pointsForts || []).length ? `<p class="small"><b>Réussi :</b></p><ul class="small">${liste(c.pointsForts)}</ul>` : ""}
+      ${(c.manquements || []).length ? `<p class="small"><b>Manque :</b></p><ul class="small">${liste(c.manquements)}</ul>` : ""}` : ""}
+    <p class="score-ligne">Note : <input type="number" step="0.5" min="0" max="20" id="n-${id}" value="${c.note ?? ""}"> / 20</p>
+    <textarea class="texte-corr" id="x-${id}" placeholder="${e.statut === "en_cours" ? "Correction en cours… (vous pouvez aussi l'écrire vous-même)" : "Texte de correction"}">${esc(c.texte || "")}</textarea>
+    <div class="barre">
+      <button class="btn" onclick="amEnregistrer('${e.cle}')">Enregistrer</button>
+      <button class="btn btn--secondaire" onclick="amRelancer('${e.cle}')">Redemander à Claude</button>
+      <button class="lien" onclick="amSupprimer('${e.cle}')">Supprimer</button>
+    </div></div>`;
+}
+function amEnregistrer(cle) {
+  const id = idEnvoi(cle);
+  return action("/admin/am/modifier", { cle, texte: document.getElementById("x-" + id).value, note: document.getElementById("n-" + id).value },
+    "✓ Correction enregistrée : l'élève voit votre version.", "env-" + id);
+}
+function amRelancer(cle) {
+  if (!confirm("Redemander une correction à Claude pour cet exercice ? La correction actuelle sera remplacée quand la nouvelle arrivera.")) return;
+  return action("/admin/am/relancer", { cle }, "✓ Correction redemandée à Claude (quelques minutes).", "env-" + idEnvoi(cle));
+}
+function amSupprimer(cle) {
+  if (!confirm("Supprimer cette note du suivi ? (Un exercice reste dans le dépôt privé.)")) return;
+  return action("/admin/am/supprimer", { cle }, "✓ Supprimé.");
+}
+
+// ---------- Quiz, fiches, étapes, projets des autres sites (lecture) ----------
+function quizHtml(e, siteId, filtre) {
+  if (D.erreurs.progres) return erreurBloc("progres");
+  const l = quizDe(e, siteId, filtre);
+  if (!l.length) return vide("Aucun quiz fait pour l'instant.");
+  const sansFaute = l.filter(q => q.score === q.total).length;
+  const moy = l.reduce((a, q) => a + (q.total ? q.score / q.total : 0), 0) / l.length * 20;
+  return `<div class="bloc-ee"><h2>${pluriel(l.length, "quiz", "quiz")} · ${sansFaute} sans faute · moyenne <span class="${classeNote(moy)}">${virgule(moy)} / 20</span></h2>${lecture}
+    <div class="defile"><table class="tab-ee"><tr><th>Quiz</th><th>Meilleur score</th><th>Sur 20</th><th>Date</th></tr>
+    ${l.map(q => { const n = q.total ? q.score / q.total * 20 : 0; return `<tr><td>${esc(q.titre)}</td><td><span class="barre-p"><i style="width:${q.total ? Math.round(q.score / q.total * 100) : 0}%"></i></span>${q.score} / ${q.total}</td><td><span class="${classeNote(n)}">${virgule(n)}</span></td><td>${esc(jourFr(q.date))}</td></tr>`; }).join("")}</table></div></div>`;
+}
+function fichesHtml(e) {
+  if (D.erreurs.progres) return erreurBloc("progres");
+  const l = fichesDe(e);
+  if (!l.length) return vide("Aucune fiche marquée pour l'instant.");
+  return `<div class="bloc-ee"><h2>Paquets de fiches</h2>${lecture}
+    <div class="defile"><table class="tab-ee"><tr><th>Paquet</th><th>« Je la connais »</th><th>Fiches vues</th></tr>
+    ${l.map(x => `<tr><td>${esc(x.titre)}</td><td><span class="barre-p"><i style="width:${x.n ? Math.round(x.ok / x.n * 100) : 0}%"></i></span>${x.ok} / ${x.n}${x.n && x.ok >= x.n ? ` <span class="note-bonne">✓</span>` : ""}</td><td>${x.vues}</td></tr>`).join("")}</table></div></div>`;
+}
+function etapesHtml(e) {
+  if (D.erreurs.progres) return erreurBloc("progres");
+  const v = etapesDe(e);
+  return `<div class="bloc-ee"><h2>${v.length} étape${v.length > 1 ? "s" : ""} ouverte${v.length > 1 ? "s" : ""} sur 15</h2>${lecture}
+    <div class="etapes">${Array.from({ length: 15 }, (_, i) => `<span class="${v.includes(i + 1) ? "ok" : ""}">${i + 1}</span>`).join("")}</div></div>`;
+}
+function projetsHtml(e) {
+  if (D.erreurs.progres) return erreurBloc("progres");
+  const l = projetsDe(e);
+  if (!l.length) return vide("Aucun projet commencé pour l'instant.");
+  return `<div class="bloc-ee"><h2>${l.filter(x => x.fini).length} projet(s) fini(s) sur ${l.length} commencé(s)</h2>${lecture}
+    <div class="defile"><table class="tab-ee"><tr><th>Projet</th><th>État</th><th>Étapes vues</th><th>« Devine d'abord »</th></tr>
+    ${l.map(x => `<tr><td>${esc(x.titre)}</td><td>${x.fini ? `<span class="note-bonne">terminé</span>` : `<span class="small">en cours</span>`}</td><td>${x.vues}</td><td>${x.devines ? `${x.justes} juste${x.justes > 1 ? "s" : ""} sur ${x.devines}` : "—"}</td></tr>`).join("")}</table></div></div>`;
+}
+
+// ---------- Fluidité verbale : séances, notes, grille ----------
+const TITRES_EX = { ex1: GRILLE.ex1.titre, ex2: GRILLE.ex2.titre };
+function paroleHtml(e) {
+  const l = e.seances;
+  let corps;
+  if (D.erreurs.parole) corps = `<p class="erreur">${esc(D.erreurs.parole)}</p>`;
+  else if (!l.length) corps = `<p class="aide">Aucune séance enregistrée pour l'instant.</p>`;
+  else corps = resumeParole(l) + l.slice().reverse().map(seanceHtml).join("");
+  return grilleJours(e, "parole") + `<div class="bloc-ee parole-ens" id="parole-ens"><h2>Séances et notes</h2>
+    <p class="small">Chaque séance est notée et commentée automatiquement (Cloudflare Workers AI) : les notes automatiques comptent tout de suite pour l'élève. Vous pouvez les corriger et les valider. Grille et archive audio : <button class="lien" onclick="choisir('o/grille')">Grille</button> · <button class="lien" onclick="choisir('o/archive')">Archive audio</button>.</p>
+    ${corps}</div>`;
+}
+function resumeParole(seances) {
+  const aVerifier = seances.filter(s => s.analyse && s.analyse.verifier && !s.notes).length;
+  const sansNote = seances.filter(s => !s.notes && !s.notesAuto).length;
+  const corriges = seances.filter(s => (s.corrections || []).length).length;
+  return `<p class="aide"><b>${pluriel(seances.length, "séance")}</b> · ${aVerifier ? `<span style="color:var(--rouge)">${pluriel(aVerifier, "à vérifier", "à vérifier")}</span>` : "aucune à vérifier"} · ${pluriel(sansNote, "sans note", "sans note")} · ${pluriel(corriges, "corrigée")} par vos soins.</p>`;
+}
+const SOURCES = { modele: "modèle de langage", estimation: "estimation simple", "aucune voix": "aucune voix détectée" };
+function analyseHtml(s) {
+  const a = s.analyse;
+  if (!a) return `<p class="small">Analyse automatique : pas d'analyse. <button class="lien" type="button" onclick="relancerAnalyse('${esc(s.cle)}')">Lancer l'analyse</button></p>`;
+  const couleur = a.statut === "ok" ? "var(--vert)" : a.statut === "en_cours" ? "var(--doux)" : "var(--rouge)";
+  const libelle = { ok: "terminée", en_cours: "en cours", estimation: "terminée avec estimations (modèle indisponible)", echec: "en échec", plafond: "non lancée (plafond atteint)" }[a.statut] || a.statut;
+  const src = a.sources ? Object.entries(a.sources).map(([c, v]) => `${c === "liens" ? "liens" : "structure"} : ${SOURCES[v] || v}`).join(" · ") : "";
+  const i = a.indices || {};
+  const liens = i.liens ? `proximité moyenne des mots consécutifs ${nf(i.liens.moyenne, 2)} (médiane ${nf(i.liens.mediane, 2)}), ${i.liens.sauts} saut(s) sur ${i.liens.n} liens, estimation ${nf(i.estimationLiens)}/10` : "indice des liens indisponible";
+  const struct = i.structure ? `${i.structure.mots} mots, ${nf(i.structure.partDifferents * 100, 0)} % de mots différents, ${i.structure.connecteurs} connecteurs, estimation ${nf(i.estimationStructure)}/15` : "";
+  const corr = (s.corrections || []).length ? `<p class="small">Vos corrections : ${s.corrections.map(c => `${esc(c.ex === "ex1" ? "ex. 1" : "ex. 2")} ${esc(c.critere)} ${nf(c.auto)} → ${nf(c.final)}`).join(" · ")}</p>` : "";
+  const just = a.justifications ? [a.justifications.ex1, a.justifications.ex2].filter(Boolean).map(t => `<li>${esc(t)}</li>`).join("") : "";
+  return `<details${a.verifier ? " open" : ""}><summary class="small">Analyse automatique : <span style="color:${couleur}">${esc(libelle)}</span>${a.verifier ? ` · <b style="color:var(--rouge)">à vérifier</b>` : ""}${a.modele ? " · " + esc(a.modele.replace("@cf/", "")) : ""}</summary>
+    <p class="small">Source des critères jugés : ${esc(src || "—")}.</p>
+    ${a.verifier ? `<p class="small" style="color:var(--rouge)">Le jugement du modèle et l'indice de proximité des mots s'écartent d'au moins 3 points sur les liens : vérifiez la transcription.</p>` : ""}
+    <p class="small">Indices : ${esc(liens)}${struct ? " · " + esc(struct) : ""}.</p>
+    ${just ? `<ul class="small">${just}</ul>` : ""}
+    ${a.erreur ? `<p class="small">Erreur du modèle : ${esc(a.erreur)}</p>` : ""}${corr}
+    <button class="lien" type="button" onclick="relancerAnalyse('${esc(s.cle)}')">Relancer l'analyse</button></details>`;
+}
+function seanceHtml(s) {
+  const notes = s.notes || {}, notesAuto = s.notesAuto || {};
+  const exos = ["ex1", "ex2"].filter(ex => s[ex]).map(ex => {
+    const m = s[ex], auto = m.auto || {};
+    const lignes = GRILLE[ex].criteres.map(c => {
+      const na = notesAuto[ex] && notesAuto[ex][c.id] != null ? notesAuto[ex][c.id] : (auto[c.id] != null ? auto[c.id] : null);
+      const retenue = notes[ex] && notes[ex][c.id] != null ? notes[ex][c.id] : (na != null ? na : "");
+      return `<tr><td>${esc(c.nom)} <span class="small">(${esc(c.type)})</span></td><td>${na != null ? nf(na) : "—"}</td>
+        <td><input type="number" min="0" max="${c.max}" step="0.5" data-ex="${ex}" data-c="${c.id}" value="${esc(retenue)}" oninput="majTotaux('${esc(s.cle)}')"> <span class="small">/ ${c.max}</span></td></tr>`;
+    }).join("");
+    const resumeEx = ex === "ex1"
+      ? `${nf(m.mots, 0)} mots (${nf(m.differents, 0)} différents) · ${nf(m.blancs, 0)} blancs ≥ 2 s · plus longue pause ${nf(m.plusLongue)} s · délai ${nf(m.delai)} s · silence final ${nf(m.silenceFinal)} s`
+      : `${nf(m.mots, 0)} mots · débit ${nf(m.debit, 0)} mots/min · ${nf(m.pauses, 0)} pauses ≥ 0,7 s dont ${nf(m.blancs, 0)} blancs · hauteur ${nf(m.hauteurSt)} demi-tons · volume ${nf(m.tendanceDb)} dB · mot imposé : ${m.motImpose == null ? "—" : (m.motImpose ? "utilisé" : "absent")}`;
+    return `<h4>${esc(TITRES_EX[ex])}</h4>
+      <p class="small">${esc(resumeEx)}</p>
+      <details><summary class="small">Transcription</summary><pre>${esc(m.texte || "(vide)")}</pre></details>
+      <div class="defile"><table class="notes-tab"><thead><tr><th>Critère</th><th>Automatique</th><th>Note retenue</th></tr></thead><tbody>${lignes}</tbody></table></div>
+      <p class="total-p" data-total="${ex}"></p>`;
+  }).join("");
+  const etat = s.notes ? `<span style="color:var(--vert)">✓ validé${s.notesLe ? " le " + esc(dateFr(s.notesLe)) : ""}</span>`
+    : s.analyse && s.analyse.statut === "en_cours" ? `<span>analyse en cours</span>`
+    : s.notesAuto ? `<span style="color:var(--bleu)">noté automatiquement${s.analyse && s.analyse.verifier ? " · à vérifier" : ""}</span>` : `<span style="color:var(--rouge)">à noter</span>`;
+  const idS = s.cle.replace(/:/g, "_");
+  return `<div class="seance-p" id="seance-${esc(idS)}" data-cle="${esc(s.cle)}">
+    <h3>Jour ${esc(s.jour)}<small>${esc(dateFr(s.date))} · ${etat}</small></h3>
+    ${audiosHtml(s)}
+    ${analyseHtml(s)}
+    ${exos}
+    <label class="small" for="retour-${esc(idS)}">Retour montré à l'élève (automatique ; vous pouvez le modifier)</label>
+    <textarea id="retour-${esc(idS)}" data-retour>${esc(s.retour || (s.analyse && s.analyse.retour) || "")}</textarea>
+    <div class="barre"><button class="btn" type="button" onclick="enregistrerNotes('${esc(s.cle)}')">Valider / corriger les notes</button>
+      <button class="lien" type="button" onclick="reinitParole('${esc(s.cle.split(":")[1])}','${esc(nomEleve(s))}',${Number(s.jour)})">Remettre ce jour à zéro…</button>
+      <button class="lien" type="button" onclick="supprimerSeance('${esc(s.cle)}')">Supprimer cette séance seulement</button>
+      <span class="small" data-msg></span></div>
+  </div>`;
+}
+const boutonsArchive = chemin => `<button class="lien" type="button" data-audio="${esc(chemin)}" data-act="ecouter">▶ Écouter</button> · <button class="lien" type="button" data-audio="${esc(chemin)}" data-act="telecharger">Télécharger</button>`;
+function audiosHtml(s) {
+  const a = s.audios || [];
+  if (!a.length) return `<p class="small">Aucun enregistrement audio archivé pour cette séance.</p>`;
+  return `<p class="small" style="margin:6px 0 0">Enregistrements archivés (accès protégé par le mot de passe enseignant) :</p>
+    <ul class="audios small">${a.map(x => `<li>${x.exo === "ex1" ? "Exercice 1" : "Exercice 2"}${x.duree ? " (" + nf(x.duree, 0) + " s)" : ""} · ${esc(dateFr(x.date))} — ${boutonsArchive(x.chemin)}</li>`).join("")}</ul>`;
+}
+async function chargerArchive() {
+  const msg = document.getElementById("archive-msg"), zone = document.getElementById("archive-liste");
+  msg.textContent = "Chargement…";
+  let r;
+  try { r = await appelerSuivi("/admin/parole/archive", { motdepasse: lireMdp() }, 30000); }
+  catch (e) {
+    if (e.statut === 401) { ecrireMdp(""); return pageConnexion("Session expirée : saisissez de nouveau le mot de passe."); }
+    msg.textContent = "Échec : " + e.message; return;
+  }
+  msg.textContent = `${r.fichiers.length} fichier${r.fichiers.length > 1 ? "s" : ""}${r.tronque ? " (liste tronquée)" : ""}`;
+  const groupes = {};
+  r.fichiers.forEach(f => { const g = `${nomEleve(f)}|${f.classe}|${String(f.jour).padStart(3, "0")}`; (groupes[g] = groupes[g] || []).push(f); });
+  zone.innerHTML = Object.keys(groupes).sort().map(k => {
+    const [nom, classe, jour] = k.split("|");
+    return `<div class="archive-groupe"><h4>${esc(nom)} · ${esc(nomClasse(classe))} · jour ${Number(jour)}</h4><ul class="small">${groupes[k].map(f => {
+      const donnees = f.nom.endsWith(".json");
+      return `<li>${donnees ? "Sauvegarde des données (remise à zéro)" : esc(f.nom)} (${nf(f.taille / 1024, 0)} Ko) — ${donnees ? `<button class="lien" type="button" data-audio="${esc(f.chemin)}" data-act="telecharger">Télécharger</button>` : boutonsArchive(f.chemin)}</li>`;
+    }).join("")}</ul></div>`;
+  }).join("") || `<p class="aide">L'archive est vide.</p>`;
+}
+// Lecture / téléchargement d'un fichier de l'archive : demandé au Worker avec le mot de passe (jamais d'adresse publique).
+async function recupererArchive(chemin) {
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 60000);
+  try {
+    const r = await fetch(URL_SUIVI.replace(/\/+$/, "") + "/admin/parole/audio", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ motdepasse: lireMdp(), chemin }), signal: ctl.signal });
+    if (!r.ok) { const d = await r.json().catch(() => ({})); const e = new Error(d.erreur || `Erreur ${r.status}`); e.statut = r.status; throw e; }
+    return await r.blob();
+  } finally { clearTimeout(t); }
+}
+document.addEventListener("click", async ev => {
+  const b = ev.target.closest && ev.target.closest("[data-audio]");
+  if (!b) return;
+  const chemin = b.dataset.audio, texte = b.textContent;
+  b.disabled = true; b.textContent = "Chargement…";
+  try {
+    const blob = await recupererArchive(chemin), url = URL.createObjectURL(blob);
+    if (b.dataset.act === "telecharger") {
+      const a = document.createElement("a"); a.href = url; a.download = chemin.split("/").pop(); document.body.append(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+    } else {
+      const lecteur = document.createElement("audio"); lecteur.controls = true; lecteur.src = url; lecteur.style.display = "block"; lecteur.style.margin = "6px 0";
+      b.parentElement.querySelectorAll("audio").forEach(x => x.remove());
+      b.insertAdjacentElement("afterend", lecteur); lecteur.play().catch(() => {});
+    }
+  } catch (e) {
+    if (e.statut === 401) { ecrireMdp(""); pageConnexion("Session expirée : saisissez de nouveau le mot de passe."); return; }
+    alert("Lecture impossible : " + e.message);
+  } finally { b.disabled = false; b.textContent = texte; }
+});
+// Remise à zéro d'un jour de « Fluidité verbale » : deux modes (garder ou supprimer les audios).
+function reinitParole(empreinte, nom, jour) {
+  const quoi = jour === "tous" ? "tous les jours" : "le jour " + jour;
+  const fond = document.createElement("div");
+  fond.className = "ov"; fond.setAttribute("role", "dialog"); fond.setAttribute("aria-modal", "true");
+  fond.innerHTML = `<div class="ov-boite"><h3>Remettre à zéro ${esc(quoi)} · ${esc(nom)}</h3>
+    <p>Les séances concernées (mesures, transcriptions, notes) et le statut « fait » sont effacés : l'élève devra refaire le jour. Que faire des enregistrements audio ?</p>
+    <div class="ov-choix"><button class="btn" type="button" data-mode="garder">Remettre à zéro et GARDER les audios</button>
+      <p class="small">Les audios restent dans l'archive privée, avec une sauvegarde des mesures, notes et transcriptions de la séance.</p></div>
+    <div class="ov-choix"><button class="btn btn--danger" type="button" data-mode="supprimer">Remettre à zéro et SUPPRIMER les audios</button>
+      <p class="small">Les fichiers audio sont retirés de l'archive. Ils restent toutefois récupérables dans l'historique git du dépôt privé tant que celui-ci n'est pas purgé.</p></div>
+    <button class="lien" type="button" data-mode="annuler">Annuler</button></div>`;
+  document.body.append(fond);
+  fond.addEventListener("click", async ev => {
+    const mode = ev.target.dataset && ev.target.dataset.mode;
+    if (ev.target === fond || mode === "annuler") { fond.remove(); return; }
+    if (!mode) return;
+    if (mode === "supprimer" && !confirm(`Supprimer les audios de ${quoi} pour ${nom} ? Cette action retire les fichiers de l'archive.`)) return;
+    fond.querySelectorAll("button").forEach(b => { b.disabled = true; });
+    let r;
+    try { r = await appelerSuivi("/admin/parole/reinitialiser", { motdepasse: lireMdp(), empreinte, jour, audios: mode }, 90000); }
+    catch (e) {
+      fond.remove();
+      if (e.statut === 401) { ecrireMdp(""); return pageConnexion("Session expirée : saisissez de nouveau le mot de passe."); }
+      alert("Remise à zéro non effectuée : " + e.message); return;
+    }
+    fond.remove();
+    await recharger(mode === "garder"
+      ? `✓ ${nom} : ${quoi} remis à zéro. Audios conservés dans l'archive (${r.audiosConserves} fichier${r.audiosConserves > 1 ? "s" : ""}), avec la sauvegarde des données.`
+      : `✓ ${nom} : ${quoi} remis à zéro. ${r.audiosSupprimes} audio${r.audiosSupprimes > 1 ? "s" : ""} supprimé${r.audiosSupprimes > 1 ? "s" : ""} de l'archive.`);
+  });
+}
+const blocSeance = cle => document.querySelector(`.seance-p[data-cle="${cle}"]`);
+function notesDuFormulaire(cle) {
+  const b = blocSeance(cle), notes = { ex1: {}, ex2: {} };
+  b.querySelectorAll("input[data-ex]").forEach(i => { notes[i.dataset.ex][i.dataset.c] = i.value === "" ? null : Number(i.value); });
+  return notes;
+}
+function majTotaux(cle) {
+  const b = blocSeance(cle); if (!b) return;
+  const notes = notesDuFormulaire(cle);
+  b.querySelectorAll("[data-total]").forEach(p => {
+    const ex = p.dataset.total, t = totalExercice(ex, notes[ex]);
+    p.textContent = t != null ? `Total : ${nf(t)} / ${GRILLE[ex].total}` : "Total : en attente des critères jugés";
+  });
+}
+async function enregistrerNotes(cle) {
+  const b = blocSeance(cle), msg = b.querySelector("[data-msg]");
+  try { await appelerSuivi("/admin/parole/noter", { motdepasse: lireMdp(), cle, notes: notesDuFormulaire(cle), retour: b.querySelector("[data-retour]").value }); }
+  catch (e) {
+    if (e.statut === 401) { ecrireMdp(""); return pageConnexion("Session expirée : saisissez de nouveau le mot de passe."); }
+    msg.textContent = "Échec : " + e.message; return;
+  }
+  await recharger("✓ Notes enregistrées.", "seance-" + cle.replace(/:/g, "_"));
+}
+async function relancerAnalyse(cle) {
+  const b = blocSeance(cle), msg = b && b.querySelector("[data-msg]");
+  try { await appelerSuivi("/admin/parole/analyser", { motdepasse: lireMdp(), cle }); }
+  catch (e) {
+    if (e.statut === 401) { ecrireMdp(""); return pageConnexion("Session expirée : saisissez de nouveau le mot de passe."); }
+    if (msg) msg.textContent = "Relance impossible : " + e.message; return;
+  }
+  if (msg) msg.textContent = "Analyse relancée : actualisation dans quelques secondes…";
+  setTimeout(() => recharger("", "seance-" + cle.replace(/:/g, "_")), 9000);
+}
+async function supprimerSeance(cle) {
+  if (!confirm("Supprimer définitivement cette séance et ses notes ?")) return;
+  try { await appelerSuivi("/admin/parole/supprimer", { motdepasse: lireMdp(), cle }); }
+  catch (e) { alert("Échec : " + e.message); return; }
+  await recharger("✓ Séance supprimée.");
+}
+
+// ---------- Outils de l'enseignant (communs à tous les élèves) ----------
+function outilsHtml() {
+  return `${filAriane([["Outils de l'enseignant", "outils"]])}
+    <h1 class="ee-titre">Outils de l'enseignant</h1>
+    <p class="ee-sous">Ce qui ne dépend pas d'un élève.</p>
+    <div class="cartes"><div class="carte"><ul>${OUTILS.map(o => `<li><button type="button" onclick="choisir('o/${o.id}')"><span class="ico">${o.ico}</span>${esc(o.nom)}</button></li>`).join("")}</ul></div></div>`;
+}
+function outilHtml(id) {
+  const o = OUTILS.find(x => x.id === id);
+  const tete = `${filAriane([["Outils de l'enseignant", "outils"], [o.nom, "o/" + id]])}<h1 class="ee-titre">${esc(o.nom)}</h1>`;
+  if (id === "catalogue") return tete + `<p class="ee-sous">Cliquez sur un jour pour ouvrir ses trois exercices avec leurs corrigés. Cette vue ne change rien au suivi des élèves.</p>
+    <section class="catalogue">${Object.keys(NOMS).map(r => routineCatalogueHtml(r, D.catalogue[r])).join("")}</section>`;
+  if (id === "grille") return tete + `<div class="bloc-ee">${grilleHtml()}</div>`;
+  if (id === "archive") return tete + `<p class="ee-sous">Tous les enregistrements archivés de la fluidité verbale, y compris ceux d'un jour remis à zéro avec conservation des audios. Les fichiers ne sont servis qu'après vérification du mot de passe.</p>
+    <div class="bloc-ee"><div class="barre"><button class="btn btn--secondaire" type="button" onclick="chargerArchive()">Charger l'archive</button><span class="small" id="archive-msg"></span></div><div id="archive-liste"></div></div>`;
+  return tete + `<p class="ee-sous">Les notes des évaluations sont dans la branche « MathSite > Évaluations » de chaque élève. La correction des copies reçues (agent de correction) et l'impression des copies restent dans MathSite.</p>
+    <div class="bloc-ee"><p style="margin:0 0 10px">Dans MathSite : menu « Évaluations », puis le bouton « Espace enseignant » en bas de la page.</p>
+    <a class="btn" href="${MATHSITE_URL}" target="_blank" rel="noopener">Ouvrir MathSite</a></div>`;
+}
+function routineCatalogueHtml(routine, d) {
+  if (!d) return `<details><summary>${esc(NOMS[routine])}</summary><p class="erreur">Impossible de charger les séances (ouvrez le site depuis son adresse en ligne).</p></details>`;
+  const modules = d.modules.map(m => {
+    const jours = d.jours.filter(j => j.module === m.id);
+    return `<div class="module-ens">
+      <h3>${esc(m.titre)}<small>${esc(m.niveau)} · jours ${jours[0].n} à ${jours[jours.length - 1].n}</small></h3>
+      <div class="grille-liens">${jours.map(j => `<a class="jour-lien${j.n % 10 === 0 ? " bilan" : ""}" href="corrige.html?r=${routine}&j=${j.n}" title="${esc("Jour " + j.n + " · " + (j.titreTxt || j.titre) + " — exercices et corrigés")}">${j.n}</a>`).join("")}</div>
+    </div>`;
+  }).join("");
+  return `<details open><summary>${esc(NOMS[routine])}<small>${d.jours.length} jours · 3 exercices corrigés par jour</small></summary>${modules}</details>`;
+}
+
+document.getElementById("quitter").addEventListener("click", () => { ecrireMdp(""); D = null; pageConnexion(); });
+document.getElementById("actualiser").addEventListener("click", () => recharger("✓ Actualisé."));
+window.addEventListener("hashchange", () => { const id = decodeURIComponent(location.hash.slice(1)); if (D && id !== CHOIX && valide(id)) choisir(id); });
+demarrer();
