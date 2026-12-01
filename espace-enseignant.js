@@ -1,5 +1,5 @@
 /* espace-enseignant.js — espace enseignant de FamZakSites, en arborescence : élève > site > activité.
-   Version : 1.0 (01/12/2026). Remplace l'ancienne page enseignant.html de RoutineSite (qui renvoie ici).
+   Version : 1.1 (01/12/2026 : outil des évaluations MathSite intégré). Remplace l'ancienne page enseignant.html de RoutineSite (qui renvoie ici).
    Un seul lien y mène : « Espace enseignant » dans le menu du portail https://famzak.github.io/.
 
    Données (toutes derrière le mot de passe enseignant, sauf les notes publiques de MathSite) :
@@ -54,7 +54,7 @@ const OUTILS = [
   { id: "catalogue", nom: "Exercices et corrigés (RoutineSite)", ico: "▤" },
   { id: "grille", nom: "Grille de la fluidité verbale", ico: "▤" },
   { id: "archive", nom: "Archive audio", ico: "♪" },
-  { id: "mathsite", nom: "Correction des évaluations MathSite", ico: "✎" }
+  { id: "mathsite", nom: "Évaluations MathSite : corriger, créer, imprimer", ico: "✎" }
 ];
 
 const lireMdp = () => { try { return sessionStorage.getItem(CLE_ADMIN) || ""; } catch (e) { return ""; } };
@@ -127,6 +127,7 @@ async function charger() {
 }
 // Notes des évaluations MathSite : fichier public du site, lu comme le fait le Worker (mur des réussites).
 async function chargerMathSite() {
+  if (window.EVALUATIONS && window.EVAL_NOTES) return { EVALUATIONS: window.EVALUATIONS, EVAL_NOTES: window.EVAL_NOTES, EVAL_ELEVES: window.EVAL_ELEVES || {} };
   const r = await fetch(MATHSITE_DONNEES, { cache: "no-cache" });
   if (!r.ok) throw new Error("notes de MathSite introuvables");
   const js = await r.text(), d = {}, re = /^window\.(\w+) = /gm, pos = [];
@@ -206,7 +207,7 @@ function evaluationsDe(e) {
     for (const ev of E[annee][classe] || []) {
       const n = (((N[annee] || {})[classe] || {})[ev.id] || {});
       const note = n.notes && n.notes[emp];
-      liste.push({ annee, classe, ev, note: note || null, publieLe: n.publieLe || "",
+      liste.push({ annee, classe, ev, emp, note: note || null, publieLe: n.publieLe || "",
         sur20: note && ev.total ? Math.round((note.note * 20 / ev.total + (note.bonus && typeof note.bonus.points === "number" ? note.bonus.points : 0)) * 10) / 10 : null });
     }
   }
@@ -408,6 +409,7 @@ function dessinerPanneau() {
   }
   z.innerHTML = h;
   if (p[0] === "a" && p[3] === "parole") Object.keys(SEANCES).forEach(majTotaux);
+  if (CHOIX === "o/mathsite") ouvrirOutilMathSite();
 }
 
 // ---------- Vues : tous les élèves, un élève, un site ----------
@@ -568,11 +570,12 @@ function evaluationsHtml(e) {
   const notees = l.filter(x => x.sur20 != null);
   const moy = notees.length ? notees.reduce((s, x) => s + x.sur20, 0) / notees.length : null;
   return `<div class="bloc-ee"><h2>Notes${moy != null ? ` · moyenne <span class="${classeNote(moy)}">${virgule(moy)} / 20</span>` : ""}</h2>
-    <p class="small">${notees.length} évaluation${notees.length > 1 ? "s" : ""} notée${notees.length > 1 ? "s" : ""} sur ${l.length}. Pour lancer la correction des copies reçues ou imprimer une copie : <button class="lien" onclick="choisir('o/mathsite')">Correction des évaluations MathSite</button>.</p>
-    <div class="defile"><table class="tab-ee"><tr><th>Date</th><th>Évaluation</th><th>Note</th><th>Commentaire</th></tr>
+    <p class="small">${notees.length} évaluation${notees.length > 1 ? "s" : ""} notée${notees.length > 1 ? "s" : ""} sur ${l.length}. Pour faire corriger les copies reçues : <button class="lien" onclick="choisir('o/mathsite')">Évaluations MathSite : corriger, créer, imprimer</button>.</p>
+    <div class="defile"><table class="tab-ee"><tr><th>Date</th><th>Évaluation</th><th>Note</th><th>Commentaire</th><th>Copie</th></tr>
     ${l.map(x => `<tr><td>${esc(jourFr(x.ev.date))}</td><td>${esc(x.ev.titre)}<br><small class="small">${esc(x.ev.chapitre || "")}${x.ev.chapitre ? " · " : ""}${esc(nomClasse(x.classe))}</small></td>
       <td>${x.sur20 != null ? `<span class="${classeNote(x.sur20)}">${virgule(x.sur20)} / 20</span><br><small class="small">${virgule(x.note.note)} / ${x.ev.total}</small>` : `<span class="small">pas de note</span>`}</td>
-      <td class="small">${esc((x.note && x.note.commentaire) || "")}</td></tr>`).join("")}</table></div></div>`;
+      <td class="small">${esc((x.note && x.note.commentaire) || "")}</td>
+      <td>${x.note ? `<button class="lien" onclick="voirCopie('${x.annee}','${x.classe}','${x.ev.id}','${x.emp}')">Voir</button> · <button class="lien" onclick="imprimerCopie('${x.annee}','${x.classe}','${x.ev.id}','${x.emp}')">Imprimer</button>` : ""}</td></tr>`).join("")}</table></div></div>`;
 }
 
 // ---------- MathSite : examen FFJM ----------
@@ -944,9 +947,8 @@ function outilHtml(id) {
   if (id === "grille") return tete + `<div class="bloc-ee">${grilleHtml()}</div>`;
   if (id === "archive") return tete + `<p class="ee-sous">Tous les enregistrements archivés de la fluidité verbale, y compris ceux d'un jour remis à zéro avec conservation des audios. Les fichiers ne sont servis qu'après vérification du mot de passe.</p>
     <div class="bloc-ee"><div class="barre"><button class="btn btn--secondaire" type="button" onclick="chargerArchive()">Charger l'archive</button><span class="small" id="archive-msg"></span></div><div id="archive-liste"></div></div>`;
-  return tete + `<p class="ee-sous">Les notes des évaluations sont dans la branche « MathSite > Évaluations » de chaque élève. La correction des copies reçues (agent de correction) et l'impression des copies restent dans MathSite.</p>
-    <div class="bloc-ee"><p style="margin:0 0 10px">Dans MathSite : menu « Évaluations », puis le bouton « Espace enseignant » en bas de la page.</p>
-    <a class="btn" href="${MATHSITE_URL}" target="_blank" rel="noopener">Ouvrir MathSite</a></div>`;
+  return tete + `<p class="ee-sous">Copies en attente à faire corriger par l'agent, création d'évaluations, derniers passages de l'agent, copies corrigées et impression. (Anciennement le bouton « Espace enseignant » de MathSite.)</p>
+    <div id="content" class="ee-mathsite"></div>`;
 }
 function routineCatalogueHtml(routine, d) {
   if (!d) return `<details><summary>${esc(NOMS[routine])}</summary><p class="erreur">Impossible de charger les séances (ouvrez le site depuis son adresse en ligne).</p></details>`;
@@ -960,7 +962,30 @@ function routineCatalogueHtml(routine, d) {
   return `<details open><summary>${esc(NOMS[routine])}<small>${d.jours.length} jours · 3 exercices corrigés par jour</small></summary>${modules}</details>`;
 }
 
-document.getElementById("quitter").addEventListener("click", () => { ecrireMdp(""); D = null; pageConnexion(); });
+// ---------- Évaluations MathSite : l'outil de MathSite (evaluations.js) affiché dans le panneau ----------
+// Même mot de passe enseignant : on le passe à MathSite s'il ne l'a pas encore (sessionStorage « mathsite-admin »).
+function ouvrirOutilMathSite() {
+  if (typeof loadAdministrationPage !== "function") {
+    const z = document.getElementById("content");
+    if (z) z.innerHTML = `<p class="erreur">L'outil de MathSite n'a pas pu se charger. <a class="lien" href="${MATHSITE_URL}" target="_blank" rel="noopener">Ouvrir MathSite</a></p>`;
+    return;
+  }
+  if (!evalMotDePasseAdmin() && lireMdp()) evalEcrireMotDePasseAdmin(lireMdp());
+  loadAdministrationPage();
+  const t = document.querySelector("#content .eval-title"); if (t && t.textContent === "Espace enseignant") t.remove();
+}
+// Dans cette page, « Retour aux évaluations » et la déconnexion de MathSite ramènent à l'outil.
+if (typeof loadEvaluationsPage === "function") loadEvaluationsPage = () => { if (CHOIX === "o/mathsite") dessinerPanneau(); else choisir("o/mathsite"); };
+function voirCopie(annee, classe, id, emp) {
+  choisir("o/mathsite");
+  if (typeof openEvaluation === "function") openEvaluation(annee, classe, id, emp);
+}
+function imprimerCopie(annee, classe, id, emp) {
+  if (typeof evalImprimerCopie === "function") evalImprimerCopie(annee, classe, id, emp);
+  else alert("L'impression de MathSite n'a pas pu se charger.");
+}
+
+document.getElementById("quitter").addEventListener("click", () => { ecrireMdp(""); if (typeof evalEcrireMotDePasseAdmin === "function") evalEcrireMotDePasseAdmin(""); D = null; pageConnexion(); });
 document.getElementById("actualiser").addEventListener("click", () => recharger("✓ Actualisé."));
 window.addEventListener("hashchange", () => { const id = decodeURIComponent(location.hash.slice(1)); if (D && id !== CHOIX && valide(id)) choisir(id); });
 demarrer();
