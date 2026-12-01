@@ -7,6 +7,7 @@
 <title>Espace enseignant · FamZakSites</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../MathSite/evaluations.css">
 <style>
   .eleve { background: var(--panneau); border: 1px solid var(--bord); border-radius: 12px; padding: 18px 22px; margin-bottom: 18px; }
   .eleve-tete { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
@@ -162,6 +163,9 @@
     .tab-ee td { border: 0; padding: 2px 0; }
     .tab-ee td:first-child { color: var(--doux); font-size: 13px; }
   }
+  /* Outil MathSite (évaluations : corriger, créer, imprimer) affiché dans le panneau */
+  .ee-mathsite .eval-page { max-width: none; padding: 0; }
+  .ee-mathsite .eval-lien.eval-retour, .ee-mathsite .eval-lien--discret { display: none; }
 </style>
 </head>
 <body>
@@ -185,6 +189,10 @@
 
 <script src="commun.js"></script>
 <script src="parole-grille.js"></script>
+<!-- Évaluations MathSite (même adresse mikhub-dev.github.io) : notes, correction par l'agent, impression des copies -->
+<script>function escapeHtml(s) { const d = document.createElement("div"); d.textContent = s == null ? "" : String(s); return d.innerHTML; }</script>
+<script src="../MathSite/evaluations-data.js"></script>
+<script src="../MathSite/evaluations.js"></script>
 <script src="espace-enseignant.js"></script>
 </body>
 </html>
