@@ -169,6 +169,9 @@ async function afficher() {
   let amDonnees = null, amErreur = "";
   try { amDonnees = await appelerSuivi("/admin/am", { motdepasse: mdp }, 20000); }
   catch (e) { amErreur = e.statut === 404 ? "Le Worker n'a pas encore été mis à jour (route /admin/am absente) : republiez-le, voir worker/LISEZMOI.md." : e.message; }
+  let examenCopies = null, examenErreur = "";
+  try { examenCopies = (await appelerSuivi("/admin/examen", { motdepasse: mdp }, 20000)).examen; }
+  catch (e) { examenErreur = e.statut === 404 ? "Le Worker n'a pas encore été mis à jour (route /admin/examen absente) : republiez-le, voir worker/LISEZMOI.md." : e.message; }
   let paroleSeances = null, paroleErreur = "";
   try { paroleSeances = (await appelerSuivi("/admin/parole", { motdepasse: mdp })).seances; }
   catch (e) { paroleErreur = e.statut === 404 ? "Le Worker n'a pas encore été mis à jour (route /admin/parole absente) : redéployez-le, voir worker/LISEZMOI.md." : e.message; }
@@ -180,6 +183,7 @@ async function afficher() {
     ${catalogueHtml(catalogue)}
     ${ecritSectionHtml(envoisEcrits, ecritErreur)}
     ${amSectionHtml(amDonnees, amErreur)}
+    ${examenSectionHtml(examenCopies, examenErreur)}
     ${paroleSectionHtml(paroleSeances, paroleErreur)}
     ${eleves.length ? eleves.map(eleveHtml).join("") : `<p class="aide">Aucun jour n'a encore été enregistré.</p>`}`;
   initTotaux();
@@ -413,6 +417,70 @@ function amRelancer(cle) {
 function amSupprimer(cle) {
   if (!confirm("Supprimer cette note du suivi ? (Un exercice reste dans le dépôt privé.)")) return;
   return amAction("/admin/am/supprimer", { cle }, "✓ Supprimé.");
+}
+
+// ---------- MathSite, Préparations aux concours : examen FFJM chronométré, retours de Claude ----------
+const EX_STATUTS = {
+  pret: ["corrige", "retour prêt"], en_cours: ["attente", "retour en cours"], echec: ["probleme", "échec du retour de Claude"],
+  non_configure: ["probleme", "retour non configuré"]
+};
+const EX_VERDICTS = { bravo: "Bravo", a_refaire: "À refaire" };
+function examenSectionHtml(copies, erreur) {
+  let corps;
+  if (erreur) corps = `<p class="erreur">${esc(erreur)}</p>`;
+  else if (!copies.length) corps = `<p class="aide">Aucune copie pour l'instant. Elles apparaissent ici dès qu'un élève rend un sujet dans MathSite > DM (Devoirs de Maison) > Pratiquer > Préparations aux concours.</p>`;
+  else {
+    const rendus = copies.flatMap(c => c.essais.filter(e => e.fin).map(e => ({ ...e, copie: c })))
+      .sort((a, b) => String(b.fin).localeCompare(String(a.fin)));
+    const echecs = rendus.filter(e => !e.retour || e.retour.statut === "echec" || e.retour.statut === "non_configure").length;
+    corps = `<p class="aide">${rendus.length} copie${rendus.length > 1 ? "s" : ""} rendue${rendus.length > 1 ? "s" : ""}${echecs ? ` · <b>${echecs} sans retour de Claude</b>` : ""}.</p>`
+      + rendus.map(examenEssaiHtml).join("");
+  }
+  return `<section class="ecrit-ens" id="examen-ens">
+    <details${erreur ? " open" : ""}><summary><h2 style="display:inline">Examen FFJM : retours de Claude</h2></summary>
+    <p class="aide">Le verdict (Bravo / À refaire) est donné tout de suite par le serveur. Claude rédige ensuite le retour (erreurs, pistes, méthodes ; jamais la réponse si « À refaire »). Si le retour a échoué, « Redemander à Claude » le relance pour le dernier essai du sujet ; l'élève le voit en rouvrant le sujet, quelques minutes plus tard. « Valider comme juste » transforme le dernier essai en Bravo (réponse juste écrite autrement).</p>
+    ${corps}</details></section>`;
+}
+function examenEssaiHtml(e) {
+  const c = e.copie, r = e.retour || {};
+  const [cls, lib] = EX_STATUTS[r.statut] || ["probleme", r.statut || "pas de retour"];
+  const dernier = c.essais.filter(x => x.fin).slice(-1)[0] === c.essais.find(x => x.essai === e.essai && x.fin);
+  const liste = t => (t || []).map(x => `<li>${esc(x)}</li>`).join("");
+  return `<div class="seance-p" id="env-${idEnvoi(c.cle)}-${e.essai}">
+    <h3>${esc(nomEleve(c))} · ${c.classe === "5e" ? "5e" : "Seconde"} · sujet n°${c.n} · essai ${e.essai}<small>${esc(dateFr(e.fin))}</small>
+      <span class="statut ${e.verdict === "bravo" ? "corrige" : "attente"}">${esc(EX_VERDICTS[e.verdict] || e.verdict || "")}${e.valideParEnseignant ? " · validé par vous" : ""}</span>
+      <span class="statut ${cls}">${esc(lib)}</span></h3>
+    ${e.auto ? `<p class="small">Copie rendue automatiquement à la fin des 20 minutes.</p>` : ""}
+    ${r.erreur ? `<p class="small">Erreur : ${esc(r.erreur)}</p>` : ""}
+    ${r.aVerifier ? `<p class="alerte">⚠ Claude signale : ${esc(r.aVerifier)}</p>` : ""}
+    <h4>Réponse de l'élève</h4><pre>${esc(e.reponse || "(vide)")}</pre>
+    <h4>Raisonnement</h4><pre>${esc(e.raisonnement || "(vide)")}</pre>
+    ${r.statut === "pret" ? `<h4>Retour affiché à l'élève</h4><pre>${esc(r.texte || "")}</pre>
+      ${r.erreurs ? `<p class="small"><b>Erreurs :</b> ${esc(r.erreurs)}</p>` : ""}
+      ${(r.pistes || []).length ? `<p class="small"><b>Pistes :</b></p><ul class="small">${liste(r.pistes)}</ul>` : ""}` : ""}
+    ${dernier ? `<div class="barre">
+      <button class="btn btn--secondaire" onclick="examenRelancer('${c.cle}', ${e.essai})">Redemander à Claude</button>
+      ${e.verdict !== "bravo" ? `<button class="lien" onclick="examenValider('${c.cle}', ${e.essai})">Valider comme juste</button>` : ""}
+    </div>` : ""}</div>`;
+}
+async function examenAction(route, cle, essai, ok) {
+  try { await appelerSuivi(route, { motdepasse: lireMdp(), cle }, 20000); }
+  catch (e) {
+    if (e.statut === 401) { ecrireMdp(""); return pageConnexion("Session expirée : saisissez de nouveau le mot de passe."); }
+    alert("Échec : " + e.message); return;
+  }
+  await afficher();
+  const s = document.getElementById("examen-ens"); if (s) s.querySelector("details").open = true;
+  const el = document.getElementById("env-" + idEnvoi(cle) + "-" + essai); if (el) el.scrollIntoView({ block: "center" });
+  document.getElementById("message").textContent = ok;
+}
+function examenRelancer(cle, essai) {
+  if (!confirm("Redemander à Claude le retour de cette copie ? Le retour actuel sera remplacé quand le nouveau arrivera (quelques minutes).")) return;
+  return examenAction("/admin/examen/relancer", cle, essai, "✓ Retour redemandé à Claude (quelques minutes). L'élève le verra en rouvrant le sujet.");
+}
+function examenValider(cle, essai) {
+  if (!confirm("Valider cette copie comme juste ? Le dernier essai devient un Bravo et Claude rédige un nouveau retour.")) return;
+  return examenAction("/admin/examen/valider", cle, essai, "✓ Copie validée : Bravo, nouveau retour demandé à Claude.");
 }
 
 // ---------- Fluidité verbale : séances, notes, grille ----------
