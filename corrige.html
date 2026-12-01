@@ -40,7 +40,7 @@
     </div>
   </div>
   <nav class="nav-links" aria-label="Navigation">
-    <a href="enseignant.html">Suivi des élèves</a>
+    <a href="espace-enseignant.html">Espace enseignant</a>
     <a href="index.html">Accueil</a>
   </nav>
 </header>
@@ -94,7 +94,7 @@ function afficherJour(jour) {
   const suivant = numero < 100 ? `<a class="btn btn--secondaire" href="${lien(numero + 1)}">Jour ${numero + 1} →</a>` : "<span></span>";
   const c = document.getElementById("contenu");
   c.innerHTML = `
-    <p class="fil"><a class="lien" href="enseignant.html">← Espace enseignant</a> · ${esc(R.nom)}</p>
+    <p class="fil"><a class="lien" href="espace-enseignant.html#o/catalogue">← Espace enseignant</a> · ${esc(R.nom)}</p>
     <h1 class="titre">Jour ${numero} · ${esc(jour.titreTxt || jour.titre)}</h1>
     <p class="objectif">${esc(jour.niveau)} — ${esc(jour.objectif)}</p>
     <div class="sauts">${jour.exercices.map((e, i) => `<a class="lien" href="#exo-${i + 1}">Exercice ${i + 1}</a>`).join("")}<a class="lien" href="#cours">Cours du jour</a></div>
@@ -124,19 +124,19 @@ function afficherJour(jour) {
 (async function () {
   const c = document.getElementById("contenu");
   const ok = await verifierEnseignant();
-  if (ok === false) { location.replace("enseignant.html"); return; }
+  if (ok === false) { location.replace("espace-enseignant.html"); return; }
   if (ok === null) {
-    c.innerHTML = `<p class="erreur">Le serveur de suivi ne répond pas : impossible de vérifier le mot de passe enseignant. <button class="lien" onclick="location.reload()">Réessayer</button> · <a class="lien" href="enseignant.html">Espace enseignant</a></p>`;
+    c.innerHTML = `<p class="erreur">Le serveur de suivi ne répond pas : impossible de vérifier le mot de passe enseignant. <button class="lien" onclick="location.reload()">Réessayer</button> · <a class="lien" href="espace-enseignant.html#o/catalogue">Espace enseignant</a></p>`;
     return;
   }
-  if (!cleRoutine) { c.innerHTML = `<p class="erreur">Routine inconnue. <a class="lien" href="enseignant.html">Retour à l'espace enseignant</a></p>`; return; }
+  if (!cleRoutine) { c.innerHTML = `<p class="erreur">Routine inconnue. <a class="lien" href="espace-enseignant.html#o/catalogue">Retour à l'espace enseignant</a></p>`; return; }
   let jour;
   try {
     const donnees = await (await fetch(ROUTINES[cleRoutine].fichier)).json();
     jour = donnees.jours.find(j => j.n === numero);
     if (!jour) throw new Error("jour introuvable");
   } catch (e) {
-    c.innerHTML = `<p class="erreur">Impossible de charger la séance (ouvrez le site depuis son adresse en ligne, pas depuis un fichier). <a class="lien" href="enseignant.html">Retour</a></p>`;
+    c.innerHTML = `<p class="erreur">Impossible de charger la séance (ouvrez le site depuis son adresse en ligne, pas depuis un fichier). <a class="lien" href="espace-enseignant.html#o/catalogue">Retour</a></p>`;
     return;
   }
   afficherJour(jour);
