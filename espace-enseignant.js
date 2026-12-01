@@ -304,7 +304,7 @@ function arbreHtml() {
       }).join("");
       return noeud(ids, "site", `${pastille(s)}<span class="t">${esc(s.nom)}</span>${puces(ts)}<span class="compte">${ts.n || ""}</span>`, acts, OUVERTS.has(ids));
     }).join("");
-    return noeud(ide, "eleve", `${avatar(e)}<span class="t">${esc(e.nom)}</span>${puces(t)}`, sites, OUVERTS.has(ide));
+    return noeud(ide, "eleve", `${avatar(e)}<span class="t">${esc(e.nom)}</span>${puces(t)}<span class="compte total" title="Total des résultats sur les 6 sites">${t.n}</span>`, sites, OUVERTS.has(ide));
   }).join("");
   const outils = OUTILS.map(o => noeud(`o/${o.id}`, "act", `<span class="ico">${o.ico}</span><span class="t">${esc(o.nom)}</span>`)).join("");
   return `<ul class="arbre" role="tree" aria-label="Élèves, sites et activités">
@@ -423,7 +423,7 @@ function accueilHtml() {
     ${erreursHtml()}
     <div class="cartes">${ELEVES.map(e => {
       const t = cumul(e);
-      return `<div class="carte"><h3>${avatar(e)}${esc(e.nom)}<span class="compte">${[...e.classes].map(nomClasse).join(", ")}</span></h3>
+      return `<div class="carte"><h3>${avatar(e)}${esc(e.nom)}<span class="compte">${[...e.classes].map(nomClasse).join(", ")} · <b class="total">${pluriel(t.n, "résultat")}</b></span></h3>
         <ul>${SITES.map(s => { const r = cumul(e, s.id); return `<li><button type="button" onclick="choisir('s/${e.cle}/${s.id}')">${pastille(s)}${esc(s.nom)}${puces(r)}<span class="compte">${r.n ? pluriel(r.n, "résultat") : "—"}</span></button></li>`; }).join("")}</ul>
         ${t.rouge ? `<p class="small" style="color:var(--rouge);margin:8px 0 0">${pluriel(t.rouge, "élément")} à traiter</p>` : ""}</div>`;
     }).join("") || `<p class="aide">Aucun élève n'a encore d'activité.</p>`}</div>`;
@@ -431,7 +431,7 @@ function accueilHtml() {
 function eleveHtml(e) {
   return `${filAriane([["Tous les élèves", "accueil"], [e.nom, `e/${e.cle}`]])}
     <h1 class="ee-titre">${avatar(e)}${esc(e.nom)}</h1>
-    <p class="ee-sous">${[...e.classes].map(nomClasse).join(", ") || "Classe inconnue"} · résultats sur les 6 sites du portail.</p>
+    <p class="ee-sous">${[...e.classes].map(nomClasse).join(", ") || "Classe inconnue"} · <b class="total">${pluriel(cumul(e).n, "résultat")}</b> au total sur les 6 sites du portail.</p>
     <div class="cartes">${SITES.map(s => carteSite(e, s)).join("")}</div>`;
 }
 function carteSite(e, s) {
