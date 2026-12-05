@@ -1,11 +1,12 @@
 /* espace-enseignant.js — espace enseignant de FamZakSites, en arborescence : élève > site > activité.
-   Version : 1.2 (05/12/2026 : MathSite > Concours · Quiz des patterns, route /admin/pat ; 1.1 : outil des évaluations MathSite intégré). Remplace l'ancienne page enseignant.html de RoutineSite (qui renvoie ici).
+   Version : 1.3 (05/12/2026 : outil « Examen FFJM : sujets et corrigés » ; 1.2 : MathSite > Concours · Quiz des patterns, route /admin/pat ; 1.1 : outil des évaluations MathSite intégré). Remplace l'ancienne page enseignant.html de RoutineSite (qui renvoie ici).
    Un seul lien y mène : « Espace enseignant » dans le menu du portail https://famzak.github.io/.
 
    Données (toutes derrière le mot de passe enseignant, sauf les notes publiques de MathSite) :
    - Worker « routinesite-suivi » : /admin/etat (jours faits), /admin/reponses (Probabilités et Technologie corrigés
      par Claude), /admin/parole (Fluidité verbale), /admin/am (MathSite, autres matières), /admin/examen (examen FFJM), /admin/pat (quiz des patterns FFJM),
-     /admin/progres (jeux des autres sites, gardés sous le code ZF).
+     /admin/progres (jeux des autres sites, gardés sous le code ZF), /admin/examen/sujets (sujets et corrigés de l'examen
+     FFJM, lus dans le dépôt privé : chargés seulement quand on ouvre l'outil).
    - MathSite/evaluations-data.js : notes des évaluations (même empreinte que RoutineSite).
    - worker/src/mur-titres.js : titres des quiz, fiches et projets (clé de stockage -> titre).
    Le code ZF n'est jamais affiché : on montre le prénom. */
@@ -55,7 +56,8 @@ const OUTILS = [
   { id: "catalogue", nom: "Exercices et corrigés (RoutineSite)", ico: "▤" },
   { id: "grille", nom: "Grille de la fluidité verbale", ico: "▤" },
   { id: "archive", nom: "Archive audio", ico: "♪" },
-  { id: "mathsite", nom: "Évaluations MathSite : corriger, créer, imprimer", ico: "✎" }
+  { id: "mathsite", nom: "Évaluations MathSite : corriger, créer, imprimer", ico: "✎" },
+  { id: "ffjm", nom: "Examen FFJM : sujets et corrigés", ico: "⏱" }
 ];
 
 const lireMdp = () => { try { return sessionStorage.getItem(CLE_ADMIN) || ""; } catch (e) { return ""; } };
@@ -414,6 +416,7 @@ function dessinerPanneau() {
   z.innerHTML = h;
   if (p[0] === "a" && p[3] === "parole") Object.keys(SEANCES).forEach(majTotaux);
   if (CHOIX === "o/mathsite") ouvrirOutilMathSite();
+  if (CHOIX === "o/ffjm") ouvrirSujetsFfjm();
 }
 
 // ---------- Vues : tous les élèves, un élève, un site ----------
@@ -595,6 +598,7 @@ function examenHtml(e) {
   if (!l.length) return vide("Aucune copie pour l'instant. Elles apparaissent ici dès que l'élève rend un sujet (MathSite > DM > Pratiquer > Préparations aux concours).");
   const bravo = e.examen.filter(c => c.statut === "bravo").length;
   return `<div class="bloc-ee ecrit-ens"><h2>${pluriel(l.length, "copie rendue", "copies rendues")} · ${bravo} sujet${bravo > 1 ? "s" : ""} réussi${bravo > 1 ? "s" : ""}</h2>
+    <p class="small">Énoncés, réponses et méthodes : <button class="lien" onclick="choisir('o/ffjm')">Examen FFJM : sujets et corrigés</button>.</p>
     <p class="small">Le verdict (Bravo / À refaire) est donné tout de suite par le serveur ; Claude rédige ensuite le retour. « Redemander à Claude » relance le retour du dernier essai d'un sujet ; « Valider comme juste » transforme le dernier essai en Bravo (réponse juste écrite autrement).</p>
     ${l.map(examenEssaiHtml).join("")}</div>`;
 }
@@ -991,6 +995,8 @@ function outilHtml(id) {
   if (id === "grille") return tete + `<div class="bloc-ee">${grilleHtml()}</div>`;
   if (id === "archive") return tete + `<p class="ee-sous">Tous les enregistrements archivés de la fluidité verbale, y compris ceux d'un jour remis à zéro avec conservation des audios. Les fichiers ne sont servis qu'après vérification du mot de passe.</p>
     <div class="bloc-ee"><div class="barre"><button class="btn btn--secondaire" type="button" onclick="chargerArchive()">Charger l'archive</button><span class="small" id="archive-msg"></span></div><div id="archive-liste"></div></div>`;
+  if (id === "ffjm") return tete + `<p class="ee-sous">Les 42 problèmes inédits de l'examen chronométré (21 en 5e pour Marc, 21 en Seconde pour Mikaël) : énoncé, réponse attendue, réponses acceptées par le serveur, corrigé et méthodes Claude, Gemini et Copilot. Ces données restent dans le dépôt privé : elles ne s'affichent qu'ici, après le mot de passe. Les annales FFJM d'origine sont publiques : <a href="${MATHSITE_URL}concours.html" target="_blank" rel="noopener">MathSite > Concours</a>.</p>
+    <div id="ffjm-zone"><p class="aide">Chargement des sujets…</p></div>`;
   return tete + `<p class="ee-sous">Copies en attente à faire corriger par l'agent, création d'évaluations, derniers passages de l'agent, copies corrigées et impression. (Anciennement le bouton « Espace enseignant » de MathSite.)</p>
     <div id="content" class="ee-mathsite"></div>`;
 }
@@ -1033,3 +1039,76 @@ document.getElementById("quitter").addEventListener("click", () => { ecrireMdp("
 document.getElementById("actualiser").addEventListener("click", () => recharger("✓ Actualisé."));
 window.addEventListener("hashchange", () => { const id = decodeURIComponent(location.hash.slice(1)); if (D && id !== CHOIX && valide(id)) choisir(id); });
 demarrer();
+
+// ---------- Outil : sujets et corrigés de l'examen FFJM ----------
+// Servis par le Worker derrière le mot de passe (dépôt privé), jamais par un fichier du site public.
+let SUJETS = null, SUJETS_CLASSE = "5e";
+const FFJM_NOMS = { "5e": "5e", seconde: "Seconde" };
+const FFJM_METHODES = [["claude", "Claude", "#e08a63"], ["gemini", "Gemini", "#7fa2ff"], ["copilot", "Copilot", "#4fd1c0"]];
+async function ouvrirSujetsFfjm(force) {
+  const z = document.getElementById("ffjm-zone"); if (!z) return;
+  if (!SUJETS || force) {
+    z.innerHTML = `<p class="aide">Chargement des sujets…</p>`;
+    try { SUJETS = await appelerSuivi("/admin/examen/sujets", { motdepasse: lireMdp() }, 25000); }
+    catch (e) {
+      if (e.statut === 401) { ecrireMdp(""); return pageConnexion("Session expirée : saisissez de nouveau le mot de passe."); }
+      const zz = document.getElementById("ffjm-zone");
+      if (zz) zz.innerHTML = `<div class="bloc-ee"><p class="erreur" style="margin:0">${esc(erreurRoute(e, "/admin/examen/sujets"))} <button class="lien" onclick="ouvrirSujetsFfjm(true)">Réessayer</button></p></div>`;
+      return;
+    }
+  }
+  if (CHOIX !== "o/ffjm") return;
+  const zz = document.getElementById("ffjm-zone"); if (zz) zz.innerHTML = sujetsFfjmHtml();
+}
+function ffjmClasse(c) { SUJETS_CLASSE = c; const z = document.getElementById("ffjm-zone"); if (z) z.innerHTML = sujetsFfjmHtml(); }
+function ffjmDeplier(ouvrir) { document.querySelectorAll("#ffjm-zone details.ffjm-sujet").forEach(d => { d.open = ouvrir; }); }
+function ffjmAller(id) { const d = document.getElementById(id); if (d) { d.open = true; d.scrollIntoView({ block: "start", behavior: "smooth" }); } }
+// Ce que le serveur accepte comme juste, en clair.
+function ffjmAcceptees(p) {
+  const a = p.attendu, l = [];
+  if (typeof a === "number") l.push(`le nombre <b>${esc(a.toLocaleString("fr-FR"))}</b>, écrit en premier ou en dernier dans la réponse (« ${esc(p.reponse)} » convient)`);
+  else if (a && Array.isArray(a.mots)) l.push(`une réponse qui contient « ${a.mots.map(esc).join(" » ou « ")} »${(a.interdits || []).length ? ` sans « ${a.interdits.map(esc).join(" » ni « ")} »` : ""}`);
+  else if (a && Array.isArray(a.ordre)) l.push(`les noms dans cet ordre : ${a.ordre.map(esc).join(", ")}`);
+  (p.formes || []).forEach(f => l.push(`« ${esc(f)} »`));
+  return l.length ? l.join(" ; ") : "réponse vérifiée par l'enseignant";
+}
+// Copies rendues sur ce sujet, par élève (prénom seulement).
+function ffjmCopies(classe, n) {
+  return (Array.isArray(D.examen) ? D.examen : []).filter(c => c.classe === classe && c.n === n && (c.essais || []).some(x => x.fin));
+}
+function ffjmCopiesHtml(classe, n) {
+  const l = ffjmCopies(classe, n);
+  if (!l.length) return `<span class="small">—</span>`;
+  return l.map(c => {
+    const e = ELEVES.find(x => x.nom === c.prenom);
+    const lib = `${esc(c.prenom)} ${c.statut === "bravo" ? "✓" : "✗"}`;
+    return e ? `<button class="lien ffjm-eleve ${c.statut === "bravo" ? "ok" : "ko"}" onclick="choisir('a/${e.cle}/mathsite/examen')" title="${c.statut === "bravo" ? "Bravo" : "À refaire"}">${lib}</button>` : `<span class="ffjm-eleve ${c.statut === "bravo" ? "ok" : "ko"}">${lib}</span>`;
+  }).join(" ");
+}
+function sujetsFfjmHtml() {
+  const classes = (SUJETS && SUJETS.classes) || {};
+  const d = classes[SUJETS_CLASSE];
+  const aujourdhui = new Date().toISOString().slice(0, 10);
+  const onglets = `<div class="ffjm-onglets" role="tablist">${Object.keys(FFJM_NOMS).map(c => `<button type="button" role="tab" aria-selected="${c === SUJETS_CLASSE}" class="${c === SUJETS_CLASSE ? "actif" : ""}" onclick="ffjmClasse('${c}')">${FFJM_NOMS[c]}${classes[c] ? ` <small>${classes[c].problemes.length} sujets</small>` : ""}</button>`).join("")}</div>`;
+  if (!d) return onglets + `<div class="bloc-ee"><p class="erreur" style="margin:0">Sujets de ${esc(FFJM_NOMS[SUJETS_CLASSE])} indisponibles (fichier du dépôt privé illisible).</p></div>`;
+  const pid = p => `ffjm-${SUJETS_CLASSE}-${p.n}`;
+  const recap = `<div class="bloc-ee"><h2>Les ${d.problemes.length} sujets de ${esc(FFJM_NOMS[SUJETS_CLASSE])}</h2>
+    <p class="small">Deux sujets ouvrent chaque jour à minuit (heure de Paris), du n°21 au n°1 ; dernier jour : ${esc(jourFr(d.fin))}.${d.regle ? ` Règle affichée aux élèves : « ${esc(d.regle)} »` : ""}</p>
+    <div class="defile"><table class="tab-ee ffjm-recap"><tr><th>N°</th><th>Sujet</th><th>Réponse</th><th>Ouvert le</th><th>Copies</th></tr>
+    ${d.problemes.map(p => `<tr><td>n°${p.n}</td><td><button class="lien" onclick="ffjmAller('${pid(p)}')">${esc(p.titre)}</button><br><small class="small">${esc(p.pattern)}</small></td>
+      <td><b>${esc(p.reponse)}</b></td><td class="small">${esc(jourFr(p.ouverture))}${p.ouverture > aujourdhui ? " · à venir" : ""}</td><td>${ffjmCopiesHtml(SUJETS_CLASSE, p.n)}</td></tr>`).join("")}</table></div></div>`;
+  const detail = d.problemes.map(p => `<details class="ffjm-sujet" id="${pid(p)}">
+    <summary><span class="ffjm-n">n°${p.n}</span> ${esc(p.titre)}<small>${esc(p.pattern)} · réponse : ${esc(p.reponse)}</small></summary>
+    <div class="ffjm-corps">
+      <h4>Énoncé</h4><div class="ffjm-enonce">${p.enonce}</div>
+      <div class="ffjm-reponse"><p><b>Réponse attendue :</b> ${esc(p.reponse)}</p><p class="small"><b>Acceptée par le serveur :</b> ${ffjmAcceptees(p)}. Une réponse juste écrite autrement se valide dans la copie de l'élève (« Valider comme juste »).</p></div>
+      ${p.reference ? `<h4>Corrigé</h4><div class="ffjm-enonce ffjm-ref">${p.reference}</div>` : ""}
+      <h4>Méthodes</h4>
+      <div class="ffjm-methodes">${FFJM_METHODES.map(([k, nom, c]) => `<details class="ffjm-methode" style="--c:${c}"${k === "claude" ? " open" : ""}><summary>${esc((p.titresMethodes || {})[k] || "Méthode " + nom)}</summary>
+        <div class="ffjm-enonce">${(p.methodes || {})[k] || `<p>Copilot est neutre, il est en phase avec Claude et Gémini.</p>`}</div></details>`).join("")}</div>
+      <p class="small">Copies : ${ffjmCopiesHtml(SUJETS_CLASSE, p.n)}</p>
+    </div></details>`).join("");
+  return onglets + recap + `<div class="bloc-ee"><div class="barre" style="margin-bottom:8px"><h2 style="margin:0;font-size:18px;flex:1">Énoncés et corrigés</h2>
+    <button class="lien" onclick="ffjmDeplier(true)">Tout déplier</button><button class="lien" onclick="ffjmDeplier(false)">Tout replier</button></div>${detail}</div>`;
+}
+

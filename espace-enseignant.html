@@ -166,6 +166,32 @@
   /* Outil MathSite (évaluations : corriger, créer, imprimer) affiché dans le panneau */
   .ee-mathsite .eval-page { max-width: none; padding: 0; }
   .ee-mathsite .eval-lien.eval-retour, .ee-mathsite .eval-lien--discret { display: none; }
+  /* Outil « Examen FFJM : sujets et corrigés » */
+  .ee-sous a { color: var(--bleu); }
+  .ffjm-onglets { display: flex; gap: 8px; margin: 0 0 14px; flex-wrap: wrap; }
+  .ffjm-onglets button { font: inherit; font-weight: 600; color: var(--doux); background: var(--panneau); border: 1px solid var(--bord); border-radius: 999px; padding: 7px 16px; cursor: pointer; }
+  .ffjm-onglets button small { font-weight: 400; margin-left: 4px; }
+  .ffjm-onglets button.actif { color: #0f1116; background: var(--bleu); border-color: var(--bleu); }
+  .ffjm-eleve { font-size: 13px; font-weight: 600; white-space: nowrap; }
+  .ffjm-eleve.ok { color: var(--vert); } .ffjm-eleve.ko { color: #f0a36a; }
+  details.ffjm-sujet { border: 1px solid var(--bord); border-radius: 10px; margin: 0 0 8px; background: var(--panneau-2); scroll-margin-top: 70px; }
+  details.ffjm-sujet > summary { cursor: pointer; padding: 10px 14px; font-weight: 600; }
+  details.ffjm-sujet > summary small { display: block; color: var(--doux); font-weight: 400; font-size: 13px; margin: 2px 0 0 0; }
+  .ffjm-n { color: var(--bleu); margin-right: 4px; }
+  .ffjm-corps { padding: 0 16px 14px; }
+  .ffjm-corps h4 { margin: 14px 0 6px; color: var(--doux); font-size: 13px; text-transform: uppercase; letter-spacing: .06em; }
+  .ffjm-enonce { line-height: 1.6; max-width: 78ch; overflow-x: auto; }
+  .ffjm-enonce table.ffjm-grille { border-collapse: collapse; margin: 8px 0; }
+  .ffjm-enonce table.ffjm-grille td { width: 24px; height: 24px; border: 1px solid var(--bleu); background: #1f2a4d; padding: 0; }
+  .ffjm-enonce table:not(.ffjm-grille) { border-collapse: collapse; margin: 6px 0; }
+  .ffjm-enonce table:not(.ffjm-grille) td, .ffjm-enonce table:not(.ffjm-grille) th { border: 1px solid var(--bord); padding: 4px 8px; }
+  .ffjm-reponse { background: #15302a; border-left: 4px solid var(--vert); border-radius: 8px; padding: 8px 12px; margin: 12px 0 0; }
+  .ffjm-reponse p { margin: 4px 0; }
+  .ffjm-methodes { display: grid; gap: 8px; }
+  details.ffjm-methode { border: 1px solid var(--bord); border-top: 4px solid var(--c); border-radius: 10px; padding: 0 12px; background: var(--panneau); }
+  details.ffjm-methode > summary { cursor: pointer; padding: 8px 0; color: var(--c); font-weight: 700; }
+  details.ffjm-methode .ffjm-enonce { font-size: 14px; padding-bottom: 10px; }
+  @media (max-width: 860px) { .ffjm-corps { padding: 0 10px 12px; } .ffjm-recap td:first-child { font-weight: 700; color: var(--bleu); } }
 </style>
 </head>
 <body>

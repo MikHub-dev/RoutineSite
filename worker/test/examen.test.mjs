@@ -127,4 +127,11 @@ r = await appel("/examen/commencer", { ...moi, n: 5 }); assert.equal(r.statut, 4
 r = await appel("/admin/examen", { motdepasse: "faux" }); assert.equal(r.statut, 401);
 r = await appel("/admin/examen", { motdepasse: "secret-test" }); assert.equal(r.statut, 200); assert.ok(r.corps.examen.length >= 3);
 assert.ok(!JSON.stringify(r.corps).includes(`"${CODE}"`), "l'espace enseignant ne renvoie pas le code");
+// Sujets et corrigés (onglet de l'espace enseignant) : seulement avec le mot de passe
+r = await appel("/admin/examen/sujets", {}); assert.equal(r.statut, 401);
+assert.ok(!JSON.stringify(r.corps).includes("7000"), "sans mot de passe : aucune réponse");
+r = await appel("/admin/examen/sujets", { motdepasse: "secret-test" }); assert.equal(r.statut, 200);
+assert.equal(r.corps.classes["5e"].problemes.length, 21); assert.equal(r.corps.classes.seconde, null, "classe sans fichier : null");
+const s1 = r.corps.classes["5e"].problemes[0];
+assert.equal(s1.n, 1); assert.equal(s1.reponse, "7000 choses"); assert.equal(s1.ouverture, "2026-12-08"); assert.equal(s1.methodes.gemini, "<p>méthode G</p>");
 console.log("examen : tous les tests passent");
