@@ -1,4 +1,4 @@
-// Version : 1.0
+// Version : 1.1 (05/12/2026 : /admin/examen/sujets, sujets et corrigés pour l'espace enseignant)
 // ---------- Examen FFJM chronométré (MathSite > DM > Pratiquer > Préparations aux concours) ----------
 // 21 sujets par classe (5e, seconde), ouverts deux par jour à minuit (heure de Paris) en partant du n°21,
 // 20 minutes chronométrées par le serveur, verdict immédiat par comparaison de la réponse, puis explication et
@@ -118,7 +118,8 @@ export async function routeExamen(chemin, env, ctx, request, c, cors, h) {
   const R = {
     "/examen/etat": examenEtat, "/examen/commencer": examenCommencer, "/examen/brouillon": examenBrouillon,
     "/examen/rendre": examenRendre, "/examen/resultat": examenResultat,
-    "/admin/examen": adminExamen, "/admin/examen/relancer": adminExamenRelancer, "/admin/examen/valider": adminExamenValider
+    "/admin/examen": adminExamen, "/admin/examen/relancer": adminExamenRelancer, "/admin/examen/valider": adminExamenValider,
+    "/admin/examen/sujets": adminExamenSujets
   };
   const f = R[chemin];
   return f ? await f(env, c, cors, h, request) : null;
@@ -441,4 +442,26 @@ async function adminExamenValider(env, c, cors, h, request) {
   }
   await env.SUIVI.put(c.cle, JSON.stringify(v));
   return h.json({ ok: true }, 200, cors);
+}
+
+// Sujets et corrigés des deux classes (énoncé, réponse, réponses acceptées, corrigé, méthodes Claude / Gemini / Copilot),
+// pour l'onglet « Examen FFJM : sujets et corrigés » de l'espace enseignant. Derrière le mot de passe enseignant :
+// les réponses ne doivent jamais être servies sans lui (les pages de RoutineSite sont publiques).
+async function adminExamenSujets(env, c, cors, h, request) {
+  const refus = await h.verifierMotDePasse(env, request, c.motdepasse, cors);
+  if (refus) return refus;
+  const classes = {};
+  for (const classe of CLASSES_EXAMEN) {
+    const d = await donnees(env, classe, h);
+    classes[classe] = d ? {
+      regle: d.regle || "", fin: EXAMEN.fin[classe],
+      problemes: d.problemes.map(p => ({
+        n: p.n, titre: p.titre, pattern: p.pattern || "", question: p.question || "", enonce: p.enonce || "",
+        reponse: p.reponse || "", attendu: p.attendu ?? null, formes: p.formes || [], reference: p.reference || "",
+        methodes: p.methodes || {}, titresMethodes: p.titresMethodes || {}, ouverture: ouverture(p.n)
+      })).sort((a, b) => a.n - b.n)
+    } : null;
+  }
+  if (!Object.values(classes).some(Boolean)) return h.json({ erreur: "Sujets indisponibles (dépôt privé)" }, 503, cors);
+  return h.json({ ok: true, debut: EXAMEN.debut, classes }, 200, cors);
 }
