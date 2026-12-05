@@ -1,10 +1,10 @@
 /* espace-enseignant.js — espace enseignant de FamZakSites, en arborescence : élève > site > activité.
-   Version : 1.2 (05/12/2026 : outil « Examen FFJM : sujets et corrigés » ; 1.1 : outil des évaluations MathSite intégré). Remplace l'ancienne page enseignant.html de RoutineSite (qui renvoie ici).
+   Version : 1.3 (05/12/2026 : outil « Examen FFJM : sujets et corrigés » ; 1.2 : MathSite > Concours · Quiz des patterns, route /admin/pat ; 1.1 : outil des évaluations MathSite intégré). Remplace l'ancienne page enseignant.html de RoutineSite (qui renvoie ici).
    Un seul lien y mène : « Espace enseignant » dans le menu du portail https://famzak.github.io/.
 
    Données (toutes derrière le mot de passe enseignant, sauf les notes publiques de MathSite) :
    - Worker « routinesite-suivi » : /admin/etat (jours faits), /admin/reponses (Probabilités et Technologie corrigés
-     par Claude), /admin/parole (Fluidité verbale), /admin/am (MathSite, autres matières), /admin/examen (examen FFJM),
+     par Claude), /admin/parole (Fluidité verbale), /admin/am (MathSite, autres matières), /admin/examen (examen FFJM), /admin/pat (quiz des patterns FFJM),
      /admin/progres (jeux des autres sites, gardés sous le code ZF), /admin/examen/sujets (sujets et corrigés de l'examen
      FFJM, lus dans le dépôt privé : chargés seulement quand on ouvre l'outil).
    - MathSite/evaluations-data.js : notes des évaluations (même empreinte que RoutineSite).
@@ -32,6 +32,7 @@ const SITES = [
     { id: "evaluations", nom: "Évaluations", ico: "✎" },
     { id: "examen", nom: "Concours · Examen FFJM", ico: "⏱" },
     { id: "defis", nom: "Concours · Défis chronométrés", ico: "⏱" },
+    { id: "patterns", nom: "Concours · Quiz des patterns", ico: "?" },
     { id: "am-quiz", nom: "Autres matières · Quiz", ico: "?" },
     { id: "am-exos", nom: "Autres matières · Exercices", ico: "✎" }
   ] },
@@ -111,9 +112,9 @@ async function charger() {
   const mdp = lireMdp();
   const etat = await appelerSuivi("/admin/etat", { motdepasse: mdp }, 20000);   // vérifie aussi le mot de passe
   const appel = (route, cle) => appelerSuivi(route, { motdepasse: mdp }, 25000).then(r => cle ? r[cle] : r);
-  const [rep, am, ex, par, prog, ms, titres, cat] = await Promise.allSettled([
+  const [rep, am, ex, par, prog, ms, titres, cat, pat] = await Promise.allSettled([
     appel("/admin/reponses", "envois"), appel("/admin/am"), appel("/admin/examen", "examen"), appel("/admin/parole", "seances"),
-    appel("/admin/progres", "eleves"), chargerMathSite(), chargerTitres(), chargerCatalogue()
+    appel("/admin/progres", "eleves"), chargerMathSite(), chargerTitres(), chargerCatalogue(), appel("/admin/pat", "essais")
   ]);
   const val = (r, route) => r.status === "fulfilled" ? [r.value, ""] : [null, route ? erreurRoute(r.reason, route) : (r.reason && r.reason.message) || "indisponible"];
   const d = { etat: etat.eleves || [], erreurs: {} };
@@ -123,6 +124,7 @@ async function charger() {
   [d.parole, d.erreurs.parole] = val(par, "/admin/parole");
   [d.progres, d.erreurs.progres] = val(prog, "/admin/progres");
   [d.mathsite, d.erreurs.mathsite] = val(ms);
+  [d.pat, d.erreurs.pat] = val(pat, "/admin/pat");
   d.titres = titres.status === "fulfilled" ? titres.value : {};
   d.catalogue = cat.status === "fulfilled" ? cat.value : {};
   return d;
@@ -171,7 +173,7 @@ function construire(d) {
     let e = parCle.get(cle);
     if (!e) {
       e = { cle, prenom, nom: prenom || `Élève ${emp.slice(0, 6)}`, classes: new Set(), empreintes: new Set(),
-        etats: [], envois: [], seances: [], amQuiz: [], amExos: [], examen: [], prog: {} };
+        etats: [], envois: [], seances: [], amQuiz: [], amExos: [], examen: [], pat: [], prog: {} };
       parCle.set(cle, e);
     }
     if (emp) e.empreintes.add(emp);
@@ -183,6 +185,7 @@ function construire(d) {
   (d.parole || []).forEach(x => eleve(x, empDe(x)).seances.push(x));
   if (d.am) { d.am.quiz.forEach(x => eleve(x, empDe(x)).amQuiz.push(x)); d.am.exercices.forEach(x => eleve(x, empDe(x)).amExos.push(x)); }
   (d.examen || []).forEach(x => eleve(x, empDe(x)).examen.push(x));
+  (d.pat || []).forEach(x => eleve(x, empDe(x)).pat.push(x));
   (d.progres || []).forEach(x => {
     const e = eleve(x, x.empreinte);
     for (const [site, v] of Object.entries(x.sites || {})) {
@@ -266,6 +269,7 @@ function resume(e, site, act) {
     if (act === "evaluations") { const l = evaluationsDe(e), notees = l.filter(x => x.note); r.n = notees.length; r.texte = l.length ? `${notees.length} notée${notees.length > 1 ? "s" : ""} sur ${l.length}` : "aucune"; }
     if (act === "examen") { const l = copiesRendues(e); r.n = l.length; r.rouge = l.filter(x => !x.retour || probleme(x.retour.statut)).length; r.texte = pluriel(r.n, "copie"); }
     if (act === "defis") { const l = defisDe(e); r.n = l.filter(x => x.ok).length; r.texte = `${r.n} réussi${r.n > 1 ? "s" : ""}`; }
+    if (act === "patterns") { r.n = e.pat.length; const q = new Set(e.pat.map(x => x.annee)).size; r.texte = r.n ? `${pluriel(r.n, "essai")} · ${pluriel(q, "année")}` : "aucun"; }
     if (act === "am-quiz") { r.n = e.amQuiz.length; r.texte = pluriel(r.n, "quiz", "quiz"); }
     if (act === "am-exos") { r.n = e.amExos.length; r.rouge = e.amExos.filter(x => probleme(x.statut)).length; r.ambre = e.amExos.filter(x => x.statut === "corrige" && !x.valideLe).length; r.texte = pluriel(r.n, "exercice"); }
   } else if (QUIZ_FILTRES[site + "/" + act]) {
@@ -417,7 +421,7 @@ function dessinerPanneau() {
 
 // ---------- Vues : tous les élèves, un élève, un site ----------
 function erreursHtml() {
-  const libelles = { envois: "Probabilités et Technologie", am: "MathSite, autres matières", examen: "Examen FFJM", parole: "Fluidité verbale", progres: "Jeux des autres sites", mathsite: "Évaluations MathSite" };
+  const libelles = { envois: "Probabilités et Technologie", am: "MathSite, autres matières", examen: "Examen FFJM", parole: "Fluidité verbale", progres: "Jeux des autres sites", mathsite: "Évaluations MathSite", pat: "Quiz des patterns" };
   const l = Object.entries(D.erreurs).filter(([, v]) => v);
   return l.length ? `<div class="bloc-ee"><p class="erreur" style="margin:0">Certaines données n'ont pas pu être chargées :</p><ul class="small">${l.map(([k, v]) => `<li><b>${esc(libelles[k] || k)}</b> : ${esc(v)}</li>`).join("")}</ul></div>` : "";
 }
@@ -463,6 +467,7 @@ function activiteHtml(e, s, a) {
     "mathsite/evaluations": () => evaluationsHtml(e),
     "mathsite/examen": () => examenHtml(e),
     "mathsite/defis": () => defisHtml(e),
+    "mathsite/patterns": () => patHtml(e),
     "mathsite/am-quiz": () => amQuizHtml(e),
     "mathsite/am-exos": () => amExosHtml(e),
     "iasite/etapes": () => etapesHtml(e),
@@ -637,6 +642,45 @@ function defisHtml(e) {
   return `<div class="bloc-ee"><h2>${l.filter(x => x.ok).length} défi(s) réussi(s) sur ${l.length} tenté(s)</h2>${lecture}
     <div class="defile"><table class="tab-ee"><tr><th>Défi</th><th>Résultat</th><th>Temps</th><th>Essais</th><th>Date</th></tr>
     ${l.map(x => `<tr><td>${esc(x.titre)}</td><td>${x.ok ? `<span class="note-bonne">réussi</span>` : `<span class="small">pas encore</span>`}</td><td>${esc(duree(x.sec))}</td><td>${x.essais ?? "—"}</td><td>${esc(jourFr(x.date))}</td></tr>`).join("")}</table></div></div>`;
+}
+
+// ---------- MathSite : quiz des patterns FFJM (corrigés par le serveur) ----------
+// Noms courts des 26 patterns : mêmes numéros que MathSite concours/quiz-patterns.js et methodes-raisonnement.html.
+const PAT_NOMS = ["Maximum ou minimum", "Dénombrer sans oubli ni doublon", "Compter pas à pas", "Écrire et lire les nombres",
+  "Les chiffres d'un nombre", "Cryptarithmes", "Divisibilité, premiers, PPCM", "Cycles, restes, calendrier",
+  "Répéter ou remonter une transformation", "Équations en nombres entiers", "Sommes remarquables", "Mettre en équation, systèmes",
+  "Proportions, pourcentages", "Ce qui ne change pas", "Mouvements, vitesses, horloges", "Logique des énoncés",
+  "Grilles et placements", "Parcours et coloriages", "Positions, coups et jeux", "Partages et pavages", "Aires et périmètres",
+  "Cercles, tangentes, chemins", "Figures inscrites", "Solides, dés et patrons", "Géométrie du triangle", "Probabilités"];
+const patNom = n => n ? `${n}. ${PAT_NOMS[n - 1] || ""}` : "—";
+function patHtml(e) {
+  if (D.erreurs.pat) return erreurBloc("pat");
+  const l = e.pat.slice().reverse();
+  if (!l.length) return vide("Aucun quiz des patterns rendu pour l'instant (MathSite > Archives du concours > Quiz des patterns).");
+  const meilleurs = {};
+  l.forEach(x => { if (!meilleurs[x.annee] || x.pourcent > meilleurs[x.annee].pourcent) meilleurs[x.annee] = x; });
+  const reussis = Object.values(meilleurs).filter(x => x.pourcent >= 75).length;
+  return `<div class="bloc-ee"><h2>${pluriel(l.length, "essai")} · ${pluriel(Object.keys(meilleurs).length, "année")} · ${reussis} à 75 % ou plus</h2>
+    <p class="small">Corrigés par le serveur dès « Terminé ». L'élève voit son score et les problèmes à revoir, jamais les patterns attendus. Le mur des réussites reçoit une ligne par année, dès 75 % de bons patterns.</p>
+    <div class="defile"><table class="tab-ee"><tr><th>Date</th><th>Quiz</th><th>Score</th><th>Mur</th><th></th></tr>
+    ${l.map(x => `<tr><td>${esc(dateFr(x.date))}</td><td>Quarts de finale ${x.annee}</td>
+      <td><span class="${x.pourcent >= 75 ? "note-bonne" : x.pourcent >= 50 ? "note-moyenne" : "note-faible"}">${x.justes} / ${x.total}</span> <small class="small">(${x.pourcent} %)</small></td>
+      <td>${x.mur ? "publié" : `<span class="small">—</span>`}</td>
+      <td><button class="lien" onclick="patOuvrir('${x.cle}')">Détail</button> · <button class="lien" onclick="patSupprimer('${x.cle}')">Supprimer</button></td></tr>`).join("")}</table></div>
+    ${l.map(x => `<details class="seance-p" id="pat-${idEnvoi(x.cle)}"><summary><b>Quarts de finale ${x.annee}</b> · ${x.justes} / ${x.total} <small class="small">${esc(dateFr(x.date))}</small></summary>
+      <div class="defile">${patDetailHtml(x)}</div></details>`).join("")}</div>`;
+}
+function patDetailHtml(x) {
+  const nums = Object.keys(x.attendus || {});
+  return `<table class="tab-ee"><tr><th>Problème</th><th>Choix de l'élève</th><th>Patterns acceptés</th><th></th></tr>
+    ${nums.map(n => { const ok = !(x.faux || []).includes(n); return `<tr><td>${esc(n)} · ${esc((x.titres || {})[n] || "")}</td>
+      <td>${esc(patNom((x.rep || {})[n]))}</td><td class="small">${(x.attendus[n] || []).map(p => esc(patNom(p))).join("<br>")}</td>
+      <td>${ok ? `<span class="note-bonne">✓</span>` : `<span class="note-faible">✗</span>`}</td></tr>`; }).join("")}</table>`;
+}
+function patOuvrir(cle) { const z = document.getElementById("pat-" + idEnvoi(cle)); if (z) { z.open = true; z.scrollIntoView({ block: "start" }); } }
+function patSupprimer(cle) {
+  if (!confirm("Supprimer cet essai du suivi ? (Une réussite déjà publiée reste sur le mur.)")) return;
+  return action("/admin/pat/supprimer", { cle }, "✓ Essai supprimé.");
 }
 
 // ---------- MathSite : autres matières ----------

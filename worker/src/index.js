@@ -1,4 +1,4 @@
-// Version : 1.15 (sujets et corrigés de l'examen FFJM pour l'espace enseignant : route /admin/examen/sujets ; 1.14 : Préparations aux autres matières de MathSite : quiz enregistrés et exercices corrigés par Claude, routes /am/… et /admin/am…, voir autres-matieres.js ; 1.13 : examen FFJM chronométré de MathSite : routes /examen/… et /admin/examen…, voir examen.js ; 1.12 : mur : notes et avancement des évaluations MathSite ajoutés par le serveur, d'après evaluations-data.js ; 1.11 : mur : retrait unique des réussites MorphoSite de test de PAPA et MARC ; 1.10 : mur : rattrapage des réussites passées déjà gardées sur le serveur, date d'origine ; 1.9 : mur des réussites de la famille : routes /mur/…, réussites de RoutineSite publiées par le serveur ; 1.8 : jetons de passage /fz/jeton et /fz/ouvrir : le code ZF ne passe plus dans les liens entre le portail et les sites ; 1.7 : les réponses de l'espace enseignant portent le prénom de l'élève, « prenom », à afficher à la place du code ZF ; 1.6 : progression des jeux des 6 sites FamZakSites liée au code ZF ; 1.5 : réponses écrites de Probabilités et Technologie corrigées par Claude via une GitHub Action ; 1.4 : séances de « Fluidité verbale » : archivage audio privé, accès et remise à zéro réservés à l'enseignant, analyse et notes automatiques par Workers AI)
+// Version : 1.16 (sujets et corrigés de l'examen FFJM pour l'espace enseignant : route /admin/examen/sujets ; 1.15 : quiz des patterns FFJM de MathSite corrigés par le serveur, plus d'e-mail : routes /pat/… et /admin/pat…, mur dès 75 %, voir patterns.js ; 1.14 : Préparations aux autres matières de MathSite : quiz enregistrés et exercices corrigés par Claude, routes /am/… et /admin/am…, voir autres-matieres.js ; 1.13 : examen FFJM chronométré de MathSite : routes /examen/… et /admin/examen…, voir examen.js ; 1.12 : mur : notes et avancement des évaluations MathSite ajoutés par le serveur, d'après evaluations-data.js ; 1.11 : mur : retrait unique des réussites MorphoSite de test de PAPA et MARC ; 1.10 : mur : rattrapage des réussites passées déjà gardées sur le serveur, date d'origine ; 1.9 : mur des réussites de la famille : routes /mur/…, réussites de RoutineSite publiées par le serveur ; 1.8 : jetons de passage /fz/jeton et /fz/ouvrir : le code ZF ne passe plus dans les liens entre le portail et les sites ; 1.7 : les réponses de l'espace enseignant portent le prénom de l'élève, « prenom », à afficher à la place du code ZF ; 1.6 : progression des jeux des 6 sites FamZakSites liée au code ZF ; 1.5 : réponses écrites de Probabilités et Technologie corrigées par Claude via une GitHub Action ; 1.4 : séances de « Fluidité verbale » : archivage audio privé, accès et remise à zéro réservés à l'enseignant, analyse et notes automatiques par Workers AI)
 // Worker « routinesite-suivi » : suivi des jours faits par élève pour RoutineSite.
 //
 // Routes (toutes en POST, JSON) :
@@ -78,6 +78,7 @@ import { CRITERES, analyserSeance, signature } from "./analyse.js";
 import { MUR_TITRES } from "./mur-titres.js";
 import { routeExamen } from "./examen.js";
 import { routeAutresMatieres } from "./autres-matieres.js";
+import { routePatterns } from "./patterns.js";
 
 const ROUTINES = ["probabilites", "technologie", "parole"];
 const CLASSES = ["5e", "seconde", "famille"];
@@ -136,6 +137,10 @@ export default {
       if (chemin === "/admin/reponses/supprimer") return await adminReponsesSupprimer(env, request, corps, cors);
       if (chemin.startsWith("/am/") || chemin === "/admin/am" || chemin.startsWith("/admin/am/")) {
         const r = await routeAutresMatieres(chemin, env, request, corps, cors, OUTILS_EXAMEN);
+        if (r) return r;
+      }
+      if (chemin.startsWith("/pat/") || chemin === "/admin/pat" || chemin.startsWith("/admin/pat/")) {
+        const r = await routePatterns(chemin, env, request, corps, cors, OUTILS_EXAMEN);
         if (r) return r;
       }
       if (chemin.startsWith("/examen/") || chemin.startsWith("/admin/examen")) {

@@ -1183,6 +1183,211 @@ async function adminAmSupprimer(env, c, cors, h, request) {
   return h.json({ ok: true, supprimes: existe ? 1 : 0 }, 200, cors);
 }
 
+// src/patterns-cles.js
+var PAT_CLES = {
+  "1987": { "C1": [5, 10, 7], "C2": [2, 1], "L1": [11, 3, 12], "L2": [15, 12], "O1": [19], "O2": [1, 24], "O3": [2, 4], "O4": [9, 3, 5], "O5": [16, 7], "O6": [10, 16, 7], "D": [1, 17] },
+  "1988": { "C1": [5, 12, 10], "C2": [5, 4], "C3": [7], "C4": [3, 2], "C5": [4, 2], "C6": [6, 5], "I1": [6, 5, 10], "I2": [7, 1], "I4": [10, 2], "I5": [10, 7, 1], "I6": [3, 2], "L1": [22, 25, 1], "L2": [6, 5], "L3": [10, 12], "L5": [6], "L6": [8, 10, 12], "D2": [5, 6, 7], "D3": [2], "D4": [6, 10, 5], "D5": [9, 5], "D6": [22, 15, 1], "E1": [11, 10, 12], "E2": [21, 22, 23], "E5": [25, 21], "E6": [6] },
+  "1989": { "1": [20], "2": [20], "3": [6, 17], "4": [19, 3, 1], "5": [13], "6": [5, 7], "7": [12, 2, 10], "8": [22, 25], "9": [7, 11], "10": [4, 8] },
+  "1990": { "C1": [18, 1, 22], "C2": [8, 5, 2], "C3": [17, 12, 2], "C4": [20], "C5": [2, 1, 5], "C6": [18, 2], "L1": [2, 24, 20], "L3": [9, 7], "L4": [11, 12, 10], "L5": [5, 10], "L6": [21, 25], "LC1": [21, 12], "LC2": [17, 12], "LC3": [17, 10], "LC5": [25, 21, 12], "LC6": [5, 11], "G1": [7, 8], "G3": [19, 3, 11], "G4": [10, 24, 1], "G5": [14, 1, 17], "G6": [11, 2, 5] },
+  "1991": { "1": [1, 2], "2": [11, 10], "3": [9, 1, 19], "4": [3], "5": [18, 1], "6": [15, 8], "7": [6, 12, 5], "8": [13, 12, 14] },
+  "1992": { "1": [2, 12], "2": [24, 2, 3], "3": [20, 11, 21], "4": [22, 25], "5": [18, 1], "6": [11, 7, 3], "7": [22, 21], "8": [7, 5, 8], "9": [11, 10] },
+  "1993": { "A": [1], "B": [4, 2], "C": [20], "E": [18, 12], "1": [8], "2": [5, 6, 8], "3": [16, 4], "4": [20, 2], "5": [19], "6": [18, 17, 2], "7": [19, 1, 3], "8": [18, 2], "9": [11, 5, 12], "10": [12, 10, 21], "11": [9, 5], "12": [25, 22] },
+  "1995": { "1": [20], "2": [2, 18, 3], "3": [4, 5], "4": [17, 10], "5": [10, 16], "6": [24, 13], "7": [16], "8": [20], "9": [5, 7, 2], "10": [17, 24], "11": [4, 1], "12": [7, 5, 11], "13": [2, 13], "14": [6, 5], "15": [17, 1], "16": [1, 7] },
+  "1996": { "4": [4, 10, 12], "6": [8, 4], "7": [1, 20, 17], "8": [7, 17], "9": [5, 10], "10": [17, 18], "11": [4, 5], "12": [11, 12, 4], "13": [10, 12], "15": [13, 10] },
+  "1997": { "1": [18, 2, 24], "2": [17, 12], "3": [16], "4": [15, 2], "5": [24, 4], "6": [19], "7": [4, 2, 8], "8": [22, 18], "9": [7, 17, 1] },
+  "1998": { "1": [12, 16], "2": [24], "3": [2], "4": [20, 17], "5": [5, 7], "6": [2, 18], "7": [7, 8], "8": [20], "9": [1, 20, 21], "10": [20], "11": [17, 12], "12": [8, 7], "13": [22, 25, 1], "14": [22, 21, 25], "15": [25, 1], "16": [26, 18] },
+  "1999": { "1": [2, 25], "2": [4, 5], "3": [24, 1], "4": [12, 13, 10], "5": [1, 16], "6": [13, 12], "7": [21, 13], "8": [1, 19], "9": [19, 1], "10": [6], "11": [20, 21], "12": [2, 21], "13": [19], "14": [22, 1], "15": [26, 2], "16": [25, 21, 12] },
+  "2000": { "1": [4, 2], "2": [17], "3": [21, 20], "4": [10, 1, 7], "5": [12], "6": [20], "7": [16, 4], "8": [15, 8], "9": [18, 1], "10": [4, 1, 5], "11": [21, 20], "12": [2, 13, 7], "13": [5, 2], "14": [21, 25], "15": [10, 24, 7], "16": [23, 22, 25] },
+  "2001": { "1": [19, 1], "2": [7, 12], "3": [20, 1], "4": [19, 1], "5": [3, 11], "6": [12, 17], "7": [25, 21, 13], "8": [12, 17], "9": [12, 11], "10": [16, 1], "11": [21, 1], "12": [9, 5], "13": [10, 5], "14": [3, 2], "15": [16, 4], "16": [23, 21, 10] },
+  "2002": { "1": [2], "2": [22, 1], "3": [24, 2], "4": [1, 18], "5": [19, 1], "6": [16], "7": [13], "8": [17, 16], "9": [8, 4, 5], "10": [5, 2], "11": [6, 12], "12": [21], "13": [21, 25], "14": [10, 21, 26], "15": [22, 25], "16": [2, 20, 1], "17": [23, 25], "18": [22, 25, 21] },
+  "2003": { "1": [24], "2": [10, 12], "3": [11, 24, 2], "4": [16, 17], "5": [2], "6": [16, 17], "7": [2], "8": [16], "9": [8], "10": [1, 18, 2], "11": [15, 12], "12": [5, 8, 2], "13": [5, 6], "14": [5, 7, 6], "15": [15, 12], "16": [13, 14, 12], "17": [22, 25], "18": [7, 10, 21] },
+  "2004": { "1": [16, 2], "2": [6, 12], "3": [2], "4": [8], "5": [8], "6": [4, 2], "7": [16, 17], "8": [17, 18], "9": [12], "10": [15, 12, 8], "11": [12], "12": [12], "13": [12, 10, 13], "14": [21, 25], "15": [11], "16": [20], "17": [19, 1], "18": [6, 7] },
+  "2005": { "1": [21], "2": [24, 2], "3": [17], "4": [12, 8], "5": [16, 4, 17], "6": [14, 12], "7": [11, 3, 24], "8": [2], "9": [3, 1], "10": [19, 14, 1], "11": [17, 1, 10], "12": [21, 22, 13], "13": [18, 1], "14": [2, 4], "15": [25, 24], "16": [20, 21], "17": [10, 11, 7], "18": [26, 13, 1] },
+  "2006": { "1": [24], "2": [2], "3": [8], "4": [4, 2], "5": [20], "6": [10, 1], "7": [2], "8": [16, 4], "9": [6, 1, 5], "10": [5, 10, 7], "11": [20, 17], "12": [10, 21], "13": [12, 17], "14": [10, 12, 7], "15": [10, 11, 7], "16": [21, 1, 22], "17": [3, 1, 22], "18": [20, 21, 13] },
+  "2007": { "1": [2, 18], "2": [16, 4], "3": [24, 1], "4": [20], "5": [17], "6": [2, 4], "7": [12], "8": [1, 4, 5], "9": [13, 5, 10], "10": [6], "11": [2, 3], "12": [15, 12], "13": [5, 6], "14": [17], "15": [1, 2, 18], "16": [16, 17, 4], "17": [17, 16], "18": [20, 21, 1] },
+  "2008": { "1": [18, 17], "2": [12, 14], "3": [6], "4": [24], "5": [16], "6": [9, 12], "7": [9, 8], "8": [8, 14, 12], "9": [18, 17, 1], "10": [1, 18], "11": [5, 12], "12": [21, 13, 12], "13": [20], "14": [17, 11], "15": [15, 8], "16": [7, 6, 5], "17": [19, 1, 18], "18": [1, 17, 18] },
+  "2009": { "1": [17, 12], "2": [16, 4], "3": [20], "4": [2], "5": [9, 5], "6": [21, 20], "7": [6, 5], "8": [12, 17, 16], "9": [21], "10": [9, 12], "11": [4, 2], "12": [7, 5], "13": [17], "14": [2, 20], "15": [10, 7], "16": [17, 7], "17": [12, 13], "18": [11, 10] },
+  "2010": { "1": [1, 19], "2": [16, 18, 12], "3": [4, 16], "4": [15, 8], "5": [4, 5], "6": [17, 12], "7": [7, 17], "8": [1, 7], "9": [19, 1], "10": [16, 17], "11": [6, 12, 5], "12": [21, 1, 25], "13": [24, 21, 3], "14": [5, 6], "15": [5, 6], "16": [21, 25, 1], "17": [5, 10, 7], "18": [16, 10, 7] },
+  "2011": { "1": [17], "2": [7, 12, 17], "3": [24, 18], "4": [8, 4, 5], "5": [21], "6": [7, 10], "7": [2, 10], "8": [8, 1], "9": [21, 17], "10": [1, 2, 18], "11": [4], "12": [15, 8], "13": [6, 1], "14": [9, 19, 14], "15": [17, 16], "16": [15, 22, 1], "17": [10, 7], "18": [25, 10, 21] },
+  "2012": { "1": [12], "2": [4], "3": [12, 17, 14], "4": [18], "5": [3, 1], "6": [12], "7": [9, 3], "8": [8], "9": [7, 5], "10": [25, 15], "11": [5, 6], "12": [2, 12], "13": [5, 11], "14": [17, 5], "15": [25, 1, 22], "16": [6, 7], "17": [7, 10, 2], "18": [23, 24, 25] },
+  "2013": { "1": [19, 1], "2": [19, 1], "3": [16], "4": [3, 1], "5": [18, 1], "6": [12, 13], "7": [13], "8": [10, 21], "9": [12, 10], "10": [15, 22, 21], "11": [13], "12": [1, 17], "13": [17, 18], "14": [25, 21, 20], "15": [23, 24], "16": [21, 23, 25], "17": [17, 18], "18": [20, 21, 22, 1] },
+  "2014": { "1": [12, 17, 10], "2": [2, 8], "3": [16, 4], "4": [12, 17], "5": [3, 1], "6": [12, 14], "7": [17], "8": [5, 10], "9": [2, 25], "10": [9, 5], "11": [13, 1], "12": [20, 17, 4], "13": [21, 25], "14": [10, 21], "15": [5, 10], "16": [21, 1], "17": [25, 21], "18": [1, 10, 2] },
+  "2015": { "1": [17], "2": [6, 5], "3": [16], "4": [20, 21], "5": [18, 1], "6": [6, 17], "7": [7, 5, 2], "8": [8, 12], "9": [20, 21], "10": [5], "11": [21, 12], "12": [22, 13, 21], "13": [18, 17], "14": [17], "15": [10, 12], "16": [11, 10, 7], "17": [5, 6], "18": [23, 25] },
+  "2016": { "1": [17, 12], "2": [12, 13], "3": [19, 1], "4": [20], "5": [9, 1, 19], "6": [5, 10], "7": [17, 16], "8": [6, 5, 10, 7], "9": [5], "10": [2, 18], "11": [17, 7], "12": [7, 17, 1], "13": [8], "14": [7, 5, 6], "15": [15, 8], "16": [24, 22, 23], "17": [9, 5], "18": [24, 2] },
+  "2017": { "1": [2, 18], "2": [2, 25], "3": [17], "4": [4], "5": [2, 4], "6": [20], "7": [12, 13], "8": [17, 1], "9": [17, 5, 6], "10": [6], "11": [16], "12": [18, 17], "13": [10, 7, 16], "14": [9, 19], "15": [11, 10], "16": [22, 21], "17": [11, 5], "18": [3, 2] },
+  "2018": { "1": [12, 17], "2": [2], "3": [2, 1], "4": [18, 8, 3], "5": [8, 16], "6": [9, 5, 8], "7": [4, 5], "8": [1, 20, 17], "9": [13, 12], "10": [2], "11": [15, 13, 12], "12": [15, 12, 10], "13": [7, 5], "14": [25, 21], "15": [12, 17, 11], "16": [21, 23, 25], "17": [7], "18": [9, 5] },
+  "2019": { "1": [19, 1], "2": [4, 2], "3": [24, 2], "4": [12], "5": [7], "6": [9, 5], "7": [1], "8": [16], "9": [17, 12], "10": [5, 10], "11": [1, 21, 22], "12": [21, 1], "13": [21], "14": [9, 12], "15": [26, 2], "16": [7], "17": [20, 1], "18": [9, 16, 17] },
+  "2020": { "1": [17], "2": [17], "3": [19, 18, 1], "4": [24, 16], "5": [18, 1], "6": [7, 5], "7": [18, 1], "8": [8, 4, 5], "9": [10, 5, 12], "10": [16, 17], "11": [6, 5], "12": [12, 17], "13": [2, 26], "14": [22, 25], "15": [21, 12], "16": [9, 8, 3], "17": [21, 1, 25], "18": [17, 7] },
+  "2021": { "1": [18, 16], "2": [21, 20], "3": [24, 1, 2], "4": [18, 1, 24], "5": [17], "6": [7, 5], "7": [15, 8, 12], "8": [4, 2], "9": [1, 2], "10": [21, 2, 10], "11": [2, 25], "12": [7, 2], "13": [11, 7, 10], "14": [25], "15": [20, 21], "16": [11, 7, 14], "17": [24, 2, 3], "18": [25, 10] },
+  "2022": { "1": [20, 21, 1], "2": [10, 2], "3": [16, 19], "4": [17, 18], "5": [1, 17], "6": [12], "7": [17], "8": [12, 17], "9": [5, 2], "10": [6], "11": [2, 4], "12": [10, 12, 13], "13": [22, 25], "14": [17, 12, 18], "15": [7, 5], "16": [21, 22, 25], "17": [22, 25, 1], "18": [22, 25, 23] },
+  "2023": { "1": [20, 21], "2": [10, 2], "3": [16, 17, 12], "4": [8, 4], "5": [17, 1], "6": [7, 8], "7": [7, 5], "8": [8, 4, 2], "9": [20, 21], "10": [6], "11": [19, 1], "12": [5, 6], "13": [22, 21, 25], "14": [7, 2, 24], "15": [11, 3], "16": [1, 19], "17": [21, 22, 23], "18": [25, 10, 21] },
+  "2024": { "1": [20], "2": [10, 1], "3": [16], "4": [12, 10], "5": [20], "6": [15, 12, 8], "7": [1, 12, 10], "8": [2, 20], "9": [8], "10": [9, 3, 12], "11": [6, 5, 7], "12": [2, 21, 25], "13": [1, 10], "14": [6], "15": [21, 25, 13], "16": [11, 3, 24], "17": [26, 10], "18": [5, 6] },
+  "2025": { "1": [4, 8, 1], "2": [1, 3, 22], "3": [12], "4": [10, 12], "5": [8, 18], "6": [16, 17], "7": [17, 12], "8": [6], "9": [8, 15, 12], "10": [10, 5], "11": [10, 21], "12": [12, 11], "13": [2, 11, 1], "14": [9, 5], "15": [26], "16": [24, 17], "17": [2, 3], "18": [15, 22, 21] },
+  "2026": { "1": [1, 20, 21], "2": [17, 12], "3": [1, 10], "4": [24, 4], "5": [14, 12], "6": [13], "7": [7, 8], "8": [18, 1], "9": [8, 7], "10": [7, 5, 2], "11": [12, 10, 8], "12": [15, 13, 12], "13": [19, 14, 17], "14": [22, 23, 21], "15": [4, 10, 7], "16": [2, 18], "17": [21, 1, 25], "18": [25, 21] }
+};
+
+// src/patterns-titres.js
+var PAT_TITRES = {
+  "1987": { "C1": "Trente-trois\u2026 dites\u202F!", "C2": "Gagner, c\u2019est spormidable", "L1": "Bonne ann\xE9e\u202F!", "L2": "Le motard qui monte au nez\u2026 du peloton", "O1": "Tirez le premier\u202F?", "O2": "Des p\u2019tits cubes\u2026", "O3": "Le cent milli\xE8me\u202F?", "O4": "Suites logiques", "O5": "Nombres secrets", "O6": "Si ou alors\u202F?", "D": "L\u2019escalier des diff\xE9rences" },
+  "1988": { "C1": "Le grand-p\xE8re", "C2": "Une somme astronomique", "C3": "Le grand nombre", "C4": "La grenouille", "C5": "L\u2019encyclop\xE9die", "C6": "Addition tournante", "I1": "Les trois factorielles", "I2": "Les diviseurs", "I4": "Un sac de monnaie", "I5": "Radio-crochet", "I6": "Les r\xE9gions", "L1": "L\u2019ailier de g\xE9nie", "L2": "Moto-macho", "L3": "Les boulons", "L5": "La multiplication", "L6": "Les deux amis", "D2": "Et toujours un carr\xE9\u202F!", "D3": "Triangles en tous genres", "D4": "Le poids des ans", "D5": "Nombres conjoints", "D6": "\xC0 la rivi\xE8re\u202F!", "E1": "Les neuf fils du docteur Septembre", "E2": "La moquette", "E5": "De quoi avons-nous l\u2019aire\u202F?", "E6": "Addition" },
+  "1989": { "1": "Succession difficile", "2": "Rectangle \xE0 reconstituer", "3": "Op\xE9rations crois\xE9es", "4": "Saute-mouton", "5": "Les m\xE8tres du myst\xE8re", "6": "Sans calculatrice", "7": "Les polygones", "8": "Les trois cercles", "9": "Sophie et Germain factorisent", "10": "La liste de Maximilien" },
+  "1990": { "C1": "Chemin de fer \xE0 d\xE9faire", "C2": "Le chiffre de naissance", "C3": "Le carr\xE9 incomplet", "C4": "L\u2019architecte", "C5": "Le matricule", "C6": "Triangle patriotique", "L1": "Les allumettes", "L3": "Rien \xE0 d\xE9clarer\u202F?", "L4": "Le num\xE9ro manquant", "L5": "Les derniers seront les premiers", "L6": "L\u2019\xE9toile noire", "LC1": "Mon quartier", "LC2": "L\u2019hexagone magique", "LC3": "La plan\xE8te Krypton", "LC5": "Le ravitaillement", "LC6": "Carr\xE9 de six", "G1": "Un bon chr\xE9tien", "G3": "Le bal des batraciens", "G4": "Le cadeau cambodgien", "G5": "Les rouges et les noirs", "G6": "Il pleut des carr\xE9s" },
+  "1991": { "1": "Eh\u202F! les gants\u202F!", "2": "La revue a\xE9rienne", "3": "Jean de La Fontaine", "4": "Les r\xE9gions", "5": "Le facteur X", "6": "Le li\xE8vre et la tortue", "7": "Le pantalon d\u2019Achille", "8": "Quel punch\u202F!" },
+  "1992": { "1": "Taille de gu\xEApe", "2": "Un d\xE9 non pip\xE9", "3": "La place pav\xE9e", "4": "La t\xEAte contre les murs", "5": "Presque carr\xE9ment", "6": "Le ch\xE2teau de cartes", "7": "Le pin\u2019s tourneur", "8": "Que de 8\u202F!", "9": "Am\xE9d\xE9e c\xE8de ses d\xE9s" },
+  "1993": { "A": "S\xFBr de gagner\u202F!", "B": "Quatre-vingt-treize", "C": "Le partage \xE9quitable", "E": "La maison du golf", "1": "Nestor le chanceux", "2": "Que de neuf\u202F!", "3": "Autor\xE9f\xE9rence litt\xE9rale mutuelle", "4": "Les calissons d\u2019X", "5": "Le jeu du retourne-verre", "6": "Les couleurs de la discorde", "7": "\xC9change\u202F: le bon proc\xE9d\xE9", "8": "Sens uniques g\xE9n\xE9ralis\xE9s", "9": "I.N.S.E.E. ou I.N.S.E.E. pas\u202F?", "10": "Cubes en carr\xE9", "11": "Le code secret", "12": "Comme la Lune" },
+  "1995": { "1": "Maya et ses s\u0153urs", "2": "Le voyage de Maya", "3": "Des chiffres et des lettres", "4": "Les cinq poids", "5": "Le roudoudou de Doudou", "6": "Le coup du menhir", "7": "Le pi\xE8ge des matheux", "8": "Les pentaminos de L\xE9on Tine", "9": "Troncadivisible", "10": "La quadrichromie nette", "11": "La montre de Nicolas", "12": "Le num\xE9ro de code", "13": "Une pile de fractions", "14": "Une op\xE9ration volcanique", "15": "Les feux rouges", "16": "Le th\xE9or\xE8me discret" },
+  "1996": { "4": "Au cours pr\xE9paratoire", "6": "L\u2019alphabet borgne", "7": "X\u2019inhabitable", "8": "Autour de l\u2019octogone", "9": "Quotient = ruesivid", "10": "Le diamant", "11": "Encyclonum\xE9riste", "12": "La somme fatidique", "13": "Tout \xE0 10 F au B.H.B.", "15": "D\xE9flation galopante" },
+  "1997": { "1": "Les deux fourmis", "2": "Il y a plus d\u2019un \xE2ne qui s\u2019appelle Martin", "3": "Les trois amis", "4": "Les fourmis d\xE9m\xE9nagent", "5": "Points de vue sym\xE9triques", "6": "Le jeu de Lam", "7": "La montre de Jules", "8": "Rendez-vous \xE0 Carr\xE9ville", "9": "Les 7 nombres" },
+  "1998": { "1": "Des vacances ensoleill\xE9es", "2": "Les deux patrons", "3": "La FFJM dans tous ses \xE9tats", "4": "Pentaminos trou\xE9s", "5": "Quand on aura 20 ans\u2026", "6": "Le concours de coloriage", "7": "L\u2019a\xEFeul", "8": "Le partage", "9": "Aire maximale", "10": "Curvica triangulaire", "11": "La pyramide de nombres", "12": "Mots crois\xE9s", "13": "Un angle tr\xE8s occup\xE9", "14": "L\u2019\xE9trange surface", "15": "Triangle presque \xE9quiangle", "16": "Passera, passera pas\u202F?" },
+  "1999": { "1": "Les longueurs", "2": "Le code des TTP", "3": "Le d\xE9 voyageur", "4": "La classe de Mathilde", "5": "Les billes de Mathias", "6": "Petit d\xE9jeuner", "7": "Le terrain du P\xE8re Siffleur", "8": "La cha\xEEne tricolore", "9": "Le pousse-pousse de Francine", "10": "Cryptarithme", "11": "Le champ des six reines", "12": "Les quadrilat\xE8res", "13": "Les dominos", "14": "Le jouet de Francis", "15": "Les d\xE9s de la FFJM", "16": "Le fossile de l\u2019ann\xE9e" },
+  "2000": { "1": "Le X-i\xE8me X", "2": "Les 8 nombres", "3": "La tarte carr\xE9e", "4": "La vieille calculatrice", "5": "Histoire de billes", "6": "Le carreleur am\xE9ricain", "7": "Autor\xE9f\xE9rence", "8": "La furibarde", "9": "Cha\xEEne de dominos", "10": "T\xE9l\xE9phone", "11": "Le masque inca", "12": "La fraction", "13": "Le couple parfait", "14": "Le carr\xE9 et le rectangle", "15": "Les briques de Mark Ov", "16": "Le carr\xE9 dans la petite larme" },
+  "2001": { "1": "Les dix verres", "2": "La caravane Peugeot", "3": "Rangement p\xE9nible", "4": "Parois pivotantes", "5": "A\xEFe mes a\xEFeux", "6": "Les sept disques", "7": "Le champ du P\xE8re M\xE9able", "8": "Les cinq nombres", "9": "Billes en t\xEAte", "10": "Quelle famille", "11": "Un ch\xE2teau m\xE9di\xE9val", "12": "Esprit de suite", "13": "Mi-carr\xE9, mi-cube", "14": "La petite grenouille et les pav\xE9s", "15": "Cadres autor\xE9f\xE9rents", "16": "Le cerf-volant aux 4 lunules" },
+  "2002": { "1": "Les carr\xE9s", "2": "Le carrefour", "3": "Le cube incomplet", "4": "Visite \xE9clair au mus\xE9e", "5": "La tablette de Mathilde", "6": "Les bougies", "7": "La ficelle de Ludo", "8": "Le plan du mus\xE9e", "9": "F\xE9vrier palindrome", "10": "Les maisons amies", "11": "Bon pour un 421", "12": "La cible", "13": "Le parall\xE9logramme", "14": "Rectangle de hasard", "15": "Le v\xE9lo sans cha\xEEne", "16": "Le retour de Pent\u2019X", "17": "Le polygone myst\xE9rieux", "18": "Le terrain du p\xE8re C. Cussion" },
+  "2003": { "1": "Le d\xE9 coup\xE9", "2": "Calcul incomplet", "3": "Pyramide", "4": "Les quatre amis", "5": "Appartenance triple", "6": "Les pes\xE9es", "7": "Les triangles", "8": "Les bonbons", "9": "La bonne ann\xE9e", "10": "Les losanges", "11": "Souvenir, souvenir\u2026", "12": "7 une chance", "13": "La vieille calculatrice", "14": "T\xE9l\xE9phone au carr\xE9", "15": "Bicyclette partag\xE9e", "16": "Sauvetage dans l\u2019espace", "17": "Le tapis persan", "18": "L\u2019\xE9tang d\u2019Ares" },
+  "2004": { "1": "La course d\u2019escargots", "2": "Calcul incomplet", "3": "Les carr\xE9s", "4": "Demain", "5": "La grenouille et le prince", "6": "Les ch\xE8ques du succ\xE8s", "7": "L\u2019immeuble des trois amis", "8": "Le labyrinthe", "9": "La r\xE9serve", "10": "D\xE9calage horaire", "11": "Triangle d\u2019op\xE9rations", "12": "Les nombres de l\u2019ann\xE9e", "13": "Vive la politesse\u202F!", "14": "Le terrain du P\xE8re Oxyde", "15": "Somme d\u2019impairs cubique", "16": "Le terrain d\u2019\xC9ric", "17": "Solitaire \xE0 trois rang\xE9es", "18": "Multiplication polyglotte" },
+  "2005": { "1": "Les polygones", "2": "Les patrons", "3": "Les six nombres", "4": "Au balai furieux", "5": "Message cod\xE9", "6": "Pas si vieille\u202F!", "7": "Le cube de Colin", "8": "Les emplettes de Mal\xE9ficine", "9": "Bouts de carton", "10": "L\u2019hepta-jeu", "11": "Les pions d\u2019Alice", "12": "Arrosage imparfait", "13": "Un long circuit", "14": "Quatre-cent-vingt-et-un", "15": "T\xE9l\xE9com", "16": "Le cheval de Trois", "17": "Les cubes de Rama et Nujean", "18": "Qui veut gagner un million\u202F?" },
+  "2006": { "1": "Le patron du d\xE9", "2": "Les triangles", "3": "Le quaranti\xE8me championnat", "4": "Le recueil", "5": "D\xE9coupage", "6": "Une petite somme", "7": "Les rectangles", "8": "La bonne r\xE9ponse", "9": "Une ann\xE9e difficile", "10": "Octuple", "11": "Les r\xE9gions", "12": "La terrasse", "13": "Moyennes \xE0 la carte", "14": "Les deux nombres de l\u2019ann\xE9e", "15": "D\u2019une ann\xE9e \xE0 l\u2019autre", "16": "Trois points int\xE9rieurs", "17": "Quatre figures et c\u2019est tout", "18": "Les cartes du mage Hic" },
+  "2007": { "1": "Les carreaux de Caroline", "2": "La bonne r\xE9ponse", "3": "Le satellite", "4": "Le sapin", "5": "Nombres \xE0 caser", "6": "Les nombres de l\u2019ann\xE9e", "7": "Les choristes", "8": "Barrons, barrons", "9": "Inflation", "10": "Eux ou lui", "11": "Les momies", "12": "Les montres", "13": "Le nombre de Paul", "14": "De 1 \xE0 16", "15": "Enl\xE8ve allumettes", "16": "Auto-commentaire", "17": "Avec deux lettres", "18": "Le lotissement du bonheur" },
+  "2008": { "1": "Les six d\xE9partements", "2": "Les timbres", "3": "Addition \xE0 compl\xE9ter", "4": "La pyramide", "5": "La course", "6": "Les 4 op\xE9rations", "7": "En partant de 2008", "8": "Les neuf jetons", "9": "Sym\xE9trie", "10": "Le jeu vid\xE9o de Victor", "11": "Jeu de nombres", "12": "Bateau sur l\u2019eau", "13": "D\xE9coupage", "14": "Dans l\u2019ordre", "15": "Le t\xE9l\xE9si\xE8ge", "16": "Les nombres premiers", "17": "Dames chinoises en solitaire", "18": "Les ruches d\u2019Abella" },
+  "2009": { "1": "La pyramide", "2": "Autor\xE9f\xE9rence", "3": "Les cerises", "4": "Les carr\xE9s", "5": "Produit + somme", "6": "Des creux et des bosses", "7": "Des taches qui cachent", "8": "Cinq poids, deux mesures", "9": "Devine-figure", "10": "Les \xE9tiquettes", "11": "Le 2010e", "12": "Un sept renversant", "13": "Les thermom\xE8tres", "14": "En carr\xE9s", "15": "La suite de Fibo et de G\xE9o", "16": "Dans les deux sens", "17": "Ah les vaches\u202F!", "18": "Les boulets de canon mon\xE9gasques" },
+  "2010": { "1": "Le jeu de l\u2019ann\xE9e", "2": "La boum", "3": "Addition litt\xE9rale", "4": "Les bus", "5": "La diff\xE9rence de l\u2019ann\xE9e", "6": "Pyramide logique", "7": "Le code", "8": "Trois symboles \xE0 barrer", "9": "L\u2019encyclop\xE9die Universalis", "10": "Mastermind glissant", "11": "Moiti\xE9s de somme", "12": "Le quadrilat\xE8re", "13": "En sept coups de scie", "14": "L\u2019anagramme sextuple", "15": "Le grand nombre", "16": "Les trois carr\xE9s", "17": "Les nombres de Michel", "18": "La farce du concierge" },
+  "2011": { "1": "Les quatre jetons", "2": "Chocolat", "3": "Le blason de Mathias", "4": "Palindrome", "5": "Le poisson", "6": "L\u2019\xE2ge de Mathias", "7": "Les timbres", "8": "Au mus\xE9e", "9": "Les sept baguettes", "10": "Les trente segments", "11": "Les cent multiples", "12": "Quelle heure est-il\u202F?", "13": "Bon jeu\u202F!", "14": "Qui perd triple", "15": "Huit en deux", "16": "Un homme \xE0 la mer", "17": "L\u2019\xE2ge de Matt Usalem", "18": "La for\xEAt de Triena" },
+  "2012": { "1": "Le verre vide", "2": "En toutes lettres", "3": "Quatre cases", "4": "Labyrinthe", "5": "Le fer \xE0 cheval", "6": "Devine-\xE2ge", "7": "La suite de Mathilde", "8": "Les cinq mercredis", "9": "Onzaines \xE0 gogo", "10": "\xC0 treize heures", "11": "Les carr\xE9s de Mathias", "12": "Le coll\xE8ge de l\u2019ann\xE9e", "13": "Carr\xE9ment givr\xE9\u202F!", "14": "Polygones autor\xE9f\xE9rents", "15": "Mini-p\xE9ri", "16": "Multiplication premi\xE8re", "17": "Les divisions de l\u2019ann\xE9e", "18": "Une boule dans un t\xE9tra\xE8dre" },
+  "2013": { "1": "La spirale", "2": "Les dix feuilles", "3": "Deux menteurs sur trois", "4": "Les trois triangles", "5": "Les dominos", "6": "La brosse des maths", "7": "La cr\xE8me ne compte pas pour du beurre", "8": "Dr\xF4le de rectangle", "9": "Les deux nombres", "10": "La pendule", "11": "Distance de freinage", "12": "Le nombre du Mage Hic", "13": "Le serpent de l\u2019ann\xE9e", "14": "Recouvrement de triangles", "15": "La sph\xE8re entre les deux cubes", "16": "Tourne hexagone", "17": "Tangram magique", "18": "Cinq quarts de pizza" },
+  "2014": { "1": "Les 10 pi\xE8ces", "2": "Les dates de l\u2019ann\xE9e", "3": "Autor\xE9f\xE9rence", "4": "Le chamboultout", "5": "Les bracelets", "6": "Les chansons", "7": "La toupie magique", "8": "Le nombre de Mathias", "9": "Les triangles de bambou", "10": "La suite de Mathias", "11": "Les amis", "12": "En toute transparence", "13": "La rose des vents", "14": "Les deux rectangles", "15": "Les nombres de l\u2019ann\xE9e", "16": "L\u2019enclos", "17": "Le panneau routier", "18": "La monnaie de Maths-Pays" },
+  "2015": { "1": "Futoshiki", "2": "R\xE9p\xE9titions", "3": "Autor\xE9f\xE9rence", "4": "Le panneau routier", "5": "L\u2019enseigne lumineuse", "6": "L\u2019op\xE9ration de Mathilde", "7": "Les nombres de Mathias", "8": "Le r\xE9veil de M. de la Palice", "9": "Le puzzle de Mathilde", "10": "Le cadenas", "11": "La bande de Marius", "12": "Deux arcs de cercle", "13": "Le coloriage du bateau", "14": "Le lima\xE7on magique", "15": "Les nombres de l\u2019ann\xE9e", "16": "Moyenne de carr\xE9s", "17": "Le nombre du bonheur", "18": "Les polygones de Pytha Gore" },
+  "2016": { "1": "Kakuro", "2": "Les pes\xE9es", "3": "L\u2019encyclop\xE9die", "4": "Les polyminos", "5": "Que d\u2019eau\u202F!", "6": "Un petit nombre", "7": "Hitori", "8": "Avec des A et des B", "9": "Le nombre de Mathilde", "10": "Coloriage", "11": "Les quotients", "12": "La voyante", "13": "L\u2019\xE2ge du capitaine", "14": "Le nombre de Mathias", "15": "Les deux puces", "16": "Deux sph\xE8res dans un cube", "17": "Cubez les chiffres", "18": "(T\xE9tra et octa)\xE8dres" },
+  "2017": { "1": "Les chemins des maths", "2": "Les carr\xE9s", "3": "La bande des neuf", "4": "Le num\xE9rotage des pages", "5": "Les trois dominos", "6": "D\xE9coupage pour un carr\xE9", "7": "Gar\xE7ons et filles", "8": "Les carr\xE9s semi-magiques", "9": "Double et triple", "10": "Un cryptarithme", "11": "L\u2019anniversaire", "12": "Devine labyrinthe", "13": "Devine nombres", "14": "Les cartes num\xE9rot\xE9es", "15": "Sommes et produits", "16": "Entre chien et chat", "17": "Palindromie carr\xE9e", "18": "Compte nombres" },
+  "2018": { "1": "Quatre nombres \xE0 placer", "2": "Les carr\xE9s", "3": "\xC0 la maternelle", "4": "La coccinelle", "5": "L\u2019anniversaire", "6": "Suite", "7": "Le livre de Mathilde", "8": "Les triminos", "9": "Le club de basket", "10": "Loterie", "11": "Le bateau", "12": "Course automobile", "13": "Un multiple singulier", "14": "Le petit bois", "15": "La pyramide de Mick Erinos", "16": "Le terrain du p\xE8re Fide", "17": "Successeur et double", "18": "Somme des cubes" },
+  "2019": { "1": "Du six au neuf", "2": "Sans les chiffres de l\u2019ann\xE9e", "3": "Le solide", "4": "Les crayons", "5": "Le sac de billes", "6": "Le nombre myst\xE9rieux", "7": "Des billes de toutes les couleurs", "8": "La course \xE0 pied", "9": "La roue magique", "10": "Le nombre de Mathias", "11": "Les disques", "12": "Dissection d\u2019un rectangle", "13": "L\u2019hexagone", "14": "Un carr\xE9 qui tourne rond", "15": "Aidez D\xE9d\xE9", "16": "Concat\xE9nation", "17": "Rectangle de carr\xE9s", "18": "La suite de Mathias" },
+  "2020": { "1": "La bande des six", "2": "Triple exigence", "3": "\xC9change de cavaliers", "4": "Le d\xE9 de Mathilde", "5": "Les cam\xE9ras de surveillance", "6": "Une ann\xE9e heureuse", "7": "Les couleurs", "8": "Etadate", "9": "L\u2019\xE2ge d\u2019Archibald", "10": "La combinaison", "11": "Deux fois OOUUI", "12": "Deux fois trois", "13": "Les pions tricolores", "14": "La roue", "15": "Aires et p\xE9rim\xE8tres", "16": "La derni\xE8re carte", "17": "Un grand verger", "18": "Les quatre produits serr\xE9s" },
+  "2021": { "1": "Les engrenages", "2": "Un partage \xE9quitable", "3": "Les cubes", "4": "L\u2019araign\xE9e", "5": "Carr\xE9 latin", "6": "Le multiple de l\u2019ann\xE9e", "7": "Le t\xE9l\xE9si\xE8ge", "8": "Les chiffres de l\u2019ann\xE9e", "9": "Une suite incertaine", "10": "Les chevaux d\u2019Aristide", "11": "Les rectangles", "12": "Les fractions", "13": "Les pi\xE8ces de Picsou", "14": "Le pr\xE9 du p\xE8re Drau", "15": "Un rectangle \xE0 reconstituer", "16": "La somme de l\u2019ann\xE9e", "17": "Cinq points et des plans", "18": "Les c\xE8dres de l\u2019arboretum" },
+  "2022": { "1": "L\u2019enclos", "2": "La tirelire", "3": "Jeu de cartes", "4": "Les gommettes", "5": "La grille", "6": "Les pierres de Joe", "7": "Le triangle de l\u2019ann\xE9e", "8": "Le cadenas", "9": "Nombre et carr\xE9 retournables", "10": "Deux additions et un caf\xE9", "11": "La loterie", "12": "Que d\u2019\xE9lastiques\u202F!", "13": "Les tuyaux", "14": "Quatorze nombres effac\xE9s", "15": "L\u2019\xE2ge de Dominique", "16": "Il est g\xE9n\xE9reux, Laux\u202F!", "17": "Perdu dans la for\xEAt", "18": "La rosace de Papy Francis" },
+  "2023": { "1": "Quatre pi\xE8ces pour un carr\xE9", "2": "Les timbres", "3": "Les jetons", "4": "Le radio-r\xE9veil", "5": "Carr\xE9 magique", "6": "Les pommes", "7": "Date et diviseurs", "8": "Une date qui se r\xE9p\xE8te", "9": "Six carr\xE9s pour un rectangle", "10": "L\xE9a va \xE0 Lima", "11": "Les dominos", "12": "Le cube de Cun\xE9gonde", "13": "\xC9clipse", "14": "Parall\xE9l\xE9pip\xE8des", "15": "Le collier", "16": "Les p\xE9pites d\u2019or", "17": "Kal\xE9idoscope", "18": "Le potager du P\xE8re Sil" },
+  "2024": { "1": "T\xE9traminos", "2": "Les fl\xE9chettes", "3": "La biblioth\xE8que", "4": "Les bonbons", "5": "Un partage facile", "6": "L\u2019escargot", "7": "La tirelire de Mathias", "8": "Les quatre carr\xE9s", "9": "Les deux calendriers", "10": "Une poule matheuse et pondeuse", "11": "Dr\xF4le de calcul", "12": "Les trap\xE8zes de l\u2019ann\xE9e", "13": "Optimisons\u2026", "14": "Une \xE9galit\xE9 lumineuse", "15": "Mosa\xEFque", "16": "Pyramide de cubes", "17": "Jeu de billes", "18": "Un nombre bien myst\xE9rieux" },
+  "2025": { "1": "Deux dates", "2": "Intersections", "3": "Jus de pomme", "4": "L'aquarium", "5": "Labyrinthe", "6": "Les quatre amis", "7": "Tr'addition", "8": "Donnez-nous le LA", "9": "La plan\xE8te Maths", "10": "Des entiers somme-somme-produit", "11": "Les trois carr\xE9s", "12": "Moyennons", "13": "Les scores du concours", "14": "Atteindre 2025", "15": "Des urnes et des boules", "16": "Un cube \xE0 Sion", "17": "Poup\xE9es russes", "18": "Tic-Tac-Toc" },
+  "2026": { "1": "Le d\xE9fi du chocolatier", "2": "Le chapeau de l'ann\xE9e", "3": "Tirelire", "4": "Les intrus", "5": "No\xEBl a trop par rapport \xE0 L\xE9on", "6": "Ma recette", "7": "\xC0 la chasse aux \u0153ufs", "8": "Le train mexicain", "9": "Les dates d'Annie Versaire", "10": "Diviseurs", "11": "Les \xE2ges crois\xE9s", "12": "L'escalier roulant", "13": "Jetons \xE0 retourner", "14": "Rapporteur", "15": "Sa revue pr\xE9f\xE9r\xE9e", "16": "Michel astique sa voiture", "17": "Une dr\xF4le de tablette", "18": "Le bois du P\xE8re Lucien" }
+};
+
+// src/patterns.js
+var PAT = { seuilMur: 0.75, nbPatterns: 26, maxEssaisJour: 60 };
+var CLE_PAT = /^pat:[0-9a-f]{64}:\d{4}:\d{10,14}$/;
+async function routePatterns(chemin, env, request, c, cors, h) {
+  const R = { "/pat/envoyer": patEnvoyer, "/pat/etat": patEtat, "/admin/pat": adminPat, "/admin/pat/supprimer": adminPatSupprimer };
+  const f = R[chemin];
+  return f ? await f(env, c, cors, h, request) : null;
+}
+var pourcent = (justes, total) => total > 0 ? Math.round(justes / total * 100) : 0;
+function corrigerPatterns(annee, rep) {
+  const cles = PAT_CLES[String(annee)];
+  if (!cles) return null;
+  const propre = {}, faux = [];
+  let justes = 0;
+  for (const [num, acceptes] of Object.entries(cles)) {
+    const n = Number(rep && rep[num]);
+    const choisi = Number.isInteger(n) && n >= 1 && n <= PAT.nbPatterns ? n : null;
+    if (choisi) propre[num] = choisi;
+    if (choisi && acceptes.includes(choisi)) justes++;
+    else faux.push(num);
+  }
+  return { rep: propre, justes, total: Object.keys(cles).length, faux };
+}
+var vueEleve = (v, cle) => ({
+  cle,
+  annee: v.annee,
+  justes: v.justes,
+  total: v.total,
+  pourcent: pourcent(v.justes, v.total),
+  faux: v.faux,
+  rep: v.rep,
+  date: v.date,
+  mur: !!v.mur
+});
+async function patEnvoyer(env, c, cors, h) {
+  const eleve = await h.identifier(env, c.classe, c.code);
+  if (!eleve) return h.json({ erreur: "Code inconnu" }, 403, cors);
+  const annee = String(c.annee || "");
+  if (!/^\d{4}$/.test(annee) || !PAT_CLES[annee]) return h.json({ erreur: "Quiz inconnu" }, 400, cors);
+  if (typeof c.envoi !== "string" || !/^\d{10,14}$/.test(c.envoi)) return h.json({ erreur: "Envoi invalide" }, 400, cors);
+  if (!c.rep || typeof c.rep !== "object") return h.json({ erreur: "R\xE9ponses invalides" }, 400, cors);
+  const cle = `pat:${eleve.empreinte}:${annee}:${c.envoi}`;
+  const existant = JSON.parse(await env.SUIVI.get(cle) || "null");
+  if (existant) return h.json({ ok: true, deja: true, essai: vueEleve(existant, cle) }, 200, cors);
+  const jour = (/* @__PURE__ */ new Date()).toISOString().slice(0, 10);
+  const cleQuota = `patquota:${eleve.empreinte}:${jour}`;
+  const nb = Number(await env.SUIVI.get(cleQuota)) || 0;
+  if (nb >= PAT.maxEssaisJour) return h.json({ erreur: "Beaucoup d'essais aujourd'hui : r\xE9essaie demain" }, 429, cors);
+  await env.SUIVI.put(cleQuota, String(nb + 1), { expirationTtl: 172800 });
+  const r = corrigerPatterns(annee, c.rep);
+  const v = { code: eleve.code, classe: c.classe, annee: Number(annee), ...r, date: (/* @__PURE__ */ new Date()).toISOString() };
+  try {
+    if (r.total && r.justes / r.total >= PAT.seuilMur && h.murAjouter) {
+      const id = await h.murAjouter(
+        env,
+        eleve.empreinte,
+        c.classe,
+        eleve.code,
+        "mathsite",
+        `pat:${annee}`,
+        `a reconnu [[${r.justes}/${r.total}]] patterns au quiz FFJM ${annee}`,
+        "Quiz des patterns",
+        r.justes === r.total
+      );
+      if (id) v.mur = true;
+    }
+  } catch (e) {
+  }
+  await env.SUIVI.put(cle, JSON.stringify(v));
+  return h.json({ ok: true, essai: vueEleve(v, cle), prenom: await h.prenomDe(env, c.classe, eleve.code) }, 200, cors);
+}
+async function patEtat(env, c, cors, h) {
+  const eleve = await h.identifier(env, c.classe, c.code);
+  if (!eleve) return h.json({ erreur: "Code inconnu" }, 403, cors);
+  const essais = [];
+  for (const cle of await h.toutesLesCles(env, `pat:${eleve.empreinte}:`)) {
+    const v = JSON.parse(await env.SUIVI.get(cle) || "null");
+    if (v) essais.push(vueEleve(v, cle));
+  }
+  essais.sort((x, y) => String(x.date).localeCompare(String(y.date)));
+  return h.json({ ok: true, prenom: await h.prenomDe(env, c.classe, eleve.code), seuil: PAT.seuilMur, essais }, 200, cors);
+}
+async function adminPat(env, c, cors, h, request) {
+  const refus = await h.verifierMotDePasse(env, request, c.motdepasse, cors);
+  if (refus) return refus;
+  const essais = [];
+  for (const cle of await h.toutesLesCles(env, "pat:")) {
+    const v = JSON.parse(await env.SUIVI.get(cle) || "null");
+    if (!v) continue;
+    const attendus = PAT_CLES[String(v.annee)] || {};
+    const prenom = await h.prenomDe(env, v.classe, v.code);
+    essais.push({
+      cle,
+      prenom,
+      classe: v.classe,
+      annee: v.annee,
+      justes: v.justes,
+      total: v.total,
+      pourcent: pourcent(v.justes, v.total),
+      faux: v.faux,
+      rep: v.rep,
+      attendus,
+      titres: PAT_TITRES[String(v.annee)] || {},
+      date: v.date,
+      mur: !!v.mur
+    });
+  }
+  essais.sort((x, y) => String(x.date).localeCompare(String(y.date)));
+  return h.json({ ok: true, seuil: PAT.seuilMur, essais }, 200, cors);
+}
+async function adminPatSupprimer(env, c, cors, h, request) {
+  const refus = await h.verifierMotDePasse(env, request, c.motdepasse, cors);
+  if (refus) return refus;
+  if (typeof c.cle !== "string" || !CLE_PAT.test(c.cle)) return h.json({ erreur: "Essai invalide" }, 400, cors);
+  const existe = !!await env.SUIVI.get(c.cle);
+  if (existe) await env.SUIVI.delete(c.cle);
+  return h.json({ ok: true, supprimes: existe ? 1 : 0 }, 200, cors);
+}
+
 // src/index.js
 var ROUTINES = ["probabilites", "technologie", "parole"];
 var CLASSES = ["5e", "seconde", "famille"];
@@ -1242,6 +1447,10 @@ var index_default = {
       if (chemin === "/admin/reponses/supprimer") return await adminReponsesSupprimer(env, request, corps, cors);
       if (chemin.startsWith("/am/") || chemin === "/admin/am" || chemin.startsWith("/admin/am/")) {
         const r = await routeAutresMatieres(chemin, env, request, corps, cors, OUTILS_EXAMEN);
+        if (r) return r;
+      }
+      if (chemin.startsWith("/pat/") || chemin === "/admin/pat" || chemin.startsWith("/admin/pat/")) {
+        const r = await routePatterns(chemin, env, request, corps, cors, OUTILS_EXAMEN);
         if (r) return r;
       }
       if (chemin.startsWith("/examen/") || chemin.startsWith("/admin/examen")) {
@@ -1877,7 +2086,7 @@ async function recupererCorrection(env, cle, v, force = false) {
   await env.SUIVI.put(cle, JSON.stringify(v));
   return v;
 }
-function vueEleve(v, cle) {
+function vueEleve2(v, cle) {
   const enRetard = v.statut === "en_cours" && Date.now() - Date.parse(v.attenteDepuis || v.date) > RETARD_MS;
   return {
     cle,
@@ -1904,7 +2113,7 @@ async function reponsesEnvoyer(env, c, cors) {
   if (reponses.some((x) => !x)) return json({ erreur: "R\xE9ponds \xE0 tous les exercices avant d'envoyer" }, 400, cors);
   const cle = `rep:${eleve.empreinte}:${c.routine}:${jour}:${c.envoi}`;
   const existant = JSON.parse(await env.SUIVI.get(cle) || "null");
-  if (existant) return json({ ok: true, deja: true, envoi: vueEleve(existant, cle) }, 200, cors);
+  if (existant) return json({ ok: true, deja: true, envoi: vueEleve2(existant, cle) }, 200, cors);
   const aujourdhui = (/* @__PURE__ */ new Date()).toISOString().slice(0, 10);
   const cleQuota = `envois:${eleve.empreinte}:${aujourdhui}`;
   const nbJour = Number(await env.SUIVI.get(cleQuota)) || 0;
@@ -1932,7 +2141,7 @@ async function reponsesEnvoyer(env, c, cors) {
     }
   }
   await env.SUIVI.put(cle, JSON.stringify(v));
-  return json({ ok: true, envoi: vueEleve(v, cle) }, 200, cors);
+  return json({ ok: true, envoi: vueEleve2(v, cle) }, 200, cors);
 }
 async function reponsesEtat(env, c, cors) {
   const eleve = await identifier(env, c.classe, c.code);
@@ -1952,7 +2161,7 @@ async function reponsesEtat(env, c, cors) {
     let v = JSON.parse(await env.SUIVI.get(cle) || "null");
     if (!v) continue;
     v = await recupererCorrection(env, cle, v);
-    envois.push(vueEleve(v, cle));
+    envois.push(vueEleve2(v, cle));
   }
   envois.sort((x, y) => String(x.date).localeCompare(String(y.date)));
   return json({ ok: true, envois }, 200, cors);
