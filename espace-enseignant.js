@@ -49,7 +49,8 @@ const SITES = [
     { id: "fiches", nom: "Fiches « Je la connais »", ico: "▦" }
   ] },
   { id: "morphosite", nom: "MorphoSite", couleur: "#b79bff", signe: "φ", activites: [
-    { id: "projets", nom: "Projets", ico: "◆" }
+    { id: "projets", nom: "Projets", ico: "◆" },
+    { id: "defis-mo", nom: "Défis (corrigés par Claude)", ico: "✎" }
   ] }
 ];
 const OUTILS = [
@@ -112,9 +113,9 @@ async function charger() {
   const mdp = lireMdp();
   const etat = await appelerSuivi("/admin/etat", { motdepasse: mdp }, 20000);   // vérifie aussi le mot de passe
   const appel = (route, cle) => appelerSuivi(route, { motdepasse: mdp }, 25000).then(r => cle ? r[cle] : r);
-  const [rep, am, ex, par, prog, ms, titres, cat, pat] = await Promise.allSettled([
+  const [rep, am, ex, par, prog, ms, titres, cat, pat, dfi] = await Promise.allSettled([
     appel("/admin/reponses", "envois"), appel("/admin/am"), appel("/admin/examen", "examen"), appel("/admin/parole", "seances"),
-    appel("/admin/progres", "eleves"), chargerMathSite(), chargerTitres(), chargerCatalogue(), appel("/admin/pat", "essais")
+    appel("/admin/progres", "eleves"), chargerMathSite(), chargerTitres(), chargerCatalogue(), appel("/admin/pat", "essais"), appel("/admin/defi", "defis")
   ]);
   const val = (r, route) => r.status === "fulfilled" ? [r.value, ""] : [null, route ? erreurRoute(r.reason, route) : (r.reason && r.reason.message) || "indisponible"];
   const d = { etat: etat.eleves || [], erreurs: {} };
@@ -125,6 +126,7 @@ async function charger() {
   [d.progres, d.erreurs.progres] = val(prog, "/admin/progres");
   [d.mathsite, d.erreurs.mathsite] = val(ms);
   [d.pat, d.erreurs.pat] = val(pat, "/admin/pat");
+  [d.defisMo, d.erreurs.defisMo] = val(dfi, "/admin/defi");
   d.titres = titres.status === "fulfilled" ? titres.value : {};
   d.catalogue = cat.status === "fulfilled" ? cat.value : {};
   return d;
@@ -173,7 +175,7 @@ function construire(d) {
     let e = parCle.get(cle);
     if (!e) {
       e = { cle, prenom, nom: prenom || `Élève ${emp.slice(0, 6)}`, classes: new Set(), empreintes: new Set(),
-        etats: [], envois: [], seances: [], amQuiz: [], amExos: [], examen: [], pat: [], prog: {} };
+        etats: [], envois: [], seances: [], amQuiz: [], amExos: [], defisMo: [], examen: [], pat: [], prog: {} };
       parCle.set(cle, e);
     }
     if (emp) e.empreintes.add(emp);
@@ -183,6 +185,7 @@ function construire(d) {
   d.etat.forEach(x => eleve(x, x.empreinte).etats.push(x));
   (d.envois || []).forEach(x => eleve(x, empDe(x)).envois.push(x));
   (d.parole || []).forEach(x => eleve(x, empDe(x)).seances.push(x));
+  if (d.defisMo) d.defisMo.forEach(x => eleve(x, empDe(x)).defisMo.push(x));
   if (d.am) { d.am.quiz.forEach(x => eleve(x, empDe(x)).amQuiz.push(x)); d.am.exercices.forEach(x => eleve(x, empDe(x)).amExos.push(x)); }
   (d.examen || []).forEach(x => eleve(x, empDe(x)).examen.push(x));
   (d.pat || []).forEach(x => eleve(x, empDe(x)).pat.push(x));
@@ -276,6 +279,7 @@ function resume(e, site, act) {
     r.n = quizDe(e, site, QUIZ_FILTRES[site + "/" + act]).length; r.texte = pluriel(r.n, "quiz", "quiz");
   } else if (act === "fiches") { const l = fichesDe(e); r.n = l.length; r.texte = pluriel(r.n, "paquet"); }
   else if (act === "etapes") { r.n = etapesDe(e).length; r.texte = `${r.n}/15 étapes`; }
+  else if (act === "defis-mo") { r.n = e.defisMo.length; r.rouge = e.defisMo.filter(x => probleme(x.statut)).length; r.ambre = e.defisMo.filter(x => x.statut === "corrige" && !x.valideLe).length; r.texte = pluriel(r.n, "défi"); }
   else if (act === "projets") { const l = projetsDe(e); r.n = l.length; const f = l.filter(x => x.fini).length; r.texte = `${f} fini${f > 1 ? "s" : ""} sur ${l.length}`; }
   return r;
 }
@@ -421,7 +425,7 @@ function dessinerPanneau() {
 
 // ---------- Vues : tous les élèves, un élève, un site ----------
 function erreursHtml() {
-  const libelles = { envois: "Probabilités et Technologie", am: "MathSite, autres matières", examen: "Examen FFJM", parole: "Fluidité verbale", progres: "Jeux des autres sites", mathsite: "Évaluations MathSite", pat: "Quiz des patterns" };
+  const libelles = { envois: "Probabilités et Technologie", am: "MathSite, autres matières", examen: "Examen FFJM", parole: "Fluidité verbale", progres: "Jeux des autres sites", mathsite: "Évaluations MathSite", defisMo: "Défis MorphoSite", pat: "Quiz des patterns" };
   const l = Object.entries(D.erreurs).filter(([, v]) => v);
   return l.length ? `<div class="bloc-ee"><p class="erreur" style="margin:0">Certaines données n'ont pas pu être chargées :</p><ul class="small">${l.map(([k, v]) => `<li><b>${esc(libelles[k] || k)}</b> : ${esc(v)}</li>`).join("")}</ul></div>` : "";
 }
@@ -472,7 +476,8 @@ function activiteHtml(e, s, a) {
     "mathsite/am-exos": () => amExosHtml(e),
     "iasite/etapes": () => etapesHtml(e),
     "quantumsite/fiches": () => fichesHtml(e),
-    "morphosite/projets": () => projetsHtml(e)
+    "morphosite/projets": () => projetsHtml(e),
+    "morphosite/defis-mo": () => defisMoHtml(e)
   };
   return tete + (vues[cle] ? vues[cle]() : quizHtml(e, s.id, QUIZ_FILTRES[cle]));
 }
@@ -742,6 +747,55 @@ function amRelancer(cle) {
 function amSupprimer(cle) {
   if (!confirm("Supprimer cette note du suivi ? (Un exercice reste dans le dépôt privé.)")) return;
   return action("/admin/am/supprimer", { cle }, "✓ Supprimé.");
+}
+
+// ---------- MorphoSite : défis corrigés par Claude ----------
+function defisMoHtml(e) {
+  if (D.erreurs.defisMo) return erreurBloc("defisMo");
+  const l = e.defisMo;
+  if (!l.length) return vide("Aucun défi rendu pour l'instant (MorphoSite > fin de chaque projet).");
+  const aRelire = l.filter(x => x.statut === "corrige" && !x.valideLe).length;
+  return `<div class="bloc-ee ecrit-ens"><h2>${pluriel(l.length, "défi rendu", "défis rendus")} · ${aRelire} correction${aRelire > 1 ? "s" : ""} pas encore relue${aRelire > 1 ? "s" : ""}</h2>
+    <p class="small">Chaque défi (texte + liens) est corrigé par Claude : note sur 20, critères, pistes. Changez la note ou le texte puis « Enregistrer » : l'élève voit votre version.</p>
+    ${l.slice().reverse().map(defiMoHtml).join("")}</div>`;
+}
+function defiMoHtml(e) {
+  const [cls, lib] = AM_STATUTS[e.statut] || ["probleme", e.statut];
+  const c = e.correction || {}, auto = e.correctionAuto || {};
+  const id = idEnvoi(e.cle);
+  const liste = t => (t || []).map(x => `<li>${esc(x)}</li>`).join("");
+  return `<div class="seance-p" id="env-${id}">
+    <h3>Défi ${e.defi} · essai ${e.essai || 1}<small>${esc(dateFr(e.date))}</small>
+      <span class="statut ${cls}">${esc(lib)}${e.valideLe ? " · relu" : ""}</span></h3>
+    <p class="small">${esc(e.titre || "")}${e.erreur ? ` · ${esc(e.erreur)}` : ""}</p>
+    ${auto.aVerifier ? `<p class="alerte">⚠ Claude signale : ${esc(auto.aVerifier)}</p>` : ""}
+    <h4>Travail de l'élève</h4><pre>${esc(e.reponse || "")}</pre>
+    ${(e.liens || []).length ? `<p class="small"><b>Liens :</b></p><ul class="small">${(e.liens).map(u => `<li><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(u)}</a></li>`).join("")}</ul>` : ""}
+    ${e.statut === "corrige" ? `<h4>Correction affichée à l'élève</h4>
+      ${(c.criteres || []).length ? `<p class="small">${c.criteres.map(q => `${esc(q.critere)} : ${esc(q.points)}/${esc(q.sur)}`).join(" · ")}</p>` : ""}
+      ${(c.pointsForts || []).length ? `<p class="small"><b>Réussi :</b></p><ul class="small">${liste(c.pointsForts)}</ul>` : ""}
+      ${(c.pistes || []).length ? `<p class="small"><b>Pistes :</b></p><ul class="small">${liste(c.pistes)}</ul>` : ""}
+      ${(c.liensLus || []).length ? `<p class="small"><b>Liens lus par Claude :</b></p><ul class="small">${liste(c.liensLus)}</ul>` : ""}` : ""}
+    <p class="score-ligne">Note : <input type="number" step="0.5" min="0" max="20" id="n-${id}" value="${c.note ?? ""}"> / 20</p>
+    <textarea class="texte-corr" id="x-${id}" placeholder="${e.statut === "en_cours" ? "Correction en cours… (vous pouvez aussi l'écrire vous-même)" : "Texte de correction"}">${esc(c.texte || "")}</textarea>
+    <div class="barre">
+      <button class="btn" onclick="defiMoEnregistrer('${e.cle}')">Enregistrer</button>
+      <button class="btn btn--secondaire" onclick="defiMoRelancer('${e.cle}')">Redemander à Claude</button>
+      <button class="lien" onclick="defiMoSupprimer('${e.cle}')">Supprimer</button>
+    </div></div>`;
+}
+function defiMoEnregistrer(cle) {
+  const id = idEnvoi(cle);
+  return action("/admin/defi/modifier", { cle, texte: document.getElementById("x-" + id).value, note: document.getElementById("n-" + id).value },
+    "✓ Correction enregistrée : l'élève voit votre version.", "env-" + id);
+}
+function defiMoRelancer(cle) {
+  if (!confirm("Redemander une correction à Claude pour ce défi ? La correction actuelle sera remplacée quand la nouvelle arrivera.")) return;
+  return action("/admin/defi/relancer", { cle }, "✓ Correction redemandée à Claude (quelques minutes).", "env-" + idEnvoi(cle));
+}
+function defiMoSupprimer(cle) {
+  if (!confirm("Supprimer ce défi du suivi ? (Il reste dans le dépôt privé.)")) return;
+  return action("/admin/defi/supprimer", { cle }, "✓ Supprimé.");
 }
 
 // ---------- Quiz, fiches, étapes, projets des autres sites (lecture) ----------
