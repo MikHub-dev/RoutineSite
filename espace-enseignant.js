@@ -600,12 +600,69 @@ const EX_VERDICTS = { bravo: "Bravo", a_refaire: "À refaire" };
 function examenHtml(e) {
   if (D.erreurs.examen) return erreurBloc("examen");
   const l = copiesRendues(e);
-  if (!l.length) return vide("Aucune copie pour l'instant. Elles apparaissent ici dès que l'élève rend un sujet (MathSite > DM > Pratiquer > Préparations aux concours).");
+  if (!l.length) return examenGrilleHtml(e) + vide("Aucune copie pour l'instant. Elles apparaissent ici dès que l'élève rend un sujet (MathSite > DM > Pratiquer > Préparations aux concours).");
   const bravo = e.examen.filter(c => c.statut === "bravo").length;
-  return `<div class="bloc-ee ecrit-ens"><h2>${pluriel(l.length, "copie rendue", "copies rendues")} · ${bravo} sujet${bravo > 1 ? "s" : ""} réussi${bravo > 1 ? "s" : ""}</h2>
+  return examenGrilleHtml(e) + `<div class="bloc-ee ecrit-ens"><h2>${pluriel(l.length, "copie rendue", "copies rendues")} · ${bravo} sujet${bravo > 1 ? "s" : ""} réussi${bravo > 1 ? "s" : ""}</h2>
     <p class="small">Énoncés, réponses et méthodes : <button class="lien" onclick="choisir('o/ffjm')">Examen FFJM : sujets et corrigés</button>.</p>
     <p class="small">Le verdict (Bravo / À refaire) est donné tout de suite par le serveur ; Claude rédige ensuite le retour. « Redemander à Claude » relance le retour du dernier essai d'un sujet ; « Valider comme juste » transforme le dernier essai en Bravo (réponse juste écrite autrement).</p>
     ${l.map(examenEssaiHtml).join("")}</div>`;
+}
+// Grille des 21 sujets de la classe de l'élève : vert = réussi (du premier coup ou refait), orange = encore à refaire,
+// sans couleur = pas encore rendu. Titres lus dans les sujets servis par le Worker (même source que l'outil « sujets et corrigés »).
+function classeExamen(e) {
+  const c = e.examen.find(x => FFJM_NOMS[x.classe]);
+  return c ? c.classe : Object.keys(FFJM_NOMS).find(k => e.classes.has(k)) || null;
+}
+function etatSujet(e, classe, n) {
+  const c = e.examen.find(x => x.classe === classe && x.n === n);
+  const rendus = c ? c.essais.filter(x => x.fin) : [];
+  if (!rendus.length) return { etat: c && c.essais.length ? "en-cours" : "non-fait", rendus, c };
+  return { etat: c.statut === "bravo" ? "fait" : "a-refaire", rendus, c };
+}
+function examenGrilleHtml(e) {
+  const classe = classeExamen(e);
+  if (!classe) return "";
+  const d = SUJETS && SUJETS.classes && SUJETS.classes[classe];
+  if (!d) {
+    if (!SUJETS) setTimeout(chargerSujetsGrille, 0);
+    return `<div class="bloc-ee" id="ex-grille"><p class="aide" style="margin:0">${SUJETS ? `Titres des sujets de ${esc(FFJM_NOMS[classe])} indisponibles.` : "Chargement des sujets…"}</p></div>`;
+  }
+  const aujourdhui = new Date().toISOString().slice(0, 10);
+  const compte = { fait: 0, "a-refaire": 0 };
+  const cases = d.problemes.slice().sort((a, b) => a.n - b.n).map(p => {
+    const s = etatSujet(e, classe, p.n);
+    compte[s.etat] = (compte[s.etat] || 0) + 1;
+    const dernier = s.rendus.slice(-1)[0];
+    const essais = s.rendus.length > 1 ? ` · ${s.rendus.length} essais` : "";
+    const lib = { fait: s.rendus.length > 1 ? "Refait avec succès" : "Réussi", "a-refaire": "À refaire", "en-cours": "Commencé, pas encore rendu",
+      "non-fait": p.ouverture > aujourdhui ? `Pas encore ouvert (le ${jourFr(p.ouverture)})` : "Pas encore fait" }[s.etat];
+    const info = `n°${p.n} · ${p.titre} — ${lib}${essais}${dernier ? ` · dernier rendu le ${dateFr(dernier.fin)}` : ""}`;
+    const corps = `<b>n°${p.n}</b><span>${esc(p.titre)}</span>${s.etat === "fait" || s.etat === "a-refaire" ? `<small>${esc(lib)}${esc(essais)}</small>` : ""}`;
+    return dernier
+      ? `<button type="button" class="sujet ${s.etat}" title="${esc(info)} — voir la copie" onclick="examenVoirCopie('${s.c.cle}', ${dernier.essai})">${corps}</button>`
+      : `<div class="sujet ${s.etat}${p.ouverture > aujourdhui ? " futur" : ""}" title="${esc(info)}">${corps}</div>`;
+  }).join("");
+  return `<div class="bloc-ee" id="ex-grille"><h2 class="grille-titre"><span>Sujets réussis : ${compte.fait}/${d.problemes.length}${compte["a-refaire"] ? ` · <span class="ex-orange">${compte["a-refaire"]} à refaire</span>` : ""} <small class="small">(${esc(FFJM_NOMS[classe])})</small></span>
+      <span class="small"><button class="lien" onclick="choisir('o/ffjm')">Sujets et corrigés</button></span></h2>
+    <p class="small" style="margin:0 0 8px"><span class="ex-leg fait"></span> réussi ou refait avec succès · <span class="ex-leg a-refaire"></span> encore à refaire · <span class="ex-leg"></span> pas encore fait. Cliquez un sujet coloré pour voir la dernière copie.</p>
+    <div class="grille-sujets">${cases}</div></div>`;
+}
+async function chargerSujetsGrille() {
+  if (SUJETS || CHARGE_SUJETS) return;
+  CHARGE_SUJETS = true;
+  try { SUJETS = await appelerSuivi("/admin/examen/sujets", { motdepasse: lireMdp() }, 25000); }
+  catch (err) {
+    if (err.statut === 401) { ecrireMdp(""); return pageConnexion("Session expirée : saisissez de nouveau le mot de passe."); }
+    const z = document.getElementById("ex-grille");
+    if (z) z.innerHTML = `<p class="erreur" style="margin:0">${esc(erreurRoute(err, "/admin/examen/sujets"))} <button class="lien" onclick="CHARGE_SUJETS=false;chargerSujetsGrille()">Réessayer</button></p>`;
+    return;
+  } finally { CHARGE_SUJETS = false; }
+  const p = CHOIX.split("/");
+  if (p[0] === "a" && p[3] === "examen") { const y = window.scrollY; dessinerPanneau(); window.scrollTo(0, y); }
+}
+function examenVoirCopie(cle, essai) {
+  const z = document.getElementById(`env-${idEnvoi(cle)}-${essai}`);
+  if (z) { z.scrollIntoView({ block: "start", behavior: "smooth" }); z.classList.add("eclair"); setTimeout(() => z.classList.remove("eclair"), 1600); }
 }
 function examenEssaiHtml(e) {
   const c = e.copie, r = e.retour || {};
@@ -1096,7 +1153,7 @@ demarrer();
 
 // ---------- Outil : sujets et corrigés de l'examen FFJM ----------
 // Servis par le Worker derrière le mot de passe (dépôt privé), jamais par un fichier du site public.
-let SUJETS = null, SUJETS_CLASSE = "5e";
+let SUJETS = null, SUJETS_CLASSE = "5e", CHARGE_SUJETS = false;
 const FFJM_NOMS = { "5e": "5e", seconde: "Seconde" };
 const FFJM_METHODES = [["claude", "Claude", "#e08a63"], ["gemini", "Gemini", "#7fa2ff"], ["copilot", "Copilot", "#4fd1c0"]];
 async function ouvrirSujetsFfjm(force) {
