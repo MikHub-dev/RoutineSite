@@ -927,7 +927,12 @@ function analyseHtml(s) {
     ${a.erreur ? `<p class="small">Erreur du modèle : ${esc(a.erreur)}</p>` : ""}${corr}
     <button class="lien" type="button" onclick="relancerAnalyse('${esc(s.cle)}')">Relancer l'analyse</button></details>`;
 }
-function seanceHtml(s) {
+// Autre partie possible d'une même séance (même jour, l'autre exercice seulement) : cas d'un rafraîchissement de la page.
+const partieJumelle = (s, liste) => (liste || []).find(x => x.cle !== s.cle && Number(x.jour) === Number(s.jour)
+  && x.cle.split(":")[1] === s.cle.split(":")[1] && (x.ex1 || x.ex2) && (s.ex1 || s.ex2) && !(x.ex1 && s.ex1) && !(x.ex2 && s.ex2));
+const heureFr = iso => new Date(iso).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+function seanceHtml(s, _i, liste) {
+  const jumelle = partieJumelle(s, liste);
   const notes = s.notes || {}, notesAuto = s.notesAuto || {};
   const exos = ["ex1", "ex2"].filter(ex => s[ex]).map(ex => {
     const m = s[ex], auto = m.auto || {};
@@ -952,9 +957,13 @@ function seanceHtml(s) {
   const idS = s.cle.replace(/:/g, "_");
   return `<div class="seance-p" id="seance-${esc(idS)}" data-cle="${esc(s.cle)}">
     <h3>Jour ${esc(s.jour)}<small>${esc(dateFr(s.date))} · ${etat}</small></h3>
+    ${jumelle ? `<p class="aide">Cette séance n'a que ${s.ex1 ? "l'exercice 1" : "l'exercice 2"} ; la séance de ${esc(heureFr(jumelle.date))} du même jour a ${jumelle.ex1 ? "l'exercice 1" : "l'exercice 2"} (page rafraîchie pendant la séance ?).
+      <button class="btn" type="button" onclick="fusionnerSeances('${esc(s.cle)}','${esc(jumelle.cle)}')">Réunir les deux parties en une séance</button></p>` : ""}
+    ${s.analyse && s.analyse.fusion ? `<p class="small">Séance réunie à partir de deux parties (notes et audios conservés).</p>` : ""}
     ${audiosHtml(s)}
     ${analyseHtml(s)}
     ${exos}
+    ${(() => { const n = noteSur100(s); return n && n.complet ? `<p class="total-p">Note de la séance : ${nf(n.somme)} / 100 · ${esc(niveauNote(n.somme))}${n.auto ? " (automatique)" : ""}</p>` : ""; })()}
     <label class="small" for="retour-${esc(idS)}">Retour montré à l'élève (automatique ; vous pouvez le modifier)</label>
     <textarea id="retour-${esc(idS)}" data-retour>${esc(s.retour || (s.analyse && s.analyse.retour) || "")}</textarea>
     <div class="barre"><button class="btn" type="button" onclick="enregistrerNotes('${esc(s.cle)}')">Valider / corriger les notes</button>
@@ -1073,6 +1082,18 @@ async function enregistrerNotes(cle) {
     msg.textContent = "Échec : " + e.message; return;
   }
   await recharger("✓ Notes enregistrées.", "seance-" + cle.replace(/:/g, "_"));
+}
+async function fusionnerSeances(cleA, cleB) {
+  if (!confirm("Réunir ces deux parties en une seule séance ? Les exercices, les notes retenues et les enregistrements audio sont gardés ; la note sur 100 est recalculée.")) return;
+  const b = blocSeance(cleA), msg = b && b.querySelector("[data-msg]");
+  let r;
+  try { r = await appelerSuivi("/admin/parole/fusionner", { motdepasse: lireMdp(), cles: [cleA, cleB] }); }
+  catch (e) {
+    if (e.statut === 401) { ecrireMdp(""); return pageConnexion("Session expirée : saisissez de nouveau le mot de passe."); }
+    if (msg) msg.textContent = "Échec : " + e.message; else alert("Réunion impossible : " + e.message);
+    return;
+  }
+  await recharger("✓ Les deux parties sont réunies en une séance." + (r.jourFait ? " Le jour est maintenant marqué « fait »." : ""), "seance-" + r.cle.replace(/:/g, "_"));
 }
 async function relancerAnalyse(cle) {
   const b = blocSeance(cle), msg = b && b.querySelector("[data-msg]");
