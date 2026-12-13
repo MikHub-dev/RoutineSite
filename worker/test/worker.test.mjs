@@ -276,8 +276,16 @@ assert.equal(r.statut, 429, "blocage après trop d'échecs");
   assert.equal(f.notes, null, "les notes restent automatiques (aucune partie n'était validée)");
   assert.match(f.analyse.retour, /Total : 75,5\/100/); assert.ok(!/il faut les deux/.test(f.analyse.retour));
   assert.equal(f.analyse.statut, "ok");
+  // jour pas marqué (réunion interrompue) : l'enseignant le marque depuis la séance complète
+  const cleFait20 = "fait:" + "a".repeat(64) + ":parole:20";
+  kv.delete(cleFait20);
+  r = await appel("/admin/parole/marquer", { motdepasse: "secret-test", cle: kB });
+  assert.equal(r.statut, 200); assert.equal(r.corps.jourFait, true); assert.ok(kv.has(cleFait20));
+  r = await appel("/admin/parole/marquer", { motdepasse: "secret-test", cle: kB }); assert.equal(r.corps.jourFait, false, "déjà fait : rien à changer");
   kv.set(kA, JSON.stringify({ code: "ESSAIS", classe: "seconde", jour: 20, seance: "1765900100000", date: "2026-12-13T16:50:00.000Z", ex1, ex2: null, audios: [] }));
   r = await appel("/admin/parole/fusionner", { motdepasse: "secret-test", cles: [kA, kB] }); assert.equal(r.statut, 409, "même exercice des deux côtés : refusé");
+  kv.set(kA.replace(":20:", ":21:").replace("1765900100000", "1765990000000"), JSON.stringify({ code: "ESSAIS", classe: "seconde", jour: 21, seance: "1765990000000", date: "2026-12-14T16:50:00.000Z", ex1, ex2: null }));
+  r = await appel("/admin/parole/marquer", { motdepasse: "secret-test", cle: kA.replace(":20:", ":21:").replace("1765900100000", "1765990000000") }); assert.equal(r.statut, 409, "séance incomplète : pas de jour fait");
   kv.delete(kA); kv.delete(kB);
 }
 

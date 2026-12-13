@@ -896,7 +896,10 @@ function paroleHtml(e) {
   let corps;
   if (D.erreurs.parole) corps = `<p class="erreur">${esc(D.erreurs.parole)}</p>`;
   else if (!l.length) corps = `<p class="aide">Aucune séance enregistrée pour l'instant.</p>`;
-  else corps = resumeParole(l) + l.slice().reverse().map(seanceHtml).join("");
+  else {
+    const faits = new Set(e.etats.flatMap(x => ((x.jours || {}).parole || []).map(j => Number(j.n))));
+    corps = resumeParole(l) + l.slice().reverse().map((s, i, liste) => seanceHtml(s, i, liste, faits)).join("");
+  }
   return grilleJours(e, "parole") + `<div class="bloc-ee parole-ens" id="parole-ens"><h2>Séances et notes</h2>
     <p class="small">Chaque séance est notée et commentée automatiquement (Cloudflare Workers AI) : les notes automatiques comptent tout de suite pour l'élève. Vous pouvez les corriger et les valider. Grille et archive audio : <button class="lien" onclick="choisir('o/grille')">Grille</button> · <button class="lien" onclick="choisir('o/archive')">Archive audio</button>.</p>
     ${corps}</div>`;
@@ -931,7 +934,7 @@ function analyseHtml(s) {
 const partieJumelle = (s, liste) => (liste || []).find(x => x.cle !== s.cle && Number(x.jour) === Number(s.jour)
   && x.cle.split(":")[1] === s.cle.split(":")[1] && (x.ex1 || x.ex2) && (s.ex1 || s.ex2) && !(x.ex1 && s.ex1) && !(x.ex2 && s.ex2));
 const heureFr = iso => new Date(iso).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
-function seanceHtml(s, _i, liste) {
+function seanceHtml(s, _i, liste, faits) {
   const jumelle = partieJumelle(s, liste);
   const notes = s.notes || {}, notesAuto = s.notesAuto || {};
   const exos = ["ex1", "ex2"].filter(ex => s[ex]).map(ex => {
@@ -960,6 +963,9 @@ function seanceHtml(s, _i, liste) {
     ${jumelle ? `<p class="aide">Cette séance n'a que ${s.ex1 ? "l'exercice 1" : "l'exercice 2"} ; la séance de ${esc(heureFr(jumelle.date))} du même jour a ${jumelle.ex1 ? "l'exercice 1" : "l'exercice 2"} (page rafraîchie pendant la séance ?).
       <button class="btn" type="button" onclick="fusionnerSeances('${esc(s.cle)}','${esc(jumelle.cle)}')">Réunir les deux parties en une séance</button></p>` : ""}
     ${s.analyse && s.analyse.fusion ? `<p class="small">Séance réunie à partir de deux parties (notes et audios conservés).</p>` : ""}
+    ${faits && s.ex1 && s.ex2 && !faits.has(Number(s.jour)) && !liste.some(x => x !== s && Number(x.jour) === Number(s.jour) && x.ex1 && x.ex2 && x.date > s.date)
+      ? `<p class="aide">Cette séance a ses deux exercices, mais le jour ${esc(s.jour)} n'est pas marqué « fait » dans la grille.
+        <button class="btn" type="button" onclick="marquerJourFait('${esc(s.cle)}')">Marquer le jour ${esc(s.jour)} comme fait</button></p>` : ""}
     ${audiosHtml(s)}
     ${analyseHtml(s)}
     ${exos}
@@ -1087,13 +1093,22 @@ async function fusionnerSeances(cleA, cleB) {
   if (!confirm("Réunir ces deux parties en une seule séance ? Les exercices, les notes retenues et les enregistrements audio sont gardés ; la note sur 100 est recalculée.")) return;
   const b = blocSeance(cleA), msg = b && b.querySelector("[data-msg]");
   let r;
-  try { r = await appelerSuivi("/admin/parole/fusionner", { motdepasse: lireMdp(), cles: [cleA, cleB] }); }
+  try { r = await appelerSuivi("/admin/parole/fusionner", { motdepasse: lireMdp(), cles: [cleA, cleB] }, 30000); }
   catch (e) {
     if (e.statut === 401) { ecrireMdp(""); return pageConnexion("Session expirée : saisissez de nouveau le mot de passe."); }
     if (msg) msg.textContent = "Échec : " + e.message; else alert("Réunion impossible : " + e.message);
     return;
   }
   await recharger("✓ Les deux parties sont réunies en une séance." + (r.jourFait ? " Le jour est maintenant marqué « fait »." : ""), "seance-" + r.cle.replace(/:/g, "_"));
+}
+async function marquerJourFait(cle) {
+  const b = blocSeance(cle), msg = b && b.querySelector("[data-msg]");
+  try { await appelerSuivi("/admin/parole/marquer", { motdepasse: lireMdp(), cle }, 20000); }
+  catch (e) {
+    if (e.statut === 401) { ecrireMdp(""); return pageConnexion("Session expirée : saisissez de nouveau le mot de passe."); }
+    if (msg) msg.textContent = "Échec : " + e.message; return;
+  }
+  await recharger("✓ Le jour est marqué « fait ».", "seance-" + cle.replace(/:/g, "_"));
 }
 async function relancerAnalyse(cle) {
   const b = blocSeance(cle), msg = b && b.querySelector("[data-msg]");
