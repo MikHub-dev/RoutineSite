@@ -312,10 +312,12 @@ function creerExercice(cfg){
 
   btnStart.addEventListener('click', demarrer);
   btnStop.addEventListener('click', ()=>{ if(session) session.arreterTot=true; });
-  root.querySelector('[data-act="redo"]').addEventListener('click', ()=>{ delete resultats[cfg.id]; SEANCE=String(Math.max(Date.now(), Number(SEANCE)+1)); $('result').classList.add('hidden'); $('status').textContent='Prêt.'; $('timer').textContent=fmt(cfg.secondes); $('progress').style.width='0'; });
+  root.querySelector('[data-act="redo"]').addEventListener('click', ()=>{ delete resultats[cfg.id]; SEANCE=String(Math.max(Date.now(), Number(SEANCE)+1)); memoriserSeance(); $('result').classList.add('hidden'); $('status').textContent='Prêt.'; $('timer').textContent=fmt(cfg.secondes); $('progress').style.width='0'; });
   root.querySelector('[data-act="recalc"]').addEventListener('click', ()=>{ const r=resultats[cfg.id]; if(!r) return; r.texte=$('txt').value.trim(); r.texteAnalyse=analyserTexte(r.texte, cfg.motImpose); afficher(r); sauver(r.seance); });
 
   async function demarrer(){
+    // séance reprise où cet exercice est déjà fait : refaire l'exercice ouvre une nouvelle séance (l'essai précédent est gardé)
+    if(SESSION && !resultats[cfg.id]){ const h=(lire(cleHist())||{})[SEANCE]; if(h && h[cfg.id]){ SEANCE=String(Math.max(Date.now(), Number(SEANCE)+1)); memoriserSeance(); } }
     btnStart.disabled=true; btnStop.disabled=true;
     $('result').classList.add('hidden'); $('live').classList.remove('hidden'); $('live').innerHTML='';
     let stream, ctx;
@@ -458,6 +460,19 @@ creerExercice({ id:'ex2', motLabel:"Mot 2 · sujet de l'histoire", mot:JOURS[JOU
 let SESSION = null;
 let SEANCE = String(Date.now());            // une séance = un essai : « Recommencer » ouvre une nouvelle séance
 const cleHist = () => 'routinesite:parole:hist:' + SESSION.code;
+// Séance en cours, gardée sur l'appareil : un rafraîchissement de la page la reprend au lieu d'en ouvrir une nouvelle
+// (même jour, moins de 3 h, un seul exercice fait). « Recommencer » ouvre toujours une nouvelle séance.
+const cleEnCours = () => 'routinesite:parole:enCours:' + SESSION.code;
+function memoriserSeance(){ if(SESSION) ecrire(cleEnCours(), { jour:JOUR, seance:SEANCE, le:Date.now() }); }
+function reprendreSeance(){
+  const e=lire(cleEnCours()); if(!e || e.jour!==JOUR || !e.seance) return false;
+  if(Date.now()-Number(e.le||0) > 3*3600*1000 || new Date(Number(e.le)).toDateString()!==new Date().toDateString()) return false;
+  const h=(lire(cleHist())||{})[e.seance];
+  if(!h || (h.ex1 && h.ex2) || !(h.ex1 || h.ex2)) return false;
+  SEANCE=String(e.seance);
+  afficherSauvegarde(true, 'Séance reprise : '+(h.ex1?"l'exercice 1":"l'exercice 2")+' déjà fait est gardé, il te reste '+(h.ex1?"l'exercice 2":"l'exercice 1")+'.');
+  return true;
+}
 const lire = cle => { try{ return JSON.parse(localStorage.getItem(cle)) || null; }catch(_){ return null; } };
 const ecrire = (cle, v) => { try{ localStorage.setItem(cle, JSON.stringify(v)); }catch(_){} };
 
@@ -485,14 +500,16 @@ async function sauver(sid){ sid=sid||SEANCE;
   if(!SESSION) return;
   const p=instantane(sid);
   const hist=lire(cleHist())||{};
-  hist[sid]={...p, date:(hist[sid]&&hist[sid].date)||new Date().toISOString(), envoye:false};
+  const prec=hist[sid]||{};   // séance reprise après un rafraîchissement : l'exercice fait avant reste dans la copie de l'appareil
+  hist[sid]={...p, ex1:p.ex1||prec.ex1||null, ex2:p.ex2||prec.ex2||null, date:prec.date||new Date().toISOString(), envoye:false};
+  if(sid===SEANCE) memoriserSeance();
   const ids=Object.keys(hist).sort(); while(ids.length>40) delete hist[ids.shift()];
   ecrire(cleHist(), hist);
   try{
     await envoyer(p);
     hist[sid].envoye=true; ecrire(cleHist(), hist);
     afficherSauvegarde(true, '✓ Séance enregistrée sur le site à '+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+'.');
-    if(resultats.ex1 && resultats.ex2) await enregistrerJour(SESSION,'parole',JOUR);
+    if(hist[sid].ex1 && hist[sid].ex2) await enregistrerJour(SESSION,'parole',JOUR);
   }catch(e){
     if(e.statut===400||e.statut===403) hist[sid].envoye='refuse';
     ecrire(cleHist(), hist);
@@ -630,6 +647,7 @@ function suivreAnalyse(liste){
 sessionValide().then(s => {
   if (!s) { location.replace("index.html"); return; }
   SESSION = s;
+  reprendreSeance();
   document.getElementById("contenu").hidden = false;
   renvoyerEnAttente().finally(rafraichirSuivi);
 });

@@ -241,4 +241,44 @@ r = await appel("/admin/parole", PWD);   // mot de passe correct : remet le comp
 for (let i = 0; i < 10; i++) await appel("/admin/etat", { motdepasse: "faux" });
 r = await appel("/admin/etat", { motdepasse: "secret-test" });
 assert.equal(r.statut, 429, "blocage après trop d'échecs");
+// ---------- Séance coupée par un rafraîchissement : reprise et réunion des deux parties ----------
+{
+  kv.delete("echecs:1.2.3.4");
+  const ex2r = { texte: "un télescope", aParle: true, duree: 120, mots: 231, differents: 110, auto: { continuite: 10, debit: 10, voix: 10 } };
+  // reprise : la page renvoie la même séance avec seulement l'exercice 2 ; l'exercice 1 déjà enregistré est gardé
+  await appel("/parole/enregistrer", { classe: "seconde", code: "ESSAIS", jour: 20, seance: "1765900000000", ex1 });
+  await appel("/parole/enregistrer", { classe: "seconde", code: "ESSAIS", jour: 20, seance: "1765900000000", ex2: ex2r });
+  r = await appel("/parole/etat", { classe: "seconde", code: "ESSAIS" });
+  const reprise = r.corps.seances.find(s => s.seance === "1765900000000");
+  assert.ok(reprise.ex1 && reprise.ex2, "une séance reprise garde l'exercice déjà fait");
+  r = await appel("/admin/parole", { motdepasse: "secret-test" });
+  await appel("/admin/parole/supprimer", { motdepasse: "secret-test", cle: r.corps.seances.find(s => s.seance === "1765900000000").cle });
+
+  // deux parties déjà séparées (cas réel : 17:57 exercice 1 seul, 18:00 exercice 2 seul), notées automatiquement
+  const vide = { analyse: { statut: "ok", nb: 1, texteAnalyse: "Analyse partie.", axes: ["varier les mots"], consigne: "Consigne.", sources: {}, indices: {} } };
+  const kA = "parole:" + "a".repeat(64) + ":20:1765900100000", kB = "parole:" + "a".repeat(64) + ":20:1765900300000";
+  kv.set(kA, JSON.stringify({ code: "ESSAIS", classe: "seconde", jour: 20, seance: "1765900100000", date: "2026-12-13T16:57:00.000Z", ex1, ex2: null,
+    notesAuto: { ex1: { rythme: 15, continuite: 3, richesse: 10, liens: 7.5 }, ex2: { continuite: null, debit: null, structure: null, voix: null } }, notes: null, retour: "",
+    audios: [{ exo: "ex1", chemin: "audio/seconde/ESSAIS/jour-020/1765900100000-ex1.webm", date: "2026-12-13T16:58:00.000Z" }], ...vide }));
+  kv.set(kB, JSON.stringify({ code: "ESSAIS", classe: "seconde", jour: 20, seance: "1765900300000", date: "2026-12-13T17:00:00.000Z", ex1: null, ex2: ex2r,
+    notesAuto: { ex1: { rythme: null, continuite: null, richesse: null, liens: null }, ex2: { continuite: 10, debit: 10, structure: 10, voix: 10 } }, notes: null, retour: "", audios: [], ...vide }));
+  r = await appel("/admin/parole/fusionner", { motdepasse: "faux", cles: [kA, kB] }); assert.equal(r.statut, 401);
+  r = await appel("/admin/parole/fusionner", { motdepasse: "secret-test", cles: [kA, kA] }); assert.equal(r.statut, 400);
+  r = await appel("/admin/parole/fusionner", { motdepasse: "secret-test", cles: [kA, kB.replace(":20:", ":21:")] }); assert.equal(r.statut, 400, "jours différents refusés");
+  r = await appel("/admin/parole/fusionner", { motdepasse: "secret-test", cles: [kB, kA] });
+  assert.equal(r.statut, 200); assert.equal(r.corps.cle, kB); assert.equal(r.corps.jourFait, true);
+  assert.ok(!kv.has(kA), "la première partie est retirée");
+  const f = JSON.parse(kv.get(kB));
+  assert.equal(f.date, "2026-12-13T16:57:00.000Z", "la séance réunie garde l'heure de début");
+  assert.ok(f.ex1 && f.ex2); assert.equal(f.audios.length, 1, "l'audio de l'exercice 1 est gardé");
+  assert.deepEqual(f.notesAuto.ex1, { rythme: 15, continuite: 3, richesse: 10, liens: 7.5 });
+  assert.deepEqual(f.notesAuto.ex2, { continuite: 10, debit: 10, structure: 10, voix: 10 });
+  assert.equal(f.notes, null, "les notes restent automatiques (aucune partie n'était validée)");
+  assert.match(f.analyse.retour, /Total : 75,5\/100/); assert.ok(!/il faut les deux/.test(f.analyse.retour));
+  assert.equal(f.analyse.statut, "ok");
+  kv.set(kA, JSON.stringify({ code: "ESSAIS", classe: "seconde", jour: 20, seance: "1765900100000", date: "2026-12-13T16:50:00.000Z", ex1, ex2: null, audios: [] }));
+  r = await appel("/admin/parole/fusionner", { motdepasse: "secret-test", cles: [kA, kB] }); assert.equal(r.statut, 409, "même exercice des deux côtés : refusé");
+  kv.delete(kA); kv.delete(kB);
+}
+
 console.log("Worker : tous les tests passent");

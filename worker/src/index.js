@@ -1,4 +1,4 @@
-// Version : 1.17 (défis de MorphoSite : routes /defi/… et /admin/defi…, voir defis.js ; 1.16 : sujets et corrigés de l'examen FFJM pour l'espace enseignant : route /admin/examen/sujets ; 1.15 : quiz des patterns FFJM de MathSite corrigés par le serveur, plus d'e-mail : routes /pat/… et /admin/pat…, mur dès 75 %, voir patterns.js ; 1.14 : Préparations aux autres matières de MathSite : quiz enregistrés et exercices corrigés par Claude, routes /am/… et /admin/am…, voir autres-matieres.js ; 1.13 : examen FFJM chronométré de MathSite : routes /examen/… et /admin/examen…, voir examen.js ; 1.12 : mur : notes et avancement des évaluations MathSite ajoutés par le serveur, d'après evaluations-data.js ; 1.11 : mur : retrait unique des réussites MorphoSite de test de PAPA et MARC ; 1.10 : mur : rattrapage des réussites passées déjà gardées sur le serveur, date d'origine ; 1.9 : mur des réussites de la famille : routes /mur/…, réussites de RoutineSite publiées par le serveur ; 1.8 : jetons de passage /fz/jeton et /fz/ouvrir : le code ZF ne passe plus dans les liens entre le portail et les sites ; 1.7 : les réponses de l'espace enseignant portent le prénom de l'élève, « prenom », à afficher à la place du code ZF ; 1.6 : progression des jeux des 6 sites FamZakSites liée au code ZF ; 1.5 : réponses écrites de Probabilités et Technologie corrigées par Claude via une GitHub Action ; 1.4 : séances de « Fluidité verbale » : archivage audio privé, accès et remise à zéro réservés à l'enseignant, analyse et notes automatiques par Workers AI)
+// Version : 1.18 (fluidité verbale : une séance coupée par un rafraîchissement est reprise (l'exercice déjà fait est gardé) ; route /admin/parole/fusionner pour réunir deux parties d'un même jour ; 1.17 : défis de MorphoSite : routes /defi/… et /admin/defi…, voir defis.js ; 1.16 : sujets et corrigés de l'examen FFJM pour l'espace enseignant : route /admin/examen/sujets ; 1.15 : quiz des patterns FFJM de MathSite corrigés par le serveur, plus d'e-mail : routes /pat/… et /admin/pat…, mur dès 75 %, voir patterns.js ; 1.14 : Préparations aux autres matières de MathSite : quiz enregistrés et exercices corrigés par Claude, routes /am/… et /admin/am…, voir autres-matieres.js ; 1.13 : examen FFJM chronométré de MathSite : routes /examen/… et /admin/examen…, voir examen.js ; 1.12 : mur : notes et avancement des évaluations MathSite ajoutés par le serveur, d'après evaluations-data.js ; 1.11 : mur : retrait unique des réussites MorphoSite de test de PAPA et MARC ; 1.10 : mur : rattrapage des réussites passées déjà gardées sur le serveur, date d'origine ; 1.9 : mur des réussites de la famille : routes /mur/…, réussites de RoutineSite publiées par le serveur ; 1.8 : jetons de passage /fz/jeton et /fz/ouvrir : le code ZF ne passe plus dans les liens entre le portail et les sites ; 1.7 : les réponses de l'espace enseignant portent le prénom de l'élève, « prenom », à afficher à la place du code ZF ; 1.6 : progression des jeux des 6 sites FamZakSites liée au code ZF ; 1.5 : réponses écrites de Probabilités et Technologie corrigées par Claude via une GitHub Action ; 1.4 : séances de « Fluidité verbale » : archivage audio privé, accès et remise à zéro réservés à l'enseignant, analyse et notes automatiques par Workers AI)
 // Worker « routinesite-suivi » : suivi des jours faits par élève pour RoutineSite.
 //
 // Routes (toutes en POST, JSON) :
@@ -19,6 +19,7 @@
 //   /admin/parole/reinitialiser { motdepasse, empreinte, jour|"tous", audios:"garder"|"supprimer" } -> remise à zéro d'un jour
 //   /parole/analyser    { classe, code, jour, seance }            -> relance l'analyse automatique d'une séance (échec ou blocage)
 //   /admin/parole/analyser { motdepasse, cle }                    -> relance l'analyse d'une séance (sans plafond)
+//   /admin/parole/fusionner { motdepasse, cles:[a, b] }            -> réunit deux parties d'une même séance (même élève, même jour, exercices différents)
 //
 // Probabilités et Technologie numérique (réponses écrites, corrigées par Claude) :
 //   /reponses/envoyer   { classe, code, routine, jour, envoi, reponses[] } -> enregistre un envoi, valide le jour et le dépose
@@ -76,7 +77,7 @@
 //                        clé  serie:<empreinte>  ->  { prenom, dates: [AAAA-MM-JJ heure de Paris] } (jours de routine faits, pour les séries)
 //                        clé  rep:<empreinte>:<routine>:<jour>:<envoi>  ->  { code, classe, routine, jour, envoi, date, reponses, statut, chemin, correction }
 
-import { CRITERES, analyserSeance, signature } from "./analyse.js";
+import { CRITERES, analyserSeance, signature, retourFusion } from "./analyse.js";
 import { MUR_TITRES } from "./mur-titres.js";
 import { routeExamen } from "./examen.js";
 import { routeAutresMatieres } from "./autres-matieres.js";
@@ -125,6 +126,7 @@ export default {
       if (chemin === "/admin/parole/noter") return await adminParoleNoter(env, request, corps, cors);
       if (chemin === "/admin/parole/analyser") return await adminParoleAnalyser(env, ctx, request, corps, cors);
       if (chemin === "/admin/parole/supprimer") return await adminParoleSupprimer(env, request, corps, cors);
+      if (chemin === "/admin/parole/fusionner") return await adminParoleFusionner(env, request, corps, cors);
       if (chemin === "/mur/publier") return await murPublier(env, corps, cors);
       if (chemin === "/mur/lire") return await murLire(env, corps, cors);
       if (chemin === "/mur/bravo") return await murBravo(env, corps, cors);
@@ -356,7 +358,10 @@ async function paroleEnregistrer(env, ctx, c, cors) {
   const valeur = {
     code: eleve.code, classe: c.classe, jour, seance: c.seance,
     date: ancien ? ancien.date : maintenant, maj: maintenant,
-    bilan: texteBorne(c.bilan, 8000), ex1: exerciceValide(c.ex1), ex2: exerciceValide(c.ex2),
+    // un exercice absent de l'envoi garde sa version déjà enregistrée : après un rafraîchissement de la page, la séance reprise
+    // n'envoie que l'exercice refait sur place, sans effacer l'autre (« Recommencer » ouvre toujours une nouvelle séance)
+    bilan: texteBorne(c.bilan, 8000) || (ancien ? ancien.bilan || "" : ""),
+    ex1: exerciceValide(c.ex1) || (ancien ? ancien.ex1 || null : null), ex2: exerciceValide(c.ex2) || (ancien ? ancien.ex2 || null : null),
     notes: ancien ? ancien.notes : null, retour: ancien ? ancien.retour : "", audios: ancien ? (ancien.audios || []) : []
   };
   if (ancien) { if (ancien.notesAuto) valeur.notesAuto = ancien.notesAuto; if (ancien.analyse) valeur.analyse = ancien.analyse; if (ancien.corrections) valeur.corrections = ancien.corrections; if (ancien.notesLe) valeur.notesLe = ancien.notesLe; }
@@ -625,7 +630,7 @@ async function seancesDe(env, prefixe) {
 async function paroleEtat(env, c, cors) {
   const eleve = await identifier(env, c.classe, c.code);
   if (!eleve) return json({ erreur: "Code inconnu" }, 403, cors);
-  const seances = (await seancesDe(env, `parole:${eleve.empreinte}:`)).map(({ cle, bilan, audios, corrections, analyse, ...reste }) => {
+  const seances = (await seancesDe(env, `parole:${eleve.empreinte}:`)).map(({ cle, bilan, audios, corrections, retoursAvantFusion, analyse, ...reste }) => {
     if (analyse) { const { indices, erreurEmbeddings, erreur, verifier, sig, ...visible } = analyse; reste.analyse = visible; }
     return reste;
   });
@@ -663,6 +668,87 @@ async function adminParoleSupprimer(env, request, c, cors) {
   const existe = !!(await env.SUIVI.get(c.cle));
   if (existe) await env.SUIVI.delete(c.cle);
   return json({ ok: true, supprimees: existe ? 1 : 0 }, 200, cors);
+}
+
+// Réunit deux parties d'une même séance (même élève, même jour, chacune avec un exercice différent), par exemple
+// quand un rafraîchissement de la page a coupé la séance en deux. La plus récente reçoit l'autre exercice, ses notes
+// (automatiques ou validées), son analyse et ses enregistrements audio ; l'autre est ensuite supprimée. Rien n'est relancé :
+// les notes déjà rendues sont gardées telles quelles. Le jour est marqué « fait » s'il ne l'était pas.
+async function adminParoleFusionner(env, request, c, cors) {
+  const refus = await verifierMotDePasse(env, request, c.motdepasse, cors);
+  if (refus) return refus;
+  const cles = Array.isArray(c.cles) ? c.cles : [];
+  if (cles.length !== 2 || cles[0] === cles[1] || !cles.every(k => typeof k === "string" && CLE_SEANCE.test(k))) return json({ erreur: "Deux séances différentes attendues" }, 400, cors);
+  const [p0, p1] = cles.map(k => k.split(":"));
+  if (p0[1] !== p1[1] || p0[2] !== p1[2]) return json({ erreur: "Les deux séances doivent être du même élève et du même jour" }, 400, cors);
+  const lues = [];
+  for (const k of cles) { const v = JSON.parse((await env.SUIVI.get(k)) || "null"); if (!v) return json({ erreur: "Séance introuvable" }, 404, cors); lues.push({ cle: k, ...v }); }
+  if (lues.some(s => s.analyse && s.analyse.statut === "en_cours")) return json({ erreur: "Une analyse est en cours : réessayez dans une minute" }, 409, cors);
+  lues.sort((a, b) => String(a.date).localeCompare(String(b.date)));
+  const [avant, apres] = lues;
+  if (["ex1", "ex2"].some(ex => avant[ex] && apres[ex])) return json({ erreur: "Les deux séances contiennent le même exercice : impossible de les réunir sans en perdre un" }, 409, cors);
+
+  const source = ex => avant[ex] ? avant : apres[ex] ? apres : null;
+  const notesDe = (s, quel) => s && s[quel] ? s[quel] : null;
+  const v = { ...apres };
+  delete v.cle;
+  v.date = avant.date; v.maj = new Date().toISOString();
+  v.bilan = [avant.bilan, apres.bilan].filter(Boolean).join("\n\n").slice(0, 8000);
+  const effectives = {}, auto = {}, validees = {};
+  let toutesValidees = true;
+  for (const ex of ["ex1", "ex2"]) {
+    const s = source(ex);
+    v[ex] = s ? s[ex] : null;
+    const na = notesDe(s, "notesAuto"), nv = notesDe(s, "notes");
+    auto[ex] = na && na[ex] ? na[ex] : null;
+    validees[ex] = nv && nv[ex] ? nv[ex] : null;
+    effectives[ex] = validees[ex] || auto[ex];
+    if (s && !nv) toutesValidees = false;
+  }
+  const vide = ex => Object.fromEntries(Object.keys(CRITERES[ex]).map(k => [k, null]));
+  v.notesAuto = (auto.ex1 || auto.ex2) ? { ex1: auto.ex1 || vide("ex1"), ex2: auto.ex2 || vide("ex2") } : null;
+  if (!v.notesAuto) delete v.notesAuto;
+  // notes validées par l'enseignant : seulement si les deux parties l'étaient (sinon les notes automatiques restent la référence)
+  v.notes = toutesValidees ? { ex1: effectives.ex1 || vide("ex1"), ex2: effectives.ex2 || vide("ex2") } : null;
+  v.corrections = [...(avant.corrections || []), ...(apres.corrections || [])];
+  if (!v.notes) delete v.notesLe;
+  v.audios = [...(avant.audios || []), ...(apres.audios || [])].sort((a, b) => String(a.date).localeCompare(String(b.date))).slice(-20);
+
+  const a1 = (source("ex1") || {}).analyse || null, a2 = (source("ex2") || {}).analyse || null;
+  const historique = (await seancesDe(env, `parole:${p0[1]}:`)).filter(x => !cles.includes(x.cle) && (x.ex1 || x.ex2) && String(x.date) < String(v.date));
+  const notesRetour = { ex1: effectives.ex1 || vide("ex1"), ex2: effectives.ex2 || vide("ex2") };
+  const statuts = [a1, a2].filter(Boolean).map(a => a.statut);
+  v.analyse = {
+    statut: statuts.length && statuts.every(x => x === "ok") ? "ok" : (statuts.includes("echec") ? "echec" : "estimation"),
+    sig: signature(v), nb: Math.max((a1 && a1.nb) || 0, (a2 && a2.nb) || 0, 1), le: new Date().toISOString(), fusion: true,
+    modele: (a2 && a2.modele) || (a1 && a1.modele) || null,
+    sources: { ...((a1 && a1.sources) || {}), ...((a2 && a2.sources) || {}) },
+    indices: { liens: a1 && a1.indices ? a1.indices.liens : null, estimationLiens: a1 && a1.indices ? a1.indices.estimationLiens : null,
+      structure: a2 && a2.indices ? a2.indices.structure : null, estimationStructure: a2 && a2.indices ? a2.indices.estimationStructure : null },
+    verifier: !!((a1 && a1.verifier) || (a2 && a2.verifier)),
+    justifications: { ex1: a1 && a1.justifications ? a1.justifications.ex1 : undefined, ex2: a2 && a2.justifications ? a2.justifications.ex2 : undefined },
+    axes: [...new Set([...((a1 && a1.axes) || []), ...((a2 && a2.axes) || [])])].slice(0, 3),
+    consigne: [a1 && a1.consigne, a2 && a2.consigne].filter(Boolean).join(" "),
+    texteAnalyse: [a1 && a1.texteAnalyse, a2 && a2.texteAnalyse].filter(Boolean).join(" ")
+  };
+  v.analyse.retour = retourFusion(v, notesRetour, [a1, a2], historique);
+  // le retour réuni s'affiche ; un retour qu'aurait modifié l'enseignant sur une partie est mis de côté (retoursAvantFusion)
+  const anciensRetours = [avant.retour, apres.retour].filter(Boolean);
+  if (anciensRetours.length) v.retoursAvantFusion = anciensRetours.map(t => t.slice(0, 8000));
+  v.retour = "";
+
+  await env.SUIVI.put(apres.cle, JSON.stringify(v));
+  await env.SUIVI.delete(avant.cle);
+  let jourFait = false;
+  if (v.ex1 && v.ex2) {
+    const cleFait = `fait:${p0[1]}:parole:${Number(p0[2])}`;
+    if (!(await env.SUIVI.get(cleFait))) {
+      await env.SUIVI.put(cleFait, JSON.stringify({ code: v.code, classe: v.classe, date: v.date }));
+      try { await murApresJourFait(env, { empreinte: p0[1], code: v.code }, v.classe, "parole", Number(p0[2])); } catch (e) { /* le mur ne bloque jamais le suivi */ }
+      jourFait = true;
+    }
+  }
+  return json({ ok: true, cle: apres.cle, supprimee: avant.cle, jourFait }, 200, cors);
 }
 
 // ---------- Probabilités et Technologie : réponses écrites corrigées par Claude ----------

@@ -231,6 +231,16 @@ function composerRetour(seance, notes, jug, historique, source) {
   return L.join("\n");
 }
 
+// Retour d'une séance réunie par l'enseignant (deux parties d'un même jour, coupées par un rafraîchissement) :
+// garde les notes et les jugements déjà rendus pour chaque partie, sans relancer le modèle.
+export function retourFusion(seance, notes, analyses, historique) {
+  const textes = analyses.map(a => a && a.texteAnalyse).filter(Boolean);
+  const axes = [...new Set(analyses.flatMap(a => (a && Array.isArray(a.axes)) ? a.axes : []))].slice(0, 3);
+  const consignes = analyses.map(a => a && a.consigne).filter(Boolean);
+  const jug = { analyse: textes.join(" "), axes, consigne: consignes.join(" ") };
+  return composerRetour(seance, notes, jug, historique, textes.length || axes.length || consignes.length ? "modele" : "estimation");
+}
+
 // ---------- Analyse complète d'une séance ----------
 // Renvoie { analyse, notesAuto } ; lève une erreur seulement si aucune estimation n'est possible non plus.
 export async function analyserSeance(env, seance, historique) {
