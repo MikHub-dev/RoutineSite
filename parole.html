@@ -317,7 +317,7 @@ function creerExercice(cfg){
 
   async function demarrer(){
     // séance reprise où cet exercice est déjà fait : refaire l'exercice ouvre une nouvelle séance (l'essai précédent est gardé)
-    if(SESSION && !resultats[cfg.id]){ const h=(lire(cleHist())||{})[SEANCE]; if(h && h[cfg.id]){ SEANCE=String(Math.max(Date.now(), Number(SEANCE)+1)); memoriserSeance(); } }
+    if(SESSION && !resultats[cfg.id] && exerciceDejaDansSeance(cfg.id)){ SEANCE=String(Math.max(Date.now(), Number(SEANCE)+1)); memoriserSeance(); }
     btnStart.disabled=true; btnStop.disabled=true;
     $('result').classList.add('hidden'); $('live').classList.remove('hidden'); $('live').innerHTML='';
     let stream, ctx;
@@ -463,6 +463,8 @@ const cleHist = () => 'routinesite:parole:hist:' + SESSION.code;
 // Séance en cours, gardée sur l'appareil : un rafraîchissement de la page la reprend au lieu d'en ouvrir une nouvelle
 // (même jour, moins de 3 h, un seul exercice fait). « Recommencer » ouvre toujours une nouvelle séance.
 const cleEnCours = () => 'routinesite:parole:enCours:' + SESSION.code;
+// Hors de creerExercice : dans demarrer(), « lire » désigne la mesure du micro, pas la lecture du stockage.
+function exerciceDejaDansSeance(id){ const h=(lire(cleHist())||{})[SEANCE]; return !!(h && h[id]); }
 function memoriserSeance(){ if(SESSION) ecrire(cleEnCours(), { jour:JOUR, seance:SEANCE, le:Date.now() }); }
 function reprendreSeance(){
   const e=lire(cleEnCours()); if(!e || e.jour!==JOUR || !e.seance) return false;
