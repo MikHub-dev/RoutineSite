@@ -1,0 +1,48 @@
+# Refait l'index de la recherche commune aux 7 sites FamZakSites (recherche/<site>.json, lu par famzak-recherche.js).
+# Lit les 6 autres dépôts (publics) et RoutineSite, lance outils/index-famzak.mjs, puis enregistre l'index s'il a changé.
+# Quand : chaque nuit (vers 3 h 30, heure de Paris), quand ce fichier ou le script changent, ou à la main :
+# onglet Actions de RoutineSite > « Index de la recherche commune » > Run workflow (après l'ajout d'une page, par exemple).
+name: Index de la recherche commune
+on:
+  schedule:
+    - cron: "30 2 * * *"
+  push:
+    branches: [main]
+    paths: [".github/workflows/index-recherche.yml", "outils/index-famzak.mjs"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: index-recherche
+  cancel-in-progress: false
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: RoutineSite
+      - name: Lire les 6 autres sites
+        run: |
+          for r in QuantumSite PCSite CultureGSite IASite MorphoSite; do
+            git clone --quiet --depth 1 "https://github.com/MikHub-dev/$r.git" "$r"
+          done
+          # MathSite est gros : seulement les fichiers lus par l'index.
+          git clone --quiet --depth 1 --filter=blob:none --sparse https://github.com/MikHub-dev/MathSite.git MathSite
+          git -C MathSite sparse-checkout set --no-cone /notions-data.js "/mathsite-fiches-data-*.js" /recherche-pages.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Construire l'index
+        working-directory: RoutineSite
+        run: |
+          npm install --no-save --no-package-lock --silent linkedom@0.18
+          node outils/index-famzak.mjs .. recherche
+      - name: Enregistrer l'index s'il a changé
+        working-directory: RoutineSite
+        run: |
+          git add recherche
+          if git diff --cached --quiet; then echo "Index inchangé."; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898099+github-actions[bot]@users.noreply.github.com" \
+            commit --quiet -m "Index de la recherche commune (mise à jour automatique)"
+          git push

@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script src="famzak-verrou.js?v=3" onerror="document.documentElement.hidden=true"></script>
+<script src="famzak-recherche.js?v=1" defer></script>
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RoutineSite · 30 minutes par jour</title>
@@ -227,6 +228,8 @@ function brancherRecherche() {
         vus.map(({ e }) => `<a class="resultat" href="${esc(e.url)}"><b>${esc(e.titre)}</b><small>${esc(e.sous)}</small><span>${extraitSeance(e, mots)}</span></a>`).join("")
       : `<p class="resultats-tete">Aucune séance ne contient « ${esc(brut)} ».</p>`;
     zone.hidden = false;
+    // Recherche commune FamZakSites : les autres sites, à la suite (famzak-recherche.js).
+    if (window.FamZakRecherche) window.FamZakRecherche.completer(zone, brut);
   });
 }
 
