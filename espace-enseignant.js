@@ -973,6 +973,8 @@ function seanceHtml(s, _i, liste, faits) {
     <h3>Jour ${esc(s.jour)}<small>${esc(dateFr(s.date))} · ${etat}</small></h3>
     ${jumelle ? `<p class="aide">Cette séance n'a que ${s.ex1 ? "l'exercice 1" : "l'exercice 2"} ; la séance de ${esc(heureFr(jumelle.date))} du même jour a ${jumelle.ex1 ? "l'exercice 1" : "l'exercice 2"} (page rafraîchie pendant la séance ?).
       <button class="btn" type="button" onclick="fusionnerSeances('${esc(s.cle)}','${esc(jumelle.cle)}')">Réunir les deux parties en une séance</button></p>` : ""}
+    ${!jumelle && (s.ex1 || s.ex2) && !(s.ex1 && s.ex2) ? formulaireCompleter(s) : ""}
+    ${["ex1", "ex2"].some(ex => s[ex] && s[ex].ajoutEnseignant) ? `<p class="small">${s.ex1 && s.ex1.ajoutEnseignant ? "L'exercice 1" : "L'exercice 2"} a été ajouté par vous le ${esc(dateFr((s.ex1 && s.ex1.ajoutEnseignant) || s.ex2.ajoutEnseignant))}, à partir de l'enregistrement archivé.</p>` : ""}
     ${s.analyse && s.analyse.fusion ? `<p class="small">Séance réunie à partir de deux parties (notes et audios conservés).</p>` : ""}
     ${faits && s.ex1 && s.ex2 && !faits.has(Number(s.jour)) && !liste.some(x => x !== s && Number(x.jour) === Number(s.jour) && x.ex1 && x.ex2 && x.date > s.date)
       ? `<p class="aide">Cette séance a ses deux exercices, mais le jour ${esc(s.jour)} n'est pas marqué « fait » dans la grille.
@@ -1111,6 +1113,64 @@ async function fusionnerSeances(cleA, cleB) {
     return;
   }
   await recharger("✓ Les deux parties sont réunies en une séance." + (r.jourFait ? " Le jour est maintenant marqué « fait »." : ""), "seance-" + r.cle.replace(/:/g, "_"));
+}
+// ---------- Exercice manquant (coupure réseau) : ajout par l'enseignant à partir de l'enregistrement archivé ----------
+const MESURES_AJOUT = {
+  ex1: [["duree", "Durée de l'exercice (s)", 60], ["delai", "Délai avant de parler (s)", ""], ["silenceFinal", "Silence final (s)", ""], ["blancs", "Blancs de 2 s ou plus", ""], ["plusLongue", "Plus longue pause (s)", ""]],
+  ex2: [["duree", "Durée de l'exercice (s)", 120], ["delai", "Délai avant de parler (s)", ""], ["silenceFinal", "Silence final (s)", ""], ["pauses", "Pauses de 0,7 s ou plus", ""], ["blancs", "Blancs de 2 s ou plus", ""], ["plusLongue", "Plus longue pause (s)", ""], ["debit", "Débit (mots/min, hors pauses)", ""], ["hauteurSt", "Variation de hauteur (demi-tons)", ""], ["tendanceDb", "Évolution du volume (dB)", ""], ["remplissage", "Mots de remplissage", ""]]
+};
+const motsTranscription = t => { const n = String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9'\s-]/g, " ").replace(/\s+/g, " ").trim(); return n ? n.split(" ") : []; };
+function formulaireCompleter(s) {
+  const ex = s.ex1 ? "ex2" : "ex1", id = "completer-" + s.cle.replace(/:/g, "_");
+  const audio = (s.audios || []).some(a => a.exo === ex);
+  const champs = MESURES_AJOUT[ex].map(([k, lib, def]) => `<label class="small" style="display:inline-block;margin:4px 12px 4px 0">${esc(lib)}<br><input type="number" step="0.1" data-m="${k}" value="${esc(def)}" oninput="majCompleter('${esc(s.cle)}')" style="width:110px"></label>`).join("");
+  const notes = GRILLE[ex].criteres.map(c => `<label class="small" style="display:inline-block;margin:4px 12px 4px 0">${esc(c.nom)} (${esc(c.type)})<br><input type="number" min="0" max="${c.max}" step="0.5" data-n="${c.id}" data-manuel="0" oninput="this.dataset.manuel='1';majCompleter('${esc(s.cle)}')" style="width:80px"> / ${c.max}</label>`).join("");
+  return `<details class="aide" id="${esc(id)}" data-exo="${ex}"><summary>Cette séance n'a pas ${ex === "ex1" ? "l'exercice 1" : "l'exercice 2"} : l'ajouter à partir de l'enregistrement${audio ? "" : " (voir l'archive audio)"}</summary>
+    <p class="small">À utiliser quand l'élève a fait l'exercice mais que le site ne l'a pas reçu (coupure de connexion). Réécoutez l'enregistrement, puis saisissez ce que l'élève a dit et les mesures. Les points mesurés se calculent avec la grille ; vous pouvez les corriger.</p>
+    <label class="small">Transcription (ce que l'élève a dit)</label>
+    <textarea data-texte oninput="majCompleter('${esc(s.cle)}')"></textarea>
+    <div>${champs}</div>
+    <p class="small" data-resume></p>
+    <div>${notes}</div>
+    <p class="total-p" data-total-ajout></p>
+    <div class="barre"><button class="btn" type="button" onclick="completerSeance('${esc(s.cle)}')">Ajouter l'exercice et recalculer la note de la séance</button></div>
+  </details>`;
+}
+function lireCompleter(cle) {
+  const z = document.getElementById("completer-" + cle.replace(/:/g, "_")); if (!z) return null;
+  const ex = z.dataset.exo, texte = z.querySelector("[data-texte]").value.trim(), mots = motsTranscription(texte);
+  const m = { texte, aParle: true, reconnue: false, mots: mots.length, differents: new Set(mots).size };
+  z.querySelectorAll("[data-m]").forEach(i => { m[i.dataset.m] = i.value === "" ? null : Number(i.value); });
+  m.auto = noterAuto(ex, m);
+  return { z, ex, m };
+}
+function majCompleter(cle) {
+  const r = lireCompleter(cle); if (!r) return;
+  const { z, ex, m } = r;
+  z.querySelector("[data-resume]").textContent = `${m.mots} mots (${m.differents} différents)` + (ex === "ex1" && m.mots ? ` · ${nf(m.duree / m.mots, 2)} s par mot` : "");
+  const notes = {};
+  z.querySelectorAll("[data-n]").forEach(i => {
+    if (i.dataset.manuel !== "1" && m.auto[i.dataset.n] != null && m.texte) i.value = m.auto[i.dataset.n];
+    notes[i.dataset.n] = i.value === "" ? null : Number(i.value);
+  });
+  const t = totalExercice(ex, notes);
+  z.querySelector("[data-total-ajout]").textContent = t != null ? `Total de l'exercice : ${nf(t)} / ${GRILLE[ex].total}` : "Total : complétez toutes les notes";
+}
+async function completerSeance(cle) {
+  const r = lireCompleter(cle); if (!r) return;
+  const { z, ex, m } = r, notes = {};
+  z.querySelectorAll("[data-n]").forEach(i => { notes[i.dataset.n] = i.value === "" ? null : Number(i.value); });
+  const b = blocSeance(cle), msg = b && b.querySelector("[data-msg]");
+  if (!m.texte) { if (msg) msg.textContent = "Saisissez d'abord la transcription."; return; }
+  if (totalExercice(ex, notes) == null) { if (msg) msg.textContent = "Complétez toutes les notes de l'exercice."; return; }
+  if (!confirm(`Ajouter ${ex === "ex1" ? "l'exercice 1" : "l'exercice 2"} à cette séance ? Vos notes deviennent les notes validées de la séance et le jour est marqué « fait ».`)) return;
+  let rep;
+  try { rep = await appelerSuivi("/admin/parole/completer", { motdepasse: lireMdp(), cle, exo: ex, exercice: m, notes }, 30000); }
+  catch (e) {
+    if (e.statut === 401) { ecrireMdp(""); return pageConnexion("Session expirée : saisissez de nouveau le mot de passe."); }
+    if (msg) msg.textContent = "Échec : " + e.message; return;
+  }
+  await recharger("✓ Exercice ajouté, note de la séance recalculée." + (rep.jourFait ? " Le jour est maintenant marqué « fait »." : ""), "seance-" + cle.replace(/:/g, "_"));
 }
 async function marquerJourFait(cle) {
   const b = blocSeance(cle), msg = b && b.querySelector("[data-msg]");

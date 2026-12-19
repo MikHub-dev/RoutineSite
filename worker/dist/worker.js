@@ -1,4 +1,4 @@
-// src/analyse.js
+// worker/src/analyse.js
 var MODELE_DEFAUT = "@cf/mistralai/mistral-small-3.1-24b-instruct";
 var MODELE_EMBED_DEFAUT = "@cf/baai/bge-m3";
 var DELAI_MS = 25e3;
@@ -227,6 +227,13 @@ function composerRetour(seance, notes, jug, historique, source) {
   }
   return L.join("\n");
 }
+function retourFusion(seance, notes, analyses, historique) {
+  const textes = analyses.map((a) => a && a.texteAnalyse).filter(Boolean);
+  const axes = [...new Set(analyses.flatMap((a) => a && Array.isArray(a.axes) ? a.axes : []))].slice(0, 3);
+  const consignes = analyses.map((a) => a && a.consigne).filter(Boolean);
+  const jug = { analyse: textes.join(" "), axes, consigne: consignes.join(" ") };
+  return composerRetour(seance, notes, jug, historique, textes.length || axes.length || consignes.length ? "modele" : "estimation");
+}
 async function analyserSeance(env, seance, historique) {
   const aParle = (ex) => !!(seance[ex] && seance[ex].aParle);
   const notes = notesVides();
@@ -316,10 +323,10 @@ async function analyserSeance(env, seance, historique) {
   return { analyse, notesAuto: complet ? notes : null };
 }
 
-// src/mur-titres.js
+// worker/src/mur-titres.js
 var MUR_TITRES = { "qflash-axiomisation-v1": { "titre": "Axiomisation", "n": 42 }, "famzak:quiz:quantum:qflash-axiomisation-v1:toutes": { "titre": "Quiz \xB7 Axiomisation" }, "famzak:quiz:quantum:qflash-axiomisation-v1:postulats": { "titre": "Quiz \xB7 Postulats (Axiomisation)" }, "famzak:quiz:quantum:qflash-axiomisation-v1:complements": { "titre": "Quiz \xB7 Compl\xE9ments (Axiomisation)" }, "famzak:quiz:quantum:qflash-axiomisation-v1:fondements-logiques": { "titre": "Quiz \xB7 Fondements logiques (Axiomisation)" }, "famzak:quiz:quantum:qflash-axiomisation-v1:espace-de-hilbert": { "titre": "Quiz \xB7 Espace de Hilbert (Axiomisation)" }, "famzak:quiz:quantum:qflash-axiomisation-v1:operateurs": { "titre": "Quiz \xB7 Op\xE9rateurs (Axiomisation)" }, "famzak:quiz:quantum:qflash-axiomisation-v1:theoremes-cles": { "titre": "Quiz \xB7 Th\xE9or\xE8mes cl\xE9s (Axiomisation)" }, "famzak:quiz:quantum:qflash-axiomisation-v1:distributions-et-analyse": { "titre": "Quiz \xB7 Distributions et analyse (Axiomisation)" }, "famzak:quiz:quantum:qflash-axiomisation-v1:debats-et-alternatives": { "titre": "Quiz \xB7 D\xE9bats et alternatives (Axiomisation)" }, "qflash-informatique-v1": { "titre": "Fiches informatiques", "n": 70 }, "famzak:quiz:quantum:qflash-informatique-v1:toutes": { "titre": "Quiz \xB7 Fiches informatiques" }, "famzak:quiz:quantum:qflash-informatique-v1:fondements": { "titre": "Quiz \xB7 Fondements (Fiches informatiques)" }, "famzak:quiz:quantum:qflash-informatique-v1:materiel": { "titre": "Quiz \xB7 Mat\xE9riel (Fiches informatiques)" }, "famzak:quiz:quantum:qflash-informatique-v1:portes-et-circuits": { "titre": "Quiz \xB7 Portes et circuits (Fiches informatiques)" }, "famzak:quiz:quantum:qflash-informatique-v1:correction-d-erreurs": { "titre": "Quiz \xB7 Correction d\u2019erreurs (Fiches informatiques)" }, "famzak:quiz:quantum:qflash-informatique-v1:algorithmes": { "titre": "Quiz \xB7 Algorithmes (Fiches informatiques)" }, "famzak:quiz:quantum:qflash-informatique-v1:complexite": { "titre": "Quiz \xB7 Complexit\xE9 (Fiches informatiques)" }, "famzak:quiz:quantum:qflash-informatique-v1:logiciel-et-cloud": { "titre": "Quiz \xB7 Logiciel et cloud (Fiches informatiques)" }, "famzak:quiz:quantum:qflash-informatique-v1:cryptographie": { "titre": "Quiz \xB7 Cryptographie (Fiches informatiques)" }, "famzak:quiz:quantum:qflash-informatique-v1:infrastructure": { "titre": "Quiz \xB7 Infrastructure (Fiches informatiques)" }, "famzak:quiz:quantum:qflash-informatique-v1:applications": { "titre": "Quiz \xB7 Applications (Fiches informatiques)" }, "qflash-outils-maths-v1": { "titre": "Fiches math\xE9matiques", "n": 100 }, "famzak:quiz:quantum:qflash-outils-maths-v1:toutes": { "titre": "Quiz \xB7 Fiches math\xE9matiques" }, "famzak:quiz:quantum:qflash-outils-maths-v1:complexes": { "titre": "Quiz \xB7 Complexes (Fiches math\xE9matiques)" }, "famzak:quiz:quantum:qflash-outils-maths-v1:algebre-lineaire": { "titre": "Quiz \xB7 Alg\xE8bre lin\xE9aire (Fiches math\xE9matiques)" }, "famzak:quiz:quantum:qflash-outils-maths-v1:dirac-et-hilbert": { "titre": "Quiz \xB7 Dirac et Hilbert (Fiches math\xE9matiques)" }, "famzak:quiz:quantum:qflash-outils-maths-v1:operateurs": { "titre": "Quiz \xB7 Op\xE9rateurs (Fiches math\xE9matiques)" }, "famzak:quiz:quantum:qflash-outils-maths-v1:produit-tensoriel": { "titre": "Quiz \xB7 Produit tensoriel (Fiches math\xE9matiques)" }, "famzak:quiz:quantum:qflash-outils-maths-v1:mesure-et-probabilites": { "titre": "Quiz \xB7 Mesure et probabilit\xE9s (Fiches math\xE9matiques)" }, "famzak:quiz:quantum:qflash-outils-maths-v1:dynamique": { "titre": "Quiz \xB7 Dynamique (Fiches math\xE9matiques)" }, "famzak:quiz:quantum:qflash-outils-maths-v1:analyse": { "titre": "Quiz \xB7 Analyse (Fiches math\xE9matiques)" }, "famzak:quiz:quantum:qflash-outils-maths-v1:qubits-et-portes": { "titre": "Quiz \xB7 Qubits et portes (Fiches math\xE9matiques)" }, "famzak:quiz:quantum:qflash-outils-maths-v1:intrication": { "titre": "Quiz \xB7 Intrication (Fiches math\xE9matiques)" }, "famzak:quiz:quantum:qflash-outils-maths-v1:matrice-densite": { "titre": "Quiz \xB7 Matrice densit\xE9 (Fiches math\xE9matiques)" }, "famzak:quiz:quantum:qflash-outils-maths-v1:information": { "titre": "Quiz \xB7 Information (Fiches math\xE9matiques)" }, "famzak:quiz:quantum:qflash-outils-maths-v1:algorithmes": { "titre": "Quiz \xB7 Algorithmes (Fiches math\xE9matiques)" }, "famzak:quiz:quantum:qflash-outils-maths-v1:correction-d-erreurs": { "titre": "Quiz \xB7 Correction d\u2019erreurs (Fiches math\xE9matiques)" }, "famzak:quiz:quantum:qflash-outils-maths-v1:groupes-et-symetries": { "titre": "Quiz \xB7 Groupes et sym\xE9tries (Fiches math\xE9matiques)" }, "famzak:quiz:quantum:qflash-outils-maths-v1:constantes": { "titre": "Quiz \xB7 Constantes (Fiches math\xE9matiques)" }, "qflash-quantique-v1": { "titre": "Fiches quantiques", "n": 50 }, "famzak:quiz:quantum:qflash-quantique-v1:toutes": { "titre": "Quiz \xB7 Fiches quantiques" }, "famzak:quiz:quantum:qflash-quantique-v1:fondations": { "titre": "Quiz \xB7 Fondations (Fiches quantiques)" }, "famzak:quiz:quantum:qflash-quantique-v1:formalisme": { "titre": "Quiz \xB7 Formalisme (Fiches quantiques)" }, "famzak:quiz:quantum:qflash-quantique-v1:mesure": { "titre": "Quiz \xB7 Mesure (Fiches quantiques)" }, "famzak:quiz:quantum:qflash-quantique-v1:particules": { "titre": "Quiz \xB7 Particules (Fiches quantiques)" }, "famzak:quiz:quantum:qflash-quantique-v1:intrication": { "titre": "Quiz \xB7 Intrication (Fiches quantiques)" }, "famzak:quiz:quantum:qflash-quantique-v1:technologies": { "titre": "Quiz \xB7 Technologies (Fiches quantiques)" }, "famzak:quiz:quantum:defi-confinement": { "titre": "D\xE9fi : d\xE9montrer le confinement" }, "famzak:quiz:culturegsite:video:aron-crise": { "titre": "Vid\xE9o : \xAB 1974 - Raymond Aron et le concept de crise \xBB" }, "famzak:quiz:culturegsite:video:aron-europe": { "titre": "Vid\xE9o : \xAB Raymond Aron analyse la puissance am\xE9ricaine et l'avenir de l'Europe \xBB" }, "famzak:quiz:culturegsite:video:aron-histoire": { "titre": "Vid\xE9o : \xAB Raymond Aron, cours du cycle Philosophie et Histoire \xE0 la Sorbonne \xBB" }, "famzak:quiz:culturegsite:video:aron-politique": { "titre": "Vid\xE9o : \xAB Raymond Aron, entretien (Parti pris) : la politique est amorale et immorale \xBB" }, "famzak:quiz:culturegsite:video:aron-portrait": { "titre": "Vid\xE9o : \xAB Raymond Aron analyse la crise de 1974, le marxisme et la politique mondiale \xBB" }, "famzak:quiz:culturegsite:video:raufer-securite": { "titre": "Vid\xE9o : \xAB La s\xE9curit\xE9 n'int\xE9resse pas Emmanuel Macron \xBB \u2013 Entretien avec Xavier Raufer" }, "famzak:quiz:culturegsite:video:realisme": { "titre": "Vid\xE9o : \xAB Comprendre le r\xE9alisme g\xE9opolitique \u2013 Jacques Sapir et Pierre-Yves Rougeyron \xBB" }, "famzak:quiz:culturegsite:satellites-quantiques": { "titre": "\u{1F6F0}\uFE0F Internet quantique par satellite" }, "famzak:quiz:culturegsite:analyse-financiere": { "titre": "\u{1F50E} Lire les comptes d'une entreprise" }, "famzak:quiz:culturegsite:economie-marches": { "titre": "\u{1F30D} \xC9conomie et march\xE9s" }, "famzak:quiz:culturegsite:entreprise-entrepreneuriat": { "titre": "\u{1F3ED} Entreprise et entrepreneuriat" }, "famzak:quiz:culturegsite:finance-personnelle": { "titre": "\u{1F4B6} Finance personnelle" }, "famzak:quiz:culturegsite:ses-economie": { "titre": "\u{1F4C8} Science \xE9conomique : produire et \xE9changer" }, "famzak:quiz:culturegsite:ses-science-politique": { "titre": "\u{1F3DB}\uFE0F Science politique : s&#x27;organiser et d\xE9cider collectivement" }, "famzak:quiz:culturegsite:ses-sociologie": { "titre": "\u{1F465} Sociologie : vivre en soci\xE9t\xE9" }, "famzak:quiz:iasite:fondations": { "titre": "Fondations" }, "famzak:quiz:iasite:donnees": { "titre": "Donn\xE9es & tokens" }, "famzak:quiz:iasite:reseau": { "titre": "Le r\xE9seau" }, "famzak:quiz:iasite:apprentissage": { "titre": "Apprentissage" }, "famzak:quiz:iasite:generation": { "titre": "G\xE9n\xE9ration" }, "famzak:quiz:iasite:assistant": { "titre": "Assistant" }, "famzak:quiz:iasite:agents": { "titre": "Agents & MCP" }, "famzak:quiz:iasite:physique": { "titre": "Physique & hasard" }, "famzak:quiz:iasite:echelles": { "titre": "\xC9chelles" }, "famzak:quiz:iasite:attention": { "titre": "Le parcours de l'attention" }, "famzak:morpho:01-thermometre-connecte": { "titre": "Construire un thermom\xE8tre connect\xE9" }, "famzak:morpho:02-suggestions-amis": { "titre": "Construire les suggestions d&#x27;amis d&#x27;un r\xE9seau social" }, "famzak:morpho:03-compilateur": { "titre": "Construire un programme que la machine v\xE9rifie" }, "famzak:morpho:04-moteur-de-recherche": { "titre": "Construire un moteur de recherche" }, "famzak:morpho:05-jeu-video-3d": { "titre": "Faire bouger un personnage de jeu vid\xE9o 3D" }, "famzak:morpho:06-drone": { "titre": "Construire un drone" }, "famzak:morpho:07-reseau-vasculaire": { "titre": "Lire la forme d&#x27;un r\xE9seau de vaisseaux sanguins" }, "famzak:morpho:08-gps": { "titre": "Construire un r\xE9cepteur GPS" }, "famzak:morpho:09-epidemie": { "titre": "Simuler une \xE9pid\xE9mie" }, "famzak:morpho:10-prevision-meteo": { "titre": "Pr\xE9voir la m\xE9t\xE9o" }, "famzak:morpho:11-tournee-livraison": { "titre": "Optimiser une tourn\xE9e de livraison" }, "famzak:morpho:12-ia-qui-apprend": { "titre": "Apprendre \xE0 une IA \xE0 reconna\xEEtre un chiffre" }, "famzak:morpho:13-thermostat": { "titre": "R\xE9gler un thermostat" }, "famzak:morpho:14-assurance-inondation": { "titre": "Fixer le prix d&#x27;une assurance inondation" }, "famzak:morpho:15-risque-boursier": { "titre": "Mesurer le risque d&#x27;une action en bourse" }, "famzak:morpho:16-test-medical": { "titre": "Interpr\xE9ter un test m\xE9dical" }, "famzak:morpho:17-route-braess": { "titre": "Ouvrir une nouvelle route en ville" }, "famzak:morpho:18-qr-code": { "titre": "Cr\xE9er un QR code qui r\xE9siste aux taches" }, "famzak:morpho:19-rsa": { "titre": "\xC9changer un secret devant tout le monde" }, "famzak:morpho:20-compresser-musique": { "titre": "Compresser une chanson en MP3" }, "famzak:morpho:21-satellite": { "titre": "Garder un satellite en orbite sans carburant" }, "famzak:morpho:22-isoler-un-mur": { "titre": "Choisir l&#x27;\xE9paisseur d&#x27;un mur bien isol\xE9" }, "famzak:morpho:23-scanner-medical": { "titre": "Voir l&#x27;int\xE9rieur d&#x27;un corps sans l&#x27;ouvrir" }, "famzak:morpho:24-hasard-quantique": { "titre": "Tirer \xE0 pile ou face avec un qubit" }, "famzak:morpho:25-simuler-une-molecule": { "titre": "Simuler une mol\xE9cule avec des qubits" }, "famzak:morpho:26-menace-quantique": { "titre": "\xC9valuer la menace quantique sur nos codes secrets" }, "famzak:morpho:27-chiffrement-post-quantique": { "titre": "Prot\xE9ger ses messages contre l&#x27;ordinateur quantique" }, "famzak:morpho:28-prouver-sans-reveler": { "titre": "Prouver qu&#x27;on a 18 ans sans dire son \xE2ge" }, "famzak:morpho:29-prix-d-une-option": { "titre": "Calculer le juste prix d&#x27;une option" }, "famzak:morpho:30-ecrire-par-la-pensee": { "titre": "\xC9crire un texte par la pens\xE9e" }, "famzak:morpho:31-voyage-vers-mars": { "titre": "Envoyer une sonde vers Mars" }, "famzak:morpho:32-ia-qui-complete": { "titre": "Comprendre comment une IA compl\xE8te une phrase" }, "ffjm:ffjm-1987-quarts-fiche-C2": { "titre": "Gagner, c\u2019est spormidable" }, "ffjm:ffjm-1987-quarts-fiche-D": { "titre": "L\u2019escalier des diff\xE9rences" }, "ffjm:ffjm-1987-quarts-fiche-L1": { "titre": "Bonne ann\xE9e !" }, "ffjm:ffjm-1987-quarts-fiche-L2": { "titre": "Le motard qui monte au nez\u2026 du peloton" }, "ffjm:ffjm-1987-quarts-fiche-O1": { "titre": "Tirez le premier ?" }, "ffjm:ffjm-1987-quarts-fiche-O2": { "titre": "Des p\u2019tits cubes\u2026" }, "ffjm:ffjm-1987-quarts-fiche-O3": { "titre": "Le cent milli\xE8me ?" }, "ffjm:ffjm-1987-quarts-fiche-O4": { "titre": "Suites logiques" }, "ffjm:ffjm-1987-quarts-fiche-O5": { "titre": "Nombres secrets" }, "ffjm:ffjm-1987-quarts-fiche-O6": { "titre": "Si ou alors ?" }, "ffjm:ffjm-1988-quarts-fiche-C5": { "titre": "L\u2019encyclop\xE9die" }, "ffjm:ffjm-1988-quarts-fiche-C6": { "titre": "Addition tournante" }, "ffjm:ffjm-1988-quarts-fiche-D2": { "titre": "Et toujours un carr\xE9 !" }, "ffjm:ffjm-1988-quarts-fiche-D3": { "titre": "Triangles en tous genres" }, "ffjm:ffjm-1988-quarts-fiche-D4": { "titre": "Le poids des ans" }, "ffjm:ffjm-1988-quarts-fiche-D5": { "titre": "Nombres conjoints" }, "ffjm:ffjm-1988-quarts-fiche-D6": { "titre": "\xC0 la rivi\xE8re !" }, "ffjm:ffjm-1988-quarts-fiche-E1": { "titre": "Les neuf fils du docteur Septembre" }, "ffjm:ffjm-1988-quarts-fiche-E2": { "titre": "La moquette" }, "ffjm:ffjm-1988-quarts-fiche-E5": { "titre": "De quoi avons-nous l\u2019aire ?" }, "ffjm:ffjm-1988-quarts-fiche-E6": { "titre": "Addition" }, "ffjm:ffjm-1988-quarts-fiche-I1": { "titre": "Les trois factorielles" }, "ffjm:ffjm-1988-quarts-fiche-I2": { "titre": "Les diviseurs" }, "ffjm:ffjm-1988-quarts-fiche-I4": { "titre": "Un sac de monnaie" }, "ffjm:ffjm-1988-quarts-fiche-I5": { "titre": "Radio-crochet" }, "ffjm:ffjm-1988-quarts-fiche-I6": { "titre": "Les r\xE9gions" }, "ffjm:ffjm-1988-quarts-fiche-L1": { "titre": "L\u2019ailier de g\xE9nie" }, "ffjm:ffjm-1988-quarts-fiche-L2": { "titre": "Moto-macho" }, "ffjm:ffjm-1988-quarts-fiche-L3": { "titre": "Les boulons" }, "ffjm:ffjm-1988-quarts-fiche-L5": { "titre": "La multiplication" }, "ffjm:ffjm-1988-quarts-fiche-L6": { "titre": "Les deux amis" }, "ffjm:ffjm-1989-quarts-fiche-1": { "titre": "Succession difficile" }, "ffjm:ffjm-1989-quarts-fiche-10": { "titre": "La liste de Maximilien" }, "ffjm:ffjm-1989-quarts-fiche-2": { "titre": "Rectangle \xE0 reconstituer" }, "ffjm:ffjm-1989-quarts-fiche-3": { "titre": "Op\xE9rations crois\xE9es" }, "ffjm:ffjm-1989-quarts-fiche-4": { "titre": "Saute-mouton" }, "ffjm:ffjm-1989-quarts-fiche-5": { "titre": "Les m\xE8tres du myst\xE8re" }, "ffjm:ffjm-1989-quarts-fiche-6": { "titre": "Sans calculatrice" }, "ffjm:ffjm-1989-quarts-fiche-7": { "titre": "Les polygones" }, "ffjm:ffjm-1989-quarts-fiche-8": { "titre": "Les trois cercles" }, "ffjm:ffjm-1989-quarts-fiche-9": { "titre": "Sophie et Germain factorisent" }, "ffjm:ffjm-1990-quarts-fiche-C5": { "titre": "Le matricule" }, "ffjm:ffjm-1990-quarts-fiche-C6": { "titre": "Triangle patriotique" }, "ffjm:ffjm-1990-quarts-fiche-G1": { "titre": "Un bon chr\xE9tien" }, "ffjm:ffjm-1990-quarts-fiche-G3": { "titre": "Le bal des batraciens" }, "ffjm:ffjm-1990-quarts-fiche-G4": { "titre": "Le cadeau cambodgien" }, "ffjm:ffjm-1990-quarts-fiche-G5": { "titre": "Les rouges et les noirs" }, "ffjm:ffjm-1990-quarts-fiche-G6": { "titre": "Il pleut des carr\xE9s" }, "ffjm:ffjm-1990-quarts-fiche-L1": { "titre": "Les allumettes" }, "ffjm:ffjm-1990-quarts-fiche-L3": { "titre": "Rien \xE0 d\xE9clarer ?" }, "ffjm:ffjm-1990-quarts-fiche-L4": { "titre": "Le num\xE9ro manquant" }, "ffjm:ffjm-1990-quarts-fiche-L5": { "titre": "Les derniers seront les premiers" }, "ffjm:ffjm-1990-quarts-fiche-L6": { "titre": "L\u2019\xE9toile noire" }, "ffjm:ffjm-1990-quarts-fiche-LC1": { "titre": "Mon quartier" }, "ffjm:ffjm-1990-quarts-fiche-LC2": { "titre": "L\u2019hexagone magique" }, "ffjm:ffjm-1990-quarts-fiche-LC3": { "titre": "La plan\xE8te Krypton" }, "ffjm:ffjm-1990-quarts-fiche-LC5": { "titre": "Le ravitaillement" }, "ffjm:ffjm-1990-quarts-fiche-LC6": { "titre": "Carr\xE9 de six" }, "ffjm:ffjm-1991-quarts-fiche-4": { "titre": "Les r\xE9gions" }, "ffjm:ffjm-1991-quarts-fiche-5": { "titre": "Le facteur X" }, "ffjm:ffjm-1991-quarts-fiche-6": { "titre": "Le li\xE8vre et la tortue" }, "ffjm:ffjm-1991-quarts-fiche-7": { "titre": "Le pantalon d\u2019Achille" }, "ffjm:ffjm-1991-quarts-fiche-8": { "titre": "Quel punch !" }, "ffjm:ffjm-1992-quarts-fiche-4": { "titre": "La t\xEAte contre les murs" }, "ffjm:ffjm-1992-quarts-fiche-5": { "titre": "Presque carr\xE9ment" }, "ffjm:ffjm-1992-quarts-fiche-6": { "titre": "Le ch\xE2teau de cartes" }, "ffjm:ffjm-1992-quarts-fiche-7": { "titre": "Le pin\u2019s tourneur" }, "ffjm:ffjm-1992-quarts-fiche-8": { "titre": "Que de 8 !" }, "ffjm:ffjm-1992-quarts-fiche-9": { "titre": "Am\xE9d\xE9e c\xE8de ses d\xE9s" }, "ffjm:ffjm-1993-quarts-fiche-10": { "titre": "Cubes en carr\xE9" }, "ffjm:ffjm-1993-quarts-fiche-11": { "titre": "Le code secret" }, "ffjm:ffjm-1993-quarts-fiche-12": { "titre": "Comme la Lune" }, "ffjm:ffjm-1993-quarts-fiche-5": { "titre": "Le jeu du retourne-verre" }, "ffjm:ffjm-1993-quarts-fiche-6": { "titre": "Les couleurs de la discorde" }, "ffjm:ffjm-1993-quarts-fiche-7": { "titre": "\xC9change : le bon proc\xE9d\xE9" }, "ffjm:ffjm-1993-quarts-fiche-8": { "titre": "Sens uniques g\xE9n\xE9ralis\xE9s" }, "ffjm:ffjm-1993-quarts-fiche-9": { "titre": "I.N.S.E.E. ou I.N.S.E.E. pas ?" }, "ffjm:ffjm-1995-quarts-fiche-10": { "titre": "La quadrichromie nette" }, "ffjm:ffjm-1995-quarts-fiche-11": { "titre": "La montre de Nicolas" }, "ffjm:ffjm-1995-quarts-fiche-12": { "titre": "Le num\xE9ro de code" }, "ffjm:ffjm-1995-quarts-fiche-13": { "titre": "Une pile de fractions" }, "ffjm:ffjm-1995-quarts-fiche-14": { "titre": "Une op\xE9ration volcanique" }, "ffjm:ffjm-1995-quarts-fiche-15": { "titre": "Les feux rouges" }, "ffjm:ffjm-1995-quarts-fiche-16": { "titre": "Le th\xE9or\xE8me discret" }, "ffjm:ffjm-1995-quarts-fiche-9": { "titre": "Troncadivisible" }, "ffjm:ffjm-1996-quarts-fiche-10": { "titre": "Le diamant" }, "ffjm:ffjm-1996-quarts-fiche-11": { "titre": "Encyclonum\xE9riste" }, "ffjm:ffjm-1996-quarts-fiche-12": { "titre": "La somme fatidique" }, "ffjm:ffjm-1996-quarts-fiche-13": { "titre": "Tout \xE0 10 F au B.H.B." }, "ffjm:ffjm-1996-quarts-fiche-15": { "titre": "D\xE9flation galopante" }, "ffjm:ffjm-1996-quarts-fiche-9": { "titre": "Quotient = ruesivid" }, "ffjm:ffjm-1997-quarts-fiche-9": { "titre": "Les 7 nombres" }, "ffjm:ffjm-1998-quarts-fiche-10": { "titre": "Curvica triangulaire" }, "ffjm:ffjm-1998-quarts-fiche-11": { "titre": "La pyramide de nombres" }, "ffjm:ffjm-1998-quarts-fiche-12": { "titre": "Mots crois\xE9s" }, "ffjm:ffjm-1998-quarts-fiche-13": { "titre": "Un angle tr\xE8s occup\xE9" }, "ffjm:ffjm-1998-quarts-fiche-14": { "titre": "L\u2019\xE9trange surface" }, "ffjm:ffjm-1998-quarts-fiche-15": { "titre": "Triangle presque \xE9quiangle" }, "ffjm:ffjm-1998-quarts-fiche-16": { "titre": "Passera, passera pas ?" }, "ffjm:ffjm-1998-quarts-fiche-9": { "titre": "Aire maximale" }, "ffjm:ffjm-1999-quarts-fiche-10": { "titre": "Cryptarithme" }, "ffjm:ffjm-1999-quarts-fiche-11": { "titre": "Le champ des six reines" }, "ffjm:ffjm-1999-quarts-fiche-12": { "titre": "Les quadrilat\xE8res" }, "ffjm:ffjm-1999-quarts-fiche-13": { "titre": "Les dominos" }, "ffjm:ffjm-1999-quarts-fiche-14": { "titre": "Le jouet de Francis" }, "ffjm:ffjm-1999-quarts-fiche-15": { "titre": "Les d\xE9s de la FFJM" }, "ffjm:ffjm-1999-quarts-fiche-16": { "titre": "Le fossile de l\u2019ann\xE9e" }, "ffjm:ffjm-1999-quarts-fiche-9": { "titre": "Le pousse-pousse de Francine" }, "ffjm:ffjm-2000-quarts-fiche-10": { "titre": "T\xE9l\xE9phone" }, "ffjm:ffjm-2000-quarts-fiche-11": { "titre": "Le masque inca" }, "ffjm:ffjm-2000-quarts-fiche-12": { "titre": "La fraction" }, "ffjm:ffjm-2000-quarts-fiche-13": { "titre": "Le couple parfait" }, "ffjm:ffjm-2000-quarts-fiche-14": { "titre": "Le carr\xE9 et le rectangle" }, "ffjm:ffjm-2000-quarts-fiche-15": { "titre": "Les briques de Mark Ov" }, "ffjm:ffjm-2000-quarts-fiche-16": { "titre": "Le carr\xE9 dans la petite larme" }, "ffjm:ffjm-2000-quarts-fiche-9": { "titre": "Cha\xEEne de dominos" }, "ffjm:ffjm-2001-quarts-fiche-10": { "titre": "Quelle famille" }, "ffjm:ffjm-2001-quarts-fiche-11": { "titre": "Un ch\xE2teau m\xE9di\xE9val" }, "ffjm:ffjm-2001-quarts-fiche-12": { "titre": "Esprit de suite" }, "ffjm:ffjm-2001-quarts-fiche-13": { "titre": "Mi-carr\xE9, mi-cube" }, "ffjm:ffjm-2001-quarts-fiche-14": { "titre": "La petite grenouille et les pav\xE9s" }, "ffjm:ffjm-2001-quarts-fiche-15": { "titre": "Cadres autor\xE9f\xE9rents" }, "ffjm:ffjm-2001-quarts-fiche-16": { "titre": "Le cerf-volant aux 4 lunules" }, "ffjm:ffjm-2001-quarts-fiche-9": { "titre": "Billes en t\xEAte" }, "ffjm:ffjm-2002-quarts-fiche-11": { "titre": "Bon pour un 421" }, "ffjm:ffjm-2002-quarts-fiche-12": { "titre": "La cible" }, "ffjm:ffjm-2002-quarts-fiche-13": { "titre": "Le parall\xE9logramme" }, "ffjm:ffjm-2002-quarts-fiche-14": { "titre": "Rectangle de hasard" }, "ffjm:ffjm-2002-quarts-fiche-15": { "titre": "Le v\xE9lo sans cha\xEEne" }, "ffjm:ffjm-2002-quarts-fiche-16": { "titre": "Le retour de Pent\u2019X" }, "ffjm:ffjm-2002-quarts-fiche-17": { "titre": "Le polygone myst\xE9rieux" }, "ffjm:ffjm-2002-quarts-fiche-18": { "titre": "Le terrain du p\xE8re C. Cussion" }, "ffjm:ffjm-2003-quarts-fiche-11": { "titre": "Souvenir, souvenir\u2026" }, "ffjm:ffjm-2003-quarts-fiche-12": { "titre": "7 une chance" }, "ffjm:ffjm-2003-quarts-fiche-13": { "titre": "La vieille calculatrice" }, "ffjm:ffjm-2003-quarts-fiche-14": { "titre": "T\xE9l\xE9phone au carr\xE9" }, "ffjm:ffjm-2003-quarts-fiche-15": { "titre": "Bicyclette partag\xE9e" }, "ffjm:ffjm-2003-quarts-fiche-16": { "titre": "Sauvetage dans l\u2019espace" }, "ffjm:ffjm-2003-quarts-fiche-17": { "titre": "Le tapis persan" }, "ffjm:ffjm-2003-quarts-fiche-18": { "titre": "L\u2019\xE9tang d\u2019Ares" }, "ffjm:ffjm-2004-quarts-fiche-11": { "titre": "Triangle d\u2019op\xE9rations" }, "ffjm:ffjm-2004-quarts-fiche-12": { "titre": "Les nombres de l\u2019ann\xE9e" }, "ffjm:ffjm-2004-quarts-fiche-13": { "titre": "Vive la politesse !" }, "ffjm:ffjm-2004-quarts-fiche-14": { "titre": "Le terrain du P\xE8re Oxyde" }, "ffjm:ffjm-2004-quarts-fiche-15": { "titre": "Somme d\u2019impairs cubique" }, "ffjm:ffjm-2004-quarts-fiche-16": { "titre": "Le terrain d\u2019\xC9ric" }, "ffjm:ffjm-2004-quarts-fiche-17": { "titre": "Solitaire \xE0 trois rang\xE9es" }, "ffjm:ffjm-2004-quarts-fiche-18": { "titre": "Multiplication polyglotte" }, "ffjm:ffjm-2005-quarts-fiche-11": { "titre": "Les pions d\u2019Alice" }, "ffjm:ffjm-2005-quarts-fiche-12": { "titre": "Arrosage imparfait" }, "ffjm:ffjm-2005-quarts-fiche-13": { "titre": "Un long circuit" }, "ffjm:ffjm-2005-quarts-fiche-14": { "titre": "Quatre-cent-vingt-et-un" }, "ffjm:ffjm-2005-quarts-fiche-15": { "titre": "T\xE9l\xE9com" }, "ffjm:ffjm-2005-quarts-fiche-16": { "titre": "Le cheval de Trois" }, "ffjm:ffjm-2005-quarts-fiche-17": { "titre": "Les cubes de Rama et Nujean" }, "ffjm:ffjm-2005-quarts-fiche-18": { "titre": "Qui veut gagner un million ?" }, "ffjm:ffjm-2006-quarts-fiche-11": { "titre": "Les r\xE9gions" }, "ffjm:ffjm-2006-quarts-fiche-12": { "titre": "La terrasse" }, "ffjm:ffjm-2006-quarts-fiche-13": { "titre": "Moyennes \xE0 la carte" }, "ffjm:ffjm-2006-quarts-fiche-14": { "titre": "Les deux nombres de l\u2019ann\xE9e" }, "ffjm:ffjm-2006-quarts-fiche-15": { "titre": "D\u2019une ann\xE9e \xE0 l\u2019autre" }, "ffjm:ffjm-2006-quarts-fiche-16": { "titre": "Trois points int\xE9rieurs" }, "ffjm:ffjm-2006-quarts-fiche-17": { "titre": "Quatre figures et c\u2019est tout" }, "ffjm:ffjm-2006-quarts-fiche-18": { "titre": "Les cartes du mage Hic" }, "ffjm:ffjm-2007-quarts-fiche-11": { "titre": "Les momies" }, "ffjm:ffjm-2007-quarts-fiche-12": { "titre": "Les montres" }, "ffjm:ffjm-2007-quarts-fiche-13": { "titre": "Le nombre de Paul" }, "ffjm:ffjm-2007-quarts-fiche-14": { "titre": "De 1 \xE0 16" }, "ffjm:ffjm-2007-quarts-fiche-15": { "titre": "Enl\xE8ve allumettes" }, "ffjm:ffjm-2007-quarts-fiche-16": { "titre": "Auto-commentaire" }, "ffjm:ffjm-2007-quarts-fiche-17": { "titre": "Avec deux lettres" }, "ffjm:ffjm-2007-quarts-fiche-18": { "titre": "Le lotissement du bonheur" }, "ffjm:ffjm-2008-quarts-fiche-11": { "titre": "Jeu de nombres" }, "ffjm:ffjm-2008-quarts-fiche-12": { "titre": "Bateau sur l\u2019eau" }, "ffjm:ffjm-2008-quarts-fiche-13": { "titre": "D\xE9coupage" }, "ffjm:ffjm-2008-quarts-fiche-14": { "titre": "Dans l\u2019ordre" }, "ffjm:ffjm-2008-quarts-fiche-15": { "titre": "Le t\xE9l\xE9si\xE8ge" }, "ffjm:ffjm-2008-quarts-fiche-16": { "titre": "Les nombres premiers" }, "ffjm:ffjm-2008-quarts-fiche-17": { "titre": "Dames chinoises en solitaire" }, "ffjm:ffjm-2008-quarts-fiche-18": { "titre": "Les ruches d\u2019Abella" }, "ffjm:ffjm-2009-quarts-fiche-11": { "titre": "Le 2010e" }, "ffjm:ffjm-2009-quarts-fiche-12": { "titre": "Un sept renversant" }, "ffjm:ffjm-2009-quarts-fiche-13": { "titre": "Les thermom\xE8tres" }, "ffjm:ffjm-2009-quarts-fiche-14": { "titre": "En carr\xE9s" }, "ffjm:ffjm-2009-quarts-fiche-15": { "titre": "La suite de Fibo et de G\xE9o" }, "ffjm:ffjm-2009-quarts-fiche-16": { "titre": "Dans les deux sens" }, "ffjm:ffjm-2009-quarts-fiche-17": { "titre": "Ah les vaches !" }, "ffjm:ffjm-2009-quarts-fiche-18": { "titre": "Les boulets de canon mon\xE9gasques" }, "ffjm:ffjm-2010-quarts-fiche-11": { "titre": "Moiti\xE9s de somme" }, "ffjm:ffjm-2010-quarts-fiche-12": { "titre": "Le quadrilat\xE8re" }, "ffjm:ffjm-2010-quarts-fiche-13": { "titre": "En sept coups de scie" }, "ffjm:ffjm-2010-quarts-fiche-14": { "titre": "L\u2019anagramme sextuple" }, "ffjm:ffjm-2010-quarts-fiche-15": { "titre": "Le grand nombre" }, "ffjm:ffjm-2010-quarts-fiche-16": { "titre": "Les trois carr\xE9s" }, "ffjm:ffjm-2010-quarts-fiche-17": { "titre": "Les nombres de Michel" }, "ffjm:ffjm-2010-quarts-fiche-18": { "titre": "La farce du concierge" }, "ffjm:ffjm-2011-quarts-fiche-11": { "titre": "Les cent multiples" }, "ffjm:ffjm-2011-quarts-fiche-12": { "titre": "Quelle heure est-il ?" }, "ffjm:ffjm-2011-quarts-fiche-13": { "titre": "Bon jeu !" }, "ffjm:ffjm-2011-quarts-fiche-14": { "titre": "Qui perd triple" }, "ffjm:ffjm-2011-quarts-fiche-15": { "titre": "Huit en deux" }, "ffjm:ffjm-2011-quarts-fiche-16": { "titre": "Un homme \xE0 la mer" }, "ffjm:ffjm-2011-quarts-fiche-17": { "titre": "L\u2019\xE2ge de Matt Usalem" }, "ffjm:ffjm-2011-quarts-fiche-18": { "titre": "La for\xEAt de Triena" }, "ffjm:ffjm-2012-quarts-fiche-11": { "titre": "Les carr\xE9s de Mathias" }, "ffjm:ffjm-2012-quarts-fiche-12": { "titre": "Le coll\xE8ge de l\u2019ann\xE9e" }, "ffjm:ffjm-2012-quarts-fiche-13": { "titre": "Carr\xE9ment givr\xE9 !" }, "ffjm:ffjm-2012-quarts-fiche-14": { "titre": "Polygones autor\xE9f\xE9rents" }, "ffjm:ffjm-2012-quarts-fiche-15": { "titre": "Mini-p\xE9ri" }, "ffjm:ffjm-2012-quarts-fiche-16": { "titre": "Multiplication premi\xE8re" }, "ffjm:ffjm-2012-quarts-fiche-17": { "titre": "Les divisions de l\u2019ann\xE9e" }, "ffjm:ffjm-2012-quarts-fiche-18": { "titre": "Une boule dans un t\xE9tra\xE8dre" }, "ffjm:ffjm-2013-quarts-fiche-11": { "titre": "Distance de freinage" }, "ffjm:ffjm-2013-quarts-fiche-12": { "titre": "Le nombre du Mage Hic" }, "ffjm:ffjm-2013-quarts-fiche-13": { "titre": "Le serpent de l\u2019ann\xE9e" }, "ffjm:ffjm-2013-quarts-fiche-14": { "titre": "Recouvrement de triangles" }, "ffjm:ffjm-2013-quarts-fiche-15": { "titre": "La sph\xE8re entre les deux cubes" }, "ffjm:ffjm-2013-quarts-fiche-16": { "titre": "Tourne hexagone" }, "ffjm:ffjm-2013-quarts-fiche-17": { "titre": "Tangram magique" }, "ffjm:ffjm-2013-quarts-fiche-18": { "titre": "Cinq quarts de pizza" }, "ffjm:ffjm-2014-quarts-fiche-11": { "titre": "Les amis" }, "ffjm:ffjm-2014-quarts-fiche-12": { "titre": "En toute transparence" }, "ffjm:ffjm-2014-quarts-fiche-13": { "titre": "La rose des vents" }, "ffjm:ffjm-2014-quarts-fiche-14": { "titre": "Les deux rectangles" }, "ffjm:ffjm-2014-quarts-fiche-15": { "titre": "Les nombres de l\u2019ann\xE9e" }, "ffjm:ffjm-2014-quarts-fiche-16": { "titre": "L\u2019enclos" }, "ffjm:ffjm-2014-quarts-fiche-17": { "titre": "Le panneau routier" }, "ffjm:ffjm-2014-quarts-fiche-18": { "titre": "La monnaie de Maths-Pays" }, "ffjm:ffjm-2015-quarts-fiche-11": { "titre": "La bande de Marius" }, "ffjm:ffjm-2015-quarts-fiche-12": { "titre": "Deux arcs de cercle" }, "ffjm:ffjm-2015-quarts-fiche-13": { "titre": "Le coloriage du bateau" }, "ffjm:ffjm-2015-quarts-fiche-14": { "titre": "Le lima\xE7on magique" }, "ffjm:ffjm-2015-quarts-fiche-15": { "titre": "Les nombres de l\u2019ann\xE9e" }, "ffjm:ffjm-2015-quarts-fiche-16": { "titre": "Moyenne de carr\xE9s" }, "ffjm:ffjm-2015-quarts-fiche-17": { "titre": "Le nombre du bonheur" }, "ffjm:ffjm-2015-quarts-fiche-18": { "titre": "Les polygones de Pytha Gore" }, "ffjm:ffjm-2016-quarts-fiche-11": { "titre": "Les quotients" }, "ffjm:ffjm-2016-quarts-fiche-12": { "titre": "La voyante" }, "ffjm:ffjm-2016-quarts-fiche-13": { "titre": "L\u2019\xE2ge du capitaine" }, "ffjm:ffjm-2016-quarts-fiche-14": { "titre": "Le nombre de Mathias" }, "ffjm:ffjm-2016-quarts-fiche-15": { "titre": "Les deux puces" }, "ffjm:ffjm-2016-quarts-fiche-16": { "titre": "Deux sph\xE8res dans un cube" }, "ffjm:ffjm-2016-quarts-fiche-17": { "titre": "Cubez les chiffres" }, "ffjm:ffjm-2016-quarts-fiche-18": { "titre": "(T\xE9tra et octa)\xE8dres" }, "ffjm:ffjm-2017-quarts-fiche-11": { "titre": "L\u2019anniversaire" }, "ffjm:ffjm-2017-quarts-fiche-12": { "titre": "Devine labyrinthe" }, "ffjm:ffjm-2017-quarts-fiche-13": { "titre": "Devine nombres" }, "ffjm:ffjm-2017-quarts-fiche-14": { "titre": "Les cartes num\xE9rot\xE9es" }, "ffjm:ffjm-2017-quarts-fiche-15": { "titre": "Sommes et produits" }, "ffjm:ffjm-2017-quarts-fiche-16": { "titre": "Entre chien et chat" }, "ffjm:ffjm-2017-quarts-fiche-17": { "titre": "Palindromie carr\xE9e" }, "ffjm:ffjm-2017-quarts-fiche-18": { "titre": "Compte nombres" }, "ffjm:ffjm-2018-quarts-fiche-11": { "titre": "Le bateau" }, "ffjm:ffjm-2018-quarts-fiche-12": { "titre": "Course automobile" }, "ffjm:ffjm-2018-quarts-fiche-13": { "titre": "Un multiple singulier" }, "ffjm:ffjm-2018-quarts-fiche-14": { "titre": "Le petit bois" }, "ffjm:ffjm-2018-quarts-fiche-15": { "titre": "La pyramide de Mick Erinos" }, "ffjm:ffjm-2018-quarts-fiche-16": { "titre": "Le terrain du p\xE8re Fide" }, "ffjm:ffjm-2018-quarts-fiche-17": { "titre": "Successeur et double" }, "ffjm:ffjm-2018-quarts-fiche-18": { "titre": "Somme des cubes" }, "ffjm:ffjm-2019-quarts-fiche-11": { "titre": "Les disques" }, "ffjm:ffjm-2019-quarts-fiche-12": { "titre": "Dissection d\u2019un rectangle" }, "ffjm:ffjm-2019-quarts-fiche-13": { "titre": "L\u2019hexagone" }, "ffjm:ffjm-2019-quarts-fiche-14": { "titre": "Un carr\xE9 qui tourne rond" }, "ffjm:ffjm-2019-quarts-fiche-15": { "titre": "Aidez D\xE9d\xE9" }, "ffjm:ffjm-2019-quarts-fiche-16": { "titre": "Concat\xE9nation" }, "ffjm:ffjm-2019-quarts-fiche-17": { "titre": "Rectangle de carr\xE9s" }, "ffjm:ffjm-2019-quarts-fiche-18": { "titre": "La suite de Mathias" }, "ffjm:ffjm-2020-quarts-fiche-11": { "titre": "Deux fois OOUUI\u2026" }, "ffjm:ffjm-2020-quarts-fiche-12": { "titre": "Deux fois trois" }, "ffjm:ffjm-2020-quarts-fiche-13": { "titre": "Les pions tricolores" }, "ffjm:ffjm-2020-quarts-fiche-14": { "titre": "La roue" }, "ffjm:ffjm-2020-quarts-fiche-15": { "titre": "Aires et p\xE9rim\xE8tres" }, "ffjm:ffjm-2020-quarts-fiche-16": { "titre": "La derni\xE8re carte" }, "ffjm:ffjm-2020-quarts-fiche-17": { "titre": "Un grand verger" }, "ffjm:ffjm-2020-quarts-fiche-18": { "titre": "Les quatre produits serr\xE9s" }, "ffjm:ffjm-2021-quarts-fiche-11": { "titre": "Les rectangles" }, "ffjm:ffjm-2021-quarts-fiche-12": { "titre": "Les fractions" }, "ffjm:ffjm-2021-quarts-fiche-13": { "titre": "Les pi\xE8ces de Picsou" }, "ffjm:ffjm-2021-quarts-fiche-14": { "titre": "Le pr\xE9 du P\xE8re Drau" }, "ffjm:ffjm-2021-quarts-fiche-15": { "titre": "Un rectangle \xE0 reconstituer" }, "ffjm:ffjm-2021-quarts-fiche-16": { "titre": "La somme de l\u2019ann\xE9e" }, "ffjm:ffjm-2021-quarts-fiche-17": { "titre": "Cinq points et des plans" }, "ffjm:ffjm-2021-quarts-fiche-18": { "titre": "Les c\xE8dres de l\u2019arboretum" }, "ffjm:ffjm-2022-quarts-fiche-11": { "titre": "La loterie" }, "ffjm:ffjm-2022-quarts-fiche-12": { "titre": "Que d\u2019\xE9lastiques !" }, "ffjm:ffjm-2022-quarts-fiche-13": { "titre": "Les tuyaux" }, "ffjm:ffjm-2022-quarts-fiche-14": { "titre": "Quatorze nombres effac\xE9s" }, "ffjm:ffjm-2022-quarts-fiche-15": { "titre": "L\u2019\xE2ge de Dominique" }, "ffjm:ffjm-2022-quarts-fiche-16": { "titre": "Il est g\xE9n\xE9reux, Laux !" }, "ffjm:ffjm-2022-quarts-fiche-17": { "titre": "Perdu dans la for\xEAt" }, "ffjm:ffjm-2022-quarts-fiche-18": { "titre": "La rosace de Papy Francis" }, "ffjm:ffjm-2023-quarts-fiche-11": { "titre": "Les dominos" }, "ffjm:ffjm-2023-quarts-fiche-12": { "titre": "Le cube de Cun\xE9gonde" }, "ffjm:ffjm-2023-quarts-fiche-13": { "titre": "\xC9clipse" }, "ffjm:ffjm-2023-quarts-fiche-14": { "titre": "Parall\xE9l\xE9pip\xE8des" }, "ffjm:ffjm-2023-quarts-fiche-15": { "titre": "Le collier" }, "ffjm:ffjm-2023-quarts-fiche-16": { "titre": "Les p\xE9pites d\u2019or" }, "ffjm:ffjm-2023-quarts-fiche-17": { "titre": "Kal\xE9idoscope" }, "ffjm:ffjm-2023-quarts-fiche-18": { "titre": "Le potager du P\xE8re Sil" }, "ffjm:ffjm-2024-quarts-fiche-11": { "titre": "Dr\xF4le de calcul" }, "ffjm:ffjm-2024-quarts-fiche-12": { "titre": "Les trap\xE8zes de l\u2019ann\xE9e" }, "ffjm:ffjm-2024-quarts-fiche-13": { "titre": "Optimisons\u2026" }, "ffjm:ffjm-2024-quarts-fiche-14": { "titre": "Une \xE9galit\xE9 lumineuse" }, "ffjm:ffjm-2024-quarts-fiche-15": { "titre": "Mosa\xEFque" }, "ffjm:ffjm-2024-quarts-fiche-16": { "titre": "Pyramide de cubes" }, "ffjm:ffjm-2024-quarts-fiche-17": { "titre": "Jeu de billes" }, "ffjm:ffjm-2024-quarts-fiche-18": { "titre": "Un nombre bien myst\xE9rieux" }, "ffjm:ffjm-2025-quarts-fiche-11": { "titre": "Les trois carr\xE9s" }, "ffjm:ffjm-2025-quarts-fiche-12": { "titre": "Moyennons" }, "ffjm:ffjm-2025-quarts-fiche-13": { "titre": "Les scores du concours" }, "ffjm:ffjm-2025-quarts-fiche-14": { "titre": "Atteindre 2025" }, "ffjm:ffjm-2025-quarts-fiche-15": { "titre": "Des urnes et des boules" }, "ffjm:ffjm-2025-quarts-fiche-16": { "titre": "Un cube \xE0 Sion" }, "ffjm:ffjm-2025-quarts-fiche-17": { "titre": "Poup\xE9es russes" }, "ffjm:ffjm-2025-quarts-fiche-18": { "titre": "Tic-Tac-Toc" }, "ffjm:ffjm-2026-quarts-fiche-11": { "titre": "Les \xE2ges crois\xE9s" }, "ffjm:ffjm-2026-quarts-fiche-12": { "titre": "L\u2019escalier roulant" }, "ffjm:ffjm-2026-quarts-fiche-13": { "titre": "Jetons \xE0 retourner" }, "ffjm:ffjm-2026-quarts-fiche-14": { "titre": "Rapporteur" }, "ffjm:ffjm-2026-quarts-fiche-15": { "titre": "Sa revue pr\xE9f\xE9r\xE9e" }, "ffjm:ffjm-2026-quarts-fiche-16": { "titre": "Michel astique sa voiture" }, "ffjm:ffjm-2026-quarts-fiche-17": { "titre": "Une dr\xF4le de tablette" }, "ffjm:ffjm-2026-quarts-fiche-18": { "titre": "Le bois du P\xE8re Lucien" } };
 
-// src/examen.js
+// worker/src/examen.js
 var EXAMEN = {
   debut: "2026-11-28",
   // jour 0 : n°21 et n°20
@@ -853,7 +860,7 @@ async function adminExamenSujets(env, c, cors, h, request) {
   return h.json({ ok: true, debut: EXAMEN.debut, classes }, 200, cors);
 }
 
-// src/autres-matieres.js
+// worker/src/autres-matieres.js
 var AM = {
   matieres: ["maths", "svt", "latin"],
   maxQuiz: 12,
@@ -1183,7 +1190,281 @@ async function adminAmSupprimer(env, c, cors, h, request) {
   return h.json({ ok: true, supprimes: existe ? 1 : 0 }, 200, cors);
 }
 
-// src/patterns-cles.js
+// worker/src/defis.js
+var DF = { nbDefis: 32, maxReponse: 8e3, maxLiens: 5, maxLien: 500, maxEnvoisJour: 10, attenteVerifMs: 15e3, retardMs: 30 * 60 * 1e3 };
+var CLE_DFX = /^dfx:[0-9a-f]{64}:\d{1,2}:\d{10,14}$/;
+var VERDICTS2 = ["juste", "partiel", "faux", "vide"];
+async function routeDefis(chemin, env, request, c, cors, h) {
+  const R = {
+    "/defi/envoyer": dfEnvoyer,
+    "/defi/etat": dfEtat,
+    "/admin/defi": adminDf,
+    "/admin/defi/modifier": adminDfModifier,
+    "/admin/defi/relancer": adminDfRelancer,
+    "/admin/defi/supprimer": adminDfSupprimer
+  };
+  const f = R[chemin];
+  return f ? await f(env, c, cors, h, request) : null;
+}
+var entier2 = (x, min, max) => {
+  const n = Number(x);
+  return Number.isInteger(n) && n >= min && n <= max ? n : null;
+};
+var cheminDf = (v) => `defis-morphosite/reponses/${v.classe}/${v.code}/defi-${String(v.defi).padStart(2, "0")}/${v.envoi}.json`;
+var cheminCorrectionDf = (v) => cheminDf(v).replace("defis-morphosite/reponses/", "defis-morphosite/corrections/");
+function liensValides(x) {
+  if (!Array.isArray(x)) return [];
+  const sortie = [];
+  for (const brut of x) {
+    try {
+      const u = new URL(String(brut || "").trim().slice(0, DF.maxLien));
+      if ((u.protocol === "https:" || u.protocol === "http:") && !u.username && !u.password && u.hostname.includes(".") && !sortie.includes(u.href)) sortie.push(u.href);
+    } catch (e) {
+    }
+    if (sortie.length >= DF.maxLiens) break;
+  }
+  return sortie;
+}
+async function deposer2(env, depot, v, h, relance = 0) {
+  const chemin = cheminDf(v);
+  const contenu = JSON.stringify({
+    classe: v.classe,
+    code: v.code,
+    prenom: await h.prenomDe(env, v.classe, v.code),
+    defi: v.defi,
+    titre: v.titre,
+    envoi: v.envoi,
+    essai: v.essai,
+    date: v.date,
+    relance,
+    reponse: v.reponse,
+    liens: v.liens || []
+  }, null, 2);
+  let sha;
+  if (relance) {
+    const r0 = await h.appelGitHub(env, "GET", `/repos/${depot}/contents/${chemin}${h.parametreBranche(env)}`);
+    if (r0.ok) sha = (await r0.json().catch(() => ({}))).sha;
+  }
+  const r = await h.appelGitHub(env, "PUT", `/repos/${depot}/contents/${chemin}`, {
+    message: `D\xE9fi MorphoSite : ${await h.nomAffiche(env, v.classe, v.code)} d\xE9fi ${v.defi} (envoi ${v.envoi}${relance ? `, relance ${relance}` : ""})`,
+    content: h.versBase64(contenu),
+    ...sha ? { sha } : {},
+    ...env.AUDIO_BRANCH ? { branch: env.AUDIO_BRANCH } : {}
+  });
+  if (r.ok) return { ok: true, chemin };
+  if (r.status === 422 && !relance) return { ok: true, chemin, dejaLa: true };
+  return { ok: false, statut: r.status };
+}
+function correctionDfValide(o, h) {
+  if (!o || typeof o !== "object") return null;
+  const criteres = Array.isArray(o.criteres) ? o.criteres.slice(0, 8).map((q) => ({
+    critere: h.texteBorne(String((q && q.critere) ?? ""), 80),
+    points: Math.max(0, Math.min(20, Number(q && q.points) || 0)),
+    sur: Math.max(1, Math.min(20, Number(q && q.sur) || 1)),
+    verdict: VERDICTS2.includes(q && q.verdict) ? q.verdict : "partiel",
+    commentaire: h.texteBorne(q && q.commentaire, 500)
+  })) : [];
+  let note = Number(o.note);
+  if (!Number.isFinite(note)) return null;
+  note = Math.round(Math.min(20, Math.max(0, note)) * 2) / 2;
+  const liste = (x) => Array.isArray(x) ? x.slice(0, 12).map((s) => h.texteBorne(String(s || ""), 500)).filter(Boolean) : [];
+  const texte = h.texteBorne(o.texte, 12e3);
+  if (!texte.trim()) return null;
+  return {
+    note,
+    criteres,
+    pointsForts: liste(o.pointsForts),
+    pistes: liste(o.pistes),
+    liensLus: liste(o.liensLus),
+    texte,
+    aVerifier: h.texteBorne(o.aVerifier, 1e3),
+    modele: h.texteBorne(o.modele, 60)
+  };
+}
+async function recuperer2(env, cle, v, h, force = false) {
+  if (v.statut !== "en_cours") return v;
+  const maintenant = Date.now();
+  if (!force && v.verifieLe && maintenant - Date.parse(v.verifieLe) < DF.attenteVerifMs) return v;
+  const depot = env.AUDIO_REPO || "";
+  if (!env.GITHUB_TOKEN || !/^[\w.-]+\/[\w.-]+$/.test(depot)) return v;
+  v.verifieLe = new Date(maintenant).toISOString();
+  try {
+    const r = await h.appelGitHub(env, "GET", `/repos/${depot}/contents/${cheminCorrectionDf(v)}${h.parametreBranche(env)}`);
+    if (r.ok) {
+      const d = JSON.parse(h.depuisBase64((await r.json()).content || ""));
+      if ((Number(d.relance) || 0) >= (v.relance || 0)) {
+        if (d.statut === "echec") {
+          v.statut = "echec";
+          v.erreur = h.texteBorne(d.erreur, 300);
+        } else {
+          const c = correctionDfValide(d.correction, h);
+          if (c) {
+            v.statut = "corrige";
+            v.correctionAuto = c;
+            v.corrigeLe = d.date || (/* @__PURE__ */ new Date()).toISOString();
+            v.correction = { note: c.note, criteres: c.criteres, pointsForts: c.pointsForts, pistes: c.pistes, liensLus: c.liensLus, texte: c.texte };
+            try {
+              if (c.note >= 16 && h.murAjouter) await h.murAjouter(
+                env,
+                (await h.identifier(env, v.classe, v.code) || {}).empreinte,
+                v.classe,
+                v.code,
+                "morphosite",
+                `defi:${v.defi}`,
+                `a eu [[${String(c.note).replace(".", ",")}/20]] au d\xE9fi ${v.defi} de MorphoSite`,
+                "D\xE9fis MorphoSite",
+                c.note >= 19
+              );
+            } catch (e) {
+            }
+          } else {
+            v.statut = "echec";
+            v.erreur = "Correction illisible";
+          }
+        }
+      }
+    }
+  } catch (e) {
+  }
+  await env.SUIVI.put(cle, JSON.stringify(v));
+  return v;
+}
+function vueDefi(v, cle) {
+  const enRetard = v.statut === "en_cours" && Date.now() - Date.parse(v.attenteDepuis || v.date) > DF.retardMs;
+  return {
+    cle,
+    defi: v.defi,
+    titre: v.titre,
+    envoi: v.envoi,
+    essai: v.essai,
+    date: v.date,
+    reponse: v.reponse,
+    liens: v.liens || [],
+    statut: enRetard ? "en_retard" : v.statut,
+    correction: v.statut === "corrige" ? v.correction : null,
+    valide: !!v.valideLe
+  };
+}
+async function dfEnvoyer(env, c, cors, h) {
+  const eleve = await h.identifier(env, c.classe, c.code);
+  if (!eleve) return h.json({ erreur: "Code inconnu" }, 403, cors);
+  const defi = entier2(c.defi, 1, DF.nbDefis);
+  if (!defi) return h.json({ erreur: "D\xE9fi invalide" }, 400, cors);
+  if (typeof c.envoi !== "string" || !/^\d{10,14}$/.test(c.envoi)) return h.json({ erreur: "Envoi invalide" }, 400, cors);
+  const reponse = h.texteBorne(typeof c.reponse === "string" ? c.reponse : "", DF.maxReponse).trim();
+  if (reponse.length < 20) return h.json({ erreur: "D\xE9cris ton travail avant de le rendre (quelques phrases)" }, 400, cors);
+  const liens = liensValides(c.liens);
+  const cle = `dfx:${eleve.empreinte}:${defi}:${c.envoi}`;
+  const existant = JSON.parse(await env.SUIVI.get(cle) || "null");
+  if (existant) return h.json({ ok: true, deja: true, envoi: vueDefi(existant, cle) }, 200, cors);
+  const aujourdhui = (/* @__PURE__ */ new Date()).toISOString().slice(0, 10);
+  const cleQuota = `dfquota:${eleve.empreinte}:${aujourdhui}`;
+  const nb = Number(await env.SUIVI.get(cleQuota)) || 0;
+  if (nb >= DF.maxEnvoisJour) return h.json({ erreur: "Tu as rendu beaucoup de d\xE9fis aujourd'hui : r\xE9essaie demain" }, 429, cors);
+  await env.SUIVI.put(cleQuota, String(nb + 1), { expirationTtl: 172800 });
+  const essai = (await h.toutesLesCles(env, `dfx:${eleve.empreinte}:${defi}:`)).length + 1;
+  const v = {
+    code: eleve.code,
+    classe: c.classe,
+    defi,
+    titre: h.texteBorne(c.titre, 160),
+    envoi: c.envoi,
+    essai,
+    date: (/* @__PURE__ */ new Date()).toISOString(),
+    reponse,
+    liens,
+    statut: "en_cours",
+    relance: 0
+  };
+  const a = await h.archiveUtilisable(env, cors);
+  if (a.refus) v.statut = "non_configure";
+  else {
+    const d = await deposer2(env, a.depot, v, h);
+    if (d.ok) v.chemin = d.chemin;
+    else {
+      v.statut = "echec_depot";
+      v.erreur = `GitHub ${d.statut}`;
+    }
+  }
+  await env.SUIVI.put(cle, JSON.stringify(v));
+  return h.json({ ok: true, envoi: vueDefi(v, cle) }, 200, cors);
+}
+async function dfEtat(env, c, cors, h) {
+  const eleve = await h.identifier(env, c.classe, c.code);
+  if (!eleve) return h.json({ erreur: "Code inconnu" }, 403, cors);
+  const defis = [];
+  for (const cle of await h.toutesLesCles(env, `dfx:${eleve.empreinte}:`)) {
+    let v = JSON.parse(await env.SUIVI.get(cle) || "null");
+    if (!v) continue;
+    v = await recuperer2(env, cle, v, h);
+    defis.push(vueDefi(v, cle));
+  }
+  defis.sort((x, y) => String(x.date).localeCompare(String(y.date)));
+  return h.json({ ok: true, prenom: await h.prenomDe(env, c.classe, eleve.code), defis }, 200, cors);
+}
+async function adminDf(env, c, cors, h, request) {
+  const refus = await h.verifierMotDePasse(env, request, c.motdepasse, cors);
+  if (refus) return refus;
+  const defis = [];
+  for (const cle of await h.toutesLesCles(env, "dfx:")) {
+    let v = JSON.parse(await env.SUIVI.get(cle) || "null");
+    if (!v) continue;
+    v = await recuperer2(env, cle, v, h);
+    defis.push({ cle, ...v, prenom: await h.prenomDe(env, v.classe, v.code) });
+  }
+  defis.forEach((x) => {
+    delete x.code;
+    delete x.chemin;
+  });
+  defis.sort((x, y) => String(x.date).localeCompare(String(y.date)));
+  return h.json({ ok: true, defis }, 200, cors);
+}
+async function lireDefi(env, c, cors, h, request) {
+  const refus = await h.verifierMotDePasse(env, request, c.motdepasse, cors);
+  if (refus) return { refus };
+  if (typeof c.cle !== "string" || !CLE_DFX.test(c.cle)) return { refus: h.json({ erreur: "Envoi invalide" }, 400, cors) };
+  const v = JSON.parse(await env.SUIVI.get(c.cle) || "null");
+  if (!v) return { refus: h.json({ erreur: "Envoi introuvable" }, 404, cors) };
+  return { v };
+}
+async function adminDfModifier(env, c, cors, h, request) {
+  const { refus, v } = await lireDefi(env, c, cors, h, request);
+  if (refus) return refus;
+  const texte = h.texteBorne(c.texte, 12e3).trim();
+  if (!texte) return h.json({ erreur: "Le texte de correction est vide" }, 400, cors);
+  let note = c.note === "" || c.note === null || c.note === void 0 ? NaN : Number(c.note);
+  if (!Number.isFinite(note) || note < 0 || note > 20) return h.json({ erreur: "La note doit \xEAtre entre 0 et 20" }, 400, cors);
+  note = Math.round(note * 2) / 2;
+  v.correction = { ...v.correction || {}, texte, note };
+  v.statut = "corrige";
+  v.valideLe = (/* @__PURE__ */ new Date()).toISOString();
+  await env.SUIVI.put(c.cle, JSON.stringify(v));
+  return h.json({ ok: true, correction: v.correction }, 200, cors);
+}
+async function adminDfRelancer(env, c, cors, h, request) {
+  const { refus, v } = await lireDefi(env, c, cors, h, request);
+  if (refus) return refus;
+  const a = await h.archiveUtilisable(env, cors);
+  if (a.refus) return a.refus;
+  const relance = (v.relance || 0) + 1;
+  const d = await deposer2(env, a.depot, v, h, relance);
+  if (!d.ok) return h.json({ erreur: `D\xE9p\xF4t priv\xE9 : refus de GitHub (${d.statut})` }, 502, cors);
+  Object.assign(v, { relance, statut: "en_cours", chemin: d.chemin, attenteDepuis: (/* @__PURE__ */ new Date()).toISOString() });
+  delete v.erreur;
+  delete v.verifieLe;
+  await env.SUIVI.put(c.cle, JSON.stringify(v));
+  return h.json({ ok: true, statut: v.statut }, 200, cors);
+}
+async function adminDfSupprimer(env, c, cors, h, request) {
+  const refus = await h.verifierMotDePasse(env, request, c.motdepasse, cors);
+  if (refus) return refus;
+  if (typeof c.cle !== "string" || !CLE_DFX.test(c.cle)) return h.json({ erreur: "Envoi invalide" }, 400, cors);
+  const existe = !!await env.SUIVI.get(c.cle);
+  if (existe) await env.SUIVI.delete(c.cle);
+  return h.json({ ok: true, supprimes: existe ? 1 : 0 }, 200, cors);
+}
+
+// worker/src/patterns-cles.js
 var PAT_CLES = {
   "1987": { "C1": [5, 10, 7], "C2": [2, 1], "L1": [11, 3, 12], "L2": [15, 12], "O1": [19], "O2": [1, 24], "O3": [2, 4], "O4": [9, 3, 5], "O5": [16, 7], "O6": [10, 16, 7], "D": [1, 17] },
   "1988": { "C1": [5, 12, 10], "C2": [5, 4], "C3": [7], "C4": [3, 2], "C5": [4, 2], "C6": [6, 5], "I1": [6, 5, 10], "I2": [7, 1], "I4": [10, 2], "I5": [10, 7, 1], "I6": [3, 2], "L1": [22, 25, 1], "L2": [6, 5], "L3": [10, 12], "L5": [6], "L6": [8, 10, 12], "D2": [5, 6, 7], "D3": [2], "D4": [6, 10, 5], "D5": [9, 5], "D6": [22, 15, 1], "E1": [11, 10, 12], "E2": [21, 22, 23], "E5": [25, 21], "E6": [6] },
@@ -1226,7 +1507,7 @@ var PAT_CLES = {
   "2026": { "1": [1, 20, 21], "2": [17, 12], "3": [1, 10], "4": [24, 4], "5": [14, 12], "6": [13], "7": [7, 8], "8": [18, 1], "9": [8, 7], "10": [7, 5, 2], "11": [12, 10, 8], "12": [15, 13, 12], "13": [19, 14, 17], "14": [22, 23, 21], "15": [4, 10, 7], "16": [2, 18], "17": [21, 1, 25], "18": [25, 21] }
 };
 
-// src/patterns-titres.js
+// worker/src/patterns-titres.js
 var PAT_TITRES = {
   "1987": { "C1": "Trente-trois\u2026 dites\u202F!", "C2": "Gagner, c\u2019est spormidable", "L1": "Bonne ann\xE9e\u202F!", "L2": "Le motard qui monte au nez\u2026 du peloton", "O1": "Tirez le premier\u202F?", "O2": "Des p\u2019tits cubes\u2026", "O3": "Le cent milli\xE8me\u202F?", "O4": "Suites logiques", "O5": "Nombres secrets", "O6": "Si ou alors\u202F?", "D": "L\u2019escalier des diff\xE9rences" },
   "1988": { "C1": "Le grand-p\xE8re", "C2": "Une somme astronomique", "C3": "Le grand nombre", "C4": "La grenouille", "C5": "L\u2019encyclop\xE9die", "C6": "Addition tournante", "I1": "Les trois factorielles", "I2": "Les diviseurs", "I4": "Un sac de monnaie", "I5": "Radio-crochet", "I6": "Les r\xE9gions", "L1": "L\u2019ailier de g\xE9nie", "L2": "Moto-macho", "L3": "Les boulons", "L5": "La multiplication", "L6": "Les deux amis", "D2": "Et toujours un carr\xE9\u202F!", "D3": "Triangles en tous genres", "D4": "Le poids des ans", "D5": "Nombres conjoints", "D6": "\xC0 la rivi\xE8re\u202F!", "E1": "Les neuf fils du docteur Septembre", "E2": "La moquette", "E5": "De quoi avons-nous l\u2019aire\u202F?", "E6": "Addition" },
@@ -1269,7 +1550,7 @@ var PAT_TITRES = {
   "2026": { "1": "Le d\xE9fi du chocolatier", "2": "Le chapeau de l'ann\xE9e", "3": "Tirelire", "4": "Les intrus", "5": "No\xEBl a trop par rapport \xE0 L\xE9on", "6": "Ma recette", "7": "\xC0 la chasse aux \u0153ufs", "8": "Le train mexicain", "9": "Les dates d'Annie Versaire", "10": "Diviseurs", "11": "Les \xE2ges crois\xE9s", "12": "L'escalier roulant", "13": "Jetons \xE0 retourner", "14": "Rapporteur", "15": "Sa revue pr\xE9f\xE9r\xE9e", "16": "Michel astique sa voiture", "17": "Une dr\xF4le de tablette", "18": "Le bois du P\xE8re Lucien" }
 };
 
-// src/patterns.js
+// worker/src/patterns.js
 var PAT = { seuilMur: 0.75, nbPatterns: 26, maxEssaisJour: 60 };
 var CLE_PAT = /^pat:[0-9a-f]{64}:\d{4}:\d{10,14}$/;
 async function routePatterns(chemin, env, request, c, cors, h) {
@@ -1388,7 +1669,7 @@ async function adminPatSupprimer(env, c, cors, h, request) {
   return h.json({ ok: true, supprimes: existe ? 1 : 0 }, 200, cors);
 }
 
-// src/index.js
+// worker/src/index.js
 var ROUTINES = ["probabilites", "technologie", "parole"];
 var CLASSES = ["5e", "seconde", "famille"];
 var MAX_ECHECS = 10;
@@ -1432,6 +1713,9 @@ var index_default = {
       if (chemin === "/admin/parole/noter") return await adminParoleNoter(env, request, corps, cors);
       if (chemin === "/admin/parole/analyser") return await adminParoleAnalyser(env, ctx, request, corps, cors);
       if (chemin === "/admin/parole/supprimer") return await adminParoleSupprimer(env, request, corps, cors);
+      if (chemin === "/admin/parole/fusionner") return await adminParoleFusionner(env, request, corps, cors);
+      if (chemin === "/admin/parole/marquer") return await adminParoleMarquer(env, request, corps, cors);
+      if (chemin === "/admin/parole/completer") return await adminParoleCompleter(env, request, corps, cors);
       if (chemin === "/mur/publier") return await murPublier(env, corps, cors);
       if (chemin === "/mur/lire") return await murLire(env, corps, cors);
       if (chemin === "/mur/bravo") return await murBravo(env, corps, cors);
@@ -1447,6 +1731,10 @@ var index_default = {
       if (chemin === "/admin/reponses/supprimer") return await adminReponsesSupprimer(env, request, corps, cors);
       if (chemin.startsWith("/am/") || chemin === "/admin/am" || chemin.startsWith("/admin/am/")) {
         const r = await routeAutresMatieres(chemin, env, request, corps, cors, OUTILS_EXAMEN);
+        if (r) return r;
+      }
+      if (chemin.startsWith("/defi/") || chemin === "/admin/defi" || chemin.startsWith("/admin/defi/")) {
+        const r = await routeDefis(chemin, env, request, corps, cors, OUTILS_EXAMEN);
         if (r) return r;
       }
       if (chemin.startsWith("/pat/") || chemin === "/admin/pat" || chemin.startsWith("/admin/pat/")) {
@@ -1681,9 +1969,11 @@ async function paroleEnregistrer(env, ctx, c, cors) {
     seance: c.seance,
     date: ancien ? ancien.date : maintenant,
     maj: maintenant,
-    bilan: texteBorne(c.bilan, 8e3),
-    ex1: exerciceValide(c.ex1),
-    ex2: exerciceValide(c.ex2),
+    // un exercice absent de l'envoi garde sa version déjà enregistrée : après un rafraîchissement de la page, la séance reprise
+    // n'envoie que l'exercice refait sur place, sans effacer l'autre (« Recommencer » ouvre toujours une nouvelle séance)
+    bilan: texteBorne(c.bilan, 8e3) || (ancien ? ancien.bilan || "" : ""),
+    ex1: exerciceValide(c.ex1) || (ancien ? ancien.ex1 || null : null),
+    ex2: exerciceValide(c.ex2) || (ancien ? ancien.ex2 || null : null),
     notes: ancien ? ancien.notes : null,
     retour: ancien ? ancien.retour : "",
     audios: ancien ? ancien.audios || [] : []
@@ -1959,7 +2249,7 @@ async function seancesDe(env, prefixe) {
 async function paroleEtat(env, c, cors) {
   const eleve = await identifier(env, c.classe, c.code);
   if (!eleve) return json({ erreur: "Code inconnu" }, 403, cors);
-  const seances = (await seancesDe(env, `parole:${eleve.empreinte}:`)).map(({ cle, bilan, audios, corrections, analyse, ...reste }) => {
+  const seances = (await seancesDe(env, `parole:${eleve.empreinte}:`)).map(({ cle, bilan, audios, corrections, retoursAvantFusion, analyse, ...reste }) => {
     if (analyse) {
       const { indices, erreurEmbeddings, erreur, verifier, sig, ...visible } = analyse;
       reste.analyse = visible;
@@ -1998,13 +2288,152 @@ async function adminParoleSupprimer(env, request, c, cors) {
   if (existe) await env.SUIVI.delete(c.cle);
   return json({ ok: true, supprimees: existe ? 1 : 0 }, 200, cors);
 }
+async function marquerJourParole(env, empreinte, jour, v) {
+  if (!(v && v.ex1 && v.ex2)) return false;
+  const cleFait = `fait:${empreinte}:parole:${jour}`;
+  if (await env.SUIVI.get(cleFait)) return false;
+  await env.SUIVI.put(cleFait, JSON.stringify({ code: v.code, classe: v.classe, date: v.date || (/* @__PURE__ */ new Date()).toISOString() }));
+  try {
+    await murApresJourFait(env, { empreinte, code: v.code }, v.classe, "parole", jour);
+  } catch (e) {
+  }
+  return true;
+}
+async function seancesDeEnParallele(env, prefixe) {
+  const noms = await toutesLesCles(env, prefixe);
+  const valeurs = await Promise.all(noms.map((n) => env.SUIVI.get(n)));
+  return noms.map((n, i) => {
+    const v = JSON.parse(valeurs[i] || "null");
+    return v ? { cle: n, ...v } : null;
+  }).filter(Boolean);
+}
+async function adminParoleMarquer(env, request, c, cors) {
+  const refus = await verifierMotDePasse(env, request, c.motdepasse, cors);
+  if (refus) return refus;
+  if (typeof c.cle !== "string" || !CLE_SEANCE.test(c.cle)) return json({ erreur: "S\xE9ance invalide" }, 400, cors);
+  const v = JSON.parse(await env.SUIVI.get(c.cle) || "null");
+  if (!v) return json({ erreur: "S\xE9ance introuvable" }, 404, cors);
+  if (!(v.ex1 && v.ex2)) return json({ erreur: "La s\xE9ance n'a pas ses deux exercices" }, 409, cors);
+  const [, empreinte, jour] = c.cle.split(":");
+  return json({ ok: true, jourFait: await marquerJourParole(env, empreinte, Number(jour), v) }, 200, cors);
+}
+async function adminParoleCompleter(env, request, c, cors) {
+  const refus = await verifierMotDePasse(env, request, c.motdepasse, cors);
+  if (refus) return refus;
+  if (typeof c.cle !== "string" || !CLE_SEANCE.test(c.cle)) return json({ erreur: "S\xE9ance invalide" }, 400, cors);
+  if (c.exo !== "ex1" && c.exo !== "ex2") return json({ erreur: "Exercice invalide" }, 400, cors);
+  const v = JSON.parse(await env.SUIVI.get(c.cle) || "null");
+  if (!v) return json({ erreur: "S\xE9ance introuvable" }, 404, cors);
+  if (v[c.exo]) return json({ erreur: "Cet exercice est d\xE9j\xE0 dans la s\xE9ance" }, 409, cors);
+  if (v.analyse && v.analyse.statut === "en_cours") return json({ erreur: "Une analyse est en cours : r\xE9essayez dans une minute" }, 409, cors);
+  const ex = exerciceValide(c.exercice);
+  if (!ex || !ex.aParle) return json({ erreur: "Mesures de l'exercice manquantes" }, 400, cors);
+  const n = notesValides({ [c.exo]: c.notes || {} });
+  if (totalExercice(c.exo, n[c.exo]) == null) return json({ erreur: "Toutes les notes de l'exercice ajout\xE9 sont n\xE9cessaires" }, 400, cors);
+  const autre = c.exo === "ex1" ? "ex2" : "ex1";
+  ex.ajoutEnseignant = (/* @__PURE__ */ new Date()).toISOString();
+  v[c.exo] = ex;
+  const avant = v.notes || v.notesAuto || null;
+  const vide = (e) => Object.fromEntries(Object.keys(CRITERES[e]).map((k) => [k, null]));
+  v.notes = { [c.exo]: n[c.exo], [autre]: avant && avant[autre] ? avant[autre] : vide(autre) };
+  v.notesLe = (/* @__PURE__ */ new Date()).toISOString();
+  v.maj = v.notesLe;
+  const a = v.analyse || null;
+  const historique = (await seancesDeEnParallele(env, `parole:${c.cle.split(":")[1]}:`)).filter((x) => x.cle !== c.cle && (x.ex1 || x.ex2) && String(x.date) < String(v.date));
+  v.analyse = { ...a || { statut: "estimation", nb: 1 }, sig: signature(v), completee: { exo: c.exo, le: v.notesLe } };
+  v.analyse.retour = retourFusion(v, v.notes, [a], historique) + `
+
+${c.exo === "ex1" ? "L'exercice 1" : "L'exercice 2"} n'\xE9tait pas arriv\xE9 sur le site (coupure de connexion) : ton enseignant l'a r\xE9\xE9cout\xE9 et not\xE9 \xE0 partir de ton enregistrement.`;
+  if (v.retour) {
+    v.retoursAvantFusion = [...v.retoursAvantFusion || [], v.retour.slice(0, 8e3)];
+    v.retour = "";
+  }
+  await env.SUIVI.put(c.cle, JSON.stringify(v));
+  const [, empreinte, jour] = c.cle.split(":");
+  return json({ ok: true, notes: v.notes, jourFait: await marquerJourParole(env, empreinte, Number(jour), v) }, 200, cors);
+}
+async function adminParoleFusionner(env, request, c, cors) {
+  const refus = await verifierMotDePasse(env, request, c.motdepasse, cors);
+  if (refus) return refus;
+  const cles = Array.isArray(c.cles) ? c.cles : [];
+  if (cles.length !== 2 || cles[0] === cles[1] || !cles.every((k) => typeof k === "string" && CLE_SEANCE.test(k))) return json({ erreur: "Deux s\xE9ances diff\xE9rentes attendues" }, 400, cors);
+  const [p0, p1] = cles.map((k) => k.split(":"));
+  if (p0[1] !== p1[1] || p0[2] !== p1[2]) return json({ erreur: "Les deux s\xE9ances doivent \xEAtre du m\xEAme \xE9l\xE8ve et du m\xEAme jour" }, 400, cors);
+  const lues = [];
+  for (const k of cles) {
+    const v2 = JSON.parse(await env.SUIVI.get(k) || "null");
+    if (!v2) return json({ erreur: "S\xE9ance introuvable" }, 404, cors);
+    lues.push({ cle: k, ...v2 });
+  }
+  if (lues.some((s) => s.analyse && s.analyse.statut === "en_cours")) return json({ erreur: "Une analyse est en cours : r\xE9essayez dans une minute" }, 409, cors);
+  lues.sort((a, b) => String(a.date).localeCompare(String(b.date)));
+  const [avant, apres] = lues;
+  if (["ex1", "ex2"].some((ex) => avant[ex] && apres[ex])) return json({ erreur: "Les deux s\xE9ances contiennent le m\xEAme exercice : impossible de les r\xE9unir sans en perdre un" }, 409, cors);
+  const source = (ex) => avant[ex] ? avant : apres[ex] ? apres : null;
+  const notesDe = (s, quel) => s && s[quel] ? s[quel] : null;
+  const v = { ...apres };
+  delete v.cle;
+  v.date = avant.date;
+  v.maj = (/* @__PURE__ */ new Date()).toISOString();
+  v.bilan = [avant.bilan, apres.bilan].filter(Boolean).join("\n\n").slice(0, 8e3);
+  const effectives = {}, auto = {}, validees = {};
+  let toutesValidees = true;
+  for (const ex of ["ex1", "ex2"]) {
+    const s = source(ex);
+    v[ex] = s ? s[ex] : null;
+    const na = notesDe(s, "notesAuto"), nv = notesDe(s, "notes");
+    auto[ex] = na && na[ex] ? na[ex] : null;
+    validees[ex] = nv && nv[ex] ? nv[ex] : null;
+    effectives[ex] = validees[ex] || auto[ex];
+    if (s && !nv) toutesValidees = false;
+  }
+  const vide = (ex) => Object.fromEntries(Object.keys(CRITERES[ex]).map((k) => [k, null]));
+  v.notesAuto = auto.ex1 || auto.ex2 ? { ex1: auto.ex1 || vide("ex1"), ex2: auto.ex2 || vide("ex2") } : null;
+  if (!v.notesAuto) delete v.notesAuto;
+  v.notes = toutesValidees ? { ex1: effectives.ex1 || vide("ex1"), ex2: effectives.ex2 || vide("ex2") } : null;
+  v.corrections = [...avant.corrections || [], ...apres.corrections || []];
+  if (!v.notes) delete v.notesLe;
+  v.audios = [...avant.audios || [], ...apres.audios || []].sort((a, b) => String(a.date).localeCompare(String(b.date))).slice(-20);
+  const a1 = (source("ex1") || {}).analyse || null, a2 = (source("ex2") || {}).analyse || null;
+  const historique = (await seancesDeEnParallele(env, `parole:${p0[1]}:`)).filter((x) => !cles.includes(x.cle) && (x.ex1 || x.ex2) && String(x.date) < String(v.date));
+  const notesRetour = { ex1: effectives.ex1 || vide("ex1"), ex2: effectives.ex2 || vide("ex2") };
+  const statuts = [a1, a2].filter(Boolean).map((a) => a.statut);
+  v.analyse = {
+    statut: statuts.length && statuts.every((x) => x === "ok") ? "ok" : statuts.includes("echec") ? "echec" : "estimation",
+    sig: signature(v),
+    nb: Math.max(a1 && a1.nb || 0, a2 && a2.nb || 0, 1),
+    le: (/* @__PURE__ */ new Date()).toISOString(),
+    fusion: true,
+    modele: a2 && a2.modele || a1 && a1.modele || null,
+    sources: { ...a1 && a1.sources || {}, ...a2 && a2.sources || {} },
+    indices: {
+      liens: a1 && a1.indices ? a1.indices.liens : null,
+      estimationLiens: a1 && a1.indices ? a1.indices.estimationLiens : null,
+      structure: a2 && a2.indices ? a2.indices.structure : null,
+      estimationStructure: a2 && a2.indices ? a2.indices.estimationStructure : null
+    },
+    verifier: !!(a1 && a1.verifier || a2 && a2.verifier),
+    justifications: { ex1: a1 && a1.justifications ? a1.justifications.ex1 : void 0, ex2: a2 && a2.justifications ? a2.justifications.ex2 : void 0 },
+    axes: [.../* @__PURE__ */ new Set([...a1 && a1.axes || [], ...a2 && a2.axes || []])].slice(0, 3),
+    consigne: [a1 && a1.consigne, a2 && a2.consigne].filter(Boolean).join(" "),
+    texteAnalyse: [a1 && a1.texteAnalyse, a2 && a2.texteAnalyse].filter(Boolean).join(" ")
+  };
+  v.analyse.retour = retourFusion(v, notesRetour, [a1, a2], historique);
+  const anciensRetours = [avant.retour, apres.retour].filter(Boolean);
+  if (anciensRetours.length) v.retoursAvantFusion = anciensRetours.map((t) => t.slice(0, 8e3));
+  v.retour = "";
+  await env.SUIVI.put(apres.cle, JSON.stringify(v));
+  const jourFait = await marquerJourParole(env, p0[1], Number(p0[2]), v);
+  await env.SUIVI.delete(avant.cle);
+  return json({ ok: true, cle: apres.cle, supprimee: avant.cle, jourFait }, 200, cors);
+}
 var ROUTINES_ECRITES = ["probabilites", "technologie"];
 var CLE_REPONSE = /^rep:[0-9a-f]{64}:(probabilites|technologie):\d{1,3}:\d{10,14}$/;
 var MAX_ENVOIS_JOUR = 20;
 var MAX_REPONSE = 3e3;
 var ATTENTE_VERIF_MS = 15e3;
 var RETARD_MS = 30 * 60 * 1e3;
-var VERDICTS2 = ["juste", "partiel", "faux", "vide"];
+var VERDICTS3 = ["juste", "partiel", "faux", "vide"];
 var cheminEnvoi = (v) => `reponses/${v.classe}/${v.code}/${v.routine}/jour-${String(v.jour).padStart(3, "0")}/${v.envoi}.json`;
 var cheminCorrection = (v) => "corrections/" + cheminEnvoi(v).slice("reponses/".length);
 var depuisBase64 = (b) => {
@@ -2034,7 +2463,7 @@ function correctionValide(o, nbExercices) {
   const questions = Array.isArray(o.questions) ? o.questions.slice(0, 40).map((q) => ({
     exercice: Math.min(nbExercices || 3, Math.max(1, parseInt(q && q.exercice, 10) || 1)),
     question: texteBorne(String((q && q.question) ?? ""), 10),
-    verdict: VERDICTS2.includes(q && q.verdict) ? q.verdict : "faux",
+    verdict: VERDICTS3.includes(q && q.verdict) ? q.verdict : "faux",
     commentaire: texteBorne(q && q.commentaire, 400)
   })) : [];
   const total = Number.isInteger(o.total) && o.total > 0 ? Math.min(o.total, 60) : questions.length;
