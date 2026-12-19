@@ -289,4 +289,28 @@ assert.equal(r.statut, 429, "blocage après trop d'échecs");
   kv.delete(kA); kv.delete(kB);
 }
 
+// ---------- Exercice jamais reçu (coupure réseau) : ajout par l'enseignant à partir de l'audio ----------
+{
+  kv.delete("echecs:1.2.3.4");
+  const emp = "b".repeat(64), k = "parole:" + emp + ":24:1797524966860";
+  const ex2c = { texte: "une histoire", aParle: true, duree: 120, mots: 230, differents: 120, auto: { continuite: 7, debit: 10, voix: 10 } };
+  kv.set(k, JSON.stringify({ code: "ESSAIS", classe: "seconde", jour: 24, seance: "1797524966860", date: "2026-12-17T16:30:00.000Z", ex1: null, ex2: ex2c,
+    notesAuto: { ex1: { rythme: null, continuite: null, richesse: null, liens: null }, ex2: { continuite: 7, debit: 10, structure: 10, voix: 10 } }, notes: null, retour: "", audios: [],
+    analyse: { statut: "ok", nb: 1, texteAnalyse: "Belle histoire.", axes: ["moins de pauses"], consigne: "Consigne.", sources: {}, indices: {} } }));
+  const ex1c = { texte: "moisson technologie agriculture", aParle: true, reconnue: false, duree: 60, mots: 44, differents: 41, delai: 0.5, silenceFinal: 0.6, blancs: 3, plusLongue: 3.1, auto: { rythme: 15, continuite: 12, richesse: 10, liens: null } };
+  const notes1 = { rythme: 15, continuite: 12, richesse: 10, liens: 8 };
+  r = await appel("/admin/parole/completer", { motdepasse: "faux", cle: k, exo: "ex1", exercice: ex1c, notes: notes1 }); assert.equal(r.statut, 401);
+  r = await appel("/admin/parole/completer", { motdepasse: "secret-test", cle: k, exo: "ex2", exercice: ex1c, notes: notes1 }); assert.equal(r.statut, 409, "exercice déjà présent : refusé");
+  r = await appel("/admin/parole/completer", { motdepasse: "secret-test", cle: k, exo: "ex1", exercice: ex1c, notes: { ...notes1, liens: null } }); assert.equal(r.statut, 400, "notes incomplètes refusées");
+  r = await appel("/admin/parole/completer", { motdepasse: "secret-test", cle: k, exo: "ex1", exercice: ex1c, notes: notes1 });
+  assert.equal(r.statut, 200); assert.equal(r.corps.jourFait, true); assert.ok(kv.has("fait:" + emp + ":parole:24"));
+  const c = JSON.parse(kv.get(k));
+  assert.ok(c.ex1 && c.ex1.ajoutEnseignant && c.ex2);
+  assert.deepEqual(c.notes, { ex1: notes1, ex2: { continuite: 7, debit: 10, structure: 10, voix: 10 } });
+  assert.match(c.analyse.retour, /Exercice 1 : 45\/50/); assert.match(c.analyse.retour, /Total : 82\/100/); assert.match(c.analyse.retour, /réécouté/);
+  assert.equal(c.analyse.sig, (await import("../src/analyse.js")).signature(c), "pas de nouvelle analyse automatique au prochain envoi identique");
+  r = await appel("/admin/parole/completer", { motdepasse: "secret-test", cle: k, exo: "ex1", exercice: ex1c, notes: notes1 }); assert.equal(r.statut, 409, "pas deux fois");
+  kv.delete(k); kv.delete("fait:" + emp + ":parole:24");
+}
+
 console.log("Worker : tous les tests passent");
