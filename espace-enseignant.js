@@ -898,11 +898,22 @@ function paroleHtml(e) {
   else if (!l.length) corps = `<p class="aide">Aucune séance enregistrée pour l'instant.</p>`;
   else {
     const faits = new Set(e.etats.flatMap(x => ((x.jours || {}).parole || []).map(j => Number(j.n))));
-    corps = resumeParole(l) + l.slice().reverse().map((s, i, liste) => seanceHtml(s, i, liste, faits)).join("");
+    corps = resumeParole(l) + courbeParole(l) + l.slice().reverse().map((s, i, liste) => seanceHtml(s, i, liste, faits)).join("");
   }
   return grilleJours(e, "parole") + `<div class="bloc-ee parole-ens" id="parole-ens"><h2>Séances et notes</h2>
     <p class="small">Chaque séance est notée et commentée automatiquement (Cloudflare Workers AI) : les notes automatiques comptent tout de suite pour l'élève. Vous pouvez les corriger et les valider. Grille et archive audio : <button class="lien" onclick="choisir('o/grille')">Grille</button> · <button class="lien" onclick="choisir('o/archive')">Archive audio</button>.</p>
     ${corps}</div>`;
+}
+// Même courbe que celle de l'élève dans parole.html (note ramenée sur 100, séance par séance).
+function courbeParole(seances) {
+  const points = [];
+  seances.slice().sort((a, b) => String(a.date).localeCompare(String(b.date))).forEach(s => {
+    const n = noteSur100(s);
+    if (n) points.push({ pct: n.pct, etiquette: dateFr(s.date) + (n.complet ? "" : " (un seul exercice noté, ramené sur 100)"),
+      court: new Date(s.date).toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit" }) });
+  });
+  const svg = courbeSvg(points);
+  return svg ? `<div class="courbe-ens" style="margin-bottom:14px"><h3>Courbe de progression</h3><p class="small">La même courbe que celle que voit l'élève dans sa page Fluidité verbale (note sur 100 de chaque séance ; survolez un point pour le détail).</p>${svg}</div>` : "";
 }
 function resumeParole(seances) {
   const aVerifier = seances.filter(s => s.analyse && s.analyse.verifier && !s.notes).length;
