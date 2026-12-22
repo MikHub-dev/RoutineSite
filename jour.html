@@ -83,7 +83,7 @@
 const ROUTINES = {
   probabilites: { nom: "Probabilités en 100 jours", court: "Probabilités", fichier: "data/probabilites.json" },
   technologie: { nom: "Technologie numérique en 100 jours", court: "Technologie numérique", fichier: "data/technologie.json" },
-  quantique: { nom: "La quantique en 20 jours", court: "Quantique", fichier: "data/quantique.json", temps: [8, 7] }
+  quantique: { nom: "La quantique en 20 jours", court: "Quantique", fichier: "data/quantique.json", temps: [8, 7], corrigeApresNote: true }
 };
 
 const params = new URLSearchParams(location.search);
@@ -180,8 +180,9 @@ function afficherJour() {
   });
   majEssais();
   if (fait) {
-    document.getElementById("etat").textContent = "✓ Jour terminé : tes réponses ont été envoyées. Tu peux relire les corrigés.";
-    revelerCorriges();
+    const attendre = ROUTINES[cleRoutine].corrigeApresNote;
+    document.getElementById("etat").textContent = "✓ Jour terminé : tes réponses ont été envoyées. " + (attendre ? "Le corrigé s'affiche une fois ta note reçue." : "Tu peux relire les corrigés.");
+    if (!attendre) revelerCorriges();
   }
   chargerCorrections();
   mathematiques(c);
@@ -260,7 +261,7 @@ function marquerEnvoye() {
   try { localStorage.setItem(cleEssais(), String(nbEssais() + 1)); } catch (e) {}
   ajouterJour(cleRoutine, session.code, numero);
   majEssais();
-  revelerCorriges();
+  if (!ROUTINES[cleRoutine].corrigeApresNote) revelerCorriges();
 }
 async function envoyer() {
   const err = document.getElementById("erreur");
@@ -285,7 +286,7 @@ async function envoyer() {
       if (!rep.deja) marquerEnvoye();
       const statut = rep.envoi && rep.envoi.statut;
       if (statut === "en_cours") {
-        document.getElementById("etat").textContent = "✓ Réponses envoyées. Ta correction arrive dans quelques minutes, juste en dessous.";
+        document.getElementById("etat").textContent = "✓ Réponses envoyées. Ta correction arrive dans quelques minutes, juste en dessous." + (ROUTINES[cleRoutine].corrigeApresNote ? " Le corrigé s'affichera avec elle." : "");
         document.getElementById("secours").hidden = true;
       } else {
         document.getElementById("etat").textContent = "✓ Réponses enregistrées, mais la correction automatique n'est pas disponible pour le moment.";
@@ -307,7 +308,7 @@ async function envoyer() {
   location.href = mailto;
   marquerEnvoye();
   enregistrerJour(session, cleRoutine, numero);
-  document.getElementById("etat").textContent = "✓ Jour validé sur cet appareil. Envoie le message qui vient de s'ouvrir : les corrigés sont affichés ci-dessous.";
+  document.getElementById("etat").textContent = "✓ Jour validé sur cet appareil. Envoie le message qui vient de s'ouvrir" + (ROUTINES[cleRoutine].corrigeApresNote ? " à ton enseignant." : " : les corrigés sont affichés ci-dessous.");
 }
 
 // ---------- Corrections de Claude pour ce jour ----------
@@ -342,6 +343,7 @@ async function chargerCorrections() {
   try { envois = (await appelerSuivi("/reponses/etat", { classe: session.classe, code: session.code, routine: cleRoutine, jour: numero })).envois; }
   catch (e) { return; }   // serveur pas encore mis à jour ou injoignable : la page reste comme avant
   if (!envois || !envois.length) return;
+  if (ROUTINES[cleRoutine].corrigeApresNote && envois.some(e => e.statut === "corrige" && e.correction)) revelerCorriges();
   const sec = document.getElementById("corrections");
   sec.hidden = false;
   sec.querySelector("h2").textContent = envois.length > 1 ? "Mes corrections" : "Ma correction";
