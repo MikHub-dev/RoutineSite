@@ -1226,7 +1226,7 @@ function routineCatalogueHtml(routine, d) {
   const modules = d.modules.map(m => {
     const jours = d.jours.filter(j => j.module === m.id);
     return `<div class="module-ens">
-      <h3>${esc(m.titre)}<small>${esc(m.niveau)} · jours ${jours[0].n} à ${jours[jours.length - 1].n}</small></h3>
+      <h3>${esc(m.titre)}<small>${m.niveau ? esc(m.niveau) + " · " : ""}jours ${jours[0].n} à ${jours[jours.length - 1].n}</small></h3>
       <div class="grille-liens">${jours.map(j => `<a class="jour-lien${d.jours.length === 100 && j.n % 10 === 0 ? " bilan" : ""}" href="corrige.html?r=${routine}&j=${j.n}" title="${esc("Jour " + j.n + " · " + (j.titreTxt || j.titre) + " — exercices et corrigés")}">${j.n}</a>`).join("")}</div>
     </div>`;
   }).join("");

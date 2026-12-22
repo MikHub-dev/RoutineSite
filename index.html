@@ -74,8 +74,8 @@ const ROUTINES = [
   {
     cle: "quantique",
     titre: "La quantique en 20 jours",
-    texte: "Les bases de la physique quantique pour le collège et le lycée : chaque jour un cours illustré, un quiz et deux exercices (environ 20 minutes).",
-    stats: [["20", "séances"], ["4", "modules"], ["5e → 2nde", "niveaux"]],
+    texte: "Les bases de la physique quantique : chaque jour un cours illustré, un quiz et deux exercices.",
+    stats: [["20", "séances"], ["4", "modules"], ["20 min", "par jour"]],
     modules: ["Des ondes et des grains", "Les règles étranges", "Les surprises et les champs", "La matière et les technologies"],
     texteLien: "quantique-20-jours-progression.md"
   }
@@ -107,7 +107,7 @@ function routineHtml(r, session) {
     <div class="stats">
       <div class="stat"><b>${faits.length}/${total}</b><span>jours terminés</span></div>
       <div class="stat"><b>${r.modules.length}</b><span>modules</span></div>
-      <div class="stat"><b>${esc(r.stats[2][0])}</b><span>niveaux</span></div>
+      <div class="stat"><b>${esc(r.stats[2][0])}</b><span>${esc(r.stats[2][1])}</span></div>
     </div>
     ${badgesHtml(faits.length, total)}
     <details>

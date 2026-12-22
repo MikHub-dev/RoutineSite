@@ -79,7 +79,7 @@ const ROUTINES = {
     const jours = donnees.jours.filter(j => j.module === m.id);
     const nb = jours.filter(j => faits.includes(j.n)).length;
     return `<section class="module">
-      <h2>${esc(m.titre)}<small>${esc(m.niveau)} · ${nb}/${jours.length}</small></h2>
+      <h2>${esc(m.titre)}<small>${m.niveau ? esc(m.niveau) + " · " : ""}${nb}/${jours.length}</small></h2>
       <div class="grille">${jours.map(j => `<a class="case${faits.includes(j.n) ? " fait" : ""}${bilan(j.n) ? " bilan" : ""}${j.n === prochain ? " prochain" : ""}"
         href="${pageJour(j.n)}" title="${esc("Jour " + j.n + " · " + (j.titreTxt || j.titre))}">${j.n}</a>`).join("")}</div>
     </section>`;

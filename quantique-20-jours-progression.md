@@ -1,6 +1,6 @@
 # La quantique en 20 jours
 
-Une séance d'environ 20 minutes par jour : un cours, un quiz corrigé automatiquement et deux exercices (le ★★★ vise le lycée).
+Une séance d'environ 20 minutes par jour : un cours, un quiz corrigé automatiquement et deux exercices.
 
 ## Module 1 · Des ondes et des grains
 

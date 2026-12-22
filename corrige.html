@@ -98,7 +98,7 @@ function afficherJour(jour) {
   c.innerHTML = `
     <p class="fil"><a class="lien" href="espace-enseignant.html#o/catalogue">← Espace enseignant</a> · ${esc(R.nom)}</p>
     <h1 class="titre">Jour ${numero} · ${esc(jour.titreTxt || jour.titre)}</h1>
-    <p class="objectif">${esc(jour.niveau)} — ${esc(jour.objectif)}</p>
+    <p class="objectif">${[jour.niveau, jour.objectif].filter(Boolean).map(esc).join(" — ")}</p>
     <div class="sauts">${jour.exercices.map((e, i) => `<a class="lien" href="#exo-${i + 1}">Exercice ${i + 1}</a>`).join("")}${jour.quiz ? `<a class="lien" href="#quiz">Quiz</a>` : ""}<a class="lien" href="#cours">Cours du jour</a></div>
 
     <section class="bloc"><h2>Exercices et corrigés <small>vue enseignant · rien n'est enregistré dans le suivi</small></h2>
