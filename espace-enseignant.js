@@ -12,9 +12,9 @@
    Le code ZF n'est jamais affiché : on montre le prénom. */
 
 const CLE_ADMIN = "routinesite:admin";
-const NOMS = { probabilites: "Probabilités en 100 jours", technologie: "Technologie numérique en 100 jours" };
+const NOMS = { probabilites: "Probabilités en 100 jours", technologie: "Technologie numérique en 100 jours", quantique: "La quantique en 20 jours" };
 const NOMS_ALL = { ...NOMS, parole: "Fluidité verbale en 100 jours" };
-const FICHIERS = { probabilites: "data/probabilites.json", technologie: "data/technologie.json" };
+const FICHIERS = { probabilites: "data/probabilites.json", technologie: "data/technologie.json", quantique: "data/quantique.json" };
 const ORDRE_ELEVES = ["MARC", "MIKAEL", "PAPA", "VIKA", "MAXIME"];
 const COULEURS_ELEVES = { MARC: "#7fe0c0", MIKAEL: "#7aa2ff", PAPA: "#6fd6ee", VIKA: "#ff8fb8", MAXIME: "#ffb26b" };
 const MATHSITE_DONNEES = "../MathSite/evaluations-data.js";
@@ -26,6 +26,7 @@ const SITES = [
   { id: "routinesite", nom: "RoutineSite", couleur: "#ffb26b", signe: "30'", activites: [
     { id: "probabilites", nom: "Routine · Probabilités", ico: "◷" },
     { id: "technologie", nom: "Routine · Technologie numérique", ico: "◷" },
+    { id: "quantique", nom: "Routine · Quantique", ico: "◷" },
     { id: "parole", nom: "Routine · Fluidité verbale", ico: "◷" }
   ] },
   { id: "mathsite", nom: "MathSite", couleur: "#7aa2ff", signe: "Ω", activites: [
@@ -266,7 +267,7 @@ function resume(e, site, act) {
       const env = e.envois.filter(x => x.routine === act);
       r.rouge = env.filter(x => probleme(x.statut)).length;
       r.ambre = env.filter(x => x.statut === "corrige" && !x.valideLe).length;
-      r.texte = `${r.n}/100 jours · ${pluriel(env.length, "envoi")}`;
+      r.texte = `${r.n}/${TOTAUX[act]} jours · ${pluriel(env.length, "envoi")}`;
     }
   } else if (site === "mathsite") {
     if (act === "evaluations") { const l = evaluationsDe(e), notees = l.filter(x => x.note); r.n = notees.length; r.texte = l.length ? `${notees.length} notée${notees.length > 1 ? "s" : ""} sur ${l.length}` : "aucune"; }
@@ -467,6 +468,7 @@ function activiteHtml(e, s, a) {
   const vues = {
     "routinesite/probabilites": () => routineHtml(e, "probabilites"),
     "routinesite/technologie": () => routineHtml(e, "technologie"),
+    "routinesite/quantique": () => routineHtml(e, "quantique"),
     "routinesite/parole": () => paroleHtml(e),
     "mathsite/evaluations": () => evaluationsHtml(e),
     "mathsite/examen": () => examenHtml(e),
@@ -486,7 +488,7 @@ const erreurBloc = cle => D.erreurs[cle] ? `<div class="bloc-ee"><p class="erreu
 const lecture = `<p class="small">Résultats enregistrés par le site sous le code ZF de l'élève (meilleur score). Pas d'action enseignant pour ces jeux.</p>`;
 const classeNote = n20 => n20 >= 14 ? "note-bonne" : n20 >= 10 ? "note-moyenne" : "note-faible";
 
-// RoutineSite : grille des 100 jours + corrections de Claude
+// RoutineSite : grille des jours + corrections de Claude
 const appelRemise = (empreinte, nom, routine, jour) => {
   const j = jour === "tous" ? "'tous'" : jour;
   return routine === "parole" ? `reinitParole('${empreinte}','${esc(nom)}',${j})` : `remettre('${empreinte}','${esc(nom)}','${routine}',${j})`;
@@ -496,13 +498,13 @@ function grilleJours(e, routine) {
   return e.etats.map(x => {
     const faits = new Map(((x.jours || {})[routine] || []).map(j => [j.n, j.date]));
     const nom = nomEleve(x);
-    const cases = Array.from({ length: 100 }, (_, i) => {
+    const cases = Array.from({ length: TOTAUX[routine] }, (_, i) => {
       const n = i + 1;
       return faits.has(n)
         ? `<button class="case fait" title="Jour ${n} fait le ${esc(dateFr(faits.get(n)))} — cliquer pour remettre à « non fait »" onclick="${appelRemise(x.empreinte, nom, routine, n)}">${n}</button>`
         : `<button class="case" disabled title="Jour ${n} : non fait">${n}</button>`;
     }).join("");
-    return `<div class="bloc-ee"><h2 class="grille-titre"><span>Jours faits : ${faits.size}/100${e.etats.length > 1 ? ` <small class="small">(${esc(nomClasse(x.classe))})</small>` : ""}</span>
+    return `<div class="bloc-ee"><h2 class="grille-titre"><span>Jours faits : ${faits.size}/${TOTAUX[routine]}${e.etats.length > 1 ? ` <small class="small">(${esc(nomClasse(x.classe))})</small>` : ""}</span>
       <span class="small">${FICHIERS[routine] ? `<button class="lien" onclick="choisir('o/catalogue')">Exercices et corrigés</button>` : ""}${faits.size ? ` · <button class="lien" onclick="${appelRemise(x.empreinte, nom, routine, "tous")}">Tout remettre à « non fait »</button>` : ""}</span></h2>
       <p class="small" style="margin:0 0 8px">Une case verte est un jour fait. Cliquez dessus pour la remettre à « non fait » : l'élève devra refaire ce jour.</p>
       <div class="grille">${cases}</div></div>`;
@@ -541,6 +543,7 @@ function envoiHtml(e) {
       <span class="statut ${cls}">${esc(lib)}${e.valideLe ? " · relue" : ""}</span></h3>
     <p class="small"><a class="lien" href="corrige.html?r=${e.routine}&j=${e.jour}" target="_blank" rel="noopener">Énoncés et corrigé du jour</a>${e.erreur ? ` · ${esc(e.erreur)}` : ""}</p>
     ${auto.aVerifier ? `<p class="alerte">⚠ Claude signale : ${esc(auto.aVerifier)}</p>` : ""}
+    ${e.quiz ? `<p class="small">Quiz du jour : <b>${esc(e.quiz)}</b></p>` : ""}
     <h4>Réponses de l'élève</h4>
     ${(e.reponses || []).map((r, i) => `<pre><b>Exercice ${i + 1} :</b> ${esc(r)}</pre>`).join("")}
     <h4>Correction affichée à l'élève</h4>
@@ -1208,7 +1211,7 @@ function outilsHtml() {
 function outilHtml(id) {
   const o = OUTILS.find(x => x.id === id);
   const tete = `${filAriane([["Outils de l'enseignant", "outils"], [o.nom, "o/" + id]])}<h1 class="ee-titre">${esc(o.nom)}</h1>`;
-  if (id === "catalogue") return tete + `<p class="ee-sous">Cliquez sur un jour pour ouvrir ses trois exercices avec leurs corrigés. Cette vue ne change rien au suivi des élèves.</p>
+  if (id === "catalogue") return tete + `<p class="ee-sous">Cliquez sur un jour pour ouvrir ses exercices avec leurs corrigés. Cette vue ne change rien au suivi des élèves.</p>
     <section class="catalogue">${Object.keys(NOMS).map(r => routineCatalogueHtml(r, D.catalogue[r])).join("")}</section>`;
   if (id === "grille") return tete + `<div class="bloc-ee">${grilleHtml()}</div>`;
   if (id === "archive") return tete + `<p class="ee-sous">Tous les enregistrements archivés de la fluidité verbale, y compris ceux d'un jour remis à zéro avec conservation des audios. Les fichiers ne sont servis qu'après vérification du mot de passe.</p>
@@ -1224,10 +1227,10 @@ function routineCatalogueHtml(routine, d) {
     const jours = d.jours.filter(j => j.module === m.id);
     return `<div class="module-ens">
       <h3>${esc(m.titre)}<small>${esc(m.niveau)} · jours ${jours[0].n} à ${jours[jours.length - 1].n}</small></h3>
-      <div class="grille-liens">${jours.map(j => `<a class="jour-lien${j.n % 10 === 0 ? " bilan" : ""}" href="corrige.html?r=${routine}&j=${j.n}" title="${esc("Jour " + j.n + " · " + (j.titreTxt || j.titre) + " — exercices et corrigés")}">${j.n}</a>`).join("")}</div>
+      <div class="grille-liens">${jours.map(j => `<a class="jour-lien${d.jours.length === 100 && j.n % 10 === 0 ? " bilan" : ""}" href="corrige.html?r=${routine}&j=${j.n}" title="${esc("Jour " + j.n + " · " + (j.titreTxt || j.titre) + " — exercices et corrigés")}">${j.n}</a>`).join("")}</div>
     </div>`;
   }).join("");
-  return `<details open><summary>${esc(NOMS[routine])}<small>${d.jours.length} jours · 3 exercices corrigés par jour</small></summary>${modules}</details>`;
+  return `<details open><summary>${esc(NOMS[routine])}<small>${d.jours.length} jours · ${d.jours[0].quiz ? "quiz et " : ""}${d.jours[0].exercices.length} exercices corrigés par jour</small></summary>${modules}</details>`;
 }
 
 // ---------- Évaluations MathSite : l'outil de MathSite (evaluations.js) affiché dans le panneau ----------

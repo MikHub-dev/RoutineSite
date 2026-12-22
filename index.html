@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RoutineSite · 30 minutes par jour</title>
-<meta name="description" content="Un rituel de 30 minutes par jour : deux parcours de 100 jours, Probabilités et Technologie numérique.">
+<meta name="description" content="Un rituel de 30 minutes par jour : Probabilités et Technologie numérique en 100 jours, la quantique en 20 jours, et la fluidité verbale.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -70,6 +70,14 @@ const ROUTINES = [
       "Transmission et infrastructures", "Cybersécurité", "Au cœur de la machine", "Intelligence artificielle",
       "Perspectives et synthèse"],
     texteLien: "technologie-numerique-100-jours-progression.md"
+  },
+  {
+    cle: "quantique",
+    titre: "La quantique en 20 jours",
+    texte: "Les bases de la physique quantique pour le collège et le lycée : chaque jour un cours illustré, un quiz et deux exercices (environ 20 minutes).",
+    stats: [["20", "séances"], ["4", "modules"], ["5e → 2nde", "niveaux"]],
+    modules: ["Des ondes et des grains", "Les règles étranges", "Les surprises et les champs", "La matière et les technologies"],
+    texteLien: "quantique-20-jours-progression.md"
   }
 ];
 
@@ -88,21 +96,22 @@ function vignetteHtml(k) {
 }
 function routineHtml(r, session) {
   const faits = lireJours(r.cle, session.code);
+  const total = TOTAUX[r.cle];
   let prochain = 1;
-  while (faits.includes(prochain) && prochain < 100) prochain++;
-  const options = Array.from({ length: 100 }, (_, i) =>
+  while (faits.includes(prochain) && prochain < total) prochain++;
+  const options = Array.from({ length: total }, (_, i) =>
     `<option value="${i + 1}"${i + 1 === prochain ? " selected" : ""}>Jour ${i + 1}${faits.includes(i + 1) ? " ✓" : ""}</option>`).join("");
   return `<article class="routine">
     <h3>${esc(r.titre)}</h3>
     <p>${esc(r.texte)}</p>
     <div class="stats">
-      <div class="stat"><b>${faits.length}/100</b><span>jours terminés</span></div>
-      <div class="stat"><b>10</b><span>modules</span></div>
+      <div class="stat"><b>${faits.length}/${total}</b><span>jours terminés</span></div>
+      <div class="stat"><b>${r.modules.length}</b><span>modules</span></div>
       <div class="stat"><b>${esc(r.stats[2][0])}</b><span>niveaux</span></div>
     </div>
-    ${badgesHtml(faits.length)}
+    ${badgesHtml(faits.length, total)}
     <details>
-      <summary>Voir les 10 modules</summary>
+      <summary>Voir les ${r.modules.length} modules</summary>
       <ol>${r.modules.map(m => `<li>${esc(m)}</li>`).join("")}</ol>
     </details>
     <div class="jour-choix">
@@ -111,7 +120,7 @@ function routineHtml(r, session) {
       <select class="input select" id="sel-${r.cle}" onchange="location.href='jour.html?r=${r.cle}&j='+this.value">${options}</select>
     </div>
     <div class="actions">
-      <a class="btn btn--secondaire" href="seances.html?r=${r.cle}">Les 100 séances</a>
+      <a class="btn btn--secondaire" href="seances.html?r=${r.cle}">Les ${total} séances</a>
       <a class="btn btn--secondaire" href="${esc(r.texteLien)}">Progression (texte)</a>
     </div>
   </article>`;
@@ -144,17 +153,17 @@ async function afficher() {
   quitter.hidden = !s;
   if (s) await synchroniserJours(s);
   if (s) {
-    c.innerHTML = `<p class="sous-titre">Un rituel de 30 minutes par jour : ≈ 12 min d'apprentissage, puis 3 exercices corrigés.</p>
+    c.innerHTML = `<p class="sous-titre">Un rituel de 30 minutes par jour : ≈ 12 min d'apprentissage, puis des exercices corrigés.</p>
       <div class="vignettes vignettes--une">
         <section class="vignette vignette--active">
           <div class="espace-barre">
             <h2>Mon espace · ${esc(nomClasse(s.classe))}</h2>
             <button type="button" class="lien" onclick="sortir()">Changer de code ZF</button>
           </div>
-          <p class="niveau">Deux parcours de 100 séances, 50 heures chacun.</p>
+          <p class="niveau">Deux parcours de 100 séances (50 heures chacun) et la quantique en 20 séances.</p>
           ${serieHtml(s.code)}
           <div class="recherche" role="search">
-            <input class="input input--recherche" id="recherche" type="search" placeholder="Chercher dans les 200 séances : loi binomiale, Python, IP…" aria-label="Chercher dans les séances" autocomplete="off" spellcheck="false">
+            <input class="input input--recherche" id="recherche" type="search" placeholder="Chercher dans les 220 séances : loi binomiale, Python, photon…" aria-label="Chercher dans les séances" autocomplete="off" spellcheck="false">
             <div class="resultats" id="resultats" hidden aria-live="polite"></div>
           </div>
           <div class="routines">${ROUTINES.map(r => routineHtml(r, s)).join("")}${paroleHtml(s)}</div>
@@ -177,6 +186,7 @@ let indexSeances = null;
 const sansAccent = t => String(t).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 function texteDe(html) {
   const d = new DOMParser().parseFromString(String(html || ""), "text/html");
+  d.querySelectorAll("svg").forEach(n => n.remove());   // les textes des figures ne sont pas cherchés
   d.querySelectorAll("p,li,div,h3,h4,td,th,br,pre").forEach(n => n.after(" "));
   return d.body.textContent.replace(/\s+/g, " ").trim();
 }

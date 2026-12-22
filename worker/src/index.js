@@ -1,4 +1,4 @@
-// Version : 1.20 (fluidité verbale : route /admin/parole/completer pour ajouter à une séance l'exercice que le serveur n'a pas reçu (coupure réseau), recompté par l'enseignant à partir de l'enregistrement archivé ; 1.19 : fluidité verbale : la réunion marque le jour « fait » avant tout calcul long ; route /admin/parole/marquer pour marquer « fait » le jour d'une séance complète ; 1.18 : fluidité verbale : une séance coupée par un rafraîchissement est reprise (l'exercice déjà fait est gardé) ; route /admin/parole/fusionner pour réunir deux parties d'un même jour ; 1.17 : défis de MorphoSite : routes /defi/… et /admin/defi…, voir defis.js ; 1.16 : sujets et corrigés de l'examen FFJM pour l'espace enseignant : route /admin/examen/sujets ; 1.15 : quiz des patterns FFJM de MathSite corrigés par le serveur, plus d'e-mail : routes /pat/… et /admin/pat…, mur dès 75 %, voir patterns.js ; 1.14 : Préparations aux autres matières de MathSite : quiz enregistrés et exercices corrigés par Claude, routes /am/… et /admin/am…, voir autres-matieres.js ; 1.13 : examen FFJM chronométré de MathSite : routes /examen/… et /admin/examen…, voir examen.js ; 1.12 : mur : notes et avancement des évaluations MathSite ajoutés par le serveur, d'après evaluations-data.js ; 1.11 : mur : retrait unique des réussites MorphoSite de test de PAPA et MARC ; 1.10 : mur : rattrapage des réussites passées déjà gardées sur le serveur, date d'origine ; 1.9 : mur des réussites de la famille : routes /mur/…, réussites de RoutineSite publiées par le serveur ; 1.8 : jetons de passage /fz/jeton et /fz/ouvrir : le code ZF ne passe plus dans les liens entre le portail et les sites ; 1.7 : les réponses de l'espace enseignant portent le prénom de l'élève, « prenom », à afficher à la place du code ZF ; 1.6 : progression des jeux des 6 sites FamZakSites liée au code ZF ; 1.5 : réponses écrites de Probabilités et Technologie corrigées par Claude via une GitHub Action ; 1.4 : séances de « Fluidité verbale » : archivage audio privé, accès et remise à zéro réservés à l'enseignant, analyse et notes automatiques par Workers AI)
+// Version : 1.21 (routine « La quantique en 20 jours » : suivi, réponses corrigées par Claude, score du quiz joint à l'envoi ; 1.20 : fluidité verbale : route /admin/parole/completer pour ajouter à une séance l'exercice que le serveur n'a pas reçu (coupure réseau), recompté par l'enseignant à partir de l'enregistrement archivé ; 1.19 : fluidité verbale : la réunion marque le jour « fait » avant tout calcul long ; route /admin/parole/marquer pour marquer « fait » le jour d'une séance complète ; 1.18 : fluidité verbale : une séance coupée par un rafraîchissement est reprise (l'exercice déjà fait est gardé) ; route /admin/parole/fusionner pour réunir deux parties d'un même jour ; 1.17 : défis de MorphoSite : routes /defi/… et /admin/defi…, voir defis.js ; 1.16 : sujets et corrigés de l'examen FFJM pour l'espace enseignant : route /admin/examen/sujets ; 1.15 : quiz des patterns FFJM de MathSite corrigés par le serveur, plus d'e-mail : routes /pat/… et /admin/pat…, mur dès 75 %, voir patterns.js ; 1.14 : Préparations aux autres matières de MathSite : quiz enregistrés et exercices corrigés par Claude, routes /am/… et /admin/am…, voir autres-matieres.js ; 1.13 : examen FFJM chronométré de MathSite : routes /examen/… et /admin/examen…, voir examen.js ; 1.12 : mur : notes et avancement des évaluations MathSite ajoutés par le serveur, d'après evaluations-data.js ; 1.11 : mur : retrait unique des réussites MorphoSite de test de PAPA et MARC ; 1.10 : mur : rattrapage des réussites passées déjà gardées sur le serveur, date d'origine ; 1.9 : mur des réussites de la famille : routes /mur/…, réussites de RoutineSite publiées par le serveur ; 1.8 : jetons de passage /fz/jeton et /fz/ouvrir : le code ZF ne passe plus dans les liens entre le portail et les sites ; 1.7 : les réponses de l'espace enseignant portent le prénom de l'élève, « prenom », à afficher à la place du code ZF ; 1.6 : progression des jeux des 6 sites FamZakSites liée au code ZF ; 1.5 : réponses écrites de Probabilités et Technologie corrigées par Claude via une GitHub Action ; 1.4 : séances de « Fluidité verbale » : archivage audio privé, accès et remise à zéro réservés à l'enseignant, analyse et notes automatiques par Workers AI)
 // Worker « routinesite-suivi » : suivi des jours faits par élève pour RoutineSite.
 //
 // Routes (toutes en POST, JSON) :
@@ -23,7 +23,7 @@
 //   /admin/parole/marquer   { motdepasse, cle }                    -> marque « fait » le jour d'une séance qui a ses deux exercices
 //   /admin/parole/completer { motdepasse, cle, exo, exercice, notes } -> ajoute l'exercice manquant d'une séance (recompté par l'enseignant)
 //
-// Probabilités et Technologie numérique (réponses écrites, corrigées par Claude) :
+// Probabilités, Technologie numérique et Quantique (réponses écrites, corrigées par Claude) :
 //   /reponses/envoyer   { classe, code, routine, jour, envoi, reponses[] } -> enregistre un envoi, valide le jour et le dépose
 //                        dans le dépôt privé (reponses/…json) : ce dépôt lance la GitHub Action qui fait corriger l'envoi par Claude
 //   /reponses/etat      { classe, code, routine?, jour? }     -> envois de l'élève, avec leur correction quand elle est prête
@@ -86,7 +86,8 @@ import { routeAutresMatieres } from "./autres-matieres.js";
 import { routeDefis } from "./defis.js";
 import { routePatterns } from "./patterns.js";
 
-const ROUTINES = ["probabilites", "technologie", "parole"];
+const ROUTINES = ["probabilites", "technologie", "quantique", "parole"];
+const TOTAUX = { probabilites: 100, technologie: 100, quantique: 20, parole: 100 };   // séances par routine
 const CLASSES = ["5e", "seconde", "famille"];
 const MAX_ECHECS = 10;          // tentatives de mot de passe avant blocage
 const BLOCAGE_SECONDES = 900;   // durée du blocage (15 min)
@@ -206,7 +207,7 @@ async function valider(env, c, cors) {
   if (!eleve) return json({ erreur: "Code inconnu" }, 403, cors);
   if (!ROUTINES.includes(c.routine)) return json({ erreur: "Routine inconnue" }, 400, cors);
   const n = Number(c.jour);
-  if (!Number.isInteger(n) || n < 1 || n > 100) return json({ erreur: "Jour invalide" }, 400, cors);
+  if (!Number.isInteger(n) || n < 1 || n > TOTAUX[c.routine]) return json({ erreur: "Jour invalide" }, 400, cors);
   const cle = `fait:${eleve.empreinte}:${c.routine}:${n}`;
   if (!(await env.SUIVI.get(cle))) {
     await env.SUIVI.put(cle, JSON.stringify({ code: eleve.code, classe: c.classe, date: new Date().toISOString() }));
@@ -312,7 +313,7 @@ async function adminReinitialiser(env, request, c, cors) {
     for (const nom of await toutesLesCles(env, `fait:${c.empreinte}:${c.routine}:`)) { await env.SUIVI.delete(nom); supprimes++; }
   } else {
     const n = Number(c.jour);
-    if (!Number.isInteger(n) || n < 1 || n > 100) return json({ erreur: "Jour invalide" }, 400, cors);
+    if (!Number.isInteger(n) || n < 1 || n > TOTAUX[c.routine]) return json({ erreur: "Jour invalide" }, 400, cors);
     const cle = `fait:${c.empreinte}:${c.routine}:${n}`;
     if (await env.SUIVI.get(cle)) { await env.SUIVI.delete(cle); supprimes = 1; }
   }
@@ -812,8 +813,8 @@ async function adminParoleFusionner(env, request, c, cors) {
 // (reponses/<classe>/<CODE>/<routine>/jour-NNN/<envoi>.json). Ce dépôt contient la GitHub Action qui fait corriger
 // chaque envoi par Claude (abonnement de l'enseignant) et écrit corrections/<même chemin>. Le Worker va chercher
 // cette correction quand l'élève (ou l'enseignant) consulte ses envois.
-const ROUTINES_ECRITES = ["probabilites", "technologie"];
-const CLE_REPONSE = /^rep:[0-9a-f]{64}:(probabilites|technologie):\d{1,3}:\d{10,14}$/;
+const ROUTINES_ECRITES = ["probabilites", "technologie", "quantique"];
+const CLE_REPONSE = /^rep:[0-9a-f]{64}:(probabilites|technologie|quantique):\d{1,3}:\d{10,14}$/;
 const MAX_ENVOIS_JOUR = 20;               // envois par élève et par jour calendaire (protège le quota Claude)
 const MAX_REPONSE = 3000;                 // caractères par réponse
 const ATTENTE_VERIF_MS = 15000;           // délai minimal entre deux recherches de la correction dans le dépôt
@@ -898,7 +899,7 @@ async function reponsesEnvoyer(env, c, cors) {
   if (!eleve) return json({ erreur: "Code inconnu" }, 403, cors);
   if (!ROUTINES_ECRITES.includes(c.routine)) return json({ erreur: "Routine inconnue" }, 400, cors);
   const jour = Number(c.jour);
-  if (!Number.isInteger(jour) || jour < 1 || jour > 100) return json({ erreur: "Jour invalide" }, 400, cors);
+  if (!Number.isInteger(jour) || jour < 1 || jour > TOTAUX[c.routine]) return json({ erreur: "Jour invalide" }, 400, cors);
   if (typeof c.envoi !== "string" || !/^\d{10,14}$/.test(c.envoi)) return json({ erreur: "Envoi invalide" }, 400, cors);
   if (!Array.isArray(c.reponses) || c.reponses.length < 1 || c.reponses.length > 6) return json({ erreur: "Réponses invalides" }, 400, cors);
   const reponses = c.reponses.map(x => texteBorne(typeof x === "string" ? x : (x && x.texte), MAX_REPONSE).trim());
@@ -916,6 +917,7 @@ async function reponsesEnvoyer(env, c, cors) {
 
   const essai = (await toutesLesCles(env, `rep:${eleve.empreinte}:${c.routine}:${jour}:`)).length + 1;
   const v = { code: eleve.code, classe: c.classe, routine: c.routine, jour, envoi: c.envoi, essai, date: new Date().toISOString(), reponses, statut: "en_cours", relance: 0 };
+  if (typeof c.quiz === "string" && /^\d{1,2}\/\d{1,2}$/.test(c.quiz)) v.quiz = c.quiz;   // score du quiz du jour (quantique), pour l'enseignant
 
   // Le jour compte comme fait dès l'envoi (comme avec l'e-mail).
   const cleFait = `fait:${eleve.empreinte}:${c.routine}:${jour}`;
@@ -1124,10 +1126,15 @@ const MUR_MODULES = {
     "Variables aléatoires", "Dénombrement", "Loi binomiale", "Sommes et grands nombres"],
   technologie: ["L'ordinateur", "Coder l'information", "Réseaux et Internet", "Le Web", "Données et objets connectés",
     "Transmission et infrastructures", "Cybersécurité", "Au cœur de la machine", "Intelligence artificielle",
-    "Perspectives et synthèse"]
+    "Perspectives et synthèse"],
+  quantique: ["Des ondes et des grains", "Les règles étranges", "Les surprises et les champs", "La matière et les technologies"]
 };
-const MUR_ROUTINES = { probabilites: "Probabilités en 100 jours", technologie: "Technologie numérique en 100 jours", parole: "Fluidité verbale en 100 jours" };
+// Premier et dernier jour de chaque module.
+const dizaines = Array.from({ length: 10 }, (_, i) => [i * 10 + 1, i * 10 + 10]);
+const MUR_PLAGES = { probabilites: dizaines, technologie: dizaines, quantique: [[1, 5], [6, 10], [11, 14], [15, 20]] };
+const MUR_ROUTINES = { probabilites: "Probabilités en 100 jours", technologie: "Technologie numérique en 100 jours", parole: "Fluidité verbale en 100 jours", quantique: "La quantique en 20 jours" };
 const MUR_PALIERS_JOURS = [[1, "🌱 Premier pas"], [10, "🥉 10 jours"], [30, "🥈 30 jours"], [50, "🥇 Mi-parcours"], [100, "🏆 100 jours"]];
+const murPaliers = routine => routine === "quantique" ? [[1, "🌱 Premier pas"], [5, "🥉 5 jours"], [10, "🥈 Mi-parcours"], [20, "🏆 20 jours"]] : MUR_PALIERS_JOURS;
 const MUR_PALIERS_SERIE = [[3, "🔥 Série de 3 jours"], [7, "⚡ Série de 7 jours"], [30, "💎 Série de 30 jours"]];
 
 const murTexte = (s, max) => String(typeof s === "string" ? s : "").replace(/[\u0000-\u001f\u007f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
@@ -1228,14 +1235,16 @@ async function murApresJourFait(env, eleve, classe, routine, n) {
   for (const [p, nom] of MUR_PALIERS_SERIE) if (record >= p && recordAvant < p) await ajouter(`serie:${p}`, `a obtenu le badge ${nom}`, "Jours d'affilée, toutes routines", p >= 7);
   // Paliers de jours faits dans cette routine
   const faits = (await joursDe(env, eleve.empreinte))[routine] || [];
-  for (const [p, nom] of MUR_PALIERS_JOURS) if (faits.length === p) await ajouter(`jours:${routine}:${p}`, `a obtenu le badge ${nom}`, nomRoutine, p >= 30);
-  // Module de 10 jours terminé
+  for (const [p, nom] of murPaliers(routine)) if (faits.length === p) await ajouter(`jours:${routine}:${p}`, `a obtenu le badge ${nom}`, nomRoutine, p >= (routine === "quantique" ? 20 : 30));
+  // Module terminé
   const modules = MUR_MODULES[routine];
   if (modules) {
-    const m = Math.ceil(n / 10), debut = (m - 1) * 10 + 1;
+    const m = MUR_PLAGES[routine].findIndex(([debut, fin]) => n >= debut && n <= fin);
+    if (m < 0) return;
+    const [debut, fin] = MUR_PLAGES[routine][m];
     let complet = true;
-    for (let j = debut; j < debut + 10; j++) if (!faits.includes(j)) { complet = false; break; }
-    if (complet) await ajouter(`module:${routine}:${m}`, `a fini le module ${m} « ${modules[m - 1]} »`, nomRoutine, true);
+    for (let j = debut; j <= fin; j++) if (!faits.includes(j)) { complet = false; break; }
+    if (complet) await ajouter(`module:${routine}:${m + 1}`, `a fini le module ${m + 1} « ${modules[m]} »`, nomRoutine, true);
   }
 }
 
@@ -1408,12 +1417,12 @@ async function murRattrapage(env) {
       jours.sort((a, b) => a.date.localeCompare(b.date));
       toutes.push(...jours);
       const nomRoutine = MUR_ROUTINES[routine] || routine;
-      for (const [p, nom] of MUR_PALIERS_JOURS) if (jours.length >= p) ajouter(e, x.classe, x.code, "routinesite", `jours:${routine}:${p}`, `a obtenu le badge ${nom}`, nomRoutine, jours[p - 1].date, p >= 30);
+      for (const [p, nom] of murPaliers(routine)) if (jours.length >= p) ajouter(e, x.classe, x.code, "routinesite", `jours:${routine}:${p}`, `a obtenu le badge ${nom}`, nomRoutine, jours[p - 1].date, p >= (routine === "quantique" ? 20 : 30));
       const modules = MUR_MODULES[routine];
-      if (modules) for (let m = 1; m <= 10; m++) {
-        const dix = jours.filter(j => j.n > (m - 1) * 10 && j.n <= m * 10);
-        if (dix.length === 10) ajouter(e, x.classe, x.code, "routinesite", `module:${routine}:${m}`, `a fini le module ${m} « ${modules[m - 1]} »`, nomRoutine, dix[dix.length - 1].date, true);
-      }
+      if (modules) MUR_PLAGES[routine].forEach(([debut, fin], i) => {
+        const faits = jours.filter(j => j.n >= debut && j.n <= fin);
+        if (faits.length === fin - debut + 1) ajouter(e, x.classe, x.code, "routinesite", `module:${routine}:${i + 1}`, `a fini le module ${i + 1} « ${modules[i]} »`, nomRoutine, faits[faits.length - 1].date, true);
+      });
     }
     // Séries : premier jour où la série atteint 3, 7, 30 jours d'affilée (heure de Paris)
     const dernier = {};

@@ -45,6 +45,7 @@
 const ROUTINES = {
   probabilites: { nom: "Probabilités en 100 jours", fichier: "data/probabilites.json" },
   technologie: { nom: "Technologie numérique en 100 jours", fichier: "data/technologie.json" },
+  quantique: { nom: "La quantique en 20 jours", fichier: "data/quantique.json" },
   parole: { nom: "Fluidité verbale en 100 jours", fichier: null }
 };
 
@@ -70,26 +71,27 @@ const ROUTINES = {
 
   await synchroniserJours(session);
   const faits = lireJours(cle, session.code);
+  const total = TOTAUX[cle], bilan = n => total === 100 && n % 10 === 0;
   let prochain = 1;
-  while (faits.includes(prochain) && prochain < 100) prochain++;
+  while (faits.includes(prochain) && prochain < total) prochain++;
 
   const modules = donnees.modules.map(m => {
     const jours = donnees.jours.filter(j => j.module === m.id);
     const nb = jours.filter(j => faits.includes(j.n)).length;
     return `<section class="module">
       <h2>${esc(m.titre)}<small>${esc(m.niveau)} · ${nb}/${jours.length}</small></h2>
-      <div class="grille">${jours.map(j => `<a class="case${faits.includes(j.n) ? " fait" : ""}${j.n % 10 === 0 ? " bilan" : ""}${j.n === prochain ? " prochain" : ""}"
+      <div class="grille">${jours.map(j => `<a class="case${faits.includes(j.n) ? " fait" : ""}${bilan(j.n) ? " bilan" : ""}${j.n === prochain ? " prochain" : ""}"
         href="${pageJour(j.n)}" title="${esc("Jour " + j.n + " · " + (j.titreTxt || j.titre))}">${j.n}</a>`).join("")}</div>
     </section>`;
   }).join("");
 
-  document.title = `Les 100 séances · ${ROUTINES[cle].nom} · RoutineSite`;
+  document.title = `Les ${total} séances · ${ROUTINES[cle].nom} · RoutineSite`;
   c.innerHTML = `
     <p class="fil" style="color:var(--doux);font-size:14px"><a class="lien" href="index.html">← Mon espace</a> · ${esc(nomClasse(session.classe))}</p>
     <h1 class="titre">${esc(ROUTINES[cle].nom)}</h1>
-    <p class="sous-titre">Cliquez sur un jour pour ouvrir la séance. En vert : jours terminés. Contour pointillé : séance de bilan.</p>
+    <p class="sous-titre">Cliquez sur un jour pour ouvrir la séance. En vert : jours terminés.${total === 100 ? " Contour pointillé : séance de bilan." : ""}</p>
     <div class="barre"><a class="btn" href="${pageJour(prochain)}">Faire le jour ${prochain}</a>
-      <span class="sous-titre" style="margin:0">${faits.length}/100 jours terminés</span></div>
+      <span class="sous-titre" style="margin:0">${faits.length}/${total} jours terminés</span></div>
     ${modules}`;
 })();
 </script>

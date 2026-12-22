@@ -54,13 +54,15 @@
 const CLE_ADMIN = "routinesite:admin";
 const ROUTINES = {
   probabilites: { nom: "Probabilités en 100 jours", court: "Probabilités", fichier: "data/probabilites.json" },
-  technologie: { nom: "Technologie numérique en 100 jours", court: "Technologie numérique", fichier: "data/technologie.json" }
+  technologie: { nom: "Technologie numérique en 100 jours", court: "Technologie numérique", fichier: "data/technologie.json" },
+  quantique: { nom: "La quantique en 20 jours", court: "Quantique", fichier: "data/quantique.json" }
 };
 
 const params = new URLSearchParams(location.search);
 const cleRoutine = ROUTINES[params.get("r")] ? params.get("r") : null;
 let numero = parseInt(params.get("j"), 10);
-if (!(numero >= 1 && numero <= 100)) numero = 1;
+if (!(numero >= 1 && numero <= (TOTAUX[cleRoutine] || 100))) numero = 1;
+let defsFigures = "";
 
 function lireMdp() { try { return sessionStorage.getItem(CLE_ADMIN) || ""; } catch (e) { return ""; } }
 function oublierMdp() { try { sessionStorage.removeItem(CLE_ADMIN); } catch (e) {} }
@@ -91,13 +93,13 @@ function afficherJour(jour) {
   const R = ROUTINES[cleRoutine];
   const lien = n => `corrige.html?r=${cleRoutine}&j=${n}`;
   const precedent = numero > 1 ? `<a class="btn btn--secondaire" href="${lien(numero - 1)}">← Jour ${numero - 1}</a>` : "<span></span>";
-  const suivant = numero < 100 ? `<a class="btn btn--secondaire" href="${lien(numero + 1)}">Jour ${numero + 1} →</a>` : "<span></span>";
+  const suivant = numero < TOTAUX[cleRoutine] ? `<a class="btn btn--secondaire" href="${lien(numero + 1)}">Jour ${numero + 1} →</a>` : "<span></span>";
   const c = document.getElementById("contenu");
   c.innerHTML = `
     <p class="fil"><a class="lien" href="espace-enseignant.html#o/catalogue">← Espace enseignant</a> · ${esc(R.nom)}</p>
     <h1 class="titre">Jour ${numero} · ${esc(jour.titreTxt || jour.titre)}</h1>
     <p class="objectif">${esc(jour.niveau)} — ${esc(jour.objectif)}</p>
-    <div class="sauts">${jour.exercices.map((e, i) => `<a class="lien" href="#exo-${i + 1}">Exercice ${i + 1}</a>`).join("")}<a class="lien" href="#cours">Cours du jour</a></div>
+    <div class="sauts">${jour.exercices.map((e, i) => `<a class="lien" href="#exo-${i + 1}">Exercice ${i + 1}</a>`).join("")}${jour.quiz ? `<a class="lien" href="#quiz">Quiz</a>` : ""}<a class="lien" href="#cours">Cours du jour</a></div>
 
     <section class="bloc"><h2>Exercices et corrigés <small>vue enseignant · rien n'est enregistré dans le suivi</small></h2>
       ${jour.exercices.map((e, i) => `
@@ -108,14 +110,17 @@ function afficherJour(jour) {
         </div>`).join("")}
     </section>
 
+    ${jour.quiz ? `<section class="bloc" id="quiz"><h2>Quiz et réponses</h2><div class="content"><ol>${jour.quiz.map(q => `<li><p>${esc(q.question)}<br><strong>${esc(q.choix[q.bonne])}</strong> — ${esc(q.explication)}</p></li>`).join("")}</ol></div></section>` : ""}
+
     <section class="bloc"><div class="content"><div class="box box-retenir"><div class="box-h">À retenir</div><p>${jour.retenir}</p></div></div></section>
 
-    <section class="bloc" id="cours"><details class="cours"><summary>Cours du jour <small style="font-weight:400;color:var(--doux)">≈ 12 minutes</small></summary>
+    <section class="bloc" id="cours"><details class="cours"><summary>Cours du jour <small style="font-weight:400;color:var(--doux)">≈ ${cleRoutine === "quantique" ? 8 : 12} minutes</small></summary>
       <div class="content">${jour.apprendre}</div></details></section>
 
     <div class="navjour">${precedent}${suivant}</div>`;
   document.title = `Jour ${numero} · ${R.court} · Exercices et corrigés · RoutineSite`;
   mathematiques(c);
+  animerFigures(c, defsFigures);
   window.addEventListener("load", () => mathematiques(c));
   const ancre = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
   if (ancre) { if (ancre.id === "cours") ancre.querySelector("details").open = true; ancre.scrollIntoView(); }
@@ -134,6 +139,7 @@ function afficherJour(jour) {
   try {
     const donnees = await (await fetch(ROUTINES[cleRoutine].fichier)).json();
     jour = donnees.jours.find(j => j.n === numero);
+    defsFigures = donnees.defs || "";
     if (!jour) throw new Error("jour introuvable");
   } catch (e) {
     c.innerHTML = `<p class="erreur">Impossible de charger la séance (ouvrez le site depuis son adresse en ligne, pas depuis un fichier). <a class="lien" href="espace-enseignant.html#o/catalogue">Retour</a></p>`;

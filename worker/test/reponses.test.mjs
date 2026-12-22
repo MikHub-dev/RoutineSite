@@ -123,4 +123,16 @@ assert.deepEqual(r.corps, { ok: true, supprimes: 1 });
 for (let i = 0; i < 25; i++) r = await appel("/reponses/envoyer", { ...base, envoi: String(1795400000000 + i) });
 assert.equal(r.statut, 429, "au-delà du plafond quotidien, l'envoi est refusé");
 
+// Routine « quantique » : 20 jours, deux exercices, score du quiz joint à l'envoi
+kv.clear();
+const q = { classe: "seconde", code: "INCONNU1", routine: "quantique", jour: 20, envoi: "1795500000000", reponses: ["a", "b"], quiz: "4/5" };
+r = await appel("/reponses/envoyer", q); assert.equal(r.statut, 403);
+r = await appel("/reponses/envoyer", { ...q, classe: "5e", code: "essaic", jour: 21 }); assert.equal(r.statut, 400, "la quantique s'arrête au jour 20");
+r = await appel("/reponses/envoyer", { ...q, classe: "5e", code: "essaic" }); assert.equal(r.statut, 200); assert.equal(r.corps.envoi.statut, "en_cours");
+assert.ok(puts.includes("reponses/5e/ESSAIC/quantique/jour-020/1795500000000.json"));
+r = await appel("/etat", { classe: "5e", code: "ESSAIC" }); assert.deepEqual(r.corps.jours.quantique, [20]);
+r = await appel("/admin/reponses", { motdepasse: "secret-test" }); assert.equal(r.corps.envois[0].quiz, "4/5");
+r = await appel("/admin/reponses/modifier", { motdepasse: "secret-test", cle: r.corps.envois[0].cle, texte: "Bien" }); assert.equal(r.statut, 200);
+r = await appel("/valider", { classe: "5e", code: "essaic", routine: "quantique", jour: 21 }); assert.equal(r.statut, 400);
+
 console.log("Réponses écrites : tous les tests passent.");

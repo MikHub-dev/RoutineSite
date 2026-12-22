@@ -23,7 +23,7 @@ const appel = async (chemin, corps, origine = "https://mikhub-dev.github.io") =>
 let r = await appel("/valider", { classe: "5e", code: "essaic", routine: "probabilites", jour: 3 });
 assert.equal(r.statut, 200); assert.deepEqual(r.corps.jours.probabilites, [3]);
 r = await appel("/valider", { classe: "5e", code: "ESSAIC", routine: "technologie", jour: 12 });
-assert.deepEqual(r.corps.jours, { probabilites: [3], technologie: [12], parole: [] });
+assert.deepEqual(r.corps.jours, { probabilites: [3], technologie: [12], quantique: [], parole: [] });
 r = await appel("/valider", { classe: "seconde", code: "ESSAIC", routine: "probabilites", jour: 1 });
 assert.equal(r.statut, 403, "un code d'une autre classe est refusé");
 r = await appel("/valider", { classe: "seconde", code: "ESSAIS", routine: "probabilites", jour: 101 });
@@ -31,7 +31,7 @@ assert.equal(r.statut, 400, "jour hors limites");
 r = await appel("/valider", { classe: "seconde", code: "ESSAIS", routine: "probabilites", jour: 1 });
 assert.equal(r.statut, 200);
 r = await appel("/etat", { classe: "5e", code: "ESSAIC" });
-assert.deepEqual(r.corps.jours, { probabilites: [3], technologie: [12], parole: [] });
+assert.deepEqual(r.corps.jours, { probabilites: [3], technologie: [12], quantique: [], parole: [] });
 r = await appel("/valider", { classe: "5e", code: "ESSAIC", routine: "probabilites", jour: 3 }, "https://autre.example");
 assert.equal(r.statut, 403, "origine non autorisée");
 
@@ -47,7 +47,7 @@ assert.equal(r.statut, 401, "sans mot de passe, pas de remise à zéro");
 r = await appel("/admin/reinitialiser", { motdepasse: "secret-test", empreinte: essaic.empreinte, routine: "probabilites", jour: 3 });
 assert.deepEqual(r.corps, { ok: true, supprimes: 1 });
 r = await appel("/etat", { classe: "5e", code: "ESSAIC" });
-assert.deepEqual(r.corps.jours, { probabilites: [], technologie: [12], parole: [] }, "le jour est de nouveau « non fait »");
+assert.deepEqual(r.corps.jours, { probabilites: [], technologie: [12], quantique: [], parole: [] }, "le jour est de nouveau « non fait »");
 r = await appel("/admin/reinitialiser", { motdepasse: "secret-test", empreinte: essaic.empreinte, routine: "technologie", jour: "tous" });
 assert.equal(r.corps.supprimes, 1);
 

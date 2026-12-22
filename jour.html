@@ -48,6 +48,15 @@
   .mes-reponses summary { color: var(--doux); font-size: 14px; cursor: pointer; margin-top: 10px; }
   .mes-reponses pre { white-space: pre-wrap; font: inherit; font-size: 14px; color: var(--doux); margin: 6px 0 0; }
   .navjour { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+  .qz { border: 1px solid var(--bord); border-radius: 10px; padding: 12px 14px; margin: 0 0 12px; }
+  .qz p { margin: 0 0 8px; }
+  .qz button { display: block; width: 100%; text-align: left; margin: 6px 0; padding: 10px 12px; border: 1px solid var(--bord); border-radius: 8px;
+    background: var(--fond); color: var(--texte); font: inherit; font-size: 16px; cursor: pointer; }
+  .qz button:hover:not(:disabled), .qz button:focus-visible { border-color: var(--bleu); }
+  .qz button:disabled { cursor: default; }
+  .qz button.ok { background: #143a2a; border-color: var(--vert); }
+  .qz button.ko { border-color: var(--rouge); box-shadow: inset 0 0 0 1px var(--rouge); }
+  .qz .fb { color: var(--doux); font-size: 15px; margin: 8px 0 0; }
   [hidden] { display: none !important; }
 </style>
 </head>
@@ -73,15 +82,19 @@
 <script>
 const ROUTINES = {
   probabilites: { nom: "Probabilités en 100 jours", court: "Probabilités", fichier: "data/probabilites.json" },
-  technologie: { nom: "Technologie numérique en 100 jours", court: "Technologie numérique", fichier: "data/technologie.json" }
+  technologie: { nom: "Technologie numérique en 100 jours", court: "Technologie numérique", fichier: "data/technologie.json" },
+  quantique: { nom: "La quantique en 20 jours", court: "Quantique", fichier: "data/quantique.json", temps: [8, 7] }
 };
 
 const params = new URLSearchParams(location.search);
 const cleRoutine = ROUTINES[params.get("r")] ? params.get("r") : null;
 let numero = parseInt(params.get("j"), 10);
-if (!(numero >= 1 && numero <= 100)) numero = 1;
+if (!(numero >= 1 && numero <= (TOTAUX[cleRoutine] || 100))) numero = 1;
 
-let session = null, jour = null;
+let session = null, jour = null, defsFigures = "";
+const NOMBRES = ["", "un", "deux", "trois", "quatre", "cinq"];
+function cleQuiz() { return `routinesite:quiz:${cleRoutine}:${numero}:${normaliser(session.code)}`; }
+function lireQuiz() { try { return localStorage.getItem(cleQuiz()) || ""; } catch (e) { return ""; } }
 
 function mathematiques(racine) {
   if (!window.katex) return;
@@ -106,16 +119,23 @@ function afficherJour() {
   const fait = faits.includes(numero);
   const c = document.getElementById("contenu");
   const precedent = numero > 1 ? `<a class="btn btn--secondaire" href="jour.html?r=${cleRoutine}&j=${numero - 1}">← Jour ${numero - 1}</a>` : "<span></span>";
-  const suivant = numero < 100 ? `<a class="btn btn--secondaire" href="jour.html?r=${cleRoutine}&j=${numero + 1}">Jour ${numero + 1} →</a>` : "<span></span>";
+  const nb = jour.exercices.length, total = TOTAUX[cleRoutine];
+  const [minCours, minExos] = R.temps || [12, 18];
+  const suivant = numero < total ? `<a class="btn btn--secondaire" href="jour.html?r=${cleRoutine}&j=${numero + 1}">Jour ${numero + 1} →</a>` : "<span></span>";
   c.innerHTML = `
     <p class="fil"><a class="lien" href="index.html">← Mon espace</a> · ${esc(R.nom)} · ${esc(nomClasse(session.classe))}</p>
     <div class="seance-tete"><h1 class="titre">Jour ${numero} · ${esc(jour.titreTxt || jour.titre)}</h1></div>
     <p class="objectif">${esc(jour.niveau)} — ${esc(jour.objectif)}</p>
 
-    <section class="bloc" id="apprendre"><h2>Apprendre <small>≈ 12 minutes</small></h2>
+    <section class="bloc" id="apprendre"><h2>Apprendre <small>≈ ${minCours} minutes</small></h2>
       <div class="content">${jour.apprendre}</div></section>
 
-    <section class="bloc" id="exercices"><h2>Exercices <small>≈ 18 minutes · réponds aux trois puis envoie-les</small></h2>
+    ${jour.quiz ? `<section class="bloc" id="quiz"><h2>Quiz <small>≈ 5 minutes · corrigé tout de suite</small></h2><div id="questions"></div>
+      <p class="score" id="score-quiz" role="status"></p>
+      <button type="button" class="btn btn--secondaire" id="refaire-quiz">Refaire le quiz</button></section>` : ""}
+
+    <section class="bloc" id="exercices"><h2>Exercices <small>≈ ${minExos} minutes · réponds aux ${NOMBRES[nb]} puis envoie-les</small></h2>
+      ${jour.exercices.some(e => e.etoiles === 3) && cleRoutine === "quantique" ? `<p class="info" style="margin:0 0 14px">L'exercice ★★★ vise le lycée : en 5e, écris ce que tu as compris, même en partie.</p>` : ""}
       ${jour.exercices.map((e, i) => `
         <div class="exo" id="exercice-${i + 1}">
           <h3>Exercice ${i + 1} · ${esc(e.titre)}<span class="etoiles" aria-label="difficulté ${e.etoiles}">${"★".repeat(e.etoiles || 1)}</span></h3>
@@ -149,6 +169,8 @@ function afficherJour() {
     t.value = lireBrouillon(i);
     t.addEventListener("input", () => ecrireBrouillon(i, t.value));
   });
+  if (jour.quiz) { afficherQuiz(); document.getElementById("refaire-quiz").addEventListener("click", afficherQuiz); }
+  animerFigures(c, defsFigures);
   document.getElementById("envoyer").addEventListener("click", envoyer);
   document.getElementById("recommencer").addEventListener("click", () => {
     jour.exercices.forEach((_, i) => { document.getElementById(`rep-${i}`).value = ""; ecrireBrouillon(i, ""); });
@@ -167,6 +189,30 @@ function afficherJour() {
   // on amène donc la partie demandée à l'écran une fois le contenu en place.
   const cible = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
   if (cible) cible.scrollIntoView({ block: "start" });
+}
+
+// Quiz du jour : corrigé à chaque clic ; le dernier score est gardé sur l'appareil et joint à l'envoi des exercices.
+function afficherQuiz() {
+  const zone = document.getElementById("questions"), score = document.getElementById("score-quiz");
+  zone.innerHTML = jour.quiz.map((q, i) => `<div class="qz" data-q="${i}"><p><strong>${i + 1}.</strong> ${esc(q.question)}</p>
+    ${q.choix.map((x, k) => `<button type="button" data-k="${k}">${esc(x)}</button>`).join("")}<p class="fb" role="status"></p></div>`).join("");
+  score.textContent = lireQuiz() ? `Dernier score : ${lireQuiz()}` : "";
+  let repondu = 0, juste = 0;
+  zone.querySelectorAll(".qz").forEach(bloc => {
+    const q = jour.quiz[+bloc.dataset.q], boutons = bloc.querySelectorAll("button");
+    boutons.forEach(b => b.addEventListener("click", () => {
+      const k = +b.dataset.k, bon = k === q.bonne;
+      boutons.forEach(x => { x.disabled = true; });
+      boutons[q.bonne].classList.add("ok");
+      if (!bon) b.classList.add("ko");
+      bloc.querySelector(".fb").textContent = (bon ? "Juste. " : "Pas tout à fait. ") + q.explication;
+      repondu++; if (bon) juste++;
+      if (repondu === jour.quiz.length) {
+        score.textContent = `Score : ${juste}/${repondu}`;
+        try { localStorage.setItem(cleQuiz(), `${juste}/${repondu}`); } catch (e) {}
+      }
+    }));
+  });
 }
 
 function majEssais() {
@@ -190,7 +236,7 @@ function composerMessage() {
   const qui = (window.FamZakVerrou && FamZakVerrou.nom && FamZakVerrou.nom(session.code)) || "Élève";
   return {
     sujet: `RoutineSite · ${R.court} · Jour ${numero} · ${qui} · essai ${nbEssais() + 1}`,
-    corps: `Élève : ${qui} (${nomClasse(session.classe)})\nRoutine : ${R.nom}\nJour ${numero} : ${jour.titreTxt || jour.titre}\nEssai n° ${nbEssais() + 1}\nEnvoyé le : ${date}\n\n${reponses}\n`
+    corps: `Élève : ${qui} (${nomClasse(session.classe)})\nRoutine : ${R.nom}\nJour ${numero} : ${jour.titreTxt || jour.titre}\nEssai n° ${nbEssais() + 1}\nEnvoyé le : ${date}\n${jour.quiz && lireQuiz() ? `Quiz : ${lireQuiz()}\n` : ""}\n${reponses}\n`
   };
 }
 
@@ -220,7 +266,7 @@ async function envoyer() {
   const err = document.getElementById("erreur");
   const reponses = jour.exercices.map((_, i) => document.getElementById(`rep-${i}`).value.trim());
   if (reponses.some(r => !r)) {
-    err.textContent = "Réponds aux trois exercices avant d'envoyer.";
+    err.textContent = `Réponds aux ${NOMBRES[jour.exercices.length]} exercices avant d'envoyer.`;
     return;
   }
   err.textContent = "";
@@ -233,7 +279,7 @@ async function envoyer() {
     bouton.disabled = true;
     document.getElementById("etat").textContent = "Envoi en cours…";
     try {
-      const rep = await appelerSuivi("/reponses/envoyer", { classe: session.classe, code: session.code, routine: cleRoutine, jour: numero, envoi, reponses }, 20000);
+      const rep = await appelerSuivi("/reponses/envoyer", { classe: session.classe, code: session.code, routine: cleRoutine, jour: numero, envoi, reponses, quiz: jour.quiz ? lireQuiz() : undefined }, 20000);
       try { localStorage.removeItem(cleEnvoi()); } catch (e) {}
       bouton.disabled = false;
       if (!rep.deja) marquerEnvoye();
@@ -315,6 +361,7 @@ async function chargerCorrections() {
     const rep = await fetch(ROUTINES[cleRoutine].fichier);
     const donnees = await rep.json();
     jour = donnees.jours.find(j => j.n === numero);
+    defsFigures = donnees.defs || "";
     if (!jour) throw new Error("jour introuvable");
   } catch (e) {
     c.innerHTML = `<p class="erreur">Impossible de charger la séance (ouvre le site depuis son adresse en ligne, pas depuis un fichier). <a class="lien" href="index.html">Retour</a></p>`;

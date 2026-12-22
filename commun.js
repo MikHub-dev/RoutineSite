@@ -73,6 +73,27 @@ async function classeDuCode(code) {
 }
 const nomClasse = key => (CLASSES.find(k => k.key === key) || {}).nom || key;
 
+// Nombre de séances de chaque routine.
+const TOTAUX = { probabilites: 100, technologie: 100, quantique: 20, parole: 100 };
+
+// Figures animées des cours (routine « quantique ») : les dégradés communs sont ajoutés une fois à la page,
+// un appui sur une figure la met en pause, et elles démarrent en pause si l'appareil demande moins de mouvement.
+function animerFigures(racine, defs) {
+  if (defs && !document.getElementById("defs-figures")) {
+    const d = document.createElement("div");
+    d.id = "defs-figures";
+    d.innerHTML = defs;
+    document.body.appendChild(d);
+  }
+  const calme = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  racine.querySelectorAll("svg.ill").forEach(f => {
+    if (f.dataset.pret) return;
+    f.dataset.pret = "1";
+    if (calme) { f.setCurrentTime(1); f.pauseAnimations(); }
+    f.addEventListener("click", () => f.animationsPaused() ? f.unpauseAnimations() : f.pauseAnimations());
+  });
+}
+
 // Une seule session mémorisée : { classe, code }.
 function lireSession() {
   // Le code n'est gardé que pour l'onglet ouvert (sessionStorage) : fermer la page oblige à le ressaisir.
@@ -136,10 +157,17 @@ const PALIERS_BADGES = [
   { n: 50, icone: "🥇", nom: "Mi-parcours" },
   { n: 100, icone: "🏆", nom: "100 jours" }
 ];
+// Parcours court (quantique, 20 jours) : paliers ramenés à sa longueur.
+const PALIERS_BADGES_COURTS = [
+  { n: 1, icone: "🌱", nom: "Premier pas" },
+  { n: 5, icone: "🥉", nom: "5 jours" },
+  { n: 10, icone: "🥈", nom: "Mi-parcours" },
+  { n: 20, icone: "🏆", nom: "20 jours" }
+];
 const PALIERS_SERIE = [{ n: 3, icone: "🔥", nom: "3 jours d'affilée" }, { n: 7, icone: "⚡", nom: "7 jours d'affilée" }, { n: 30, icone: "💎", nom: "30 jours d'affilée" }];
 // Badges d'une routine (nombre de jours faits), gagnés ou à venir.
-function badgesHtml(nbFaits) {
-  return `<div class="badges" aria-label="Badges">${PALIERS_BADGES.map(b => {
+function badgesHtml(nbFaits, total = 100) {
+  return `<div class="badges" aria-label="Badges">${(total === 20 ? PALIERS_BADGES_COURTS : PALIERS_BADGES).map(b => {
     const ok = nbFaits >= b.n;
     return `<span class="badge${ok ? " badge--ok" : ""}" title="${esc(b.nom)}${ok ? " : gagné" : ` : encore ${b.n - nbFaits} jour${b.n - nbFaits > 1 ? "s" : ""}`}"><i>${b.icone}</i>${esc(b.nom)}</span>`;
   }).join("")}</div>`;
