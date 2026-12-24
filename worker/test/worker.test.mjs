@@ -313,4 +313,31 @@ assert.equal(r.statut, 429, "blocage après trop d'échecs");
   kv.delete(k); kv.delete("fait:" + emp + ":parole:24");
 }
 
+// ---------- Mesures faussées par un micro mal réglé : remplacées à partir de l'enregistrement ----------
+{
+  kv.delete("echecs:1.2.3.4");
+  const emp = "c".repeat(64), k = "parole:" + emp + ":30:1798047029499", route = "/admin/parole/mesures", mdp = "secret-test";
+  const faux = { texte: "une histoire", aParle: true, duree: 120, mots: 227, differents: 115, delai: 45.3, silenceFinal: 28.4, pauses: 1, blancs: 1, plusLongue: 42.7, debit: 3675, hauteurSt: null, tendanceDb: null, remplissage: 5, motImpose: true, auto: { continuite: 8, debit: 2, structure: null, voix: 4 } };
+  const juste = { ...faux, texte: "autre texte", delai: 0.8, silenceFinal: 0.8, pauses: 31, blancs: 2, plusLongue: 2.1, debit: 162, hauteurSt: 2.6, tendanceDb: 0.8, auto: { continuite: 9, debit: 10, structure: null, voix: 9 } };
+  const depart = { code: "ESSAIS", classe: "seconde", jour: 30, seance: "1798047029499", date: "2026-12-23T17:31:00.000Z", ex1: null, ex2: faux, notes: null, retour: "", audios: [],
+    notesAuto: { ex1: { rythme: null, continuite: null, richesse: null, liens: null }, ex2: { continuite: 8, debit: 2, structure: 11, voix: 4 } }, analyse: { statut: "ok", nb: 1, texteAnalyse: "Bonne introduction.", axes: [], consigne: "" } };
+  kv.set(k, JSON.stringify(depart));
+  r = await appel(route, { motdepasse: "faux", cle: k, exo: "ex2", exercice: juste }); assert.equal(r.statut, 401);
+  r = await appel(route, { motdepasse: mdp, cle: k, exo: "ex1", exercice: juste }); assert.equal(r.statut, 404, "exercice absent");
+  r = await appel(route, { motdepasse: mdp, cle: k, exo: "ex2", exercice: { ...juste, aParle: false } }); assert.equal(r.statut, 400);
+  r = await appel(route, { motdepasse: mdp, cle: k, exo: "ex2", exercice: juste }); assert.equal(r.statut, 200);
+  let c = JSON.parse(kv.get(k));
+  assert.equal(c.ex2.debit, 162); assert.equal(c.ex2.mots, 227); assert.equal(c.ex2.texte, "une histoire", "transcription gardée"); assert.equal(c.ex2.mesuresAvant.debit, 3675);
+  assert.deepEqual(c.notesAuto.ex2, { continuite: 9, debit: 10, structure: 11, voix: 9 }); assert.match(c.analyse.retour, /Exercice 2 : 39\/50/);
+  assert.equal(c.analyse.sig, (await import("../src/analyse.js")).signature(c));
+  const validees = { ex1: depart.notesAuto.ex1, ex2: { continuite: 15, debit: 10, structure: 15, voix: 10 } };
+  kv.set(k, JSON.stringify({ ...depart, notes: validees, retour: "Mon retour." }));
+  r = await appel(route, { motdepasse: mdp, cle: k, exo: "ex2", exercice: juste }); c = JSON.parse(kv.get(k));
+  assert.deepEqual(c.notes, validees, "notes validées gardées"); assert.equal(c.retour, "Mon retour."); assert.equal(c.ex2.debit, 162);
+  kv.set(k, JSON.stringify({ ...depart, ex2: { ...faux, aParle: false }, notesAuto: { ...depart.notesAuto, ex2: { continuite: 0, debit: 0, structure: 0, voix: 0 } } }));
+  r = await appel(route, { motdepasse: mdp, cle: k, exo: "ex2", exercice: juste }); c = JSON.parse(kv.get(k));
+  assert.equal(c.notesAuto.ex2.structure, null, "critère jugé à noter, pas 0"); assert.equal(c.notesAuto.ex2.debit, 10);
+  kv.delete(k);
+}
+
 console.log("Worker : tous les tests passent");
