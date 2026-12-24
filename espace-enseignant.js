@@ -964,6 +964,7 @@ function seanceHtml(s, _i, liste, faits) {
       : `${nf(m.mots, 0)} mots · débit ${nf(m.debit, 0)} mots/min · ${nf(m.pauses, 0)} pauses ≥ 0,7 s dont ${nf(m.blancs, 0)} blancs · hauteur ${nf(m.hauteurSt)} demi-tons · volume ${nf(m.tendanceDb)} dB · mot imposé : ${m.motImpose == null ? "—" : (m.motImpose ? "utilisé" : "absent")}`;
     return `<h4>${esc(TITRES_EX[ex])}</h4>
       <p class="small">${esc(resumeEx)}</p>
+      ${mesuresHtml(s, ex)}
       <details><summary class="small">Transcription</summary><pre>${esc(m.texte || "(vide)")}</pre></details>
       <div class="defile"><table class="notes-tab"><thead><tr><th>Critère</th><th>Automatique</th><th>Note retenue</th></tr></thead><tbody>${lignes}</tbody></table></div>
       <p class="total-p" data-total="${ex}"></p>`;
@@ -1116,6 +1117,35 @@ async function fusionnerSeances(cleA, cleB) {
     return;
   }
   await recharger("✓ Les deux parties sont réunies en une séance." + (r.jourFait ? " Le jour est maintenant marqué « fait »." : ""), "seance-" + r.cle.replace(/:/g, "_"));
+}
+// ---------- Mesures impossibles (micro mal réglé) : nouvelle mesure à partir de l'enregistrement archivé ----------
+// Plus de 300 mots/min hors pauses, ou des mots transcrits alors qu'aucune voix n'est détectée : les mesures sont fausses.
+const mesuresImpossibles = m => !!m && m.mots >= 5 && (!m.aParle || m.debit > 300);
+const audioDe = (s, ex) => (s.audios || []).filter(a => a.exo === ex).pop() || null;
+function mesuresHtml(s, ex) {
+  const m = s[ex];
+  if (m.remesure) return `<p class="small">Mesures refaites à partir de l'enregistrement le ${esc(dateFr(m.remesure))}.</p>`;
+  if (!mesuresImpossibles(m)) return "";
+  return `<p class="aide"><strong>Mesures impossibles</strong> : le micro a sans doute été mal réglé pendant l'exercice. ${audioDe(s, ex)
+    ? `<button class="btn" type="button" onclick="remesurer('${esc(s.cle)}','${ex}')">Remesurer à partir de l'enregistrement</button>` : "Aucun enregistrement n'est archivé pour cet exercice."}</p>`;
+}
+async function remesurer(cle, ex) {
+  const b = blocSeance(cle), msg = b && b.querySelector("[data-msg]"), dire = t => { if (msg) msg.textContent = t; };
+  const s = (D.parole || []).find(x => x.cle === cle), fichier = s && audioDe(s, ex);
+  if (!fichier) return;
+  dire("Mesure de l'enregistrement en cours…");
+  try {
+    const son = await decoderEnregistrement(await (await recupererArchive(fichier.chemin)).arrayBuffer());
+    const r = analyserEnregistrement(son.getChannelData(0), son.sampleRate, s[ex].duree);
+    const m = { ...s[ex], ...mesuresVoix(r.audio, r.duree, s[ex].mots) };
+    if (mesuresImpossibles(m)) return dire("Même à partir de l'enregistrement, les mesures restent impossibles : rien n'a été changé.");
+    m.auto = noterAuto(ex, m);
+    await appelerSuivi("/admin/parole/mesures", { motdepasse: lireMdp(), cle, exo: ex, exercice: m }, 30000);
+  } catch (e) {
+    if (e.statut === 401) { ecrireMdp(""); return pageConnexion("Session expirée : saisissez de nouveau le mot de passe."); }
+    return dire("Échec : " + e.message);
+  }
+  await recharger(s.notes ? "✓ Mesures refaites. Vos notes validées sont gardées." : "✓ Mesures et note refaites.", "seance-" + cle.replace(/:/g, "_"));
 }
 // ---------- Exercice manquant (coupure réseau) : ajout par l'enseignant à partir de l'enregistrement archivé ----------
 const MESURES_AJOUT = {

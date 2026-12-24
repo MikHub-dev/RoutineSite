@@ -1,4 +1,4 @@
-// Version : 1.21 (routine « La quantique en 20 jours » : suivi, réponses corrigées par Claude, score du quiz joint à l'envoi ; 1.20 : fluidité verbale : route /admin/parole/completer pour ajouter à une séance l'exercice que le serveur n'a pas reçu (coupure réseau), recompté par l'enseignant à partir de l'enregistrement archivé ; 1.19 : fluidité verbale : la réunion marque le jour « fait » avant tout calcul long ; route /admin/parole/marquer pour marquer « fait » le jour d'une séance complète ; 1.18 : fluidité verbale : une séance coupée par un rafraîchissement est reprise (l'exercice déjà fait est gardé) ; route /admin/parole/fusionner pour réunir deux parties d'un même jour ; 1.17 : défis de MorphoSite : routes /defi/… et /admin/defi…, voir defis.js ; 1.16 : sujets et corrigés de l'examen FFJM pour l'espace enseignant : route /admin/examen/sujets ; 1.15 : quiz des patterns FFJM de MathSite corrigés par le serveur, plus d'e-mail : routes /pat/… et /admin/pat…, mur dès 75 %, voir patterns.js ; 1.14 : Préparations aux autres matières de MathSite : quiz enregistrés et exercices corrigés par Claude, routes /am/… et /admin/am…, voir autres-matieres.js ; 1.13 : examen FFJM chronométré de MathSite : routes /examen/… et /admin/examen…, voir examen.js ; 1.12 : mur : notes et avancement des évaluations MathSite ajoutés par le serveur, d'après evaluations-data.js ; 1.11 : mur : retrait unique des réussites MorphoSite de test de PAPA et MARC ; 1.10 : mur : rattrapage des réussites passées déjà gardées sur le serveur, date d'origine ; 1.9 : mur des réussites de la famille : routes /mur/…, réussites de RoutineSite publiées par le serveur ; 1.8 : jetons de passage /fz/jeton et /fz/ouvrir : le code ZF ne passe plus dans les liens entre le portail et les sites ; 1.7 : les réponses de l'espace enseignant portent le prénom de l'élève, « prenom », à afficher à la place du code ZF ; 1.6 : progression des jeux des 6 sites FamZakSites liée au code ZF ; 1.5 : réponses écrites de Probabilités et Technologie corrigées par Claude via une GitHub Action ; 1.4 : séances de « Fluidité verbale » : archivage audio privé, accès et remise à zéro réservés à l'enseignant, analyse et notes automatiques par Workers AI)
+// Version : 1.22 (fluidité verbale : route /admin/parole/mesures pour refaire, à partir de l'enregistrement, des mesures faussées par un micro mal réglé ; 1.21 : routine « La quantique en 20 jours » : suivi, réponses corrigées par Claude, score du quiz joint à l'envoi ; 1.20 : fluidité verbale : route /admin/parole/completer pour ajouter à une séance l'exercice que le serveur n'a pas reçu (coupure réseau), recompté par l'enseignant à partir de l'enregistrement archivé ; 1.19 : fluidité verbale : la réunion marque le jour « fait » avant tout calcul long ; route /admin/parole/marquer pour marquer « fait » le jour d'une séance complète ; 1.18 : fluidité verbale : une séance coupée par un rafraîchissement est reprise (l'exercice déjà fait est gardé) ; route /admin/parole/fusionner pour réunir deux parties d'un même jour ; 1.17 : défis de MorphoSite : routes /defi/… et /admin/defi…, voir defis.js ; 1.16 : sujets et corrigés de l'examen FFJM pour l'espace enseignant : route /admin/examen/sujets ; 1.15 : quiz des patterns FFJM de MathSite corrigés par le serveur, plus d'e-mail : routes /pat/… et /admin/pat…, mur dès 75 %, voir patterns.js ; 1.14 : Préparations aux autres matières de MathSite : quiz enregistrés et exercices corrigés par Claude, routes /am/… et /admin/am…, voir autres-matieres.js ; 1.13 : examen FFJM chronométré de MathSite : routes /examen/… et /admin/examen…, voir examen.js ; 1.12 : mur : notes et avancement des évaluations MathSite ajoutés par le serveur, d'après evaluations-data.js ; 1.11 : mur : retrait unique des réussites MorphoSite de test de PAPA et MARC ; 1.10 : mur : rattrapage des réussites passées déjà gardées sur le serveur, date d'origine ; 1.9 : mur des réussites de la famille : routes /mur/…, réussites de RoutineSite publiées par le serveur ; 1.8 : jetons de passage /fz/jeton et /fz/ouvrir : le code ZF ne passe plus dans les liens entre le portail et les sites ; 1.7 : les réponses de l'espace enseignant portent le prénom de l'élève, « prenom », à afficher à la place du code ZF ; 1.6 : progression des jeux des 6 sites FamZakSites liée au code ZF ; 1.5 : réponses écrites de Probabilités et Technologie corrigées par Claude via une GitHub Action ; 1.4 : séances de « Fluidité verbale » : archivage audio privé, accès et remise à zéro réservés à l'enseignant, analyse et notes automatiques par Workers AI)
 // Worker « routinesite-suivi » : suivi des jours faits par élève pour RoutineSite.
 //
 // Routes (toutes en POST, JSON) :
@@ -21,6 +21,7 @@
 //   /admin/parole/analyser { motdepasse, cle }                    -> relance l'analyse d'une séance (sans plafond)
 //   /admin/parole/fusionner { motdepasse, cles:[a, b] }            -> réunit deux parties d'une même séance (même élève, même jour, exercices différents)
 //   /admin/parole/marquer   { motdepasse, cle }                    -> marque « fait » le jour d'une séance qui a ses deux exercices
+//   /admin/parole/mesures   { motdepasse, cle, exo, exercice }     -> remplace les mesures de voix d'un exercice (remesuré par l'enseignant)
 //   /admin/parole/completer { motdepasse, cle, exo, exercice, notes } -> ajoute l'exercice manquant d'une séance (recompté par l'enseignant)
 //
 // Probabilités, Technologie numérique et Quantique (réponses écrites, corrigées par Claude) :
@@ -132,6 +133,7 @@ export default {
       if (chemin === "/admin/parole/fusionner") return await adminParoleFusionner(env, request, corps, cors);
       if (chemin === "/admin/parole/marquer") return await adminParoleMarquer(env, request, corps, cors);
       if (chemin === "/admin/parole/completer") return await adminParoleCompleter(env, request, corps, cors);
+      if (chemin === "/admin/parole/mesures") return await adminParoleMesures(env, request, corps, cors);
       if (chemin === "/mur/publier") return await murPublier(env, corps, cors);
       if (chemin === "/mur/lire") return await murLire(env, corps, cors);
       if (chemin === "/mur/bravo") return await murBravo(env, corps, cors);
@@ -698,6 +700,44 @@ async function adminParoleMarquer(env, request, c, cors) {
   if (!(v.ex1 && v.ex2)) return json({ erreur: "La séance n'a pas ses deux exercices" }, 409, cors);
   const [, empreinte, jour] = c.cle.split(":");
   return json({ ok: true, jourFait: await marquerJourParole(env, empreinte, Number(jour), v) }, 200, cors);
+}
+
+// Remplace les mesures de voix d'un exercice (micro mal réglé), refaites par l'enseignant à partir de l'enregistrement archivé.
+// La transcription et les points jugés sont gardés, le modèle n'est pas relancé. Les points mesurés sont recalculés dans les
+// notes automatiques ; les notes déjà validées par l'enseignant et son retour ne changent pas.
+const MESURES_VOIX = ["aParle", "duree", "delai", "silenceFinal", "pauses", "blancs", "plusLongue", "totalPauses", "debit", "hauteurSt", "tendanceDb"];
+async function adminParoleMesures(env, request, c, cors) {
+  const refus = await verifierMotDePasse(env, request, c.motdepasse, cors);
+  if (refus) return refus;
+  if (typeof c.cle !== "string" || !CLE_SEANCE.test(c.cle)) return json({ erreur: "Séance invalide" }, 400, cors);
+  if (c.exo !== "ex1" && c.exo !== "ex2") return json({ erreur: "Exercice invalide" }, 400, cors);
+  const v = JSON.parse((await env.SUIVI.get(c.cle)) || "null");
+  if (!v || !v[c.exo]) return json({ erreur: "Exercice introuvable" }, 404, cors);
+  if (v.analyse && v.analyse.statut === "en_cours") return json({ erreur: "Une analyse est en cours : réessayez dans une minute" }, 409, cors);
+  const neuf = exerciceValide(c.exercice);
+  if (!neuf || !neuf.aParle) return json({ erreur: "Mesures de l'exercice manquantes" }, 400, cors);
+  const avant = v[c.exo];
+  v[c.exo] = { ...avant, ...Object.fromEntries(MESURES_VOIX.map(k => [k, neuf[k]])), auto: neuf.auto, remesure: new Date().toISOString(),
+    mesuresAvant: Object.fromEntries([...MESURES_VOIX, "auto"].map(k => [k, avant[k]])) };
+  v.maj = v[c.exo].remesure;
+  const notesAvant = JSON.stringify(v.notesAuto || null);
+  if (v.notesAuto && v.notesAuto[c.exo]) {
+    const n = { ...v.notesAuto[c.exo] };
+    for (const [k, x] of Object.entries(neuf.auto)) if (x !== null && CRITERES[c.exo][k]) n[k] = Math.min(CRITERES[c.exo][k], Math.max(0, x));
+    // « aucune voix » avait mis le critère jugé à 0 : il reste à noter par l'enseignant ou par « Relancer l'analyse »
+    const juge = c.exo === "ex1" ? "liens" : "structure";
+    if (!avant.aParle) n[juge] = null;
+    v.notesAuto = { ...v.notesAuto, [c.exo]: n };
+  }
+  if (v.analyse) {
+    v.analyse = { ...v.analyse, sig: signature(v) };
+    if (!v.notes && v.notesAuto && JSON.stringify(v.notesAuto) !== notesAvant) {     // le retour ne change que si la note change
+      const historique = (await seancesDeEnParallele(env, `parole:${c.cle.split(":")[1]}:`)).filter(x => x.cle !== c.cle && (x.ex1 || x.ex2) && String(x.date) < String(v.date));
+      v.analyse.retour = retourFusion(v, v.notesAuto, [v.analyse], historique) + `\n\n${c.exo === "ex1" ? "L'exercice 1" : "L'exercice 2"} a été remesuré à partir de ton enregistrement.`;
+    }
+  }
+  await env.SUIVI.put(c.cle, JSON.stringify(v));
+  return json({ ok: true, notesAuto: v.notesAuto || null }, 200, cors);
 }
 
 // Ajoute à une séance l'exercice que le serveur n'a jamais reçu (par exemple après une coupure réseau), alors que son
