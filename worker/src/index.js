@@ -720,6 +720,7 @@ async function adminParoleMesures(env, request, c, cors) {
   v[c.exo] = { ...avant, ...Object.fromEntries(MESURES_VOIX.map(k => [k, neuf[k]])), auto: neuf.auto, remesure: new Date().toISOString(),
     mesuresAvant: Object.fromEntries([...MESURES_VOIX, "auto"].map(k => [k, avant[k]])) };
   v.maj = v[c.exo].remesure;
+  const notesAvant = JSON.stringify(v.notesAuto || null);
   if (v.notesAuto && v.notesAuto[c.exo]) {
     const n = { ...v.notesAuto[c.exo] };
     for (const [k, x] of Object.entries(neuf.auto)) if (x !== null && CRITERES[c.exo][k]) n[k] = Math.min(CRITERES[c.exo][k], Math.max(0, x));
@@ -730,9 +731,9 @@ async function adminParoleMesures(env, request, c, cors) {
   }
   if (v.analyse) {
     v.analyse = { ...v.analyse, sig: signature(v) };
-    if (!v.notes && v.notesAuto) {
+    if (!v.notes && v.notesAuto && JSON.stringify(v.notesAuto) !== notesAvant) {     // le retour ne change que si la note change
       const historique = (await seancesDeEnParallele(env, `parole:${c.cle.split(":")[1]}:`)).filter(x => x.cle !== c.cle && (x.ex1 || x.ex2) && String(x.date) < String(v.date));
-      v.analyse.retour = retourFusion(v, v.notesAuto, [v.analyse], historique) + `\n\n${c.exo === "ex1" ? "L'exercice 1" : "L'exercice 2"} a été remesuré à partir de ton enregistrement : le micro avait été mal réglé.`;
+      v.analyse.retour = retourFusion(v, v.notesAuto, [v.analyse], historique) + `\n\n${c.exo === "ex1" ? "L'exercice 1" : "L'exercice 2"} a été remesuré à partir de ton enregistrement.`;
     }
   }
   await env.SUIVI.put(c.cle, JSON.stringify(v));

@@ -48,7 +48,8 @@ function analyserAudio(frames, duree, seuil, opts){
   res.silenceFinal = Math.max(0, duree - (frames[last].t + dt));
   i=first;
   while(i<=last){
-    if(!voiced[i]){ let j=i; while(j<=last && !voiced[j]) j++; const len=(j-i)*dt;
+    if(!voiced[i]){ let j=i; while(j<=last && !voiced[j]) j++; const len=frames[j].t-frames[i].t;   // temps réel : les trames du navigateur sont espacées d'un peu plus de 50 ms
+     
       if(len>=minPause){ res.pauses.push({debut:frames[i].t, duree:len}); }
       i=j; } else i++;
   }
@@ -104,6 +105,13 @@ function seuilFiable(calibre, frames){
   const e=seuilEnregistrement(frames);
   return calibre>2*e ? e : calibre;
 }
+// Mesures faites sur l'enregistrement (trames régulières, seuil tiré de son propre bruit de fond), plus sûres que les trames
+// relevées en direct, qui dépendent de la calibration du micro et de la charge de l'appareil.
+function analyserEnregistrement(ech, sr, dureeMax){
+  const frames=tramesEnregistrement(ech, sr), duree=Math.min(ech.length/sr, dureeMax||Infinity), seuil=seuilEnregistrement(frames);
+  return { frames, duree, seuil, audio:analyserAudio(frames, duree, seuil) };
+}
+async function decoderEnregistrement(octets){ return new OfflineAudioContext(1, 48000, 48000).decodeAudioData(octets); }
 // Trames de 50 ms relevées dans un enregistrement décodé (échantillons mono).
 function tramesEnregistrement(ech, sr){
   const N=2048, pas=Math.round(sr*0.05), frames=[];

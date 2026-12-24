@@ -1135,10 +1135,9 @@ async function remesurer(cle, ex) {
   if (!fichier) return;
   dire("Mesure de l'enregistrement en cours…");
   try {
-    const octets = await (await recupererArchive(fichier.chemin)).arrayBuffer();
-    const son = await new OfflineAudioContext(1, 48000, 48000).decodeAudioData(octets);
-    const frames = tramesEnregistrement(son.getChannelData(0), son.sampleRate), duree = Math.min(son.duration, s[ex].duree || son.duration);
-    const m = { ...s[ex], ...mesuresVoix(analyserAudio(frames, duree, seuilEnregistrement(frames)), duree, s[ex].mots) };
+    const son = await decoderEnregistrement(await (await recupererArchive(fichier.chemin)).arrayBuffer());
+    const r = analyserEnregistrement(son.getChannelData(0), son.sampleRate, s[ex].duree);
+    const m = { ...s[ex], ...mesuresVoix(r.audio, r.duree, s[ex].mots) };
     if (mesuresImpossibles(m)) return dire("Même à partir de l'enregistrement, les mesures restent impossibles : rien n'a été changé.");
     m.auto = noterAuto(ex, m);
     await appelerSuivi("/admin/parole/mesures", { motdepasse: lireMdp(), cle, exo: ex, exercice: m }, 30000);

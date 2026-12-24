@@ -262,7 +262,7 @@ function creerExercice(cfg){
       reco=demarrerReco(({finalTxt, interim})=>{ live.innerHTML=''; live.append(document.createTextNode(finalTxt)); const sp=document.createElement('span'); sp.className='interim'; sp.textContent=interim; live.append(sp); });
     } else { live.textContent="(transcription automatique indisponible — tu saisiras ton texte après l'exercice)"; }
 
-    const frames=[]; const t0=performance.now(); btnStop.disabled=false;
+    let frames=[]; const t0=performance.now(); btnStop.disabled=false;
     $('status').textContent='🎙 Parle !  (consigne : '+cfg.rappel+')';
     let duree=0;
     while(true){
@@ -282,10 +282,15 @@ function creerExercice(cfg){
     $('meter').style.width='0'; $('progress').style.width='100%'; $('timer').textContent=fmt(0);
     await attendre(250);
 
-    const seuil=seuilFiable(seuilCalibre, frames);
-    const audio = analyserAudio(frames, duree, seuil);
     const blob = chunks.length ? new Blob(chunks,{type:(rec&&rec.mimeType)||'audio/webm'}) : null;
-    const res={seance:SEANCE, cfg, duree, seuil, seuilCalibre, plancher, frames, audio, texte:texte.trim(), blob, blobUrl: blob? URL.createObjectURL(blob):null, reconnue: !!SR};
+    // Mesure sur l'enregistrement ; sur les trames relevées en direct s'il manque, est incomplet ou ne se décode pas.
+    let seuil=seuilFiable(seuilCalibre, frames), audio=null, source='micro en direct';
+    if(blob) try{
+      const son=await Promise.race([blob.arrayBuffer().then(decoderEnregistrement), attendre(8000).then(()=>{ throw new Error('délai'); })]);
+      if(son.duration>=duree-2){ const e=analyserEnregistrement(son.getChannelData(0), son.sampleRate, duree); ({frames, seuil, audio}=e); source='enregistrement'; }
+    }catch(_){}
+    if(!audio) audio=analyserAudio(frames, duree, seuil);
+    const res={seance:SEANCE, cfg, duree, seuil, seuilCalibre, source, plancher, frames, audio, texte:texte.trim(), blob, blobUrl: blob? URL.createObjectURL(blob):null, reconnue: !!SR};
     res.texteAnalyse=analyserTexte(res.texte, cfg.motImpose);
     resultats[cfg.id]=res;
     live.classList.add('hidden'); afficher(res); btnStart.disabled=false; sauver().then(()=>archiverAudio(cfg.id, res));
@@ -328,7 +333,7 @@ function creerExercice(cfg){
     dessiner($('canvas'), r);
     const rep=$('replay'); rep.innerHTML='';
     if(r.blobUrl){ const l=document.createElement('div'); l.className='small'; l.textContent="Réécoute-toi :"; const au=document.createElement('audio'); au.controls=true; au.src=r.blobUrl; rep.append(l,au); }
-    $('debug').textContent=`durée=${r.duree.toFixed(1)}s · trames=${r.frames.length} · bruit de fond (p90)=${r.plancher.toFixed(4)} · seuil parole=${r.seuil.toFixed(4)}${r.seuil!==r.seuilCalibre?' (calibration trop haute, écartée : '+r.seuilCalibre.toFixed(4)+')':''} · reconnaissance=${r.reconnue?'oui':'non'}`;
+    $('debug').textContent=`durée=${r.duree.toFixed(1)}s · trames=${r.frames.length} · bruit de fond (p90)=${r.plancher.toFixed(4)} · seuil parole=${r.seuil.toFixed(4)} (calibré : ${r.seuilCalibre.toFixed(4)}) · mesuré sur : ${r.source} · reconnaissance=${r.reconnue?'oui':'non'}`;
   }
 }
 
