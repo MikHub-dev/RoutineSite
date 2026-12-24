@@ -1,4 +1,4 @@
-/* RoutineSite : les 3 scènes de l'accueil en 3D (SVG + petit moteur de projection, sans bibliothèque). */
+/* RoutineSite : les 4 scènes de l'accueil en 3D (SVG + petit moteur de projection, sans bibliothèque). */
 (function(){
 const F=600, D=600, NS='http://www.w3.org/2000/svg';
 const RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -210,7 +210,86 @@ function orateurDyn(t){
   return o;
 }
 
+/* ---------- 4. La quantique ---------- */
+/* Un électron en nuage : s → p → d (onde stationnaire), un photon qui l'excite, puis la mesure le réduit à un point. */
+const QA=[20,14,0], QN=300, QT=12;           // centre de l'atome, nombre de points du nuage, durée du cycle (s)
+const VIO=[181,140,255], CYA=[96,222,255];
+const QPTS=(()=>{let g=7;const r=()=>(g=(g*16807)%2147483647)/2147483647;
+  const boule=()=>{const a=r()*2*Math.PI,c=2*r()-1,s=Math.sqrt(1-c*c),k=Math.cbrt(r());return [k*s*Math.cos(a),k*c,k*s*Math.sin(a)];};
+  return Array.from({length:QN},(_,i)=>{
+    const a=boule(),n=Math.hypot(...a)||1,R=30+12*r(),lp=i%2?1:-1,q=i%4,ang=Math.PI/4+q*Math.PI/2,b=boule(),c=boule();
+    const lx=b[0]*27,ly=b[1]*14;
+    return {s:[a[0]/n*R,a[1]/n*R,a[2]/n*R], cs:0,
+      p:[c[0]*21,lp*36+c[1]*31,c[2]*21], cp:lp>0?0:1,
+      d:[Math.cos(ang)*40+lx*Math.cos(ang)-ly*Math.sin(ang), Math.sin(ang)*40+lx*Math.sin(ang)+ly*Math.cos(ang), b[2]*13], cd:q%2,
+      f:r()*6.28};
+  });})();
+const doux=k=>k*k*(3-2*k);
+function quantEtat(u){
+  if(u<3)return ['s','s',0];   if(u<4)return ['s','p',u-3];
+  if(u<6)return ['p','p',0];   if(u<7)return ['p','d',u-6];
+  if(u<9.2)return ['d','d',0]; if(u<9.6)return ['d','m',(u-9.2)/.4];
+  if(u<10.8)return ['m','m',0];return ['m','s',(u-10.8)/1.2];
+}
+function quantique(){
+  const o=floor(118,'rFloorV','#b58cff');
+  o.push(...eleve(-70,22,1.25,'#b58cff',{mains:[[-14,-36,8],[10,10,30]],pas:1}));
+  return o;
+}
+function quantDyn(t){
+  if(RM)t=8;
+  const o=[],u=t%QT,[A,B,k0]=quantEtat(u),k=doux(Math.max(0,Math.min(1,k0))),spin=t*.7;
+  const M=add(QA,[16,24,10]);                                   // là où la mesure trouve l'électron
+  const mesure=u>=9.6&&u<10.8, um=(u-9.6)/1.2;
+  /* le sol : interférences de deux sources */
+  for(const R of [22,36,50,64,78,92,106]){
+    const P=[];for(let i=0;i<=48;i++){const a=i/48*2*Math.PI,x=R*Math.cos(a),z=R*Math.sin(a);
+      const h=(Math.sin(Math.hypot(x+34,z)*.22-t*3.4)+Math.sin(Math.hypot(x-34,z)*.22-t*3.4))/2;
+      P.push([x,FY+8+h*8,z]);
+      if(i%2===0&&i<48&&h>.45)o.push({t:'b',p:[[x,FY+8+h*8,z]],r:.8+h*1.3,fill:'#efe4ff',op:f1(h),b:-1900});}
+    o.push({t:'l',p:P,s:'#b58cff',o:.42,w:1,b:-2000});
+  }
+  o.push({t:'b',p:[QA],r:mesure?30:66,fill:'url(#rAura)',b:-120});
+  /* noyau */
+  [[0,0,0],[4,2,1],[-4,1,2],[1,-4,2],[-1,4,-2],[3,-2,-3],[-3,-3,-1]].forEach((d,i)=>
+    o.push({t:'b',p:[add(QA,[d[0]+.7*Math.sin(t*9+i),d[1]+.7*Math.cos(t*8+i*2),d[2]])],r:3.6,fill:`url(#${i%2?'rNeutron':'rProton'})`}));
+  /* le nuage de l'électron */
+  QPTS.forEach((q,i)=>{
+    const pos=n=>n==='m'?M:add(QA,rotYv(q[n].map(v=>v*1.15),spin));
+    const col=n=>n==='m'?[255,240,190]:q['c'+n]?CYA:VIO;
+    if(A==='m'&&B==='m')return;
+    const a=pos(A),b=pos(B),j=1.4*Math.sin(t*5+q.f);
+    const p=[a[0]+(b[0]-a[0])*k+j*(1-(B==='m'?k:0)),a[1]+(b[1]-a[1])*k+j*.7,a[2]+(b[2]-a[2])*k];
+    o.push({t:'b',p:[p],r:1.55+(i%7===0?1.1:0),fill:mix(col(A),col(B),k),op:f1(.55+.45*Math.abs(Math.sin(t*2.3+q.f*3)))});
+  });
+  /* la mesure : un seul point et une onde de choc */
+  if(mesure){
+    o.push({t:'b',p:[M],r:22*(1-um*.5),fill:'url(#rFlash)',b:60},{t:'b',p:[M],r:5,fill:'#fff8dc',b:80});
+    for(let n=0;n<3;n++){const w=um*1.5-n*.22;if(w<=0||w>=1)continue;const r=8+w*70;
+      o.push({t:'l',p:ring(r,0,48,0,2*Math.PI,(r,a)=>[M[0]+r*Math.cos(a),M[1]+r*Math.sin(a),M[2]]),s:'#fff0b8',o:f1((1-w)*.9),w:2.2,b:40});
+      o.push({t:'l',p:ring(20+w*95,FY+4,64,0,2*Math.PI),s:'#fff0b8',o:f1((1-w)*.7),w:1.6,b:-1800});}
+  }
+  /* les photons lancés par l'élève */
+  const H=add(rotYv([10,10,30],1.25),[-70,0,22]);
+  for(const d of [2,5]){
+    const q=(u-d)/1.05; if(q>0&&q<1.3){const P=[];
+      for(let i=0;i<=26;i++){const s=q-.34+.34*i/26;if(s<0||s>1)continue;const e=Math.sin(Math.PI*i/26);
+        P.push([H[0]+(QA[0]-H[0])*s,H[1]+(QA[1]-H[1])*s+9*e*Math.sin(s*52),H[2]+(QA[2]-H[2])*s]);}
+      if(P.length>1)o.push({t:'l',p:P,s:'#ffd35c',o:.35,w:6,b:70},{t:'l',p:P,s:'#fff3c4',o:1,w:2,b:71});}
+    const x=(u-d-1)/.5; if(x>0&&x<1)o.push({t:'b',p:[QA],r:18+x*44,fill:'url(#rFlash)',op:f1(1-x),b:-60});
+  }
+  /* les mots et la légende */
+  ['onde','photon','spin','qubit'].forEach((s,i)=>{const b=t*.3+i*Math.PI/2+.6;o.push({t:'tx',p:[[Math.cos(b)*102,-24+9*Math.sin(t+i*1.7),Math.sin(b)*96]],s,fs:11,fill:'#dccbff',op:.8,ff:'ui-monospace,Menlo,monospace'});});
+  o.push({t:'tx',p:[[QA[0],108,0]],s:mesure?'mesure : un seul point !':'superposition',fs:12,fw:600,fill:mesure?'#fff0b8':'#efe4ff',b:3000});
+  return o;
+}
+
 const DEFS={
+quantique:`<radialGradient id="rFloorV"><stop offset="0" stop-color="#b58cff" stop-opacity=".42"/><stop offset="1" stop-color="#b58cff" stop-opacity=".03"/></radialGradient>
+<radialGradient id="rAura"><stop offset="0" stop-color="#b58cff" stop-opacity=".55"/><stop offset=".55" stop-color="#60deff" stop-opacity=".14"/><stop offset="1" stop-color="#60deff" stop-opacity="0"/></radialGradient>
+<radialGradient id="rFlash"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" stop-color="#ffe08a" stop-opacity=".7"/><stop offset="1" stop-color="#ffe08a" stop-opacity="0"/></radialGradient>
+<radialGradient id="rProton" cx=".35" cy=".3"><stop offset="0" stop-color="#ffe9e3"/><stop offset=".55" stop-color="#ff8d7a"/><stop offset="1" stop-color="#7d2a1e"/></radialGradient>
+<radialGradient id="rNeutron" cx=".35" cy=".3"><stop offset="0" stop-color="#f1f3fa"/><stop offset=".55" stop-color="#9aa3bd"/><stop offset="1" stop-color="#3a4158"/></radialGradient>`,
 probas:`<radialGradient id="rFloorB"><stop offset="0" stop-color="#7aa2ff" stop-opacity=".4"/><stop offset="1" stop-color="#7aa2ff" stop-opacity=".03"/></radialGradient>`,
 techno:`<radialGradient id="rFloorG"><stop offset="0" stop-color="#5fc98a" stop-opacity=".35"/><stop offset="1" stop-color="#5fc98a" stop-opacity=".03"/></radialGradient>
 <radialGradient id="rNoeud" cx=".35" cy=".3"><stop offset="0" stop-color="#e9fff1"/><stop offset=".5" stop-color="#5fc98a"/><stop offset="1" stop-color="#1d5a3a"/></radialGradient>`,
@@ -219,7 +298,8 @@ const PEAU='<radialGradient id="rPeau" cx=".38" cy=".32" r=".75"><stop offset="0
 const CFG={
   probas:{build:probas,dyn:probasDyn,pitch:.36,cx:180,cy:168,yaw0:-.35,auto:t=>.45*Math.sin(t*.3)},
   techno:{build:techno,dyn:technoDyn,pitch:.36,cx:180,cy:172,yaw0:.3,auto:t=>.4*Math.sin(t*.27)},
-  orateur:{build:orateur,dyn:orateurDyn,pitch:.34,cx:180,cy:172,auto:t=>.45*Math.sin(t*.25)}
+  orateur:{build:orateur,dyn:orateurDyn,pitch:.34,cx:180,cy:172,auto:t=>.45*Math.sin(t*.25)},
+  quantique:{build:quantique,dyn:quantDyn,pitch:.34,cx:180,cy:180,auto:t=>.4*Math.sin(t*.23)}
 };
 const scenes=[];
 document.querySelectorAll('svg[data-3d]').forEach(svg=>{

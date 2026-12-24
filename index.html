@@ -8,7 +8,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RoutineSite · 30 minutes par jour</title>
 <meta name="description" content="Un rituel de 30 minutes par jour : Probabilités et Technologie numérique en 100 jours, la quantique en 20 jours, et la fluidité verbale.">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 
@@ -27,7 +27,7 @@
 </header>
 <div id="famzak-mur-bandeau" hidden></div>
 
-<section class="s3d" aria-label="Trois routines : probabilités, technologie, discours">
+<section class="s3d" aria-label="Quatre routines : probabilités, technologie, discours, quantique">
 <h1 class="s3d-cache">RoutineSite</h1>
 <div class="s3d-scenes">
 <div class="s3d-scene s3d-b"><svg viewBox="0 0 360 360" data-3d="probas"><defs><filter id="rGlow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
@@ -42,13 +42,18 @@
 <circle cx="180" cy="180" r="150" fill="rgba(255,107,107,.06)" stroke="#ff6b6b" stroke-width="3" filter="url(#rGlow)"/>
 <circle cx="180" cy="180" r="138" fill="none" stroke="#ff6b6b" stroke-opacity=".3" stroke-dasharray="2 6"/>
 <g font-family="ui-monospace,Menlo,monospace" font-size="10.5" fill="#ff6b6b" opacity=".8"><text x="40" y="80" transform="rotate(-42 40 80)">150 mots / min</text><text x="262" y="62" transform="rotate(38 262 62)">pause 0,5 s</text><text x="320" y="190" transform="rotate(82 320 190)">regarder la salle</text><text x="22" y="226" transform="rotate(-82 22 226)">2 min sans notes</text></g></svg><div class="s3d-k">LE DISCOURS</div><span class="s3d-dot"></span><div class="s3d-v">porte la voix.</div></div>
+<div class="s3d-scene s3d-q"><svg viewBox="0 0 360 360" data-3d="quantique" role="img" aria-label="Le nuage d’un électron change de forme, puis la mesure le réduit à un seul point"><defs><filter id="rGlow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<circle cx="180" cy="180" r="150" fill="rgba(181,140,255,.07)" stroke="#b58cff" stroke-width="3" filter="url(#rGlow)"/>
+<circle cx="180" cy="180" r="138" fill="none" stroke="#b58cff" stroke-opacity=".3" stroke-dasharray="2 6"/>
+<g fill="none" stroke-linecap="round" filter="url(#rGlow)"><circle cx="180" cy="180" r="158" stroke="#60deff" stroke-width="2.5" stroke-dasharray="70 180 24 718"><animateTransform attributeName="transform" type="rotate" from="0 180 180" to="360 180 180" dur="7s" repeatCount="indefinite"/></circle><circle cx="180" cy="180" r="164" stroke="#b58cff" stroke-width="1.5" stroke-dasharray="120 300 40 570"><animateTransform attributeName="transform" type="rotate" from="360 180 180" to="0 180 180" dur="11s" repeatCount="indefinite"/></circle></g>
+<g font-family="ui-monospace,Menlo,monospace" font-size="10.5" fill="#c5a8ff" opacity=".85"><text x="46" y="74" transform="rotate(-40 46 74)">E = h × f</text><text x="262" y="62" transform="rotate(38 262 62)">Δx·Δp ≥ ħ/2</text><text x="322" y="204" transform="rotate(82 322 204)">λ = h / p</text><text x="22" y="236" transform="rotate(-82 22 236)">α|0⟩ + β|1⟩</text></g></svg><div class="s3d-k">LA QUANTIQUE</div><span class="s3d-dot"></span><div class="s3d-v">révèle l'invisible.</div></div>
 </div>
 </section>
 
 <main class="page" id="contenu"></main>
 
 <script src="commun.js"></script>
-<script src="accueil-3d.js?v=1" defer></script>
+<script src="accueil-3d.js?v=2" defer></script>
 <script>
 const ROUTINES = [
   {
