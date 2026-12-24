@@ -901,7 +901,7 @@ function paroleHtml(e) {
   else if (!l.length) corps = `<p class="aide">Aucune séance enregistrée pour l'instant.</p>`;
   else {
     const faits = new Set(e.etats.flatMap(x => ((x.jours || {}).parole || []).map(j => Number(j.n))));
-    corps = resumeParole(l) + courbeParole(l) + l.slice().reverse().map((s, i, liste) => seanceHtml(s, i, liste, faits)).join("");
+    corps = resumeParole(l) + courbeParole(l) + courbeDebit(l) + l.slice().reverse().map((s, i, liste) => seanceHtml(s, i, liste, faits)).join("");
   }
   return grilleJours(e, "parole") + `<div class="bloc-ee parole-ens" id="parole-ens"><h2>Séances et notes</h2>
     <p class="small">Chaque séance est notée et commentée automatiquement (Cloudflare Workers AI) : les notes automatiques comptent tout de suite pour l'élève. Vous pouvez les corriger et les valider. Grille et archive audio : <button class="lien" onclick="choisir('o/grille')">Grille</button> · <button class="lien" onclick="choisir('o/archive')">Archive audio</button>.</p>
@@ -917,6 +917,10 @@ function courbeParole(seances) {
   });
   const svg = courbeSvg(points);
   return svg ? `<div class="courbe-ens" style="margin-bottom:14px"><h3>Courbe de progression</h3><p class="small">La même courbe que celle que voit l'élève dans sa page Fluidité verbale (note sur 100 de chaque séance ; survolez un point pour le détail).</p>${svg}</div>` : "";
+}
+function courbeDebit(seances) {
+  const svg = courbeDebitSvg(seances.slice().sort((a, b) => String(a.date).localeCompare(String(b.date))));
+  return svg ? `<div class="courbe-ens" style="margin-bottom:14px"><h3>Débit de parole</h3><p class="small">${esc(LEGENDE_DEBIT)} L'élève voit la même courbe.</p>${svg}</div>` : "";
 }
 function resumeParole(seances) {
   const aVerifier = seances.filter(s => s.analyse && s.analyse.verifier && !s.notes).length;
@@ -1120,7 +1124,7 @@ async function fusionnerSeances(cleA, cleB) {
 }
 // ---------- Mesures impossibles (micro mal réglé) : nouvelle mesure à partir de l'enregistrement archivé ----------
 // Plus de 300 mots/min hors pauses, ou des mots transcrits alors qu'aucune voix n'est détectée : les mesures sont fausses.
-const mesuresImpossibles = m => !!m && m.mots >= 5 && (!m.aParle || m.debit > 300);
+const mesuresImpossibles = m => !!m && m.mots >= 5 && (!m.aParle || m.debit > DEBIT_MAX);
 const audioDe = (s, ex) => (s.audios || []).filter(a => a.exo === ex).pop() || null;
 function mesuresHtml(s, ex) {
   const m = s[ex];

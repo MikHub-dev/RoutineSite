@@ -114,3 +114,24 @@ function courbeSvg(points) {
   const etiq = points.map((p, i) => (points.length <= 12 || i % Math.ceil(points.length / 12) === 0) ? `<text x="${x(i).toFixed(1)}" y="${H - 6}" text-anchor="middle" font-size="11" fill="var(--doux)">${esc(p.court)}</text>` : "").join("");
   return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px" role="img" aria-label="Évolution de la note sur 100">${lignes}<path d="${chemin}" fill="none" stroke="var(--bleu)" stroke-width="2"/>${pts}${etiq}</svg>`;
 }
+
+// Courbe du débit de l'exercice 2 (mots par minute, hors pauses) ; seances : séances dans l'ordre des dates.
+// Un débit impossible (plus de DEBIT_MAX mots/min : micro mal réglé) n'est pas tracé.
+const DEBIT_MAX = 300;
+function courbeDebitSvg(seances) {
+  const pts = seances.filter(s => s.ex2 && s.ex2.aParle && s.ex2.debit > 0 && s.ex2.debit <= DEBIT_MAX)
+    .map(s => ({ v: Math.round(s.ex2.debit), jour: s.jour, mots: s.ex2.mots, date: new Date(s.date).toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit" }) }));
+  if (pts.length < 2) return "";
+  const W = 560, H = 190, g = 34, d = 34, bas = 24, haut = 14;
+  const vals = pts.map(p => p.v), min = Math.min(80, Math.floor(Math.min(...vals) / 20) * 20), max = Math.max(200, Math.ceil(Math.max(...vals) / 20) * 20);
+  const x = i => g + 8 + (W - g - d - 8) * (i / (pts.length - 1)), y = v => H - bas - (H - bas - haut) * ((v - min) / (max - min));
+  const lignes = [min, 110, 140, 170, max].map(v => `<line x1="${g}" x2="${W - 8}" y1="${y(v)}" y2="${y(v)}" stroke="var(--bord)" stroke-width="1"/><text x="${g - 6}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="var(--doux)">${v}</text>`).join("");
+  const zone = `<rect x="${g}" y="${y(170)}" width="${W - 8 - g}" height="${y(110) - y(170)}" fill="var(--vert)" opacity=".12"/>`;
+  const chemin = pts.map((p, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(p.v).toFixed(1)}`).join(" ");
+  const ronds = pts.map((p, i) => `<g><title>Jour ${esc(p.jour)} (${esc(p.date)}) : ${p.v} mots/min, ${nf(p.mots, 0)} mots</title><circle cx="${x(i).toFixed(1)}" cy="${y(p.v).toFixed(1)}" r="9" fill="transparent"/><circle cx="${x(i).toFixed(1)}" cy="${y(p.v).toFixed(1)}" r="4" fill="var(--bleu)"/></g>`).join("");
+  const pas = Math.ceil(pts.length / 12);
+  const etiq = pts.map((p, i) => i % pas === 0 ? `<text x="${x(i).toFixed(1)}" y="${H - 6}" text-anchor="middle" font-size="11" fill="var(--doux)">${esc(p.date)}</text>` : "").join("");
+  const der = pts[pts.length - 1];
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px" role="img" aria-label="Évolution du débit, en mots par minute hors pauses : ${esc(pts.map(p => `jour ${p.jour}, ${p.v}`).join(" ; "))}">${zone}${lignes}<path d="${chemin}" fill="none" stroke="var(--bleu)" stroke-width="2"/>${ronds}<text x="${x(pts.length - 1) + 8}" y="${y(der.v) + 4}" font-size="12" font-weight="700" fill="currentColor">${der.v}</text>${etiq}</svg>`;
+}
+const LEGENDE_DEBIT = "Mots par minute à l'exercice 2, sans compter les pauses. Bande verte : 110 à 170 mots/min, soit 10/10 au critère Débit. Survolez un point pour le détail.";
