@@ -1670,8 +1670,8 @@ async function adminPatSupprimer(env, c, cors, h, request) {
 }
 
 // worker/src/index.js
-var ROUTINES = ["probabilites", "technologie", "quantique", "parole"];
-var TOTAUX = { probabilites: 100, technologie: 50, quantique: 20, parole: 100 };
+var ROUTINES = ["probabilites", "technologie", "quantique", "maximum", "parole"];
+var TOTAUX = { probabilites: 100, technologie: 50, quantique: 20, maximum: 50, parole: 100 };
 var CLASSES = ["5e", "seconde", "famille"];
 var MAX_ECHECS = 10;
 var BLOCAGE_SECONDES = 900;
@@ -1796,7 +1796,9 @@ async function valider(env, c, cors) {
   if (!Number.isInteger(n) || n < 1 || n > TOTAUX[c.routine]) return json({ erreur: "Jour invalide" }, 400, cors);
   const cle = `fait:${eleve.empreinte}:${c.routine}:${n}`;
   if (!await env.SUIVI.get(cle)) {
-    await env.SUIVI.put(cle, JSON.stringify({ code: eleve.code, classe: c.classe, date: (/* @__PURE__ */ new Date()).toISOString() }));
+    const v = { code: eleve.code, classe: c.classe, date: (/* @__PURE__ */ new Date()).toISOString() };
+    if (typeof c.quiz === "string" && /^\d{1,2}\/\d{1,2}$/.test(c.quiz)) v.quiz = c.quiz;
+    await env.SUIVI.put(cle, JSON.stringify(v));
     try {
       await murApresJourFait(env, eleve, c.classe, c.routine, n);
     } catch (e) {
@@ -1896,7 +1898,7 @@ async function adminEtat(env, request, c, cors) {
     const valeur = JSON.parse(await env.SUIVI.get(nom) || "null");
     if (!valeur) continue;
     const e = eleves[empreinte] || (eleves[empreinte] = { empreinte, code: valeur.code, classe: valeur.classe, jours: Object.fromEntries(ROUTINES.map((r) => [r, []])) });
-    if (e.jours[routine]) e.jours[routine].push({ n: Number(n), date: valeur.date });
+    if (e.jours[routine]) e.jours[routine].push({ n: Number(n), date: valeur.date, ...valeur.quiz ? { quiz: valeur.quiz } : {} });
   }
   const liste = (await avecPrenoms(env, Object.values(eleves))).sort((a, b) => a.classe.localeCompare(b.classe) || String(a.prenom || a.code).localeCompare(String(b.prenom || b.code)));
   liste.forEach((e) => ROUTINES.forEach((r) => e.jours[r].sort((x, y) => x.n - y.n)));
@@ -2815,15 +2817,27 @@ var MUR_MODULES = {
     "Intelligence artificielle",
     "Perspectives et synth\xE8se"
   ],
-  quantique: ["Des ondes et des grains", "Les r\xE8gles \xE9tranges", "Les surprises et les champs", "La mati\xE8re et les technologies"]
+  quantique: ["Des ondes et des grains", "Les r\xE8gles \xE9tranges", "Les surprises et les champs", "La mati\xE8re et les technologies"],
+  maximum: [
+    "Poser la question",
+    "Les formes",
+    "Les chemins",
+    "La nature",
+    "L'\xE9nergie",
+    "L'information",
+    "Algorithmes et IA",
+    "D\xE9cider",
+    "Le monde quantique",
+    "Vie quotidienne et projet"
+  ]
 };
 var dizaines = Array.from({ length: 10 }, (_, i) => [i * 10 + 1, i * 10 + 10]);
 var cinqJours = Array.from({ length: 10 }, (_, i) => [i * 5 + 1, i * 5 + 5]);
-var MUR_PLAGES = { probabilites: dizaines, technologie: cinqJours, quantique: [[1, 5], [6, 10], [11, 14], [15, 20]] };
-var MUR_ROUTINES = { probabilites: "Probabilit\xE9s en 100 jours", technologie: "Technologie num\xE9rique en 50 jours", parole: "Fluidit\xE9 verbale en 100 jours", quantique: "La quantique en 20 jours" };
+var MUR_PLAGES = { probabilites: dizaines, technologie: cinqJours, quantique: [[1, 5], [6, 10], [11, 14], [15, 20]], maximum: cinqJours };
+var MUR_ROUTINES = { probabilites: "Probabilit\xE9s en 100 jours", technologie: "Technologie num\xE9rique en 50 jours", parole: "Fluidit\xE9 verbale en 100 jours", quantique: "La quantique en 20 jours", maximum: "Le maximum avec le minimum en 50 jours" };
 var MUR_PALIERS_JOURS = [[1, "\u{1F331} Premier pas"], [10, "\u{1F949} 10 jours"], [30, "\u{1F948} 30 jours"], [50, "\u{1F947} Mi-parcours"], [100, "\u{1F3C6} 100 jours"]];
-var murPaliers = (routine) => routine === "quantique" ? [[1, "\u{1F331} Premier pas"], [5, "\u{1F949} 5 jours"], [10, "\u{1F948} Mi-parcours"], [20, "\u{1F3C6} 20 jours"]] : routine === "technologie" ? [[1, "\u{1F331} Premier pas"], [5, "\u{1F949} 5 jours"], [15, "\u{1F948} 15 jours"], [25, "\u{1F947} Mi-parcours"], [50, "\u{1F3C6} 50 jours"]] : MUR_PALIERS_JOURS;
-var murGrandPalier = (routine) => routine === "quantique" ? 20 : routine === "technologie" ? 15 : 30;
+var murPaliers = (routine) => routine === "quantique" ? [[1, "\u{1F331} Premier pas"], [5, "\u{1F949} 5 jours"], [10, "\u{1F948} Mi-parcours"], [20, "\u{1F3C6} 20 jours"]] : TOTAUX[routine] === 50 ? [[1, "\u{1F331} Premier pas"], [5, "\u{1F949} 5 jours"], [15, "\u{1F948} 15 jours"], [25, "\u{1F947} Mi-parcours"], [50, "\u{1F3C6} 50 jours"]] : MUR_PALIERS_JOURS;
+var murGrandPalier = (routine) => routine === "quantique" ? 20 : TOTAUX[routine] === 50 ? 15 : 30;
 var MUR_PALIERS_SERIE = [[3, "\u{1F525} S\xE9rie de 3 jours"], [7, "\u26A1 S\xE9rie de 7 jours"], [30, "\u{1F48E} S\xE9rie de 30 jours"]];
 var murTexte = (s, max) => String(typeof s === "string" ? s : "").replace(/[\u0000-\u001f\u007f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
 var murJourParis = (d) => new Intl.DateTimeFormat("fr-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
