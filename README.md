@@ -7,11 +7,14 @@ Rituel de 30 minutes par jour sur un sujet à approfondir
 ## Routine « La quantique en 20 jours »
 `data/quantique.json` : 20 séances (cours avec figures SVG animées, quiz corrigé dans la page, 2 exercices). Même envoi et même correction par Claude que les deux autres routines écrites ; le score du quiz est joint à l'envoi et visible dans l'espace enseignant. Le corrigé des exercices ne s'affiche qu'une fois la note reçue (`corrigeApresNote` dans `jour.html`).
 
+## Routine « Le maximum avec le minimum en 50 jours »
+`maximum.html` : page propre à cette routine (schémas interactifs, animations, 10 questions, atelier Python), avec un choix collège / lycée (réglé au départ d'après la classe). Le moteur est `maximum/moteur.js`, les 50 jours sont dans `maximum/m01.js` à `m10.js` (un fichier par module). La page corrige elle-même les questions ; la première note du jour part avec `/valider` et s'affiche dans l'espace enseignant. Un jour remis à « non fait » par l'enseignant efface les réponses de ce jour chez l'élève. Après toute modification des jours : `node outils/donnees-maximum.mjs` refait `data/maximum.json` (liste des séances, recherche, corrigés de l'espace enseignant) et la progression en texte.
+
 ## Probabilités, Technologie numérique et Quantique : correction par Claude
 Après « Envoyer mes réponses » (`jour.html`), les réponses sont corrigées automatiquement par Claude (GitHub Action du dépôt privé d'archive, sur l'abonnement de l'enseignant) ; l'élève voit son score et le texte de correction quelques minutes après, l'enseignant peut les modifier dans `espace-enseignant.html`. Voir `worker/LISEZMOI.md`, section « Corriger les réponses écrites avec Claude ».
 
 ## Recherche
-Dans « Mon espace » (après saisie du code), une zone de recherche parcourt les 170 séances de `data/probabilites.json`, `data/technologie.json` et `data/quantique.json` : titre, objectif, partie « Apprendre » et énoncés des exercices (les corrigés et « À retenir » ne sont pas cherchés). Chaque résultat ouvre `jour.html` sur la bonne partie (`#apprendre`, `#exercice-2`…).
+Dans « Mon espace » (après saisie du code), une zone de recherche parcourt les 220 séances de `data/probabilites.json`, `data/technologie.json`, `data/quantique.json` et `data/maximum.json` : titre, objectif, partie « Apprendre » et énoncés des exercices (les corrigés et « À retenir » ne sont pas cherchés). Chaque résultat ouvre `jour.html` (ou `maximum.html`) sur la bonne partie (`#apprendre`, `#exercice-2`…).
 
 ## Jours d'affilée et badges
-Dans « Mon espace » : badges à 1, 10, 30, 50 et 100 jours (1, 5, 15, 25 et 50 pour la technologie, en 50 jours ; jours faits, gardés par le serveur) et série de jours d'affilée. Les dates viennent du serveur (`/progres/lire`, Worker 1.6) : la série suit l'élève sur tous ses appareils. Le même Worker garde la progression des jeux des autres sites FamZakSites (voir `worker/LISEZMOI.md`).
+Dans « Mon espace » : badges à 1, 10, 30, 50 et 100 jours (1, 5, 15, 25 et 50 pour la technologie et le maximum, en 50 jours ; jours faits, gardés par le serveur) et série de jours d'affilée. Les dates viennent du serveur (`/progres/lire`, Worker 1.6) : la série suit l'élève sur tous ses appareils. Le même Worker garde la progression des jeux des autres sites FamZakSites (voir `worker/LISEZMOI.md`).

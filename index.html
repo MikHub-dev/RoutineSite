@@ -7,8 +7,8 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RoutineSite · 30 minutes par jour</title>
-<meta name="description" content="Un rituel de 30 minutes par jour : Probabilités en 100 jours, Technologie numérique en 50 jours, la quantique en 20 jours, et la fluidité verbale.">
-<link rel="stylesheet" href="style.css?v=2">
+<meta name="description" content="Un rituel de 30 minutes par jour : Probabilités en 100 jours, Technologie numérique en 50 jours, la quantique en 20 jours, le maximum avec le minimum en 50 jours, et la fluidité verbale.">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
@@ -27,7 +27,7 @@
 </header>
 <div id="famzak-mur-bandeau" hidden></div>
 
-<section class="s3d" aria-label="Quatre routines : probabilités, technologie, discours, quantique">
+<section class="s3d" aria-label="Cinq routines : probabilités, technologie, discours, quantique, maximum avec le minimum">
 <h1 class="s3d-cache">RoutineSite</h1>
 <div class="s3d-scenes">
 <div class="s3d-scene s3d-b"><svg viewBox="0 0 360 360" data-3d="probas"><defs><filter id="rGlow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
@@ -47,13 +47,17 @@
 <circle cx="180" cy="180" r="138" fill="none" stroke="#b58cff" stroke-opacity=".3" stroke-dasharray="2 6"/>
 <g fill="none" stroke-linecap="round" filter="url(#rGlow)"><circle cx="180" cy="180" r="158" stroke="#60deff" stroke-width="2.5" stroke-dasharray="70 180 24 718"><animateTransform attributeName="transform" type="rotate" from="0 180 180" to="360 180 180" dur="7s" repeatCount="indefinite"/></circle><circle cx="180" cy="180" r="164" stroke="#b58cff" stroke-width="1.5" stroke-dasharray="120 300 40 570"><animateTransform attributeName="transform" type="rotate" from="360 180 180" to="0 180 180" dur="11s" repeatCount="indefinite"/></circle></g>
 <g font-family="ui-monospace,Menlo,monospace" font-size="10.5" fill="#c5a8ff" opacity=".85"><text x="46" y="74" transform="rotate(-40 46 74)">E = h × f</text><text x="262" y="62" transform="rotate(38 262 62)">Δx·Δp ≥ ħ/2</text><text x="322" y="204" transform="rotate(82 322 204)">λ = h / p</text><text x="22" y="236" transform="rotate(-82 22 236)">α|0⟩ + β|1⟩</text></g></svg><div class="s3d-k">LA QUANTIQUE</div><span class="s3d-dot"></span><div class="s3d-v">révèle l'invisible.</div></div>
+<div class="s3d-scene s3d-y"><svg viewBox="0 0 360 360" data-3d="maximum" role="img" aria-label="Trois billes montent un relief : deux atteignent le plus haut sommet, la troisième reste piégée sur une petite colline"><defs><filter id="rGlow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<circle cx="180" cy="180" r="150" fill="rgba(255,210,63,.05)" stroke="#ffd23f" stroke-width="3" filter="url(#rGlow)"/>
+<circle cx="180" cy="180" r="138" fill="none" stroke="#ffd23f" stroke-opacity=".3" stroke-dasharray="2 6"/>
+<g font-family="ui-monospace,Menlo,monospace" font-size="10.5" fill="#ffd23f" opacity=".8"><text x="48" y="70" transform="rotate(-40 48 70)">f ′(x) = 0</text><text x="262" y="62" transform="rotate(38 262 62)">x(12 − x) ≤ 36</text><text x="320" y="200" transform="rotate(82 320 200)">max f(x)</text><text x="22" y="226" transform="rotate(-82 22 226)">θ − η·∇L(θ)</text></g></svg><div class="s3d-k">LE MAXIMUM</div><span class="s3d-dot"></span><div class="s3d-v">avec le minimum.</div></div>
 </div>
 </section>
 
 <main class="page" id="contenu"></main>
 
-<script src="commun.js"></script>
-<script src="accueil-3d.js?v=2" defer></script>
+<script src="commun.js?v=2"></script>
+<script src="accueil-3d.js?v=3" defer></script>
 <script>
 const ROUTINES = [
   {
@@ -83,6 +87,15 @@ const ROUTINES = [
     stats: [["20", "séances"], ["4", "modules"], ["20 min", "par jour"]],
     modules: ["Des ondes et des grains", "Les règles étranges", "Les surprises et les champs", "La matière et les technologies"],
     texteLien: "quantique-20-jours-progression.md"
+  },
+  {
+    cle: "maximum",
+    titre: "Le maximum avec le minimum en 50 jours",
+    texte: "Obtenir le plus en dépensant le moins : chaque jour un schéma à manipuler ou une animation, 10 questions notées tout de suite et un atelier Python pour le lycée.",
+    stats: [["50", "séances"], ["10", "modules"], ["Collège, lycée", "niveaux"]],
+    modules: ["Poser la question", "Les formes", "Les chemins", "La nature", "L'énergie", "L'information", "Algorithmes et IA",
+      "Décider", "Le monde quantique", "Vie quotidienne et projet"],
+    texteLien: "maximum-minimum-50-jours-progression.md"
   }
 ];
 
@@ -120,9 +133,9 @@ function routineHtml(r, session) {
       <ol>${r.modules.map(m => `<li>${esc(m)}</li>`).join("")}</ol>
     </details>
     <div class="jour-choix">
-      <a class="btn" id="go-${r.cle}" href="jour.html?r=${r.cle}&j=${prochain}">Faire le jour ${prochain}</a>
+      <a class="btn" id="go-${r.cle}" href="${adresseJour(r.cle, prochain)}">Faire le jour ${prochain}</a>
       <label class="code-label" for="sel-${r.cle}">ou choisir un jour</label>
-      <select class="input select" id="sel-${r.cle}" onchange="location.href='jour.html?r=${r.cle}&j='+this.value">${options}</select>
+      <select class="input select" id="sel-${r.cle}" onchange="location.href=adresseJour('${r.cle}',this.value)">${options}</select>
     </div>
     <div class="actions">
       <a class="btn btn--secondaire" href="seances.html?r=${r.cle}">Les ${total} séances</a>
@@ -165,10 +178,10 @@ async function afficher() {
             <h2>Mon espace · ${esc(nomClasse(s.classe))}</h2>
             <button type="button" class="lien" onclick="sortir()">Changer de code ZF</button>
           </div>
-          <p class="niveau">Probabilités en 100 séances, technologie numérique en 50 et la quantique en 20.</p>
+          <p class="niveau">Probabilités en 100 séances, technologie numérique en 50, la quantique en 20 et le maximum avec le minimum en 50.</p>
           ${serieHtml(s.code)}
           <div class="recherche" role="search">
-            <input class="input input--recherche" id="recherche" type="search" placeholder="Chercher dans les 170 séances : loi binomiale, Python, photon…" aria-label="Chercher dans les séances" autocomplete="off" spellcheck="false">
+            <input class="input input--recherche" id="recherche" type="search" placeholder="Chercher dans les 220 séances : loi binomiale, Python, photon…" aria-label="Chercher dans les séances" autocomplete="off" spellcheck="false">
             <div class="resultats" id="resultats" hidden aria-live="polite"></div>
           </div>
           <div class="routines">${ROUTINES.map(r => routineHtml(r, s)).join("")}${paroleHtml(s)}</div>
@@ -186,7 +199,7 @@ async function afficher() {
 // Les fichiers data/*.json sont lus à la première frappe. Chaque séance donne trois sortes d'entrées :
 // la séance (titre et objectif), sa partie « Apprendre », et chacun de ses exercices (énoncé seulement :
 // les corrigés et « À retenir » ne sont pas cherchés, pour ne rien dévoiler avant l'envoi).
-// Un résultat ouvre jour.html sur la bonne partie (#apprendre, #exercice-2…).
+// Un résultat ouvre la séance sur la bonne partie (#apprendre, #exercice-2…).
 let indexSeances = null;
 const sansAccent = t => String(t).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 function texteDe(html) {
@@ -200,7 +213,7 @@ function chargerSeances() {
   indexSeances = Promise.all(ROUTINES.map(r => fetch(`data/${r.cle}.json`).then(x => x.json()).then(d => {
     const l = [];
     d.jours.forEach(j => {
-      const url = `jour.html?r=${r.cle}&j=${j.n}`, titre = `Jour ${j.n} · ${j.titreTxt || texteDe(j.titre)}`;
+      const url = adresseJour(r.cle, j.n), titre = `Jour ${j.n} · ${j.titreTxt || texteDe(j.titre)}`;
       const ajouter = (ancre, sous, texte) => l.push({ url: url + ancre, titre, sous: `${r.titre} · ${sous}`, texte, nt: sansAccent(titre), nx: sansAccent(texte) });
       ajouter("", j.niveau || "Séance", texteDe(j.objectif));
       ajouter("#apprendre", "Apprendre", texteDe(j.apprendre));

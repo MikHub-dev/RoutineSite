@@ -252,15 +252,15 @@ function ia(depot) {
   return l;
 }
 
-/* ---------- RoutineSite : les 170 séances (sans corrigés ni « À retenir ») ---------- */
+/* ---------- RoutineSite : les 220 séances (sans corrigés ni « À retenir ») ---------- */
 function routine(depot) {
   const l = [];
-  const ROUTINES = [["probabilites", "Probabilités"], ["technologie", "Technologie numérique"], ["quantique", "Quantique"]];
+  const ROUTINES = [["probabilites", "Probabilités"], ["technologie", "Technologie numérique"], ["quantique", "Quantique"], ["maximum", "Le maximum avec le minimum"]];
   ROUTINES.forEach(([cle, nom]) => {
     const brut = lire(depot, "data/" + cle + ".json");
     if (!brut) return;
     JSON.parse(brut).jours.forEach((j) => {
-      const u = "jour.html?r=" + cle + "&j=" + j.n;
+      const u = (cle === "maximum" ? "maximum.html?j=" : "jour.html?r=" + cle + "&j=") + j.n;
       const titre = "Jour " + j.n + " · " + (j.titreTxt || texteHtml(j.titre));
       pousser(l, entree(titre, nom + " · " + (j.niveau || "Séance"), u, texteHtml(j.objectif)));
       pousser(l, entree(titre, nom + " · Apprendre", u + "#apprendre", texteHtml(j.apprendre)));

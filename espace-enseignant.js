@@ -1,5 +1,5 @@
 /* espace-enseignant.js — espace enseignant de FamZakSites, en arborescence : élève > site > activité.
-   Version : 1.3 (05/12/2026 : outil « Examen FFJM : sujets et corrigés » ; 1.2 : MathSite > Concours · Quiz des patterns, route /admin/pat ; 1.1 : outil des évaluations MathSite intégré). Remplace l'ancienne page enseignant.html de RoutineSite (qui renvoie ici).
+   Version : 1.4 (27/12/2026 : routine « Le maximum avec le minimum » : jours faits, notes, corrigés ; 1.3 : 05/12/2026 : outil « Examen FFJM : sujets et corrigés » ; 1.2 : MathSite > Concours · Quiz des patterns, route /admin/pat ; 1.1 : outil des évaluations MathSite intégré). Remplace l'ancienne page enseignant.html de RoutineSite (qui renvoie ici).
    Un seul lien y mène : « Espace enseignant » dans le menu du portail https://famzak.github.io/.
 
    Données (toutes derrière le mot de passe enseignant, sauf les notes publiques de MathSite) :
@@ -12,9 +12,9 @@
    Le code ZF n'est jamais affiché : on montre le prénom. */
 
 const CLE_ADMIN = "routinesite:admin";
-const NOMS = { probabilites: "Probabilités en 100 jours", technologie: "Technologie numérique en 50 jours", quantique: "La quantique en 20 jours" };
+const NOMS = { probabilites: "Probabilités en 100 jours", technologie: "Technologie numérique en 50 jours", quantique: "La quantique en 20 jours", maximum: "Le maximum avec le minimum en 50 jours" };
 const NOMS_ALL = { ...NOMS, parole: "Fluidité verbale en 100 jours" };
-const FICHIERS = { probabilites: "data/probabilites.json", technologie: "data/technologie.json", quantique: "data/quantique.json" };
+const FICHIERS = { probabilites: "data/probabilites.json", technologie: "data/technologie.json", quantique: "data/quantique.json", maximum: "data/maximum.json" };
 const ORDRE_ELEVES = ["MARC", "MIKAEL", "PAPA", "VIKA", "MAXIME"];
 const COULEURS_ELEVES = { MARC: "#7fe0c0", MIKAEL: "#7aa2ff", PAPA: "#6fd6ee", VIKA: "#ff8fb8", MAXIME: "#ffb26b" };
 const MATHSITE_DONNEES = "../MathSite/evaluations-data.js";
@@ -27,6 +27,7 @@ const SITES = [
     { id: "probabilites", nom: "Routine · Probabilités", ico: "◷" },
     { id: "technologie", nom: "Routine · Technologie numérique", ico: "◷" },
     { id: "quantique", nom: "Routine · Quantique", ico: "◷" },
+    { id: "maximum", nom: "Routine · Maximum avec le minimum", ico: "◷" },
     { id: "parole", nom: "Routine · Fluidité verbale", ico: "◷" }
   ] },
   { id: "mathsite", nom: "MathSite", couleur: "#7aa2ff", signe: "Ω", activites: [
@@ -263,6 +264,9 @@ function resume(e, site, act) {
       r.rouge = e.seances.filter(s => s.analyse && s.analyse.verifier && !s.notes).length;
       r.ambre = e.seances.filter(s => !s.notes && !s.notesAuto).length;
       r.texte = `${r.n}/100 jours · ${pluriel(e.seances.length, "séance")}`;
+    } else if (act === "maximum") {
+      const notes = notesMaximum(e);
+      r.texte = `${r.n}/${TOTAUX.maximum} jours${notes.length ? ` · ${pluriel(notes.length, "note")}` : ""}`;
     } else {
       const env = e.envois.filter(x => x.routine === act);
       r.rouge = env.filter(x => probleme(x.statut)).length;
@@ -469,6 +473,7 @@ function activiteHtml(e, s, a) {
     "routinesite/probabilites": () => routineHtml(e, "probabilites"),
     "routinesite/technologie": () => routineHtml(e, "technologie"),
     "routinesite/quantique": () => routineHtml(e, "quantique"),
+    "routinesite/maximum": () => maximumHtml(e),
     "routinesite/parole": () => paroleHtml(e),
     "mathsite/evaluations": () => evaluationsHtml(e),
     "mathsite/examen": () => examenHtml(e),
@@ -516,6 +521,18 @@ function routineHtml(e, routine) {
   return grilleJours(e, routine) + `<div class="bloc-ee ecrit-ens"><h2>Corrections de Claude</h2>
     <p class="small">Chaque envoi est corrigé automatiquement par Claude d'après le corrigé du jour. Modifiez le texte ou le score puis « Enregistrer » : l'élève voit votre version, marquée « relue par ton enseignant ».</p>
     ${D.erreurs.envois ? `<p class="erreur">${esc(D.erreurs.envois)}</p>` : env.length ? `<p class="aide">${pluriel(env.length, "envoi")} · ${aRelire} correction${aRelire > 1 ? "s" : ""} pas encore relue${aRelire > 1 ? "s" : ""}.</p>${env.slice().reverse().map(envoiHtml).join("")}` : `<p class="aide">Aucun envoi pour l'instant.</p>`}</div>`;
+}
+// Routine « maximum » : corrigée par la page elle-même. Le serveur garde la première note de chaque jour (« 5/6 » collège, « 8/10 » lycée).
+const notesMaximum = e => e.etats.flatMap(x => ((x.jours || {}).maximum || []).filter(j => /^\d+\/\d+$/.test(j.quiz || "")).map(j => ({ ...j, justes: +j.quiz.split("/")[0], total: +j.quiz.split("/")[1] })))
+  .sort((a, b) => a.n - b.n);
+function maximumHtml(e) {
+  const l = notesMaximum(e), titres = ((D.catalogue || {}).maximum || { jours: [] }).jours;
+  const moy = l.length ? l.reduce((s, x) => s + 20 * x.justes / x.total, 0) / l.length : null;
+  return grilleJours(e, "maximum") + `<div class="bloc-ee"><h2>Notes${moy != null ? ` · moyenne <span class="${classeNote(moy)}">${virgule(moy)} / 20</span>` : ""}</h2>
+    <p class="small">Première note obtenue chaque jour, corrigée par la page : sur 6 au niveau collège, sur 10 au niveau lycée. Si l'élève recommence, cette première note reste ; remettez le jour à « non fait » pour en enregistrer une nouvelle.</p>
+    ${l.length ? `<div class="defile"><table class="tab-ee"><tr><th>Jour</th><th>Séance</th><th>Note</th><th>Fait le</th><th></th></tr>
+    ${l.map(x => `<tr><td>${x.n}</td><td>${esc((titres.find(j => j.n === x.n) || {}).titreTxt || "")}</td><td><span class="${classeNote(20 * x.justes / x.total)}">${x.justes} / ${x.total}</span></td><td>${esc(dateFr(x.date))}</td>
+      <td><a class="lien" href="corrige.html?r=maximum&j=${x.n}" target="_blank" rel="noopener">Questions et corrigé</a></td></tr>`).join("")}</table></div>` : `<p class="aide">Aucune note pour l'instant.</p>`}</div>`;
 }
 async function remettre(empreinte, nom, routine, jour) {
   const quoi = jour === "tous" ? `tous les jours de « ${NOMS_ALL[routine]} »` : `le jour ${jour} de « ${NOMS_ALL[routine]} »`;

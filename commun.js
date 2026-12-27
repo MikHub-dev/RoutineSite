@@ -74,7 +74,9 @@ async function classeDuCode(code) {
 const nomClasse = key => (CLASSES.find(k => k.key === key) || {}).nom || key;
 
 // Nombre de séances de chaque routine.
-const TOTAUX = { probabilites: 100, technologie: 50, quantique: 20, parole: 100 };
+const TOTAUX = { probabilites: 100, technologie: 50, quantique: 20, maximum: 50, parole: 100 };
+// Adresse de la séance d'un jour : « parole » et « maximum » ont leur propre page.
+const adresseJour = (routine, n) => routine === "parole" || routine === "maximum" ? `${routine}.html?j=${n}` : `jour.html?r=${routine}&j=${n}`;
 
 // Figures animées des cours (routine « quantique ») : les dégradés communs sont ajoutés une fois à la page,
 // un appui sur une figure la met en pause, et elles démarrent en pause si l'appareil demande moins de mouvement.
@@ -183,7 +185,7 @@ const PALIERS_BADGES_COURTS = [
   { n: 20, icone: "🏆", nom: "20 jours" }
 ];
 const PALIERS_SERIE = [{ n: 3, icone: "🔥", nom: "3 jours d'affilée" }, { n: 7, icone: "⚡", nom: "7 jours d'affilée" }, { n: 30, icone: "💎", nom: "30 jours d'affilée" }];
-// Parcours de 50 jours (technologie).
+// Parcours de 50 jours (technologie, maximum).
 const PALIERS_BADGES_50 = [
   { n: 1, icone: "🌱", nom: "Premier pas" },
   { n: 5, icone: "🥉", nom: "5 jours" },
@@ -236,15 +238,16 @@ function lireAttente() { try { return JSON.parse(localStorage.getItem(CLE_ATTENT
 function ecrireAttente(l) { try { localStorage.setItem(CLE_ATTENTE, JSON.stringify(l)); } catch (e) {} }
 
 // Enregistre un jour fait auprès du Worker ; si le Worker est injoignable, le jour reste en attente.
-async function enregistrerJour(session, routine, n) {
+// quiz (facultatif) : note du jour, « 5/6 », gardée pour l'enseignant (routine « maximum »).
+async function enregistrerJour(session, routine, n, quiz) {
   ajouterJour(routine, session.code, n);
   if (!URL_SUIVI) return;
   try {
-    await appelerSuivi("/valider", { classe: session.classe, code: session.code, routine, jour: n });
+    await appelerSuivi("/valider", { classe: session.classe, code: session.code, routine, jour: n, quiz });
   } catch (e) {
     if (e.statut) return; // refus du serveur (code, jour) : inutile de réessayer
     const l = lireAttente();
-    if (!l.some(x => x.routine === routine && x.n === n && x.code === session.code)) l.push({ classe: session.classe, code: session.code, routine, n });
+    if (!l.some(x => x.routine === routine && x.n === n && x.code === session.code)) l.push({ classe: session.classe, code: session.code, routine, n, quiz });
     ecrireAttente(l);
   }
 }
@@ -254,7 +257,7 @@ async function synchroniserJours(session) {
   if (!URL_SUIVI) return false;
   try {
     const attente = lireAttente();
-    for (const x of attente) { try { await appelerSuivi("/valider", { classe: x.classe, code: x.code, routine: x.routine, jour: x.n }); } catch (e) { if (!e.statut) throw e; } }
+    for (const x of attente) { try { await appelerSuivi("/valider", { classe: x.classe, code: x.code, routine: x.routine, jour: x.n, quiz: x.quiz }); } catch (e) { if (!e.statut) throw e; } }
     if (attente.length) ecrireAttente([]);
     const { jours } = await appelerSuivi("/etat", { classe: session.classe, code: session.code });
     for (const routine of Object.keys(jours)) {

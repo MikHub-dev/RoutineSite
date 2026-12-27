@@ -77,7 +77,7 @@
 
 <main class="page seance" id="contenu"><p class="sous-titre">Chargement…</p></main>
 
-<script src="commun.js"></script>
+<script src="commun.js?v=2"></script>
 <script src="vendor/katex/katex.min.js"></script>
 <script>
 const ROUTINES = {
@@ -87,6 +87,7 @@ const ROUTINES = {
 };
 
 const params = new URLSearchParams(location.search);
+if (params.get("r") === "maximum") location.replace(adresseJour("maximum", parseInt(params.get("j"), 10) || 1));   // routine à page propre
 const cleRoutine = ROUTINES[params.get("r")] ? params.get("r") : null;
 let numero = parseInt(params.get("j"), 10);
 if (!(numero >= 1 && numero <= (TOTAUX[cleRoutine] || 100))) numero = 1;

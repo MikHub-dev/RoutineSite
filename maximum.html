@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+<meta charset="utf-8">
+<script src="famzak-verrou.js?v=3" onerror="document.documentElement.hidden=true"></script>
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le maximum avec le minimum · RoutineSite</title>
+<style>
+@font-face{font-family:Gabarito;font-weight:500;font-display:swap;src:url(maximum/polices/gabarito-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Gabarito;font-weight:700;font-display:swap;src:url(maximum/polices/gabarito-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:400;font-display:swap;src:url(maximum/polices/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:700;font-display:swap;src:url(maximum/polices/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17162b);--ink:light-dark(#1d1b3a,#f3f1ff);--soft:light-dark(#55537a,#b9b5dc);--sun:light-dark(#ffd23f,#2b2858);--line:light-dark(#d9d7e8,#46427a);--red:light-dark(#c81d3a,#ff7088);--fill:light-dark(#fff3bf,#ffd23f);--blue:light-dark(#2456c9,#7fb0ff);--ok:light-dark(#0b6b57,#6fe0c0);--card:light-dark(#fff,#201e3d);--onf:#1d1b3a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gabarito,"Trebuchet MS",sans-serif;line-height:1.1;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(25px,3.2vw,33px)}h3{font-size:21px}
+p{margin:0 0 1em;max-width:66ch}a{color:inherit}[hidden]{display:none!important}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1120px;margin:auto}.sun{background:var(--sun)}
+button,.btn{font:700 17px/1.2 Gabarito,sans-serif;min-height:46px;padding:10px 20px;border-radius:10px;border:2px solid var(--ink);background:none;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button.main,.btn.main{background:var(--ink);color:var(--bg)}
+h1:focus{outline:0!important}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+svg{display:block;width:100%;height:auto;font-family:Gabarito,sans-serif;font-weight:700}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* barre */
+#barre{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;padding:8px max(5vw,16px);border-bottom:2px solid var(--line)}
+#barre a{min-height:44px;display:inline-flex;align-items:center;font-weight:700}
+#liens{display:flex;flex-wrap:wrap;gap:0 24px}
+#niv{display:flex;border:2px solid var(--ink);border-radius:10px;overflow:hidden}
+#niv button{border:0;border-radius:0;min-height:42px;padding:6px 14px;font-size:16px}#niv button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+/* accueil */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.mods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px}.mods ol{list-style:none;margin:0;padding:0}
+.mods a{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:8px;align-items:center;min-height:46px;padding:6px 0;border-top:1px solid var(--line);text-decoration:none}
+.mods a:hover span{text-decoration:underline}.mods a b{color:var(--red)}.mods i{font-style:normal;color:var(--ok);font-weight:700}
+/* gain */
+.gain{list-style:none;margin:0 0 20px;padding:0}.gain li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:2px 24px;align-items:center;margin:0;padding:12px 0;border-top:1px solid var(--line)}
+.gain div{display:flex;align-items:center;gap:10px;grid-row:span 2;padding-right:125px}.gain i{height:34px;background:var(--fill);border:2px solid var(--ink);border-radius:4px;flex:none}.gain strong{font:700 23px/1 Gabarito,sans-serif;white-space:nowrap}
+.fiche{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 28px;align-items:end}.fiche label{font-weight:700}.fiche input{display:block;width:100%;height:46px;margin-top:6px;font:17px "Atkinson Hyperlegible",sans-serif;border:2px solid var(--ink);border-radius:10px;background:var(--card);color:var(--ink);padding:0 12px}
+.gain .top i{background:var(--red)}.gain .lim i{background:none;border-style:dashed}.gain span{color:var(--soft);font-size:16px}
+@media(max-width:680px){.gain li{grid-template-columns:minmax(0,1fr)}.gain div{grid-row:auto}}
+/* jour */
+.jour{font-weight:700;margin-bottom:.5em}
+.read{display:flex;gap:10px 28px;flex-wrap:wrap;margin:14px 0 6px}.read b{display:block;font:700 clamp(27px,3.4vw,36px)/1.05 Gabarito,sans-serif;font-variant-numeric:tabular-nums}
+#cur{width:100%;height:44px;accent-color:var(--red);cursor:pointer;margin:0}
+#dit,.leg{min-height:4.9em;font-weight:700;margin:8px 0 12px}
+.cmd{display:flex;gap:8px;flex-wrap:wrap}.cmd button{padding:8px 14px;min-width:46px}.cmd button[aria-current=true]{background:var(--ink);color:var(--bg)}
+.two{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(24px,4vw,56px);align-items:center;margin-bottom:36px}
+.cours{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:32px 56px}
+.cours>div>:last-child,.cols>:last-child{margin-bottom:0}
+.eq{font-size:19px;font-weight:700}.cols{columns:2 340px;column-gap:56px}.cols>*{break-inside:avoid}
+ul{padding-left:1.2em;margin:0 0 1em}li{margin-bottom:.5em}
+details>summary{cursor:pointer;font:700 clamp(21px,2.6vw,27px)/1.2 Gabarito,sans-serif;min-height:44px;padding:8px 0}details[open]>summary{margin-bottom:14px}
+#quiz fieldset{border:0;border-top:2px solid var(--line);margin:0;padding:20px 0}
+#quiz legend{float:left;width:100%;font-weight:700;padding:0;margin-bottom:10px;max-width:66ch}#quiz legend+*{clear:both}
+.opt{display:flex;gap:12px;align-items:center;min-height:44px;padding:5px 0;cursor:pointer;max-width:66ch}.opt input{width:21px;height:21px;flex:none;accent-color:var(--red)}.pris{font-weight:700}
+.num{display:flex;align-items:center;gap:10px}
+.num input{font:700 18px "Atkinson Hyperlegible",sans-serif;width:130px;height:46px;border:2px solid var(--ink);border-radius:10px;background:var(--card);color:var(--ink);padding:0 12px}
+.cor{margin:12px 0 0;max-width:66ch}.cor b{color:var(--red)}.cor.ok b{color:var(--ok)}
+.nivq{margin:26px 0 14px;color:var(--soft)}
+#fin{border-top:2px solid var(--line);padding-top:24px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+#note{font:700 38px/1 Gabarito,sans-serif;margin:0}#msg{margin:0;flex:1 1 260px}
+pre{overflow-x:auto;background:#1d1b3a;color:#f3f1ff;border-radius:12px;padding:18px;margin:0 0 14px;font:15px/1.55 ui-monospace,Menlo,Consolas,monospace;tab-size:4}pre mark{background:#ffd23f;color:#1d1b3a}
+.nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:32px}
+@media(max-width:680px){.hero,.two,.mods,.fiche{grid-template-columns:minmax(0,1fr)}#des{max-width:360px;margin:auto}}
+</style></head><body>
+<nav id="barre" aria-label="Navigation"><div id="liens"><a href="index.html">← RoutineSite</a><a href="#plan">Les 50 jours</a></div><div id="niv" role="group" aria-label="Ton niveau"><button type="button" id="nc">Je suis au collège</button><button type="button" id="nl">Je suis au lycée</button></div></nav>
+<main id="app"><header class="band sun"><div class="in"><h1>Le maximum avec le minimum</h1><p>Chargement des 50 jours…</p></div></header></main>
+<script src="commun.js?v=2"></script>
+<script>
+/* Boîte à dessin commune aux 50 jours (zone de dessin : 360 × 340) et formats de données */
+const K={k:'var(--ink)',r:'var(--red)',y:'var(--fill)',b:'var(--bg)',g:'var(--soft)',l:'var(--line)',v:'var(--ok)',u:'var(--blue)',o:'var(--onf)',n:'none'};
+const col=c=>K[c]||c||'none',fx=n=>Math.round(n*100)/100;
+const fr=(n,d=2)=>{let [a,b]=String(Math.round(Math.abs(n)*10**d)/10**d).split('.');a=a.replace(/\B(?=(\d{3})+$)/g,'\u202f');return (n<0&&(a!=='0'||b)?'\u2212':'')+a+(b?','+b:'')};
+const Li=(x1,y1,x2,y2,c='k',w=3,d='')=>`<line x1="${fx(x1)}" y1="${fx(y1)}" x2="${fx(x2)}" y2="${fx(y2)}" stroke="${col(c)}" stroke-width="${w}" stroke-linecap="round" ${d?`stroke-dasharray="${d}"`:''}/>`;
+const Ci=(x,y,r,f='k',s='',w=3)=>`<circle cx="${fx(x)}" cy="${fx(y)}" r="${fx(Math.max(0,r))}" fill="${col(f)}" stroke="${col(s)}" stroke-width="${w}"/>`;
+const Re=(x,y,w,h,f='y',s='',sw=3,rx=0)=>`<rect x="${fx(x)}" y="${fx(y)}" width="${fx(Math.max(0,w))}" height="${fx(Math.max(0,h))}" rx="${rx}" fill="${col(f)}" stroke="${col(s)}" stroke-width="${sw}"/>`;
+const Tx=(x,y,t,s=16,c='k',a='middle')=>`<text x="${fx(x)}" y="${fx(y)}" font-size="${s}" fill="${col(c)}" text-anchor="${a}">${t}</text>`;
+const Pa=(d,f='n',s='k',w=3,da='')=>`<path d="${d}" fill="${col(f)}" stroke="${col(s)}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" ${da?`stroke-dasharray="${da}"`:''}/>`;
+const Po=(p,s='k',w=3,f='n',z=false)=>Pa('M'+p.map(q=>fx(q[0])+' '+fx(q[1])).join('L')+(z?'Z':''),f,s,w);
+const Fl=(x1,y1,x2,y2,c='k',w=4)=>{const a=Math.atan2(y2-y1,x2-x1),l=Math.hypot(x2-x1,y2-y1);if(l<2)return'';const h=Math.min(11,l*.6);return Li(x1,y1,x2-h*.5*Math.cos(a),y2-h*.5*Math.sin(a),c,w)+Pa(`M${fx(x2)} ${fx(y2)}L${fx(x2-h*Math.cos(a-.5))} ${fx(y2-h*Math.sin(a-.5))}L${fx(x2-h*Math.cos(a+.5))} ${fx(y2-h*Math.sin(a+.5))}Z`,c,c,1)};
+const Op=(o,s)=>`<g opacity="${fx(o)}">${s}</g>`;
+const Cb=(f,a,b,X,Y,c='k',w=3,n=120,da='')=>{const p=[];for(let i=0;i<=n;i++){const v=a+(b-a)*i/n;p.push(fx(X(v))+' '+fx(Y(f(v))))}return Pa('M'+p.join('L'),'n',c,w,da)};
+const cl=(p,a=0,b=1)=>Math.min(1,Math.max(0,(p-a)/(b-a))),ez=(p,a=0,b=1)=>{const t=cl(p,a,b);return t*t*(3-2*t)},mx=(a,b,t)=>a+(b-a)*t;
+const seq=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const JOURS=[],D=(n,d)=>JOURS[n]=d,N=(q,n,t,u,e)=>({q,n,t,u,e}),M=(q,c,e,r)=>({q,c,e,r});
+const MOD=['Poser la question','Les formes','Les chemins','La nature','L\u2019énergie','L\u2019information','Algorithmes et IA','Décider','Le monde quantique','Vie quotidienne et projet'];
+</script>
+<script src="maximum/m01.js"></script><script src="maximum/m02.js"></script><script src="maximum/m03.js"></script><script src="maximum/m04.js"></script><script src="maximum/m05.js"></script><script src="maximum/m06.js"></script><script src="maximum/m07.js"></script><script src="maximum/m08.js"></script><script src="maximum/m09.js"></script><script src="maximum/m10.js"></script>
+<script src="maximum/moteur.js"></script>
+</body></html>

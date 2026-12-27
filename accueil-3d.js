@@ -1,4 +1,4 @@
-/* RoutineSite : les 4 scènes de l'accueil en 3D (SVG + petit moteur de projection, sans bibliothèque). */
+/* RoutineSite : les 5 scènes de l'accueil en 3D (SVG + petit moteur de projection, sans bibliothèque). */
 (function(){
 const F=600, D=600, NS='http://www.w3.org/2000/svg';
 const RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -284,7 +284,37 @@ function quantDyn(t){
   return o;
 }
 
+/* ---------- 5. Le maximum avec le minimum ---------- */
+/* Un relief à deux sommets : trois billes montent toujours dans la direction qui monte le plus. L'une se fait piéger par la petite colline. */
+const relief=(x,z)=>150*Math.exp(-((x-22)**2+(z+12)**2)/1500)+66*Math.exp(-((x+48)**2+(z-34)**2)/620);
+const surRelief=(x,z,e)=>[x,FY+3+relief(x,z)+(e||0),z];
+const CHEMINS=[[88,42],[6,-92],[-84,58]].map(([x,z])=>{const P=[[x,z]];
+  for(let i=0;i<400;i++){const e=.5,gx=relief(x+e,z)-relief(x-e,z),gz=relief(x,z+e)-relief(x,z-e),n=Math.hypot(gx,gz);if(n<.02)break;const p=Math.min(1.6,n*3);x+=gx/n*p;z+=gz/n*p;P.push([x,z]);}
+  return P;});
+function maximum(){
+  const o=floor(118,'rFloorY','#ffd23f'),R=104,bas=[92,78,20],haut=[255,226,120];
+  for(let k=-6;k<=6;k++)for(const sens of [0,1]){
+    const c=k*16,m=Math.sqrt(Math.max(0,R*R-c*c));let P=null;
+    for(let i=0;i<=24;i++){const u=-m+2*m*i/24,q=sens?surRelief(u,c):surRelief(c,u);
+      if(P)o.push({t:'l',p:[P,q],s:mix(bas,haut,Math.min(1,((P[1]+q[1])/2-FY)/130)),o:.8,w:1.1});P=q;}
+  }
+  return o;
+}
+function maxDyn(t){
+  if(RM)t=8;
+  const o=[],u=t%11,k=doux(Math.min(1,u/6.5)),fin=u>6.7,H=CHEMINS[0][CHEMINS[0].length-1];
+  CHEMINS.forEach((P,i)=>{const n=Math.round(k*(P.length-1)),c=i===2?'#7fb0ff':'#ff7088';
+    if(n>1)o.push({t:'l',p:P.slice(0,n+1).map(q=>surRelief(q[0],q[1],3)),s:c,o:.95,w:2.6,b:30});
+    o.push({t:'b',p:[surRelief(P[n][0],P[n][1],6)],r:6,fill:c,s:'#fff',sw:1.2,b:40});});
+  const S=surRelief(H[0],H[1],0);
+  if(fin){const w=(u-6.7)/4.3;for(let i=0;i<3;i++){const q=w*1.6-i*.2;if(q>0&&q<1)o.push({t:'l',p:ring(8+q*46,0,40,0,2*Math.PI,(r,a)=>[S[0]+r*Math.cos(a),S[1]+6,S[2]+r*Math.sin(a)]),s:'#fff0b8',o:f1((1-q)*.9),w:2,b:50});}}
+  o.push({t:'tx',p:[[S[0],S[1]+24,S[2]]],s:fin?'le maximum !':'?',fs:fin?13:18,fw:700,fill:'#fff0b8',b:3000});
+  if(fin){const L2=CHEMINS[2][CHEMINS[2].length-1];o.push({t:'tx',p:[surRelief(L2[0]-14,L2[1],12)],s:'piégée',a:'end',fs:11,fw:600,fill:'#bcd4ff',b:3000});}
+  return o;
+}
+
 const DEFS={
+maximum:`<radialGradient id="rFloorY"><stop offset="0" stop-color="#ffd23f" stop-opacity=".32"/><stop offset="1" stop-color="#ffd23f" stop-opacity=".03"/></radialGradient>`,
 quantique:`<radialGradient id="rFloorV"><stop offset="0" stop-color="#b58cff" stop-opacity=".42"/><stop offset="1" stop-color="#b58cff" stop-opacity=".03"/></radialGradient>
 <radialGradient id="rAura"><stop offset="0" stop-color="#b58cff" stop-opacity=".55"/><stop offset=".55" stop-color="#60deff" stop-opacity=".14"/><stop offset="1" stop-color="#60deff" stop-opacity="0"/></radialGradient>
 <radialGradient id="rFlash"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" stop-color="#ffe08a" stop-opacity=".7"/><stop offset="1" stop-color="#ffe08a" stop-opacity="0"/></radialGradient>
@@ -299,6 +329,7 @@ const CFG={
   probas:{build:probas,dyn:probasDyn,pitch:.36,cx:180,cy:168,yaw0:-.35,auto:t=>.45*Math.sin(t*.3)},
   techno:{build:techno,dyn:technoDyn,pitch:.36,cx:180,cy:172,yaw0:.3,auto:t=>.4*Math.sin(t*.27)},
   orateur:{build:orateur,dyn:orateurDyn,pitch:.34,cx:180,cy:172,auto:t=>.45*Math.sin(t*.25)},
+  maximum:{build:maximum,dyn:maxDyn,pitch:.42,cx:180,cy:186,auto:t=>.5*Math.sin(t*.22)},
   quantique:{build:quantique,dyn:quantDyn,pitch:.34,cx:180,cy:180,auto:t=>.4*Math.sin(t*.23)}
 };
 const scenes=[];

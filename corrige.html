@@ -47,7 +47,7 @@
 
 <main class="page seance" id="contenu"><p class="sous-titre">Chargement…</p></main>
 
-<script src="commun.js"></script>
+<script src="commun.js?v=2"></script>
 <script src="vendor/katex/katex.min.js"></script>
 <script>
 // Page réservée à l'enseignant : exercices d'un jour avec leurs corrigés, sans rien enregistrer dans le suivi.
@@ -55,7 +55,8 @@ const CLE_ADMIN = "routinesite:admin";
 const ROUTINES = {
   probabilites: { nom: "Probabilités en 100 jours", court: "Probabilités", fichier: "data/probabilites.json" },
   technologie: { nom: "Technologie numérique en 50 jours", court: "Technologie numérique", fichier: "data/technologie.json" },
-  quantique: { nom: "La quantique en 20 jours", court: "Quantique", fichier: "data/quantique.json" }
+  quantique: { nom: "La quantique en 20 jours", court: "Quantique", fichier: "data/quantique.json" },
+  maximum: { nom: "Le maximum avec le minimum en 50 jours", court: "Maximum avec le minimum", fichier: "data/maximum.json" }
 };
 
 const params = new URLSearchParams(location.search);
@@ -99,7 +100,7 @@ function afficherJour(jour) {
     <p class="fil"><a class="lien" href="espace-enseignant.html#o/catalogue">← Espace enseignant</a> · ${esc(R.nom)}</p>
     <h1 class="titre">Jour ${numero} · ${esc(jour.titreTxt || jour.titre)}</h1>
     <p class="objectif">${[jour.niveau, jour.objectif].filter(Boolean).map(esc).join(" — ")}</p>
-    <div class="sauts">${jour.exercices.map((e, i) => `<a class="lien" href="#exo-${i + 1}">Exercice ${i + 1}</a>`).join("")}${jour.quiz ? `<a class="lien" href="#quiz">Quiz</a>` : ""}<a class="lien" href="#cours">Cours du jour</a></div>
+    <div class="sauts">${jour.exercices.map((e, i) => `<a class="lien" href="#exo-${i + 1}">Exercice ${i + 1}</a>`).join("")}${jour.quiz ? `<a class="lien" href="#quiz">Quiz</a>` : ""}${jour.python ? `<a class="lien" href="#python">Python</a>` : ""}<a class="lien" href="#cours">Cours du jour</a></div>
 
     <section class="bloc"><h2>Exercices et corrigés <small>vue enseignant · rien n'est enregistré dans le suivi</small></h2>
       ${jour.exercices.map((e, i) => `
@@ -111,6 +112,8 @@ function afficherJour(jour) {
     </section>
 
     ${jour.quiz ? `<section class="bloc" id="quiz"><h2>Quiz et réponses</h2><div class="content"><ol>${jour.quiz.map(q => `<li><p>${esc(q.question)}<br><strong>${esc(q.choix[q.bonne])}</strong> — ${esc(q.explication)}</p></li>`).join("")}</ol></div></section>` : ""}
+
+    ${jour.python ? `<section class="bloc" id="python"><h2>Atelier Python (lycée) · ${esc(jour.python.titre)} <small>une solution</small></h2><pre style="overflow-x:auto">${jour.python.solution}</pre></section>` : ""}
 
     <section class="bloc"><div class="content"><div class="box box-retenir"><div class="box-h">À retenir</div><p>${jour.retenir}</p></div></div></section>
 

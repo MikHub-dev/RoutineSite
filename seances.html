@@ -40,12 +40,13 @@
 
 <main class="page" id="contenu"><p class="sous-titre">Chargement…</p></main>
 
-<script src="commun.js"></script>
+<script src="commun.js?v=2"></script>
 <script>
 const ROUTINES = {
   probabilites: { nom: "Probabilités en 100 jours", fichier: "data/probabilites.json" },
   technologie: { nom: "Technologie numérique en 50 jours", fichier: "data/technologie.json" },
   quantique: { nom: "La quantique en 20 jours", fichier: "data/quantique.json" },
+  maximum: { nom: "Le maximum avec le minimum en 50 jours", fichier: "data/maximum.json" },
   parole: { nom: "Fluidité verbale en 100 jours", fichier: null }
 };
 
@@ -57,7 +58,7 @@ const ROUTINES = {
   if (!cle) { c.innerHTML = `<p class="erreur">Routine inconnue. <a class="lien" href="index.html">Retour</a></p>`; return; }
   let donnees;
   const parole = cle === "parole";
-  const pageJour = n => parole ? `parole.html?j=${n}` : `jour.html?r=${cle}&j=${n}`;
+  const pageJour = n => adresseJour(cle, n);
   try {
     if (parole) {
       donnees = { modules: [], jours: [] };
