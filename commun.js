@@ -94,6 +94,24 @@ function animerFigures(racine, defs) {
   });
 }
 
+// Figures de la routine « technologie », rangées à part (un fichier par jour) : « p1 », « p2 »… pour les parties,
+// « e1 », « e2 »… pour les encadrés « Exemple ». La figure d'une partie se place après son texte d'introduction,
+// avant le premier encadré d'exemple, de méthode, d'attention, d'histoire ou « Pour aller plus loin ».
+function insererFigures(racine, figures) {
+  racine.querySelectorAll("h3.partie").forEach((titre, k) => {
+    const svg = figures["p" + (k + 1)];
+    if (!svg) return;
+    let avant = titre.nextElementSibling;
+    while (avant && !avant.matches("h3.partie, .box-info, .box-exemple, .box-attention, .box-histoire, .box-methode")) avant = avant.nextElementSibling;
+    const modele = document.createElement("template");
+    modele.innerHTML = svg;
+    titre.parentNode.insertBefore(modele.content, avant);
+  });
+  racine.querySelectorAll(".box-exemple").forEach((boite, k) => {
+    if (figures["e" + (k + 1)]) boite.insertAdjacentHTML("beforeend", figures["e" + (k + 1)]);
+  });
+}
+
 // Une seule session mémorisée : { classe, code }.
 function lireSession() {
   // Le code n'est gardé que pour l'onglet ouvert (sessionStorage) : fermer la page oblige à le ressaisir.

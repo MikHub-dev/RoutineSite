@@ -69,7 +69,7 @@ function oublierMdp() { try { sessionStorage.removeItem(CLE_ADMIN); } catch (e) 
 
 function mathematiques(racine) {
   if (!window.katex) return;
-  racine.querySelectorAll(".tex").forEach(el => {
+  racine.querySelectorAll(".tex, .tex-d").forEach(el => {
     if (el.dataset.rendu) return;
     try {
       katex.render(el.textContent, el, { displayMode: el.classList.contains("tex-d"), throwOnError: false, strict: "ignore" });
