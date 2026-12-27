@@ -74,7 +74,7 @@ async function classeDuCode(code) {
 const nomClasse = key => (CLASSES.find(k => k.key === key) || {}).nom || key;
 
 // Nombre de séances de chaque routine.
-const TOTAUX = { probabilites: 100, technologie: 100, quantique: 20, parole: 100 };
+const TOTAUX = { probabilites: 100, technologie: 50, quantique: 20, parole: 100 };
 
 // Figures animées des cours (routine « quantique ») : les dégradés communs sont ajoutés une fois à la page,
 // un appui sur une figure la met en pause, et elles démarrent en pause si l'appareil demande moins de mouvement.
@@ -165,9 +165,17 @@ const PALIERS_BADGES_COURTS = [
   { n: 20, icone: "🏆", nom: "20 jours" }
 ];
 const PALIERS_SERIE = [{ n: 3, icone: "🔥", nom: "3 jours d'affilée" }, { n: 7, icone: "⚡", nom: "7 jours d'affilée" }, { n: 30, icone: "💎", nom: "30 jours d'affilée" }];
+// Parcours de 50 jours (technologie).
+const PALIERS_BADGES_50 = [
+  { n: 1, icone: "🌱", nom: "Premier pas" },
+  { n: 5, icone: "🥉", nom: "5 jours" },
+  { n: 15, icone: "🥈", nom: "15 jours" },
+  { n: 25, icone: "🥇", nom: "Mi-parcours" },
+  { n: 50, icone: "🏆", nom: "50 jours" }
+];
 // Badges d'une routine (nombre de jours faits), gagnés ou à venir.
 function badgesHtml(nbFaits, total = 100) {
-  return `<div class="badges" aria-label="Badges">${(total === 20 ? PALIERS_BADGES_COURTS : PALIERS_BADGES).map(b => {
+  return `<div class="badges" aria-label="Badges">${(total === 20 ? PALIERS_BADGES_COURTS : total === 50 ? PALIERS_BADGES_50 : PALIERS_BADGES).map(b => {
     const ok = nbFaits >= b.n;
     return `<span class="badge${ok ? " badge--ok" : ""}" title="${esc(b.nom)}${ok ? " : gagné" : ` : encore ${b.n - nbFaits} jour${b.n - nbFaits > 1 ? "s" : ""}`}"><i>${b.icone}</i>${esc(b.nom)}</span>`;
   }).join("")}</div>`;

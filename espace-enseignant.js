@@ -12,7 +12,7 @@
    Le code ZF n'est jamais affiché : on montre le prénom. */
 
 const CLE_ADMIN = "routinesite:admin";
-const NOMS = { probabilites: "Probabilités en 100 jours", technologie: "Technologie numérique en 100 jours", quantique: "La quantique en 20 jours" };
+const NOMS = { probabilites: "Probabilités en 100 jours", technologie: "Technologie numérique en 50 jours", quantique: "La quantique en 20 jours" };
 const NOMS_ALL = { ...NOMS, parole: "Fluidité verbale en 100 jours" };
 const FICHIERS = { probabilites: "data/probabilites.json", technologie: "data/technologie.json", quantique: "data/quantique.json" };
 const ORDRE_ELEVES = ["MARC", "MIKAEL", "PAPA", "VIKA", "MAXIME"];
@@ -1261,7 +1261,7 @@ function routineCatalogueHtml(routine, d) {
     const jours = d.jours.filter(j => j.module === m.id);
     return `<div class="module-ens">
       <h3>${esc(m.titre)}<small>${m.niveau ? esc(m.niveau) + " · " : ""}jours ${jours[0].n} à ${jours[jours.length - 1].n}</small></h3>
-      <div class="grille-liens">${jours.map(j => `<a class="jour-lien${d.jours.length === 100 && j.n % 10 === 0 ? " bilan" : ""}" href="corrige.html?r=${routine}&j=${j.n}" title="${esc("Jour " + j.n + " · " + (j.titreTxt || j.titre) + " — exercices et corrigés")}">${j.n}</a>`).join("")}</div>
+      <div class="grille-liens">${jours.map(j => `<a class="jour-lien${(d.jours.length === 100 && j.n % 10 === 0) || (routine === "technologie" && j.n % 5 === 0) ? " bilan" : ""}" href="corrige.html?r=${routine}&j=${j.n}" title="${esc("Jour " + j.n + " · " + (j.titreTxt || j.titre) + " — exercices et corrigés")}">${j.n}</a>`).join("")}</div>
     </div>`;
   }).join("");
   return `<details open><summary>${esc(NOMS[routine])}<small>${d.jours.length} jours · ${d.jours[0].quiz ? "quiz et " : ""}${d.jours[0].exercices.length} exercices corrigés par jour</small></summary>${modules}</details>`;

@@ -252,7 +252,7 @@ function ia(depot) {
   return l;
 }
 
-/* ---------- RoutineSite : les 220 séances (sans corrigés ni « À retenir ») ---------- */
+/* ---------- RoutineSite : les 170 séances (sans corrigés ni « À retenir ») ---------- */
 function routine(depot) {
   const l = [];
   const ROUTINES = [["probabilites", "Probabilités"], ["technologie", "Technologie numérique"], ["quantique", "Quantique"]];

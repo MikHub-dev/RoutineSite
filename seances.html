@@ -44,7 +44,7 @@
 <script>
 const ROUTINES = {
   probabilites: { nom: "Probabilités en 100 jours", fichier: "data/probabilites.json" },
-  technologie: { nom: "Technologie numérique en 100 jours", fichier: "data/technologie.json" },
+  technologie: { nom: "Technologie numérique en 50 jours", fichier: "data/technologie.json" },
   quantique: { nom: "La quantique en 20 jours", fichier: "data/quantique.json" },
   parole: { nom: "Fluidité verbale en 100 jours", fichier: null }
 };
@@ -71,7 +71,7 @@ const ROUTINES = {
 
   await synchroniserJours(session);
   const faits = lireJours(cle, session.code);
-  const total = TOTAUX[cle], bilan = n => total === 100 && n % 10 === 0;
+  const total = TOTAUX[cle], pas = total === 100 ? 10 : cle === "technologie" ? 5 : 0, bilan = n => pas > 0 && n % pas === 0;
   let prochain = 1;
   while (faits.includes(prochain) && prochain < total) prochain++;
 
@@ -89,7 +89,7 @@ const ROUTINES = {
   c.innerHTML = `
     <p class="fil" style="color:var(--doux);font-size:14px"><a class="lien" href="index.html">← Mon espace</a> · ${esc(nomClasse(session.classe))}</p>
     <h1 class="titre">${esc(ROUTINES[cle].nom)}</h1>
-    <p class="sous-titre">Cliquez sur un jour pour ouvrir la séance. En vert : jours terminés.${total === 100 ? " Contour pointillé : séance de bilan." : ""}</p>
+    <p class="sous-titre">Cliquez sur un jour pour ouvrir la séance. En vert : jours terminés.${pas ? " Contour pointillé : séance de bilan." : ""}</p>
     <div class="barre"><a class="btn" href="${pageJour(prochain)}">Faire le jour ${prochain}</a>
       <span class="sous-titre" style="margin:0">${faits.length}/${total} jours terminés</span></div>
     ${modules}`;

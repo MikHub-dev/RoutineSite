@@ -10,6 +10,8 @@
   --font-mono: ui-monospace, Menlo, Consolas, monospace;
 }
 .content p { margin: 0 0 14px; }
+.content h3.partie { margin: 26px 0 14px; padding-bottom: 6px; border-bottom: 2px solid var(--line); font-size: 19px; }
+.content h3.partie:first-child { margin-top: 0; }
 .content ul, .content ol { margin: 0 0 14px; padding-left: 1.4em; }
 .content li { margin: 3px 0; }
 .content li > p { margin: 0; }

@@ -1671,7 +1671,7 @@ async function adminPatSupprimer(env, c, cors, h, request) {
 
 // worker/src/index.js
 var ROUTINES = ["probabilites", "technologie", "quantique", "parole"];
-var TOTAUX = { probabilites: 100, technologie: 100, quantique: 20, parole: 100 };
+var TOTAUX = { probabilites: 100, technologie: 50, quantique: 20, parole: 100 };
 var CLASSES = ["5e", "seconde", "famille"];
 var MAX_ECHECS = 10;
 var BLOCAGE_SECONDES = 900;
@@ -1717,6 +1717,7 @@ var index_default = {
       if (chemin === "/admin/parole/fusionner") return await adminParoleFusionner(env, request, corps, cors);
       if (chemin === "/admin/parole/marquer") return await adminParoleMarquer(env, request, corps, cors);
       if (chemin === "/admin/parole/completer") return await adminParoleCompleter(env, request, corps, cors);
+      if (chemin === "/admin/parole/mesures") return await adminParoleMesures(env, request, corps, cors);
       if (chemin === "/mur/publier") return await murPublier(env, corps, cors);
       if (chemin === "/mur/lire") return await murLire(env, corps, cors);
       if (chemin === "/mur/bravo") return await murBravo(env, corps, cors);
@@ -2318,6 +2319,46 @@ async function adminParoleMarquer(env, request, c, cors) {
   const [, empreinte, jour] = c.cle.split(":");
   return json({ ok: true, jourFait: await marquerJourParole(env, empreinte, Number(jour), v) }, 200, cors);
 }
+var MESURES_VOIX = ["aParle", "duree", "delai", "silenceFinal", "pauses", "blancs", "plusLongue", "totalPauses", "debit", "hauteurSt", "tendanceDb"];
+async function adminParoleMesures(env, request, c, cors) {
+  const refus = await verifierMotDePasse(env, request, c.motdepasse, cors);
+  if (refus) return refus;
+  if (typeof c.cle !== "string" || !CLE_SEANCE.test(c.cle)) return json({ erreur: "S\xE9ance invalide" }, 400, cors);
+  if (c.exo !== "ex1" && c.exo !== "ex2") return json({ erreur: "Exercice invalide" }, 400, cors);
+  const v = JSON.parse(await env.SUIVI.get(c.cle) || "null");
+  if (!v || !v[c.exo]) return json({ erreur: "Exercice introuvable" }, 404, cors);
+  if (v.analyse && v.analyse.statut === "en_cours") return json({ erreur: "Une analyse est en cours : r\xE9essayez dans une minute" }, 409, cors);
+  const neuf = exerciceValide(c.exercice);
+  if (!neuf || !neuf.aParle) return json({ erreur: "Mesures de l'exercice manquantes" }, 400, cors);
+  const avant = v[c.exo];
+  v[c.exo] = {
+    ...avant,
+    ...Object.fromEntries(MESURES_VOIX.map((k) => [k, neuf[k]])),
+    auto: neuf.auto,
+    remesure: (/* @__PURE__ */ new Date()).toISOString(),
+    mesuresAvant: Object.fromEntries([...MESURES_VOIX, "auto"].map((k) => [k, avant[k]]))
+  };
+  v.maj = v[c.exo].remesure;
+  const notesAvant = JSON.stringify(v.notesAuto || null);
+  if (v.notesAuto && v.notesAuto[c.exo]) {
+    const n = { ...v.notesAuto[c.exo] };
+    for (const [k, x] of Object.entries(neuf.auto)) if (x !== null && CRITERES[c.exo][k]) n[k] = Math.min(CRITERES[c.exo][k], Math.max(0, x));
+    const juge = c.exo === "ex1" ? "liens" : "structure";
+    if (!avant.aParle) n[juge] = null;
+    v.notesAuto = { ...v.notesAuto, [c.exo]: n };
+  }
+  if (v.analyse) {
+    v.analyse = { ...v.analyse, sig: signature(v) };
+    if (!v.notes && v.notesAuto && JSON.stringify(v.notesAuto) !== notesAvant) {
+      const historique = (await seancesDeEnParallele(env, `parole:${c.cle.split(":")[1]}:`)).filter((x) => x.cle !== c.cle && (x.ex1 || x.ex2) && String(x.date) < String(v.date));
+      v.analyse.retour = retourFusion(v, v.notesAuto, [v.analyse], historique) + `
+
+${c.exo === "ex1" ? "L'exercice 1" : "L'exercice 2"} a \xE9t\xE9 remesur\xE9 \xE0 partir de ton enregistrement.`;
+    }
+  }
+  await env.SUIVI.put(c.cle, JSON.stringify(v));
+  return json({ ok: true, notesAuto: v.notesAuto || null }, 200, cors);
+}
 async function adminParoleCompleter(env, request, c, cors) {
   const refus = await verifierMotDePasse(env, request, c.motdepasse, cors);
   if (refus) return refus;
@@ -2777,10 +2818,12 @@ var MUR_MODULES = {
   quantique: ["Des ondes et des grains", "Les r\xE8gles \xE9tranges", "Les surprises et les champs", "La mati\xE8re et les technologies"]
 };
 var dizaines = Array.from({ length: 10 }, (_, i) => [i * 10 + 1, i * 10 + 10]);
-var MUR_PLAGES = { probabilites: dizaines, technologie: dizaines, quantique: [[1, 5], [6, 10], [11, 14], [15, 20]] };
-var MUR_ROUTINES = { probabilites: "Probabilit\xE9s en 100 jours", technologie: "Technologie num\xE9rique en 100 jours", parole: "Fluidit\xE9 verbale en 100 jours", quantique: "La quantique en 20 jours" };
+var cinqJours = Array.from({ length: 10 }, (_, i) => [i * 5 + 1, i * 5 + 5]);
+var MUR_PLAGES = { probabilites: dizaines, technologie: cinqJours, quantique: [[1, 5], [6, 10], [11, 14], [15, 20]] };
+var MUR_ROUTINES = { probabilites: "Probabilit\xE9s en 100 jours", technologie: "Technologie num\xE9rique en 50 jours", parole: "Fluidit\xE9 verbale en 100 jours", quantique: "La quantique en 20 jours" };
 var MUR_PALIERS_JOURS = [[1, "\u{1F331} Premier pas"], [10, "\u{1F949} 10 jours"], [30, "\u{1F948} 30 jours"], [50, "\u{1F947} Mi-parcours"], [100, "\u{1F3C6} 100 jours"]];
-var murPaliers = (routine) => routine === "quantique" ? [[1, "\u{1F331} Premier pas"], [5, "\u{1F949} 5 jours"], [10, "\u{1F948} Mi-parcours"], [20, "\u{1F3C6} 20 jours"]] : MUR_PALIERS_JOURS;
+var murPaliers = (routine) => routine === "quantique" ? [[1, "\u{1F331} Premier pas"], [5, "\u{1F949} 5 jours"], [10, "\u{1F948} Mi-parcours"], [20, "\u{1F3C6} 20 jours"]] : routine === "technologie" ? [[1, "\u{1F331} Premier pas"], [5, "\u{1F949} 5 jours"], [15, "\u{1F948} 15 jours"], [25, "\u{1F947} Mi-parcours"], [50, "\u{1F3C6} 50 jours"]] : MUR_PALIERS_JOURS;
+var murGrandPalier = (routine) => routine === "quantique" ? 20 : routine === "technologie" ? 15 : 30;
 var MUR_PALIERS_SERIE = [[3, "\u{1F525} S\xE9rie de 3 jours"], [7, "\u26A1 S\xE9rie de 7 jours"], [30, "\u{1F48E} S\xE9rie de 30 jours"]];
 var murTexte = (s, max) => String(typeof s === "string" ? s : "").replace(/[\u0000-\u001f\u007f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
 var murJourParis = (d) => new Intl.DateTimeFormat("fr-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
@@ -2909,7 +2952,7 @@ async function murApresJourFait(env, eleve, classe, routine, n) {
   const record = murRecord(s.dates);
   for (const [p, nom] of MUR_PALIERS_SERIE) if (record >= p && recordAvant < p) await ajouter(`serie:${p}`, `a obtenu le badge ${nom}`, "Jours d'affil\xE9e, toutes routines", p >= 7);
   const faits = (await joursDe(env, eleve.empreinte))[routine] || [];
-  for (const [p, nom] of murPaliers(routine)) if (faits.length === p) await ajouter(`jours:${routine}:${p}`, `a obtenu le badge ${nom}`, nomRoutine, p >= (routine === "quantique" ? 20 : 30));
+  for (const [p, nom] of murPaliers(routine)) if (faits.length === p) await ajouter(`jours:${routine}:${p}`, `a obtenu le badge ${nom}`, nomRoutine, p >= murGrandPalier(routine));
   const modules = MUR_MODULES[routine];
   if (modules) {
     const m = MUR_PLAGES[routine].findIndex(([debut2, fin2]) => n >= debut2 && n <= fin2);
@@ -3120,7 +3163,7 @@ async function murRattrapage(env) {
       jours.sort((a, b) => a.date.localeCompare(b.date));
       toutes.push(...jours);
       const nomRoutine = MUR_ROUTINES[routine] || routine;
-      for (const [p, nom] of murPaliers(routine)) if (jours.length >= p) ajouter(e, x.classe, x.code, "routinesite", `jours:${routine}:${p}`, `a obtenu le badge ${nom}`, nomRoutine, jours[p - 1].date, p >= (routine === "quantique" ? 20 : 30));
+      for (const [p, nom] of murPaliers(routine)) if (jours.length >= p) ajouter(e, x.classe, x.code, "routinesite", `jours:${routine}:${p}`, `a obtenu le badge ${nom}`, nomRoutine, jours[p - 1].date, p >= murGrandPalier(routine));
       const modules = MUR_MODULES[routine];
       if (modules) MUR_PLAGES[routine].forEach(([debut, fin], i) => {
         const faits = jours.filter((j) => j.n >= debut && j.n <= fin);

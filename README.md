@@ -11,7 +11,7 @@ Rituel de 30 minutes par jour sur un sujet à approfondir
 Après « Envoyer mes réponses » (`jour.html`), les réponses sont corrigées automatiquement par Claude (GitHub Action du dépôt privé d'archive, sur l'abonnement de l'enseignant) ; l'élève voit son score et le texte de correction quelques minutes après, l'enseignant peut les modifier dans `espace-enseignant.html`. Voir `worker/LISEZMOI.md`, section « Corriger les réponses écrites avec Claude ».
 
 ## Recherche
-Dans « Mon espace » (après saisie du code), une zone de recherche parcourt les 220 séances de `data/probabilites.json`, `data/technologie.json` et `data/quantique.json` : titre, objectif, partie « Apprendre » et énoncés des exercices (les corrigés et « À retenir » ne sont pas cherchés). Chaque résultat ouvre `jour.html` sur la bonne partie (`#apprendre`, `#exercice-2`…).
+Dans « Mon espace » (après saisie du code), une zone de recherche parcourt les 170 séances de `data/probabilites.json`, `data/technologie.json` et `data/quantique.json` : titre, objectif, partie « Apprendre » et énoncés des exercices (les corrigés et « À retenir » ne sont pas cherchés). Chaque résultat ouvre `jour.html` sur la bonne partie (`#apprendre`, `#exercice-2`…).
 
 ## Jours d'affilée et badges
-Dans « Mon espace » : badges à 1, 10, 30, 50 et 100 jours (jours faits, gardés par le serveur) et série de jours d'affilée. Les dates viennent du serveur (`/progres/lire`, Worker 1.6) : la série suit l'élève sur tous ses appareils. Le même Worker garde la progression des jeux des autres sites FamZakSites (voir `worker/LISEZMOI.md`).
+Dans « Mon espace » : badges à 1, 10, 30, 50 et 100 jours (1, 5, 15, 25 et 50 pour la technologie, en 50 jours ; jours faits, gardés par le serveur) et série de jours d'affilée. Les dates viennent du serveur (`/progres/lire`, Worker 1.6) : la série suit l'élève sur tous ses appareils. Le même Worker garde la progression des jeux des autres sites FamZakSites (voir `worker/LISEZMOI.md`).

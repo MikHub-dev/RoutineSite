@@ -88,7 +88,7 @@ import { routeDefis } from "./defis.js";
 import { routePatterns } from "./patterns.js";
 
 const ROUTINES = ["probabilites", "technologie", "quantique", "parole"];
-const TOTAUX = { probabilites: 100, technologie: 100, quantique: 20, parole: 100 };   // séances par routine
+const TOTAUX = { probabilites: 100, technologie: 50, quantique: 20, parole: 100 };   // séances par routine
 const CLASSES = ["5e", "seconde", "famille"];
 const MAX_ECHECS = 10;          // tentatives de mot de passe avant blocage
 const BLOCAGE_SECONDES = 900;   // durée du blocage (15 min)
@@ -1171,10 +1171,13 @@ const MUR_MODULES = {
 };
 // Premier et dernier jour de chaque module.
 const dizaines = Array.from({ length: 10 }, (_, i) => [i * 10 + 1, i * 10 + 10]);
-const MUR_PLAGES = { probabilites: dizaines, technologie: dizaines, quantique: [[1, 5], [6, 10], [11, 14], [15, 20]] };
-const MUR_ROUTINES = { probabilites: "Probabilités en 100 jours", technologie: "Technologie numérique en 100 jours", parole: "Fluidité verbale en 100 jours", quantique: "La quantique en 20 jours" };
+const cinqJours = Array.from({ length: 10 }, (_, i) => [i * 5 + 1, i * 5 + 5]);
+const MUR_PLAGES = { probabilites: dizaines, technologie: cinqJours, quantique: [[1, 5], [6, 10], [11, 14], [15, 20]] };
+const MUR_ROUTINES = { probabilites: "Probabilités en 100 jours", technologie: "Technologie numérique en 50 jours", parole: "Fluidité verbale en 100 jours", quantique: "La quantique en 20 jours" };
 const MUR_PALIERS_JOURS = [[1, "🌱 Premier pas"], [10, "🥉 10 jours"], [30, "🥈 30 jours"], [50, "🥇 Mi-parcours"], [100, "🏆 100 jours"]];
-const murPaliers = routine => routine === "quantique" ? [[1, "🌱 Premier pas"], [5, "🥉 5 jours"], [10, "🥈 Mi-parcours"], [20, "🏆 20 jours"]] : MUR_PALIERS_JOURS;
+const murPaliers = routine => routine === "quantique" ? [[1, "🌱 Premier pas"], [5, "🥉 5 jours"], [10, "🥈 Mi-parcours"], [20, "🏆 20 jours"]] : routine === "technologie" ? [[1, "🌱 Premier pas"], [5, "🥉 5 jours"], [15, "🥈 15 jours"], [25, "🥇 Mi-parcours"], [50, "🏆 50 jours"]] : MUR_PALIERS_JOURS;
+// Badge mis en avant sur le mur à partir de ce palier.
+const murGrandPalier = routine => routine === "quantique" ? 20 : routine === "technologie" ? 15 : 30;
 const MUR_PALIERS_SERIE = [[3, "🔥 Série de 3 jours"], [7, "⚡ Série de 7 jours"], [30, "💎 Série de 30 jours"]];
 
 const murTexte = (s, max) => String(typeof s === "string" ? s : "").replace(/[\u0000-\u001f\u007f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
@@ -1275,7 +1278,7 @@ async function murApresJourFait(env, eleve, classe, routine, n) {
   for (const [p, nom] of MUR_PALIERS_SERIE) if (record >= p && recordAvant < p) await ajouter(`serie:${p}`, `a obtenu le badge ${nom}`, "Jours d'affilée, toutes routines", p >= 7);
   // Paliers de jours faits dans cette routine
   const faits = (await joursDe(env, eleve.empreinte))[routine] || [];
-  for (const [p, nom] of murPaliers(routine)) if (faits.length === p) await ajouter(`jours:${routine}:${p}`, `a obtenu le badge ${nom}`, nomRoutine, p >= (routine === "quantique" ? 20 : 30));
+  for (const [p, nom] of murPaliers(routine)) if (faits.length === p) await ajouter(`jours:${routine}:${p}`, `a obtenu le badge ${nom}`, nomRoutine, p >= murGrandPalier(routine));
   // Module terminé
   const modules = MUR_MODULES[routine];
   if (modules) {
@@ -1457,7 +1460,7 @@ async function murRattrapage(env) {
       jours.sort((a, b) => a.date.localeCompare(b.date));
       toutes.push(...jours);
       const nomRoutine = MUR_ROUTINES[routine] || routine;
-      for (const [p, nom] of murPaliers(routine)) if (jours.length >= p) ajouter(e, x.classe, x.code, "routinesite", `jours:${routine}:${p}`, `a obtenu le badge ${nom}`, nomRoutine, jours[p - 1].date, p >= (routine === "quantique" ? 20 : 30));
+      for (const [p, nom] of murPaliers(routine)) if (jours.length >= p) ajouter(e, x.classe, x.code, "routinesite", `jours:${routine}:${p}`, `a obtenu le badge ${nom}`, nomRoutine, jours[p - 1].date, p >= murGrandPalier(routine));
       const modules = MUR_MODULES[routine];
       if (modules) MUR_PLAGES[routine].forEach(([debut, fin], i) => {
         const faits = jours.filter(j => j.n >= debut && j.n <= fin);

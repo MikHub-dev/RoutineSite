@@ -82,7 +82,7 @@
 <script>
 const ROUTINES = {
   probabilites: { nom: "Probabilités en 100 jours", court: "Probabilités", fichier: "data/probabilites.json" },
-  technologie: { nom: "Technologie numérique en 100 jours", court: "Technologie numérique", fichier: "data/technologie.json" },
+  technologie: { nom: "Technologie numérique en 50 jours", court: "Technologie numérique", fichier: "data/technologie.json" },
   quantique: { nom: "La quantique en 20 jours", court: "Quantique", fichier: "data/quantique.json", temps: [8, 7], corrigeApresNote: true }
 };
 
@@ -92,7 +92,7 @@ let numero = parseInt(params.get("j"), 10);
 if (!(numero >= 1 && numero <= (TOTAUX[cleRoutine] || 100))) numero = 1;
 
 let session = null, jour = null, defsFigures = "";
-const NOMBRES = ["", "un", "deux", "trois", "quatre", "cinq"];
+const NOMBRES = ["", "un", "deux", "trois", "quatre", "cinq", "six"];
 function cleQuiz() { return `routinesite:quiz:${cleRoutine}:${numero}:${normaliser(session.code)}`; }
 function lireQuiz() { try { return localStorage.getItem(cleQuiz()) || ""; } catch (e) { return ""; } }
 
