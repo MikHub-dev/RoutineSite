@@ -1,4 +1,4 @@
-// Version : 1.24 (routine « SES, finance et économie en 50 jours » : suivi, réponses corrigées par Claude, score du quiz joint à l'envoi ; 1.23 : routine « Le maximum avec le minimum en 50 jours » : suivi des jours, note du jour jointe à /valider et montrée à l'enseignant ; 1.22 : fluidité verbale : route /admin/parole/mesures pour refaire, à partir de l'enregistrement, des mesures faussées par un micro mal réglé ; 1.21 : routine « La quantique en 20 jours » : suivi, réponses corrigées par Claude, score du quiz joint à l'envoi ; 1.20 : fluidité verbale : route /admin/parole/completer pour ajouter à une séance l'exercice que le serveur n'a pas reçu (coupure réseau), recompté par l'enseignant à partir de l'enregistrement archivé ; 1.19 : fluidité verbale : la réunion marque le jour « fait » avant tout calcul long ; route /admin/parole/marquer pour marquer « fait » le jour d'une séance complète ; 1.18 : fluidité verbale : une séance coupée par un rafraîchissement est reprise (l'exercice déjà fait est gardé) ; route /admin/parole/fusionner pour réunir deux parties d'un même jour ; 1.17 : défis de MorphoSite : routes /defi/… et /admin/defi…, voir defis.js ; 1.16 : sujets et corrigés de l'examen FFJM pour l'espace enseignant : route /admin/examen/sujets ; 1.15 : quiz des patterns FFJM de MathSite corrigés par le serveur, plus d'e-mail : routes /pat/… et /admin/pat…, mur dès 75 %, voir patterns.js ; 1.14 : Préparations aux autres matières de MathSite : quiz enregistrés et exercices corrigés par Claude, routes /am/… et /admin/am…, voir autres-matieres.js ; 1.13 : examen FFJM chronométré de MathSite : routes /examen/… et /admin/examen…, voir examen.js ; 1.12 : mur : notes et avancement des évaluations MathSite ajoutés par le serveur, d'après evaluations-data.js ; 1.11 : mur : retrait unique des réussites MorphoSite de test de PAPA et MARC ; 1.10 : mur : rattrapage des réussites passées déjà gardées sur le serveur, date d'origine ; 1.9 : mur des réussites de la famille : routes /mur/…, réussites de RoutineSite publiées par le serveur ; 1.8 : jetons de passage /fz/jeton et /fz/ouvrir : le code ZF ne passe plus dans les liens entre le portail et les sites ; 1.7 : les réponses de l'espace enseignant portent le prénom de l'élève, « prenom », à afficher à la place du code ZF ; 1.6 : progression des jeux des 6 sites FamZakSites liée au code ZF ; 1.5 : réponses écrites de Probabilités et Technologie corrigées par Claude via une GitHub Action ; 1.4 : séances de « Fluidité verbale » : archivage audio privé, accès et remise à zéro réservés à l'enseignant, analyse et notes automatiques par Workers AI)
+// Version : 1.25 (routine « Virelangues et articulation en 25 jours » : 12 répétitions par jour, routes /articulation/… et /admin/articulation…, voir articulation.js ; 1.24 : routine « SES, finance et économie en 50 jours » : suivi, réponses corrigées par Claude, score du quiz joint à l'envoi ; 1.23 : routine « Le maximum avec le minimum en 50 jours » : suivi des jours, note du jour jointe à /valider et montrée à l'enseignant ; 1.22 : fluidité verbale : route /admin/parole/mesures pour refaire, à partir de l'enregistrement, des mesures faussées par un micro mal réglé ; 1.21 : routine « La quantique en 20 jours » : suivi, réponses corrigées par Claude, score du quiz joint à l'envoi ; 1.20 : fluidité verbale : route /admin/parole/completer pour ajouter à une séance l'exercice que le serveur n'a pas reçu (coupure réseau), recompté par l'enseignant à partir de l'enregistrement archivé ; 1.19 : fluidité verbale : la réunion marque le jour « fait » avant tout calcul long ; route /admin/parole/marquer pour marquer « fait » le jour d'une séance complète ; 1.18 : fluidité verbale : une séance coupée par un rafraîchissement est reprise (l'exercice déjà fait est gardé) ; route /admin/parole/fusionner pour réunir deux parties d'un même jour ; 1.17 : défis de MorphoSite : routes /defi/… et /admin/defi…, voir defis.js ; 1.16 : sujets et corrigés de l'examen FFJM pour l'espace enseignant : route /admin/examen/sujets ; 1.15 : quiz des patterns FFJM de MathSite corrigés par le serveur, plus d'e-mail : routes /pat/… et /admin/pat…, mur dès 75 %, voir patterns.js ; 1.14 : Préparations aux autres matières de MathSite : quiz enregistrés et exercices corrigés par Claude, routes /am/… et /admin/am…, voir autres-matieres.js ; 1.13 : examen FFJM chronométré de MathSite : routes /examen/… et /admin/examen…, voir examen.js ; 1.12 : mur : notes et avancement des évaluations MathSite ajoutés par le serveur, d'après evaluations-data.js ; 1.11 : mur : retrait unique des réussites MorphoSite de test de PAPA et MARC ; 1.10 : mur : rattrapage des réussites passées déjà gardées sur le serveur, date d'origine ; 1.9 : mur des réussites de la famille : routes /mur/…, réussites de RoutineSite publiées par le serveur ; 1.8 : jetons de passage /fz/jeton et /fz/ouvrir : le code ZF ne passe plus dans les liens entre le portail et les sites ; 1.7 : les réponses de l'espace enseignant portent le prénom de l'élève, « prenom », à afficher à la place du code ZF ; 1.6 : progression des jeux des 6 sites FamZakSites liée au code ZF ; 1.5 : réponses écrites de Probabilités et Technologie corrigées par Claude via une GitHub Action ; 1.4 : séances de « Fluidité verbale » : archivage audio privé, accès et remise à zéro réservés à l'enseignant, analyse et notes automatiques par Workers AI)
 // Worker « routinesite-suivi » : suivi des jours faits par élève pour RoutineSite.
 //
 // Routes (toutes en POST, JSON) :
@@ -86,9 +86,10 @@ import { routeExamen } from "./examen.js";
 import { routeAutresMatieres } from "./autres-matieres.js";
 import { routeDefis } from "./defis.js";
 import { routePatterns } from "./patterns.js";
+import { routeArticulation } from "./articulation.js";
 
-const ROUTINES = ["probabilites", "technologie", "quantique", "maximum", "ses", "parole"];
-const TOTAUX = { probabilites: 100, technologie: 50, quantique: 20, maximum: 50, ses: 50, parole: 100 };   // séances par routine
+const ROUTINES = ["probabilites", "technologie", "quantique", "maximum", "ses", "parole", "articulation"];
+const TOTAUX = { probabilites: 100, technologie: 50, quantique: 20, maximum: 50, ses: 50, parole: 100, articulation: 25 };   // séances par routine
 const CLASSES = ["5e", "seconde", "famille"];
 const MAX_ECHECS = 10;          // tentatives de mot de passe avant blocage
 const BLOCAGE_SECONDES = 900;   // durée du blocage (15 min)
@@ -159,6 +160,10 @@ export default {
         const r = await routePatterns(chemin, env, request, corps, cors, OUTILS_EXAMEN);
         if (r) return r;
       }
+      if (chemin.startsWith("/articulation/") || chemin.startsWith("/admin/articulation")) {
+        const r = await routeArticulation(chemin, env, request, corps, cors, OUTILS_EXAMEN);
+        if (r) return r;
+      }
       if (chemin.startsWith("/examen/") || chemin.startsWith("/admin/examen")) {
         const r = await routeExamen(chemin, env, ctx, request, corps, cors, OUTILS_EXAMEN);
         if (r) return r;
@@ -210,14 +215,19 @@ async function valider(env, c, cors) {
   if (!ROUTINES.includes(c.routine)) return json({ erreur: "Routine inconnue" }, 400, cors);
   const n = Number(c.jour);
   if (!Number.isInteger(n) || n < 1 || n > TOTAUX[c.routine]) return json({ erreur: "Jour invalide" }, 400, cors);
-  const cle = `fait:${eleve.empreinte}:${c.routine}:${n}`;
-  if (!(await env.SUIVI.get(cle))) {
-    const v = { code: eleve.code, classe: c.classe, date: new Date().toISOString() };
-    if (typeof c.quiz === "string" && /^\d{1,2}\/\d{1,2}$/.test(c.quiz)) v.quiz = c.quiz;   // première note du jour (maximum), pour l'enseignant
-    await env.SUIVI.put(cle, JSON.stringify(v));
-    try { await murApresJourFait(env, eleve, c.classe, c.routine, n); } catch (e) { /* le mur ne bloque jamais le suivi */ }
-  }
+  if (c.routine === "articulation") return json({ erreur: "Ce jour est validé par le serveur quand les 12 répétitions sont enregistrées" }, 400, cors);
+  await marquerFait(env, eleve, c.classe, c.routine, n, c.quiz);
   return json({ ok: true, jours: await joursDe(env, eleve.empreinte) }, 200, cors);
+}
+
+// Marque un jour « fait » (première fois seulement) et publie la réussite sur le mur.
+async function marquerFait(env, eleve, classe, routine, n, quiz) {
+  const cle = `fait:${eleve.empreinte}:${routine}:${n}`;
+  if (await env.SUIVI.get(cle)) return;
+  const v = { code: eleve.code, classe, date: new Date().toISOString() };
+  if (typeof quiz === "string" && /^\d{1,2}\/\d{1,2}$/.test(quiz)) v.quiz = quiz;   // première note du jour (maximum), pour l'enseignant
+  await env.SUIVI.put(cle, JSON.stringify(v));
+  try { await murApresJourFait(env, eleve, classe, routine, n); } catch (e) { /* le mur ne bloque jamais le suivi */ }
 }
 
 async function etatEleve(env, c, cors) {
@@ -312,6 +322,7 @@ async function adminReinitialiser(env, request, c, cors) {
   if (typeof c.empreinte !== "string" || !/^[0-9a-f]{64}$/.test(c.empreinte)) return json({ erreur: "Élève invalide" }, 400, cors);
   if (!ROUTINES.includes(c.routine)) return json({ erreur: "Routine inconnue" }, 400, cors);
   if (c.routine === "parole") return json({ erreur: "Pour la fluidité verbale, utilisez /admin/parole/reinitialiser (choix de conserver ou non les audios)" }, 400, cors);
+  if (c.routine === "articulation") return json({ erreur: "Pour cette routine, utilisez /admin/articulation/reinitialiser" }, 400, cors);
   let supprimes = 0;
   if (c.jour === "tous") {
     for (const nom of await toutesLesCles(env, `fait:${c.empreinte}:${c.routine}:`)) { await env.SUIVI.delete(nom); supprimes++; }
@@ -448,7 +459,8 @@ async function paroleAudio(env, c, cors) {
 }
 
 // ---------- Archive audio : accès réservé à l'enseignant (mot de passe) ----------
-const CHEMIN_ARCHIVE = /^audio\/(5e|seconde|famille)\/[A-Z0-9]{6,20}\/jour-\d{3}\/[\w.-]+\.(webm|ogg|m4a|mp3|json)$/;
+// articulation/ : enregistrements de la routine « Virelangues et articulation » (écoute depuis l'espace enseignant)
+const CHEMIN_ARCHIVE = /^(?:audio|articulation)\/(5e|seconde|famille)\/[A-Z0-9]{6,20}\/jour-\d{3}\/[\w.-]+\.(webm|ogg|m4a|mp3|json)$/;
 const TYPES_SERVIS = { webm: "audio/webm", ogg: "audio/ogg", m4a: "audio/mp4", mp3: "audio/mpeg", json: "application/json" };
 
 // Dépôt d'archive utilisable (configuré ET privé) : nom du dépôt, ou une réponse d'erreur.
@@ -469,7 +481,7 @@ async function adminParoleArchive(env, request, c, cors) {
   if (r.status === 404 || r.status === 409) return json({ ok: true, fichiers: [], tronque: false }, 200, cors);   // dépôt vide
   if (!r.ok) return json({ erreur: `Archive : refus de GitHub (${r.status})` }, 502, cors);
   const d = await r.json().catch(() => ({}));
-  const fichiers = (d.tree || []).filter(x => x.type === "blob" && CHEMIN_ARCHIVE.test(x.path)).map(x => {
+  const fichiers = (d.tree || []).filter(x => x.type === "blob" && x.path.startsWith("audio/") && CHEMIN_ARCHIVE.test(x.path)).map(x => {
     const [, classe, code, jour, nom] = x.path.split("/");
     return { chemin: x.path, classe, code, jour: Number(jour.slice(5)), nom, taille: x.size || 0 };
   });
@@ -1087,6 +1099,7 @@ const OUTILS_EXAMEN = {
   identifier: (...a) => identifier(...a), archiveUtilisable: (...a) => archiveUtilisable(...a), appelGitHub: (...a) => appelGitHub(...a),
   parametreBranche: e => parametreBranche(e), texteBorne: (s, m) => texteBorne(s, m), versBase64: t => versBase64(t), depuisBase64: b => depuisBase64(b),
   prenomDe: (...a) => prenomDe(...a), nomAffiche: (...a) => nomAffiche(...a), murAjouter: (...a) => murAjouter(...a),
+  avecPrenoms: (...a) => avecPrenoms(...a), marquerFait: (...a) => marquerFait(...a),
   verifierMotDePasse: (...a) => verifierMotDePasse(...a), toutesLesCles: (...a) => toutesLesCles(...a), json: (...a) => json(...a)
 };
 
@@ -1178,11 +1191,11 @@ const MUR_MODULES = {
 const dizaines = Array.from({ length: 10 }, (_, i) => [i * 10 + 1, i * 10 + 10]);
 const cinqJours = Array.from({ length: 10 }, (_, i) => [i * 5 + 1, i * 5 + 5]);
 const MUR_PLAGES = { probabilites: dizaines, technologie: cinqJours, quantique: [[1, 5], [6, 10], [11, 14], [15, 20]], maximum: cinqJours, ses: [[1, 4], [5, 9], [10, 14], [15, 22], [23, 29], [30, 36], [37, 50]] };
-const MUR_ROUTINES = { probabilites: "Probabilités en 100 jours", technologie: "Technologie numérique en 50 jours", parole: "Fluidité verbale en 100 jours", quantique: "La quantique en 20 jours", maximum: "Le maximum avec le minimum en 50 jours", ses: "SES, finance et économie en 50 jours" };
+const MUR_ROUTINES = { probabilites: "Probabilités en 100 jours", technologie: "Technologie numérique en 50 jours", parole: "Fluidité verbale en 100 jours", quantique: "La quantique en 20 jours", maximum: "Le maximum avec le minimum en 50 jours", ses: "SES, finance et économie en 50 jours", articulation: "Virelangues et articulation en 25 jours" };
 const MUR_PALIERS_JOURS = [[1, "🌱 Premier pas"], [10, "🥉 10 jours"], [30, "🥈 30 jours"], [50, "🥇 Mi-parcours"], [100, "🏆 100 jours"]];
-const murPaliers = routine => routine === "quantique" ? [[1, "🌱 Premier pas"], [5, "🥉 5 jours"], [10, "🥈 Mi-parcours"], [20, "🏆 20 jours"]] : TOTAUX[routine] === 50 ? [[1, "🌱 Premier pas"], [5, "🥉 5 jours"], [15, "🥈 15 jours"], [25, "🥇 Mi-parcours"], [50, "🏆 50 jours"]] : MUR_PALIERS_JOURS;
+const murPaliers = routine => routine === "articulation" ? [[1, "🌱 Premier pas"], [5, "🥉 5 jours"], [12, "🥈 Mi-parcours"], [25, "🏆 25 jours"]] : routine === "quantique" ? [[1, "🌱 Premier pas"], [5, "🥉 5 jours"], [10, "🥈 Mi-parcours"], [20, "🏆 20 jours"]] : TOTAUX[routine] === 50 ? [[1, "🌱 Premier pas"], [5, "🥉 5 jours"], [15, "🥈 15 jours"], [25, "🥇 Mi-parcours"], [50, "🏆 50 jours"]] : MUR_PALIERS_JOURS;
 // Badge mis en avant sur le mur à partir de ce palier.
-const murGrandPalier = routine => routine === "quantique" ? 20 : TOTAUX[routine] === 50 ? 15 : 30;
+const murGrandPalier = routine => routine === "articulation" ? 12 : routine === "quantique" ? 20 : TOTAUX[routine] === 50 ? 15 : 30;
 const MUR_PALIERS_SERIE = [[3, "🔥 Série de 3 jours"], [7, "⚡ Série de 7 jours"], [30, "💎 Série de 30 jours"]];
 
 const murTexte = (s, max) => String(typeof s === "string" ? s : "").replace(/[\u0000-\u001f\u007f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, max);

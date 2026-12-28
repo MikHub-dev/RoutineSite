@@ -1,10 +1,10 @@
 /* espace-enseignant.js — espace enseignant de FamZakSites, en arborescence : élève > site > activité.
-   Version : 1.5 (28/12/2026 : routine « SES, finance et économie » ; 1.4 : 27/12/2026 : routine « Le maximum avec le minimum » : jours faits, notes, corrigés ; 1.3 : 05/12/2026 : outil « Examen FFJM : sujets et corrigés » ; 1.2 : MathSite > Concours · Quiz des patterns, route /admin/pat ; 1.1 : outil des évaluations MathSite intégré). Remplace l'ancienne page enseignant.html de RoutineSite (qui renvoie ici).
+   Version : 1.6 (28/12/2026 : routine « Virelangues et articulation », voir articulation-enseignant.js ; 1.5 : 28/12/2026 : routine « SES, finance et économie » ; 1.4 : 27/12/2026 : routine « Le maximum avec le minimum » : jours faits, notes, corrigés ; 1.3 : 05/12/2026 : outil « Examen FFJM : sujets et corrigés » ; 1.2 : MathSite > Concours · Quiz des patterns, route /admin/pat ; 1.1 : outil des évaluations MathSite intégré). Remplace l'ancienne page enseignant.html de RoutineSite (qui renvoie ici).
    Un seul lien y mène : « Espace enseignant » dans le menu du portail https://famzak.github.io/.
 
    Données (toutes derrière le mot de passe enseignant, sauf les notes publiques de MathSite) :
    - Worker « routinesite-suivi » : /admin/etat (jours faits), /admin/reponses (Probabilités et Technologie corrigés
-     par Claude), /admin/parole (Fluidité verbale), /admin/am (MathSite, autres matières), /admin/examen (examen FFJM), /admin/pat (quiz des patterns FFJM),
+     par Claude), /admin/parole (Fluidité verbale), /admin/articulation (Virelangues et articulation), /admin/am (MathSite, autres matières), /admin/examen (examen FFJM), /admin/pat (quiz des patterns FFJM),
      /admin/progres (jeux des autres sites, gardés sous le code ZF), /admin/examen/sujets (sujets et corrigés de l'examen
      FFJM, lus dans le dépôt privé : chargés seulement quand on ouvre l'outil).
    - MathSite/evaluations-data.js : notes des évaluations (même empreinte que RoutineSite).
@@ -13,7 +13,7 @@
 
 const CLE_ADMIN = "routinesite:admin";
 const NOMS = { probabilites: "Probabilités en 100 jours", technologie: "Technologie numérique en 50 jours", quantique: "La quantique en 20 jours", maximum: "Le maximum avec le minimum en 50 jours", ses: "SES, finance et économie en 50 jours" };
-const NOMS_ALL = { ...NOMS, parole: "Fluidité verbale en 100 jours" };
+const NOMS_ALL = { ...NOMS, parole: "Fluidité verbale en 100 jours", articulation: "Virelangues et articulation en 25 jours" };
 const FICHIERS = { probabilites: "data/probabilites.json", technologie: "data/technologie.json", quantique: "data/quantique.json", maximum: "data/maximum.json", ses: "data/ses.json" };
 const ORDRE_ELEVES = ["MARC", "MIKAEL", "PAPA", "VIKA", "MAXIME"];
 const COULEURS_ELEVES = { MARC: "#7fe0c0", MIKAEL: "#7aa2ff", PAPA: "#6fd6ee", VIKA: "#ff8fb8", MAXIME: "#ffb26b" };
@@ -29,7 +29,8 @@ const SITES = [
     { id: "quantique", nom: "Routine · Quantique", ico: "◷" },
     { id: "maximum", nom: "Routine · Maximum avec le minimum", ico: "◷" },
     { id: "ses", nom: "Routine · SES, finance et économie", ico: "◷" },
-    { id: "parole", nom: "Routine · Fluidité verbale", ico: "◷" }
+    { id: "parole", nom: "Routine · Fluidité verbale", ico: "◷" },
+    { id: "articulation", nom: "Routine · Virelangues et articulation", ico: "◷" }
   ] },
   { id: "mathsite", nom: "MathSite", couleur: "#7aa2ff", signe: "Ω", activites: [
     { id: "evaluations", nom: "Évaluations", ico: "✎" },
@@ -116,9 +117,9 @@ async function charger() {
   const mdp = lireMdp();
   const etat = await appelerSuivi("/admin/etat", { motdepasse: mdp }, 20000);   // vérifie aussi le mot de passe
   const appel = (route, cle) => appelerSuivi(route, { motdepasse: mdp }, 25000).then(r => cle ? r[cle] : r);
-  const [rep, am, ex, par, prog, ms, titres, cat, pat, dfi] = await Promise.allSettled([
+  const [rep, am, ex, par, prog, ms, titres, cat, pat, dfi, art] = await Promise.allSettled([
     appel("/admin/reponses", "envois"), appel("/admin/am"), appel("/admin/examen", "examen"), appel("/admin/parole", "seances"),
-    appel("/admin/progres", "eleves"), chargerMathSite(), chargerTitres(), chargerCatalogue(), appel("/admin/pat", "essais"), appel("/admin/defi", "defis")
+    appel("/admin/progres", "eleves"), chargerMathSite(), chargerTitres(), chargerCatalogue(), appel("/admin/pat", "essais"), appel("/admin/defi", "defis"), appel("/admin/articulation", "seances")
   ]);
   const val = (r, route) => r.status === "fulfilled" ? [r.value, ""] : [null, route ? erreurRoute(r.reason, route) : (r.reason && r.reason.message) || "indisponible"];
   const d = { etat: etat.eleves || [], erreurs: {} };
@@ -130,6 +131,7 @@ async function charger() {
   [d.mathsite, d.erreurs.mathsite] = val(ms);
   [d.pat, d.erreurs.pat] = val(pat, "/admin/pat");
   [d.defisMo, d.erreurs.defisMo] = val(dfi, "/admin/defi");
+  [d.articulation, d.erreurs.articulation] = val(art, "/admin/articulation");
   d.titres = titres.status === "fulfilled" ? titres.value : {};
   d.catalogue = cat.status === "fulfilled" ? cat.value : {};
   return d;
@@ -178,7 +180,7 @@ function construire(d) {
     let e = parCle.get(cle);
     if (!e) {
       e = { cle, prenom, nom: prenom || `Élève ${emp.slice(0, 6)}`, classes: new Set(), empreintes: new Set(),
-        etats: [], envois: [], seances: [], amQuiz: [], amExos: [], defisMo: [], examen: [], pat: [], prog: {} };
+        etats: [], envois: [], seances: [], articulation: [], amQuiz: [], amExos: [], defisMo: [], examen: [], pat: [], prog: {} };
       parCle.set(cle, e);
     }
     if (emp) e.empreintes.add(emp);
@@ -188,6 +190,7 @@ function construire(d) {
   d.etat.forEach(x => eleve(x, x.empreinte).etats.push(x));
   (d.envois || []).forEach(x => eleve(x, empDe(x)).envois.push(x));
   (d.parole || []).forEach(x => eleve(x, empDe(x)).seances.push(x));
+  (d.articulation || []).forEach(x => eleve(x, empDe(x)).articulation.push(x));
   if (d.defisMo) d.defisMo.forEach(x => eleve(x, empDe(x)).defisMo.push(x));
   if (d.am) { d.am.quiz.forEach(x => eleve(x, empDe(x)).amQuiz.push(x)); d.am.exercices.forEach(x => eleve(x, empDe(x)).amExos.push(x)); }
   (d.examen || []).forEach(x => eleve(x, empDe(x)).examen.push(x));
@@ -265,6 +268,9 @@ function resume(e, site, act) {
       r.rouge = e.seances.filter(s => s.analyse && s.analyse.verifier && !s.notes).length;
       r.ambre = e.seances.filter(s => !s.notes && !s.notesAuto).length;
       r.texte = `${r.n}/100 jours · ${pluriel(e.seances.length, "séance")}`;
+    } else if (act === "articulation") {
+      r.rouge = e.articulation.reduce((n, s) => n + (aNoterArt(s) ? 1 : 0), 0);
+      r.texte = `${r.n}/${TOTAUX.articulation} jours · ${pluriel(e.articulation.length, "séance")}`;
     } else if (act === "maximum") {
       const notes = notesMaximum(e);
       r.texte = `${r.n}/${TOTAUX.maximum} jours${notes.length ? ` · ${pluriel(notes.length, "note")}` : ""}`;
@@ -425,13 +431,14 @@ function dessinerPanneau() {
   }
   z.innerHTML = h;
   if (p[0] === "a" && p[3] === "parole") Object.keys(SEANCES).forEach(majTotaux);
+  if (p[0] === "a" && p[3] === "articulation") (D.articulation || []).forEach(s => majArt(s.cle));
   if (CHOIX === "o/mathsite") ouvrirOutilMathSite();
   if (CHOIX === "o/ffjm") ouvrirSujetsFfjm();
 }
 
 // ---------- Vues : tous les élèves, un élève, un site ----------
 function erreursHtml() {
-  const libelles = { envois: "Probabilités et Technologie", am: "MathSite, autres matières", examen: "Examen FFJM", parole: "Fluidité verbale", progres: "Jeux des autres sites", mathsite: "Évaluations MathSite", defisMo: "Défis MorphoSite", pat: "Quiz des patterns" };
+  const libelles = { envois: "Probabilités et Technologie", am: "MathSite, autres matières", examen: "Examen FFJM", parole: "Fluidité verbale", articulation: "Virelangues et articulation", progres: "Jeux des autres sites", mathsite: "Évaluations MathSite", defisMo: "Défis MorphoSite", pat: "Quiz des patterns" };
   const l = Object.entries(D.erreurs).filter(([, v]) => v);
   return l.length ? `<div class="bloc-ee"><p class="erreur" style="margin:0">Certaines données n'ont pas pu être chargées :</p><ul class="small">${l.map(([k, v]) => `<li><b>${esc(libelles[k] || k)}</b> : ${esc(v)}</li>`).join("")}</ul></div>` : "";
 }
@@ -477,6 +484,7 @@ function activiteHtml(e, s, a) {
     "routinesite/ses": () => routineHtml(e, "ses"),
     "routinesite/maximum": () => maximumHtml(e),
     "routinesite/parole": () => paroleHtml(e),
+    "routinesite/articulation": () => articulationHtml(e),
     "mathsite/evaluations": () => evaluationsHtml(e),
     "mathsite/examen": () => examenHtml(e),
     "mathsite/defis": () => defisHtml(e),
@@ -498,6 +506,7 @@ const classeNote = n20 => n20 >= 14 ? "note-bonne" : n20 >= 10 ? "note-moyenne" 
 // RoutineSite : grille des jours + corrections de Claude
 const appelRemise = (empreinte, nom, routine, jour) => {
   const j = jour === "tous" ? "'tous'" : jour;
+  if (routine === "articulation") return `reinitArt('${empreinte}','${esc(nom)}',${j})`;
   return routine === "parole" ? `reinitParole('${empreinte}','${esc(nom)}',${j})` : `remettre('${empreinte}','${esc(nom)}','${routine}',${j})`;
 };
 function grilleJours(e, routine) {

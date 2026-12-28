@@ -40,7 +40,8 @@
 
 <main class="page" id="contenu"><p class="sous-titre">Chargement…</p></main>
 
-<script src="commun.js?v=3"></script>
+<script src="commun.js?v=4"></script>
+<script src="articulation-phrases.js"></script>
 <script>
 const ROUTINES = {
   probabilites: { nom: "Probabilités en 100 jours", fichier: "data/probabilites.json" },
@@ -48,7 +49,8 @@ const ROUTINES = {
   quantique: { nom: "La quantique en 20 jours", fichier: "data/quantique.json" },
   maximum: { nom: "Le maximum avec le minimum en 50 jours", fichier: "data/maximum.json" },
   ses: { nom: "SES, finance et économie en 50 jours", fichier: "data/ses.json" },
-  parole: { nom: "Fluidité verbale en 100 jours", fichier: null }
+  parole: { nom: "Fluidité verbale en 100 jours", fichier: null },
+  articulation: { nom: "Virelangues et articulation en 25 jours", fichier: null }
 };
 
 (async function () {
@@ -66,6 +68,12 @@ const ROUTINES = {
       for (let m = 1; m <= 10; m++) {
         donnees.modules.push({ id: m, titre: `Jours ${(m - 1) * 10 + 1} à ${m * 10}`, niveau: "Association de mots + discours improvisé" });
         for (let n = (m - 1) * 10 + 1; n <= m * 10; n++) donnees.jours.push({ n, module: m, titre: "Séance de parole" });
+      }
+    } else if (cle === "articulation") {
+      donnees = { modules: [], jours: [] };
+      for (let m = 1; m <= 5; m++) {
+        donnees.modules.push({ id: m, titre: `Jours ${m * 5 - 4} à ${m * 5}`, niveau: "2 virelangues et 2 articulations par jour" });
+        for (let n = m * 5 - 4; n <= m * 5; n++) donnees.jours.push({ n, module: m, titre: titreJourArt(n) });
       }
     } else donnees = await (await fetch(ROUTINES[cle].fichier, { cache: "no-cache" })).json();
   }

@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<script src="famzak-verrou.js?v=3" onerror="document.documentElement.hidden=true"></script>
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Virelangues et articulation · RoutineSite</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  :root { --ambre: #e3b053; }
+  .art { padding: 10px 14px 24px; }
+  .art h1 { font-size: 1.25rem; margin: 0 0 2px; }
+  .art h2 { font-size: 1rem; margin: 0 0 4px; }
+  .small { font-size: .84rem; color: var(--doux); }
+  .banner { border: 1px solid var(--bord); border-left: 4px solid var(--ambre); background: var(--panneau); padding: 8px 12px; border-radius: 8px; margin: 8px 0; font-size: .9rem; }
+  .tete { display: flex; justify-content: space-between; gap: 6px 20px; flex-wrap: wrap; align-items: baseline; }
+  .cols { display: grid; grid-template-columns: minmax(0, 3fr) minmax(280px, 1fr); gap: 12px; align-items: start; margin-top: 8px; }
+  .phrases { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+  .card { background: var(--panneau); border: 1px solid var(--bord); border-radius: 12px; padding: 12px 14px; min-width: 0; }
+  .card.active { border-color: var(--bleu); box-shadow: 0 0 0 1px var(--bleu); }
+  .phrase { font-size: 1.22rem; line-height: 1.5; font-weight: 600; margin: 4px 0 6px; overflow-wrap: anywhere; }
+  .phrase span { border-radius: 4px; padding: 1px 0; transition: background .15s, color .15s; }
+  .phrase span.dit { color: var(--bleu); }
+  .phrase span.ici { background: var(--bleu); color: #0f1116; box-shadow: 0 0 0 2px var(--bleu); }
+  .rep { border-top: 1px solid var(--bord); padding: 8px 0 6px; }
+  .rep-tete { display: flex; align-items: center; gap: 8px 10px; flex-wrap: wrap; }
+  .rep-nom { flex: 1 1 160px; font-size: .92rem; }
+  .rep-nom b { display: block; }
+  .rep-note { font-size: 1.05rem; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .art button { font: inherit; font-size: .88rem; cursor: pointer; border-radius: 8px; border: 1px solid var(--bord); background: var(--panneau-2); color: var(--texte); padding: 6px 12px; }
+  .art button.primary { background: var(--bleu); color: #0f1116; border-color: var(--bleu); font-weight: 700; }
+  .art button.stop { background: var(--rouge); color: #0f1116; border-color: var(--rouge); font-weight: 700; }
+  .art button:disabled { opacity: .45; cursor: not-allowed; }
+  .conseils { margin: 4px 0 0; padding-left: 18px; font-size: .88rem; }
+  .rep details { border: 0; padding: 4px 0 0; font-size: .86rem; }
+  .rep summary { font-weight: 400; }
+  .live { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 6px 0; padding: 8px 10px; border: 1px solid var(--bleu); border-radius: 8px; }
+  .live b { font-size: 1.05rem; }
+  .meter { height: 6px; width: 90px; border-radius: 6px; background: var(--bord); overflow: hidden; }
+  .meter i { display: block; height: 100%; width: 0; background: var(--vert); }
+  .timer { font-variant-numeric: tabular-nums; }
+  .colonne { position: sticky; top: 8px; display: grid; gap: 12px; }
+  .total b { font-size: 1.7rem; font-variant-numeric: tabular-nums; }
+  .cases { display: grid; grid-template-columns: auto repeat(3, 1fr); gap: 4px; margin: 10px 0; font-size: .82rem; align-items: center; }
+  .cases > span { text-align: center; padding: 5px 2px; border: 1px solid var(--bord); border-radius: 6px; font-variant-numeric: tabular-nums; }
+  .cases > .lib { border: 0; text-align: left; color: var(--doux); padding: 2px 6px 2px 0; }
+  .cases > .col { border: 0; color: var(--doux); }
+  .bonne { color: var(--vert); } .moyenne { color: var(--ambre); } .faible { color: var(--rouge); }
+  .notes-tab { border-collapse: collapse; margin: 6px 0; font-size: .88rem; }
+  .notes-tab td, .notes-tab th { padding: 3px 12px 3px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--bord); }
+  .notes-tab th { color: var(--doux); font-weight: 600; }
+  .defile { overflow-x: auto; }
+  .suivi { margin-top: 12px; }
+  .save { min-height: 1.3em; font-size: .85rem; margin: 6px 0 0; } .save.ok { color: var(--vert); } .save.ko { color: var(--ambre); }
+  audio { width: 100%; margin: 6px 0 0; height: 36px; }
+  @media (max-width: 1000px) { .cols { grid-template-columns: minmax(0, 1fr); } .colonne { position: static; } }
+  @media (max-width: 720px) { .rep-nom { flex-basis: 110px; } .phrases { grid-template-columns: minmax(0, 1fr); } .art button { padding: 9px 14px; } }
+</style>
+</head>
+<body>
+
+<header id="navbar">
+  <div class="nav-left"><a class="famzak-retour" href="https://famzak.github.io/" title="Retour à FamZakSites" style="flex:none;white-space:nowrap;font-size:.85rem;color:#9fb3d6;text-decoration:none;margin-right:1rem">&larr; FamZakSites</a>
+    <div class="logo-mark" aria-hidden="true">30'</div>
+    <div class="logo-text">
+      <span class="logo">RoutineSite</span>
+      <span class="logo-tagline">30 minutes par jour</span>
+    </div>
+  </div>
+  <nav class="nav-links" aria-label="Navigation">
+    <a href="index.html">Accueil</a>
+  </nav>
+</header>
+
+<main class="page art" id="contenu" hidden>
+  <div class="tete">
+    <h1>Virelangues et articulation, jour <span id="jourN"></span> sur 25</h1>
+    <span class="small" id="navJour"></span>
+  </div>
+  <p class="small" style="margin:2px 0 0">Dis chaque phrase 3 fois en articulant bien : très lentement, moyennement lentement, puis normalement. Chaque répétition est notée sur 50, et les 12 notes font le total du jour.</p>
+  <div id="compat" class="banner" hidden></div>
+  <div class="cols">
+    <div>
+      <div class="phrases" id="phrases"></div>
+      <section class="card suivi" id="suivi"></section>
+    </div>
+    <div class="colonne">
+      <section class="card total" id="total"></section>
+      <section class="card small">
+        <p style="margin:0 0 6px">Mets-toi au calme, à 20 ou 30 cm du micro. Attends le signal « Parle ! », et suis le mot surligné pour garder la bonne vitesse.</p>
+        <p style="margin:0">Tes enregistrements vont dans une archive privée, que seul ton enseignant peut écouter.</p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script src="commun.js?v=4"></script>
+<script src="parole-grille.js"></script>
+<script src="parole-mesures.js"></script>
+<script src="articulation-mesures.js"></script>
+<script src="articulation-phrases.js"></script>
+<script>
+const ATTENTE = 1.2;                 // silence demandé avant « Parle ! », en secondes (sert à mesurer le bruit de fond)
+const FIN_SILENCE = 3;               // l'enregistrement s'arrête seul après ce silence
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const el = id => document.getElementById(id);
+const attendre = ms => new Promise(r => setTimeout(r, ms));
+const dateLongue = iso => new Date(iso).toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" });
+const classeNote = t => t >= 40 ? "bonne" : t >= 25 ? "moyenne" : "faible";
+
+let SESSION = null, JOUR = 1, PH = null, S = null, SEANCES = [];
+let ENCOURS = null;                  // répétition en cours d'enregistrement : { id, stop }
+const SONS = {};                     // id -> adresse de l'enregistrement, tant que la page est ouverte
+let MESSAGE = { ok: true, texte: "" };
+
+// ---------- Séance du jour, gardée aussi sur l'appareil ----------
+const cleLocale = () => `routinesite:articulation:${normaliser(SESSION.code)}:${JOUR}`;
+function lireLocale() { try { return JSON.parse(localStorage.getItem(cleLocale())) || null; } catch (e) { return null; } }
+function ecrireLocale() { try { localStorage.setItem(cleLocale(), JSON.stringify(S)); } catch (e) {} }
+const nouvelleSeance = () => ({ seance: String(Date.now()), jour: JOUR, date: new Date().toISOString(), reps: {}, notes: {}, envoye: true });
+
+async function chargerSeances() {
+  try { return (await appelerSuivi("/articulation/etat", { classe: SESSION.classe, code: SESSION.code }, 12000)).seances; } catch (e) { return null; }
+}
+// Reprend la séance de l'appareil (rafraîchissement, réseau coupé) ou la dernière du serveur (autre appareil).
+// Une séance déjà envoyée mais absente du serveur a été remise à zéro par l'enseignant : on repart de rien.
+function choisirSeance(serveur) {
+  const locale = lireLocale(), dernieres = (serveur || []).filter(s => s.jour === JOUR);
+  if (locale && Object.keys(locale.reps || {}).length) {
+    const s = dernieres.find(x => x.seance === locale.seance);
+    if (s) {
+      const reps = { ...s.reps };
+      let enPlus = false;
+      Object.entries(locale.reps).forEach(([id, r]) => { if (!reps[id] || reps[id].le < r.le) { reps[id] = r; enPlus = true; } });
+      return { ...s, reps, envoye: !enPlus };
+    }
+    if (!serveur || !locale.envoye) return locale;
+  }
+  return dernieres.length ? { ...dernieres[dernieres.length - 1], envoye: true } : nouvelleSeance();
+}
+// Envois l'un après l'autre : la séance entière à chaque fois, puis l'enregistrement audio de la répétition.
+let FILE = Promise.resolve();
+const enFile = f => (FILE = FILE.then(f, f));
+function dire(ok, texte) { MESSAGE = { ok, texte }; const z = el("sauvegarde"); if (z) { z.textContent = texte; z.className = "save " + (ok ? "ok" : "ko"); } }
+async function envoyer(s) {
+  try {
+    const r = await appelerSuivi("/articulation/enregistrer", { classe: SESSION.classe, code: SESSION.code, jour: s.jour, seance: s.seance, reps: s.reps }, 15000);
+    s.envoye = true;
+    if (r.complet) ajouterJour("articulation", SESSION.code, s.jour);
+    dire(true, r.complet ? `✓ Les 12 répétitions sont enregistrées : le jour ${s.jour} est fait.` : "✓ Enregistré sur le site.");
+    return true;
+  } catch (e) {
+    dire(false, `⚠ Gardé sur cet appareil, pas encore envoyé (${e.message}). L'envoi reprendra à la prochaine répétition ou à la prochaine ouverture de la page.`);
+    return false;
+  } finally { if (s === S) ecrireLocale(); }
+}
+async function archiver(s, id, blob) {
+  const rep = s.reps[id];
+  if (!blob || !rep) return;
+  try {
+    const b64 = await new Promise((ok, ko) => { const fr = new FileReader(); fr.onload = () => ok(String(fr.result).split(",")[1]); fr.onerror = () => ko(new Error("lecture audio")); fr.readAsDataURL(blob); });
+    const r = await appelerSuivi("/articulation/audio", { classe: SESSION.classe, code: SESSION.code, jour: s.jour, seance: s.seance, rep: id, mime: blob.type || "audio/webm", audio: b64 }, 60000);
+    rep.audio = r.fichier; s.envoye = false;
+    await envoyer(s);
+  } catch (e) { dire(false, `⚠ La note est gardée, mais l'enregistrement audio n'a pas été archivé (${e.message}).`); }
+}
+
+// ---------- Affichage ----------
+const prochaine = () => REPS_ART.find(id => !S.reps[id]) || null;
+const n1 = x => nf(x, 1);
+function repHtml(p, v) {
+  const id = `${p}-${v.n}`, r = S.reps[id], t = r ? totalRep(S, id) : null, n = r && notesRep(S, id), suivante = prochaine() === id;
+  const corrigee = r && (S.notes || {})[id];
+  return `<div class="rep" data-rep="${id}">
+    <div class="rep-tete">
+      <span class="rep-nom"><b>${v.nom}</b><span class="small">vise environ ${n1(secondesVisees(PH[p].texte, v.n))} s</span></span>
+      ${r ? `<span class="rep-note ${t == null ? "" : classeNote(t)}">${t == null ? "note en attente" : `${n1(t)} / 50`}</span>` : ""}
+      <button type="button" data-parler="${id}" class="${suivante ? "primary" : ""}" aria-label="${r ? "Refaire" : "Parler"} : ${v.nom.toLowerCase()}">${r ? "↻ Refaire" : "🎙 Parler"}</button>
+    </div>
+    <div data-live hidden></div>
+    ${r ? `<ul class="conseils">${corrigee ? "<li>Note revue par ton enseignant.</li>" : conseilsRep(PH[p].texte, v.n, r).map(c => `<li>${esc(c)}</li>`).join("")}</ul>
+    <details><summary>Détail de la note</summary>
+      <table class="notes-tab"><tbody>${GRILLE_ART.map(c => `<tr><td>${esc(c.nom)}</td><td><b>${n[c.id] == null ? "à noter par ton enseignant" : n1(n[c.id])}</b></td><td class="small">/ ${c.max}</td></tr>`).join("")}</tbody></table>
+      <p class="small" style="margin:4px 0">Phrase dite en ${n1(r.parle)} s. Texte entendu : ${r.texte ? `« ${esc(r.texte)} »` : "rien n'a été reconnu"}</p>
+      ${SONS[id] ? `<audio controls src="${SONS[id]}"></audio>` : ""}</details>` : ""}
+  </div>`;
+}
+function carteHtml([p, nom]) {
+  const mots = PH[p].texte.split(/\s+/).map((m, i) => `<span data-mot="${i}">${esc(m)}</span>`).join(" ");
+  return `<section class="card" id="carte-${p}">
+    <div class="tete"><h2>${nom}</h2><button type="button" data-ecouter="${p}">🔊 Écouter la phrase</button></div>
+    <p class="phrase">${mots}</p>
+    <p class="small" style="margin:0 0 8px"><b>${esc(PH[p].nomSons)}.</b> ${esc(PH[p].conseil)}</p>
+    ${VITESSES.map(v => repHtml(p, v)).join("")}</section>`;
+}
+function totalHtml() {
+  const t = totalJourArt(S), reste = 12 - t.faites;
+  const cellules = PHRASES_ART.map(([p, nom]) => `<span class="lib">${nom}</span>` + VITESSES.map(v => {
+    const x = totalRep(S, `${p}-${v.n}`); return `<span class="${x == null ? "" : classeNote(x)}">${x == null ? (S.reps[`${p}-${v.n}`] ? "…" : "–") : n1(x)}</span>`; }).join("")).join("");
+  const entete = t.complet ? `<b>${n1(t.somme)}</b> / ${TOTAL_JOUR_ART}<br>soit <strong>${n1(t.pct)} / 100</strong>, ${esc(niveauNote(t.pct))}`
+    : t.notees ? `<b>${n1(t.somme)}</b> / ${t.max}<br><span class="small">${reste ? `encore ${reste} répétition${reste > 1 ? "s" : ""} sur 12` : "ton enseignant doit compléter une note"}</span>` : `<span class="small">Le total se remplit après chaque répétition, jusqu'à ${TOTAL_JOUR_ART} points.</span>`;
+  return `<h2>Total du jour</h2><p style="margin:4px 0">${entete}</p>
+    <div class="cases"><span class="lib"></span><span class="col">Très lent</span><span class="col">Moyen</span><span class="col">Normal</span>${cellules}</div>
+    ${S.retour ? `<p style="margin:8px 0;white-space:pre-wrap"><strong>Mot de ton enseignant :</strong> ${esc(S.retour)}</p>` : ""}
+    ${t.complet ? bilanJour(PH, S).map(x => `<p style="margin:6px 0;font-size:.92rem">${esc(x)}</p>`).join("") + `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">${JOUR < 25 ? `<a class="btn" href="?j=${JOUR + 1}">Jour ${JOUR + 1}</a>` : ""}<button type="button" data-recommencer>Refaire tout le jour ${JOUR}</button></div>` : ""}
+    <p class="save ${MESSAGE.ok ? "ok" : "ko"}" id="sauvegarde" role="status">${esc(MESSAGE.texte)}</p>`;
+}
+function suiviHtml() {
+  const l = [...SEANCES.filter(s => s.seance !== S.seance), ...(Object.keys(S.reps).length ? [S] : [])].sort((a, b) => String(a.date).localeCompare(String(b.date)));
+  const pts = l.map(s => ({ s, t: totalJourArt(s) })).filter(x => x.t.complet).map(x => ({ pct: x.t.pct, etiquette: `Jour ${x.s.jour}, ${dateLongue(x.s.date)}`, court: "J" + x.s.jour }));
+  return `<h2>Mon suivi</h2>${l.length ? `${courbeSvg(pts)}<div class="defile"><table class="notes-tab"><thead><tr><th>Jour</th><th>Date</th><th>Répétitions</th><th>Total</th><th>Sur 100</th></tr></thead><tbody>${
+    l.slice().reverse().map(s => { const t = totalJourArt(s); return `<tr><td><a class="lien" href="?j=${s.jour}">${s.jour}</a></td><td>${esc(dateLongue(s.date))}</td><td>${t.faites} / 12</td><td>${t.notees ? `<b>${n1(t.somme)}</b> / ${t.max}` : "–"}</td><td>${t.complet ? `${n1(t.pct)} · ${esc(niveauNote(t.pct))}` : "en cours"}</td></tr>`; }).join("")
+  }</tbody></table></div>` : `<p class="small">Tes notes apparaîtront ici, jour après jour.</p>`}${grilleArtHtml()}`;
+}
+function afficher() {
+  el("phrases").innerHTML = PHRASES_ART.map(carteHtml).join("");
+  el("total").innerHTML = totalHtml();
+  el("suivi").innerHTML = suiviHtml();
+}
+
+// ---------- Enregistrement d'une répétition ----------
+function demarrerReco() {
+  if (!SR) return null;
+  const r = new SR(); r.lang = "fr-FR"; r.continuous = true; r.interimResults = true; r.maxAlternatives = 5;
+  let finals = [], interim = "", actif = true, fini;
+  const promesse = new Promise(ok => { fini = ok; });
+  r.onresult = e => { interim = ""; for (let i = e.resultIndex; i < e.results.length; i++) { const x = e.results[i]; if (x.isFinal) finals.push([...x].map(a => a.transcript.trim())); else interim += x[0].transcript; } };
+  r.onerror = e => { if (["not-allowed", "service-not-allowed", "network", "audio-capture"].includes(e.error)) actif = false; };
+  r.onend = () => { if (actif) { try { r.start(); } catch (_) { fini(); } } else fini(); };
+  try { r.start(); } catch (_) { return null; }
+  // Segments reconnus, chacun avec ses écritures possibles.
+  return { arreter() { actif = false; try { r.stop(); } catch (_) {} const t = setTimeout(fini, 2000); return promesse.then(() => { clearTimeout(t); return interim.trim() ? [...finals, [interim.trim()]] : finals; }); } };
+}
+async function parler(id) {
+  if (ENCOURS) return;
+  const [p, n] = id.split("-"), vitesse = Number(n), phrase = PH[p], zone = document.querySelector(`[data-rep="${id}"] [data-live]`), carte = el("carte-" + p);
+  const seance = S;
+  ENCOURS = { id, stop: false };
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  document.querySelectorAll("[data-parler],[data-ecouter],[data-recommencer]").forEach(b => { b.disabled = true; });
+  zone.hidden = false; zone.className = "live"; zone.innerHTML = `<b data-etat role="status">Autorise le micro…</b>`;
+  carte.classList.add("active");
+  const terminer = msg => {
+    ENCOURS = null; afficher();
+    if (msg) { const z = document.querySelector(`[data-rep="${id}"] [data-live]`); z.hidden = false; z.className = "banner"; z.textContent = msg; }
+  };
+  let flux;
+  try { flux = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: false, autoGainControl: false } }); }
+  catch (e) { return terminer("Micro inaccessible : autorise le micro dans le navigateur, puis recommence."); }
+  let ctx;
+  try {
+    ctx = new (window.AudioContext || window.webkitAudioContext)(); try { await ctx.resume(); } catch (_) {}
+    const an = ctx.createAnalyser(); an.fftSize = 2048; ctx.createMediaStreamSource(flux).connect(an);
+    const buf = new Float32Array(an.fftSize), niveau = () => { an.getFloatTimeDomainData(buf); let s = 0; for (const x of buf) s += x * x; return Math.sqrt(s / buf.length); };
+    const morceaux = []; let rec = null;
+    try { try { rec = new MediaRecorder(flux, { audioBitsPerSecond: 32000 }); } catch (_) { rec = new MediaRecorder(flux); } rec.ondataavailable = e => { if (e.data.size) morceaux.push(e.data); }; rec.start(); } catch (_) { rec = null; }
+    const t0 = performance.now(), reco = demarrerReco();
+    zone.innerHTML = `<b data-etat role="status">Silence…</b><span class="timer" data-temps></span><span class="meter" title="Niveau du micro"><i data-meter></i></span><button type="button" class="stop" data-fini disabled>■ J'ai fini</button>`;
+    const q = s => zone.querySelector(s), mots = [...carte.querySelectorAll("[data-mot]")];
+    // Guide : chaque mot est surligné au moment où il faudrait le dire à la vitesse demandée.
+    const fins = []; mots.reduce((s, m) => { s += Math.max(.5, syllabesDe(m.textContent)); fins.push(s); return s; }, 0);
+    const vise = secondesVisees(phrase.texte, vitesse), limite = Math.min(150, Math.max(15, vise * 3));
+    const trames = []; let parti = false, derniere = 0, debutVoix = 0;
+    while (true) {
+      const t = (performance.now() - t0) / 1000, r = niveau();
+      trames.push({ t, rms: r, f0: null });
+      q("[data-meter]").style.width = Math.min(100, r * 600) + "%";
+      if (t >= ATTENTE) {
+        if (!parti) { parti = true; q("[data-etat]").textContent = "Parle !"; q("[data-fini]").disabled = false; }
+        const seuil = seuilCourt(trames, ATTENTE), ecoule = t - ATTENTE;
+        if (r > seuil) { derniere = t; if (!debutVoix) debutVoix = t; }
+        q("[data-temps]").textContent = `${ecoule.toFixed(0)} s / environ ${n1(vise)} s`;
+        const avance = debutVoix ? (t - debutVoix) / vise * fins[fins.length - 1] : 0, ici = fins.findIndex(f => f > avance);
+        mots.forEach((m, i) => { m.className = ici < 0 || i < ici ? "dit" : i === ici ? "ici" : ""; });
+        if (ENCOURS.stop || (debutVoix && t - derniere > FIN_SILENCE) || (!debutVoix && ecoule > 10) || ecoule > limite) break;
+      }
+      await attendre(50);
+    }
+    let duree = (performance.now() - t0) / 1000;
+    q("[data-etat]").textContent = "Analyse…"; q("[data-fini]").disabled = true;
+    const arret = rec && rec.state !== "inactive" ? new Promise(ok => { rec.onstop = ok; rec.stop(); }) : null;
+    const segments = reco ? await reco.arreter() : [];
+    if (arret) await Promise.race([arret, attendre(1500)]);
+    const blob = morceaux.length ? new Blob(morceaux, { type: rec.mimeType || "audio/webm" }) : null;
+    // Mesures sur l'enregistrement lui-même ; sur les trames relevées en direct s'il manque ou ne se décode pas.
+    let m = null;
+    if (blob) try {
+      const son = await Promise.race([blob.arrayBuffer().then(decoderEnregistrement), attendre(8000).then(() => { throw new Error("délai"); })]);
+      if (son.duration >= duree - 1) m = mesurerVoix(tramesEnregistrement(son.getChannelData(0), son.sampleRate), son.duration, ATTENTE);
+    } catch (e) {}
+    if (!m) m = mesurerVoix(trames, duree, ATTENTE);
+    if (!m.aParle) return terminer("Aucune voix détectée : rapproche-toi du micro et recommence. Cet essai ne compte pas.");
+    const e = meilleureEcoute(phrase.texte, ecrituresPossibles(phrase.texte, segments, phrase.sons), phrase.sons);
+    const { auto, debit } = noterRepetition(phrase.texte, vitesse, m, e), avant = seance.reps[id];
+    seance.reps[id] = { ...m, debit, texte: e ? e.texte : "", part: e ? e.part : null, partSons: e ? e.partSons : null, manquants: e ? e.manquants : [], confus: e ? e.confus : {},
+      auto, le: Date.now(), essais: avant ? (avant.essais || 1) + 1 : 1 };
+    if (seance.notes) delete seance.notes[id];
+    seance.envoye = false; ecrireLocale();
+    if (SONS[id]) URL.revokeObjectURL(SONS[id]);
+    if (blob) SONS[id] = URL.createObjectURL(blob); else delete SONS[id];
+    enFile(() => envoyer(seance)); enFile(() => archiver(seance, id, blob));
+    terminer();
+    const suite = prochaine(), b = suite && document.querySelector(`[data-parler="${suite}"]`);
+    if (b) b.focus({ preventScroll: suite.startsWith(p) });
+  } catch (e) {
+    terminer("L'enregistrement a échoué (" + e.message + ") : recommence.");
+  } finally { flux.getTracks().forEach(t => t.stop()); if (ctx) try { ctx.close(); } catch (_) {} }
+}
+
+document.addEventListener("click", ev => {
+  const b = ev.target.closest("button"); if (!b) return;
+  if (b.dataset.parler) parler(b.dataset.parler);
+  else if (b.hasAttribute("data-fini")) { if (ENCOURS) ENCOURS.stop = true; }
+  else if (b.dataset.ecouter && window.speechSynthesis) {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(PH[b.dataset.ecouter].texte); u.lang = "fr-FR"; u.rate = 0.8; speechSynthesis.speak(u);
+  } else if (b.hasAttribute("data-recommencer")) {
+    if (!confirm("Refaire les 12 répétitions ? Tes notes actuelles restent dans ton suivi.")) return;
+    SEANCES = [...SEANCES.filter(s => s.seance !== S.seance), S];
+    S = nouvelleSeance(); Object.keys(SONS).forEach(k => delete SONS[k]); dire(true, ""); ecrireLocale(); afficher(); scrollTo(0, 0);
+  }
+});
+
+// ---------- Accès : même code ZF que le reste du site ----------
+sessionValide().then(async s => {
+  if (!s) { location.replace("index.html"); return; }
+  SESSION = s;
+  const q = parseInt(new URLSearchParams(location.search).get("j"), 10), faits = lireJours("articulation", s.code);
+  JOUR = q >= 1 && q <= 25 ? q : (Array.from({ length: 25 }, (_, i) => i + 1).find(n => !faits.includes(n)) || 25);
+  PH = JOURS_ARTICULATION[JOUR - 1];
+  el("jourN").textContent = JOUR;
+  el("navJour").innerHTML = [JOUR > 1 ? `<a class="lien" href="?j=${JOUR - 1}">← jour ${JOUR - 1}</a>` : "", JOUR < 25 ? `<a class="lien" href="?j=${JOUR + 1}">jour ${JOUR + 1} →</a>` : ""].filter(Boolean).join(" · ");
+  const pb = !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia ? "Ce navigateur ne donne pas accès au micro : ouvre cette page dans Chrome."
+    : !SR ? "Ce navigateur ne reconnaît pas la parole : le rythme et la continuité seront notés, mais ton enseignant devra noter les mots et les sons. Utilise plutôt Chrome." : "";
+  if (pb) { el("compat").textContent = pb; el("compat").hidden = false; }
+  const serveur = await chargerSeances();
+  SEANCES = serveur || [];
+  S = choisirSeance(serveur);
+  if (!serveur) dire(false, "Le serveur de suivi n'a pas répondu : tes notes sont gardées sur cet appareil et seront envoyées plus tard.");
+  afficher();
+  el("contenu").hidden = false;
+  if (!S.envoye) enFile(() => envoyer(S));
+});
+</script>
+</body>
+</html>
