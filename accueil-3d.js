@@ -1,4 +1,4 @@
-/* RoutineSite : les 5 scènes de l'accueil en 3D (SVG + petit moteur de projection, sans bibliothèque). */
+/* RoutineSite : les 6 scènes de l'accueil en 3D (SVG + petit moteur de projection, sans bibliothèque). */
 (function(){
 const F=600, D=600, NS='http://www.w3.org/2000/svg';
 const RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -313,7 +313,34 @@ function maxDyn(t){
   return o;
 }
 
+/* ---------- 6. L'économie ---------- */
+/* Des piles de pièces qui grandissent ; au-dessus, l'offre et la demande se croisent au prix d'équilibre. */
+const PILES=[[-6,-40,3],[22,-40,5],[50,-40,7],[78,-40,10]];
+function economie(){
+  const o=floor(118,'rFloorC','#4fd0e0');
+  o.push(...eleve(-62,20,1.05,'#4fd0e0',{mains:[[-14,-36,8],[16,16,20]],pas:1}));
+  return o;
+}
+function piece(x,y,z,r,b){
+  return [{t:'poly',p:ring(r,0,20,0,2*Math.PI,(r,a)=>[x+r*Math.cos(a),y,z+r*Math.sin(a)]),fill:'#9a6b16',b:b},
+    {t:'poly',p:ring(r,0,20,0,2*Math.PI,(r,a)=>[x+r*Math.cos(a),y+4,z+r*Math.sin(a)]),fill:'#ffd76a',s:'#b98420',b:b+1}];
+}
+function ecoDyn(t){
+  if(RM)t=7;
+  const o=[],u=t%11,k=Math.min(1,u/5);
+  PILES.forEach(([x,z,n])=>{const m=n*k;for(let i=0;i<Math.ceil(m);i++){const chute=i>=Math.floor(m)?(1-(m-i))*26:0;o.push(...piece(x,FY+2+i*6.5+chute,z,11,i*4));}});
+  const X=f=>-28+f*112,Y=f=>16+f*74,Z=10,w=doux(Math.max(0,Math.min(1,(u-3)/3)));
+  o.push({t:'l',p:[[X(0),Y(1.08),Z],[X(0),Y(0),Z],[X(1.05),Y(0),Z]],s:'#cfeff4',o:.7,w:1.6,b:200});
+  const trait=(f,c)=>{const P=[];for(let i=0;i<=20;i++){const q=.08+.84*i/20*w;P.push([X(q),Y(f(q)),Z]);}o.push({t:'l',p:P,s:c,o:.95,w:3,b:210});};
+  if(w>0){trait(q=>q,'#ffb35c');trait(q=>1-q,'#4fd0e0');}
+  if(u>6.2){const q=Math.min(1,(u-6.2)/.8);o.push({t:'b',p:[[X(.5),Y(.5),Z]],r:4+5*q,fill:'#fff',b:230});
+    for(let n=0;n<2;n++){const e=((u-6.2)*.6+n*.5)%1;o.push({t:'l',p:ring(8+e*26,0,32,0,2*Math.PI,(r,a)=>[X(.5)+r*Math.cos(a),Y(.5)+r*Math.sin(a),Z]),s:'#fff',o:f1((1-e)*.7),w:1.6,b:220});}
+    o.push({t:'tx',p:[[X(.5),Y(1.2),Z]],s:'équilibre',fs:13,fw:700,fill:'#e6fbff',b:3000});}
+  return o;
+}
+
 const DEFS={
+economie:`<radialGradient id="rFloorC"><stop offset="0" stop-color="#4fd0e0" stop-opacity=".34"/><stop offset="1" stop-color="#4fd0e0" stop-opacity=".03"/></radialGradient>`,
 maximum:`<radialGradient id="rFloorY"><stop offset="0" stop-color="#ffd23f" stop-opacity=".32"/><stop offset="1" stop-color="#ffd23f" stop-opacity=".03"/></radialGradient>`,
 quantique:`<radialGradient id="rFloorV"><stop offset="0" stop-color="#b58cff" stop-opacity=".42"/><stop offset="1" stop-color="#b58cff" stop-opacity=".03"/></radialGradient>
 <radialGradient id="rAura"><stop offset="0" stop-color="#b58cff" stop-opacity=".55"/><stop offset=".55" stop-color="#60deff" stop-opacity=".14"/><stop offset="1" stop-color="#60deff" stop-opacity="0"/></radialGradient>
@@ -326,6 +353,7 @@ techno:`<radialGradient id="rFloorG"><stop offset="0" stop-color="#5fc98a" stop-
 orateur:`<radialGradient id="rFloorR"><stop offset="0" stop-color="#ff6b6b" stop-opacity=".35"/><stop offset="1" stop-color="#ff6b6b" stop-opacity=".03"/></radialGradient>`};
 const PEAU='<radialGradient id="rPeau" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#ffe2c8"/><stop offset=".6" stop-color="#e9b48c"/><stop offset="1" stop-color="#9a6a48"/></radialGradient>';
 const CFG={
+  economie:{build:economie,dyn:ecoDyn,pitch:.36,cx:172,cy:178,yaw0:-.1,auto:t=>.35*Math.sin(t*.24)},
   probas:{build:probas,dyn:probasDyn,pitch:.36,cx:180,cy:168,yaw0:-.35,auto:t=>.45*Math.sin(t*.3)},
   techno:{build:techno,dyn:technoDyn,pitch:.36,cx:180,cy:172,yaw0:.3,auto:t=>.4*Math.sin(t*.27)},
   orateur:{build:orateur,dyn:orateurDyn,pitch:.34,cx:180,cy:172,auto:t=>.45*Math.sin(t*.25)},

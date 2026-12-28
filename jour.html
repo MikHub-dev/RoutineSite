@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Séance du jour · RoutineSite</title>
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="contenu.css">
+<link rel="stylesheet" href="contenu.css?v=2">
 <link rel="stylesheet" href="vendor/katex/katex.min.css">
 <style>
   .seance { max-width: none; }
@@ -77,13 +77,14 @@
 
 <main class="page seance" id="contenu"><p class="sous-titre">Chargement…</p></main>
 
-<script src="commun.js?v=2"></script>
+<script src="commun.js?v=3"></script>
 <script src="vendor/katex/katex.min.js"></script>
 <script>
 const ROUTINES = {
   probabilites: { nom: "Probabilités en 100 jours", court: "Probabilités", fichier: "data/probabilites.json" },
   technologie: { nom: "Technologie numérique en 50 jours", court: "Technologie numérique", fichier: "data/technologie.json", figures: "data/figures/technologie" },
-  quantique: { nom: "La quantique en 20 jours", court: "Quantique", fichier: "data/quantique.json", temps: [8, 7], corrigeApresNote: true }
+  quantique: { nom: "La quantique en 20 jours", court: "Quantique", fichier: "data/quantique.json", temps: [8, 7], corrigeApresNote: true },
+  ses: { nom: "SES, finance et économie en 50 jours", court: "SES, finance et économie", fichier: "data/ses.json", temps: [12, 8, 10], corrigeApresNote: true, maxReponse: 3000 }
 };
 
 const params = new URLSearchParams(location.search);
@@ -92,7 +93,7 @@ const cleRoutine = ROUTINES[params.get("r")] ? params.get("r") : null;
 let numero = parseInt(params.get("j"), 10);
 if (!(numero >= 1 && numero <= (TOTAUX[cleRoutine] || 100))) numero = 1;
 
-let session = null, jour = null, defsFigures = "", figuresJour = null;
+let session = null, jour = null, tousJours = [], defsFigures = "", figuresJour = null;
 const NOMBRES = ["", "un", "deux", "trois", "quatre", "cinq", "six"];
 function cleQuiz() { return `routinesite:quiz:${cleRoutine}:${numero}:${normaliser(session.code)}`; }
 function lireQuiz() { try { return localStorage.getItem(cleQuiz()) || ""; } catch (e) { return ""; } }
@@ -121,28 +122,30 @@ function afficherJour() {
   const c = document.getElementById("contenu");
   const precedent = numero > 1 ? `<a class="btn btn--secondaire" href="jour.html?r=${cleRoutine}&j=${numero - 1}">← Jour ${numero - 1}</a>` : "<span></span>";
   const nb = jour.exercices.length, total = TOTAUX[cleRoutine];
-  const [minCours, minExos] = R.temps || [12, 18];
+  const [minCours, minExos, minQuiz = 5] = jour.temps ? [jour.temps[0], jour.temps[2], jour.temps[1]] : R.temps || [12, 18];
   const suivant = numero < total ? `<a class="btn btn--secondaire" href="jour.html?r=${cleRoutine}&j=${numero + 1}">Jour ${numero + 1} →</a>` : "<span></span>";
   c.innerHTML = `
     <p class="fil"><a class="lien" href="index.html">← Mon espace</a> · ${esc(R.nom)} · ${esc(nomClasse(session.classe))}</p>
     <div class="seance-tete"><h1 class="titre">Jour ${numero} · ${esc(jour.titreTxt || jour.titre)}</h1></div>
     <p class="objectif">${[jour.niveau, jour.objectif].filter(Boolean).map(esc).join(" — ")}</p>
 
-    <section class="bloc" id="apprendre"><h2>Apprendre <small>≈ ${minCours} minutes</small></h2>
-      <div class="content">${jour.apprendre}</div></section>
+    ${jour.cartes ? `<section class="bloc" id="apprendre"><h2>Se souvenir <small>≈ ${minCours} minutes</small></h2>
+      <div class="content"><p>Réponds à voix haute ou par écrit, puis ouvre la question pour vérifier. Si tu hésites, retourne voir le jour indiqué.</p>${cartesHtml(jour)}</div></section>`
+    : `<section class="bloc" id="apprendre"><h2>Apprendre <small>≈ ${minCours} minutes</small></h2>
+      <div class="content">${jour.apprendre}</div></section>`}
 
-    ${jour.quiz ? `<section class="bloc" id="quiz"><h2>Quiz <small>≈ 5 minutes · corrigé tout de suite</small></h2><div id="questions"></div>
+    ${aQuiz() ? `<section class="bloc" id="quiz"><h2>Quiz <small>≈ ${minQuiz} minutes · corrigé tout de suite</small></h2><p class="info" id="tirage" style="margin:0 0 14px"></p><div id="questions"></div>
       <p class="score" id="score-quiz" role="status"></p>
-      <button type="button" class="btn btn--secondaire" id="refaire-quiz">Refaire le quiz</button></section>` : ""}
+      <button type="button" class="btn btn--secondaire" id="refaire-quiz">${jour.revision ? "Tirer de nouvelles questions" : "Refaire le quiz"}</button></section>` : ""}
 
-    <section class="bloc" id="exercices"><h2>Exercices <small>≈ ${minExos} minutes · réponds aux ${NOMBRES[nb]} puis envoie-les</small></h2>
-      ${jour.exercices.some(e => e.etoiles === 3) && cleRoutine === "quantique" ? `<p class="info" style="margin:0 0 14px">Si l'exercice ★★★ te bloque, écris ce que tu as compris, même en partie.</p>` : ""}
+    <section class="bloc" id="exercices"><h2>Exercices <small>≈ ${minExos} minutes · ${nb > 1 ? `réponds aux ${NOMBRES[nb]} puis envoie-les` : "réponds puis envoie ta réponse"}</small></h2>
+      ${jour.exercices.some(e => e.etoiles === 3) && (cleRoutine === "quantique" || cleRoutine === "ses") ? `<p class="info" style="margin:0 0 14px">Si l'exercice ★★★ te bloque, écris ce que tu as compris, même en partie.</p>` : ""}
       ${jour.exercices.map((e, i) => `
         <div class="exo" id="exercice-${i + 1}">
           <h3>Exercice ${i + 1} · ${esc(e.titre)}<span class="etoiles" aria-label="difficulté ${e.etoiles}">${"★".repeat(e.etoiles || 1)}</span></h3>
           <div class="content">${e.enonce}</div>
           <label class="code-label" for="rep-${i}">Ma réponse</label>
-          <textarea class="reponse" id="rep-${i}" maxlength="900" placeholder="Écris ta réponse ici (démarche et résultat)."></textarea>
+          <textarea class="reponse" id="rep-${i}" maxlength="${R.maxReponse || 900}" placeholder="Écris ta réponse ici (démarche et résultat)."></textarea>
           <div class="corr" id="corr-${i}" hidden><div class="box-h">Corrigé</div><div class="content">${e.correction}</div></div>
         </div>`).join("")}
       <div class="envoi" style="margin-top:20px">
@@ -170,7 +173,7 @@ function afficherJour() {
     t.value = lireBrouillon(i);
     t.addEventListener("input", () => ecrireBrouillon(i, t.value));
   });
-  if (jour.quiz) { afficherQuiz(); document.getElementById("refaire-quiz").addEventListener("click", afficherQuiz); }
+  if (aQuiz()) { afficherQuiz(); document.getElementById("refaire-quiz").addEventListener("click", afficherQuiz); }
   if (figuresJour && typeof insererFigures === "function") insererFigures(c.querySelector("#apprendre .content"), figuresJour);
   animerFigures(c, defsFigures);
   document.getElementById("envoyer").addEventListener("click", envoyer);
@@ -194,15 +197,52 @@ function afficherJour() {
   if (cible) cible.scrollIntoView({ block: "start" });
 }
 
+// Routine « ses » : les questions ratées sont gardées sur l'appareil. Un jour de révision les repose d'abord, puis complète
+// avec des questions des jours révisés ; le bilan (jour.bilan) tire ses questions dans tous les modules.
+const aQuiz = () => !!(jour.quiz || jour.revision);
+const cleRates = () => `routinesite:rates:${cleRoutine}:${normaliser(session.code)}`;
+function lireRates() { try { return JSON.parse(localStorage.getItem(cleRates())) || {}; } catch (e) { return {}; } }
+function noterRate(id, bon) {
+  const r = lireRates();
+  if (bon) delete r[id]; else r[id] = 1;
+  try { localStorage.setItem(cleRates(), JSON.stringify(r)); } catch (e) {}
+}
+function questionsDuJour() {
+  const de = jours => jours.flatMap(j => (j.quiz || []).map((q, i) => ({ q, id: `${j.n}-${i}`, jour: j.n, module: j.module })));
+  if (!jour.revision) return { liste: de([jour]), info: "" };
+  const melange = a => { for (let i = a.length - 1; i > 0; i--) { const k = Math.floor(Math.random() * (i + 1)); [a[i], a[k]] = [a[k], a[i]]; } return a; };
+  // Ajoute des questions en gardant le même nombre par groupe (jour ou module).
+  const completer = (liste, reste, nb, groupe) => {
+    while (liste.length < nb && reste.length) {
+      const deja = x => liste.filter(y => y[groupe] === x[groupe]).length;
+      reste.sort((a, b) => deja(a) - deja(b));
+      liste.push(reste.shift());
+    }
+    return liste;
+  };
+  if (jour.bilan) {
+    const liste = completer([], melange(de(tousJours)), jour.bilan, "module").sort((a, b) => a.jour - b.jour);
+    return { liste, info: `${liste.length} questions tirées au hasard, réparties sur les 7 modules.` };
+  }
+  const r = lireRates(), ratees = melange(de(tousJours.filter(j => j.n < jour.n))).filter(x => r[x.id]).slice(0, 10), nb = ratees.length;
+  const pris = new Set(ratees.map(x => x.id));
+  const liste = completer(ratees, melange(de(tousJours.filter(j => jour.revision.includes(j.n)))).filter(x => !pris.has(x.id)), 10, "jour");
+  return { liste, info: !nb ? `Aucune question ratée enregistrée sur cet appareil : en voici 10, tirées au hasard des jours ${jour.revision[0]} à ${jour.revision[jour.revision.length - 1]}.`
+    : nb >= 10 ? "10 questions ratées les jours précédents." : `${nb} question${nb > 1 ? "s" : ""} ratée${nb > 1 ? "s" : ""} les jours précédents, puis ${10 - nb} autre${10 - nb > 1 ? "s" : ""} de la semaine.` };
+}
+
 // Quiz du jour : corrigé à chaque clic ; le dernier score est gardé sur l'appareil et joint à l'envoi des exercices.
 function afficherQuiz() {
   const zone = document.getElementById("questions"), score = document.getElementById("score-quiz");
-  zone.innerHTML = jour.quiz.map((q, i) => `<div class="qz" data-q="${i}"><p><strong>${i + 1}.</strong> ${esc(q.question)}</p>
+  const { liste, info } = questionsDuJour(), quiz = liste.map(x => x.q);
+  document.getElementById("tirage").textContent = info;
+  document.getElementById("tirage").hidden = !info;
+  zone.innerHTML = quiz.map((q, i) => `<div class="qz" data-q="${i}"><p><strong>${i + 1}.</strong> ${esc(q.question)}</p>
     ${q.choix.map((x, k) => `<button type="button" data-k="${k}">${esc(x)}</button>`).join("")}<p class="fb" role="status"></p></div>`).join("");
   score.textContent = lireQuiz() ? `Dernier score : ${lireQuiz()}` : "";
   let repondu = 0, juste = 0;
   zone.querySelectorAll(".qz").forEach(bloc => {
-    const q = jour.quiz[+bloc.dataset.q], boutons = bloc.querySelectorAll("button");
+    const q = quiz[+bloc.dataset.q], boutons = bloc.querySelectorAll("button");
     boutons.forEach(b => b.addEventListener("click", () => {
       const k = +b.dataset.k, bon = k === q.bonne;
       boutons.forEach(x => { x.disabled = true; });
@@ -210,7 +250,8 @@ function afficherQuiz() {
       if (!bon) b.classList.add("ko");
       bloc.querySelector(".fb").textContent = (bon ? "Juste. " : "Pas tout à fait. ") + q.explication;
       repondu++; if (bon) juste++;
-      if (repondu === jour.quiz.length) {
+      if (cleRoutine === "ses") noterRate(liste[+bloc.dataset.q].id, bon);
+      if (repondu === quiz.length) {
         score.textContent = `Score : ${juste}/${repondu}`;
         try { localStorage.setItem(cleQuiz(), `${juste}/${repondu}`); } catch (e) {}
       }
@@ -239,7 +280,7 @@ function composerMessage() {
   const qui = (window.FamZakVerrou && FamZakVerrou.nom && FamZakVerrou.nom(session.code)) || "Élève";
   return {
     sujet: `RoutineSite · ${R.court} · Jour ${numero} · ${qui} · essai ${nbEssais() + 1}`,
-    corps: `Élève : ${qui} (${nomClasse(session.classe)})\nRoutine : ${R.nom}\nJour ${numero} : ${jour.titreTxt || jour.titre}\nEssai n° ${nbEssais() + 1}\nEnvoyé le : ${date}\n${jour.quiz && lireQuiz() ? `Quiz : ${lireQuiz()}\n` : ""}\n${reponses}\n`
+    corps: `Élève : ${qui} (${nomClasse(session.classe)})\nRoutine : ${R.nom}\nJour ${numero} : ${jour.titreTxt || jour.titre}\nEssai n° ${nbEssais() + 1}\nEnvoyé le : ${date}\n${aQuiz() && lireQuiz() ? `Quiz : ${lireQuiz()}\n` : ""}\n${reponses}\n`
   };
 }
 
@@ -269,7 +310,7 @@ async function envoyer() {
   const err = document.getElementById("erreur");
   const reponses = jour.exercices.map((_, i) => document.getElementById(`rep-${i}`).value.trim());
   if (reponses.some(r => !r)) {
-    err.textContent = `Réponds aux ${NOMBRES[jour.exercices.length]} exercices avant d'envoyer.`;
+    err.textContent = jour.exercices.length > 1 ? `Réponds aux ${NOMBRES[jour.exercices.length]} exercices avant d'envoyer.` : "Réponds à l'exercice avant d'envoyer.";
     return;
   }
   err.textContent = "";
@@ -282,7 +323,7 @@ async function envoyer() {
     bouton.disabled = true;
     document.getElementById("etat").textContent = "Envoi en cours…";
     try {
-      const rep = await appelerSuivi("/reponses/envoyer", { classe: session.classe, code: session.code, routine: cleRoutine, jour: numero, envoi, reponses, quiz: jour.quiz ? lireQuiz() : undefined }, 20000);
+      const rep = await appelerSuivi("/reponses/envoyer", { classe: session.classe, code: session.code, routine: cleRoutine, jour: numero, envoi, reponses, quiz: aQuiz() ? lireQuiz() : undefined }, 20000);
       try { localStorage.removeItem(cleEnvoi()); } catch (e) {}
       bouton.disabled = false;
       if (!rep.deja) marquerEnvoye();
@@ -364,6 +405,7 @@ async function chargerCorrections() {
   try {
     const rep = await fetch(ROUTINES[cleRoutine].fichier);
     const donnees = await rep.json();
+    tousJours = donnees.jours;
     jour = donnees.jours.find(j => j.n === numero);
     defsFigures = donnees.defs || "";
     if (!jour) throw new Error("jour introuvable");

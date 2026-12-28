@@ -123,8 +123,8 @@ details li { padding: 2px 0; break-inside: avoid; }
 
 .lien--discret { color: var(--doux); font-size: 13px; margin-left: 12px; }
 
-/* Vignettes de routines, compactes : les 5 sur une ligne sur ordinateur, chiffres sur une ligne, badges en icônes (nom au survol) */
-.routines { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+/* Vignettes de routines, compactes : 4 par ligne sur ordinateur, chiffres sur une ligne, badges en icônes (nom au survol) */
+.routines { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
 .routine { padding: 9px 11px; gap: 5px; font-size: 12px; line-height: 1.38; }
 .routine h3 { font-size: 14px; line-height: 1.25; }
 .routine .stats { display: flex; flex-wrap: wrap; gap: 0 12px; }
@@ -163,15 +163,15 @@ details li { padding: 2px 0; break-inside: avoid; }
 .badge--ok i { filter: none; opacity: 1; }
 @media (max-width: 520px) { .serie { flex-direction: column; align-items: stretch; } }
 
-/* ---------- Accueil : les 3 scènes en 3D (accueil-3d.js) ---------- */
-.s3d { padding: 26px 24px 6px; background: radial-gradient(800px 500px at 20% 20%, rgba(122,162,255,.10), transparent 70%), radial-gradient(700px 500px at 85% 70%, rgba(255,107,107,.08), transparent 70%); }
+/* ---------- Accueil : les 6 scènes en 3D (accueil-3d.js), en petit sur une ligne ---------- */
+.s3d { padding: 16px 24px 4px; background: radial-gradient(800px 500px at 20% 20%, rgba(122,162,255,.10), transparent 70%), radial-gradient(700px 500px at 85% 70%, rgba(255,107,107,.08), transparent 70%); }
 .s3d-cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.s3d-scenes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; max-width: 1320px; margin: 0 auto; }
+.s3d-scenes { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; max-width: 1080px; margin: 0 auto; }
 .s3d-scene { text-align: center; }
-.s3d-scene svg { width: 100%; max-width: 250px; height: auto; user-select: none; overflow: visible; }
-.s3d-k { letter-spacing: 3px; font-weight: 600; font-size: .85rem; margin-top: 8px; }
-.s3d-dot { display: block; width: 70px; height: 1px; margin: 7px auto; background: linear-gradient(90deg, transparent, currentColor, transparent); opacity: .7; }
-.s3d-v { font-size: 1.15rem; font-weight: 300; }
-.s3d-b { color: var(--bleu); } .s3d-g { color: var(--vert); } .s3d-r { color: var(--rouge); } .s3d-q { color: #b58cff; } .s3d-y { color: #ffd23f; }
-@media (max-width: 900px) { .s3d-scenes { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 560px; row-gap: 22px; } .s3d-scene:last-child { grid-column: 1 / -1; } .s3d-scene:last-child svg { width: 50%; margin: 0 auto; } }
-@media (max-width: 520px) { .s3d { padding: 20px 12px 4px; } .s3d-scenes { gap: 10px; row-gap: 20px; } .s3d-k { letter-spacing: 1.5px; font-size: .72rem; } .s3d-v { font-size: .95rem; } }
+.s3d-scene svg { width: 100%; max-width: 125px; height: auto; user-select: none; overflow: visible; }
+.s3d-k { letter-spacing: 1.5px; font-weight: 600; font-size: .72rem; margin-top: 4px; }
+.s3d-dot { display: block; width: 40px; height: 1px; margin: 4px auto; background: linear-gradient(90deg, transparent, currentColor, transparent); opacity: .7; }
+.s3d-v { font-size: .9rem; font-weight: 300; }
+.s3d-b { color: var(--bleu); } .s3d-g { color: var(--vert); } .s3d-r { color: var(--rouge); } .s3d-q { color: #b58cff; } .s3d-y { color: #ffd23f; } .s3d-c { color: #4fd0e0; }
+@media (max-width: 900px) { .s3d-scenes { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 560px; row-gap: 14px; } }
+@media (max-width: 520px) { .s3d { padding: 14px 12px 4px; } .s3d-scenes { gap: 8px; row-gap: 12px; } .s3d-scene svg { max-width: 92px; } .s3d-k { letter-spacing: .5px; font-size: .66rem; } .s3d-v { font-size: .82rem; } }

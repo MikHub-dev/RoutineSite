@@ -7,7 +7,7 @@
 <title>Exercices et corrigés · Espace enseignant · RoutineSite</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="contenu.css">
+<link rel="stylesheet" href="contenu.css?v=2">
 <link rel="stylesheet" href="vendor/katex/katex.min.css">
 <style>
   .seance { max-width: none; }
@@ -47,7 +47,7 @@
 
 <main class="page seance" id="contenu"><p class="sous-titre">Chargement…</p></main>
 
-<script src="commun.js?v=2"></script>
+<script src="commun.js?v=3"></script>
 <script src="vendor/katex/katex.min.js"></script>
 <script>
 // Page réservée à l'enseignant : exercices d'un jour avec leurs corrigés, sans rien enregistrer dans le suivi.
@@ -56,7 +56,8 @@ const ROUTINES = {
   probabilites: { nom: "Probabilités en 100 jours", court: "Probabilités", fichier: "data/probabilites.json" },
   technologie: { nom: "Technologie numérique en 50 jours", court: "Technologie numérique", fichier: "data/technologie.json" },
   quantique: { nom: "La quantique en 20 jours", court: "Quantique", fichier: "data/quantique.json" },
-  maximum: { nom: "Le maximum avec le minimum en 50 jours", court: "Maximum avec le minimum", fichier: "data/maximum.json" }
+  maximum: { nom: "Le maximum avec le minimum en 50 jours", court: "Maximum avec le minimum", fichier: "data/maximum.json" },
+  ses: { nom: "SES, finance et économie en 50 jours", court: "SES, finance et économie", fichier: "data/ses.json" }
 };
 
 const params = new URLSearchParams(location.search);
@@ -117,8 +118,8 @@ function afficherJour(jour) {
 
     <section class="bloc"><div class="content"><div class="box box-retenir"><div class="box-h">À retenir</div><p>${jour.retenir}</p></div></div></section>
 
-    <section class="bloc" id="cours"><details class="cours"><summary>Cours du jour <small style="font-weight:400;color:var(--doux)">≈ ${cleRoutine === "quantique" ? 8 : 12} minutes</small></summary>
-      <div class="content">${jour.apprendre}</div></details></section>
+    ${jour.cartes ? `<section class="bloc" id="cours"><h2>Se souvenir</h2><div class="content">${cartesHtml(jour)}</div></section>` : `<section class="bloc" id="cours"><details class="cours"><summary>Cours du jour <small style="font-weight:400;color:var(--doux)">≈ ${cleRoutine === "quantique" ? 8 : 12} minutes</small></summary>
+      <div class="content">${jour.apprendre}</div></details></section>`}
 
     <div class="navjour">${precedent}${suivant}</div>`;
   document.title = `Jour ${numero} · ${R.court} · Exercices et corrigés · RoutineSite`;
@@ -126,7 +127,7 @@ function afficherJour(jour) {
   animerFigures(c, defsFigures);
   window.addEventListener("load", () => mathematiques(c));
   const ancre = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
-  if (ancre) { if (ancre.id === "cours") ancre.querySelector("details").open = true; ancre.scrollIntoView(); }
+  if (ancre) { if (ancre.id === "cours") { const d = ancre.querySelector("details.cours"); if (d) d.open = true; }; ancre.scrollIntoView(); }
 }
 
 (async function () {

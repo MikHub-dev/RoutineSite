@@ -74,7 +74,7 @@ async function classeDuCode(code) {
 const nomClasse = key => (CLASSES.find(k => k.key === key) || {}).nom || key;
 
 // Nombre de séances de chaque routine.
-const TOTAUX = { probabilites: 100, technologie: 50, quantique: 20, maximum: 50, parole: 100 };
+const TOTAUX = { probabilites: 100, technologie: 50, quantique: 20, maximum: 50, ses: 50, parole: 100 };
 // Adresse de la séance d'un jour : « parole » et « maximum » ont leur propre page.
 const adresseJour = (routine, n) => routine === "parole" || routine === "maximum" ? `${routine}.html?j=${n}` : `jour.html?r=${routine}&j=${n}`;
 
@@ -95,6 +95,9 @@ function animerFigures(racine, defs) {
     f.addEventListener("click", () => f.animationsPaused() ? f.unpauseAnimations() : f.pauseAnimations());
   });
 }
+
+// Jours de révision (routine « ses ») : questions à se poser, réponse cachée, avec le lien vers le jour du cours.
+const cartesHtml = jour => jour.cartes.map(c => `<details class="carte"><summary><small>Jour ${c.n}</small>${c.q}</summary><p>${c.r}</p></details>`).join("");
 
 // Figures de la routine « technologie », rangées à part (un fichier par jour) : « p1 », « p2 »… pour les parties,
 // « e1 », « e2 »… pour les encadrés « Exemple ». La figure d'une partie se place après son texte d'introduction,
@@ -185,7 +188,7 @@ const PALIERS_BADGES_COURTS = [
   { n: 20, icone: "🏆", nom: "20 jours" }
 ];
 const PALIERS_SERIE = [{ n: 3, icone: "🔥", nom: "3 jours d'affilée" }, { n: 7, icone: "⚡", nom: "7 jours d'affilée" }, { n: 30, icone: "💎", nom: "30 jours d'affilée" }];
-// Parcours de 50 jours (technologie, maximum).
+// Parcours de 50 jours (technologie, maximum, ses).
 const PALIERS_BADGES_50 = [
   { n: 1, icone: "🌱", nom: "Premier pas" },
   { n: 5, icone: "🥉", nom: "5 jours" },

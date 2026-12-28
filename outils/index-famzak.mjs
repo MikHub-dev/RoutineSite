@@ -252,10 +252,10 @@ function ia(depot) {
   return l;
 }
 
-/* ---------- RoutineSite : les 220 séances (sans corrigés ni « À retenir ») ---------- */
+/* ---------- RoutineSite : les 270 séances (sans corrigés ni « À retenir ») ---------- */
 function routine(depot) {
   const l = [];
-  const ROUTINES = [["probabilites", "Probabilités"], ["technologie", "Technologie numérique"], ["quantique", "Quantique"], ["maximum", "Le maximum avec le minimum"]];
+  const ROUTINES = [["probabilites", "Probabilités"], ["technologie", "Technologie numérique"], ["quantique", "Quantique"], ["maximum", "Le maximum avec le minimum"], ["ses", "SES, finance et économie"]];
   ROUTINES.forEach(([cle, nom]) => {
     const brut = lire(depot, "data/" + cle + ".json");
     if (!brut) return;
@@ -263,7 +263,7 @@ function routine(depot) {
       const u = (cle === "maximum" ? "maximum.html?j=" : "jour.html?r=" + cle + "&j=") + j.n;
       const titre = "Jour " + j.n + " · " + (j.titreTxt || texteHtml(j.titre));
       pousser(l, entree(titre, nom + " · " + (j.niveau || "Séance"), u, texteHtml(j.objectif)));
-      pousser(l, entree(titre, nom + " · Apprendre", u + "#apprendre", texteHtml(j.apprendre)));
+      if (j.apprendre) pousser(l, entree(titre, nom + " · Apprendre", u + "#apprendre", texteHtml(j.apprendre)));
       (j.exercices || []).forEach((e, i) => pousser(l, entree(titre, nom + " · Exercice " + (i + 1) + " · " + texteHtml(e.titre), u + "#exercice-" + (i + 1), texteHtml(e.enonce))));
     });
   });

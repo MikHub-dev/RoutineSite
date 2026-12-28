@@ -189,6 +189,10 @@ Quand l'élève a fait un exercice mais que le site ne l'a pas reçu (son audio 
 
 Le seuil de parole est calibré pendant les 3 secondes de silence avant l'exercice. Un bruit ou une voix à ce moment le rend trop haut, et presque toute la parole passe pour du silence. De plus, les trames relevées en direct sont espacées de 52 à 58 ms et non de 50 : les pauses étaient sous-estimées et le débit aussi. La page mesure donc maintenant l'enregistrement lui-même (`analyserEnregistrement` de `parole-mesures.js`) ; les trames en direct, avec leurs temps réels et un seuil contrôlé (`seuilFiable`), ne servent que s'il manque. Pour les séances déjà faussées (plus de 300 mots/min, ou des mots transcrits sans voix détectée), l'espace enseignant propose « Remesurer à partir de l'enregistrement » : l'audio archivé est mesuré dans le navigateur, puis `/admin/parole/mesures` (mot de passe) remplace les mesures. Les anciennes restent dans `mesuresAvant`, les notes validées ne changent pas. Tests : `node worker/test/worker.test.mjs`.
 
+### Routine « SES, finance et économie » (version 1.24)
+
+Même circuit que la quantique : envoi par `/reponses/envoyer`, correction par Claude à partir de `data/ses.json`, score du quiz joint. Le dépôt privé de correction n'a rien à changer. La routine a besoin de cette version du Worker : tant qu'elle n'est pas publiée, l'envoi est refusé (« Routine inconnue »).
+
 ### Routine « Le maximum avec le minimum » (version 1.23)
 
 La page `maximum.html` corrige elle-même les questions, sans envoi à Claude. Quand l'élève demande sa note, elle appelle `/valider` avec `quiz` (« 5/6 » au collège, « 8/10 » au lycée) : le jour est marqué « fait » et la première note est gardée avec lui. `/admin/etat` la renvoie, l'espace enseignant l'affiche sous la grille des jours.

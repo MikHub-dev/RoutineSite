@@ -1,5 +1,5 @@
 /* espace-enseignant.js — espace enseignant de FamZakSites, en arborescence : élève > site > activité.
-   Version : 1.4 (27/12/2026 : routine « Le maximum avec le minimum » : jours faits, notes, corrigés ; 1.3 : 05/12/2026 : outil « Examen FFJM : sujets et corrigés » ; 1.2 : MathSite > Concours · Quiz des patterns, route /admin/pat ; 1.1 : outil des évaluations MathSite intégré). Remplace l'ancienne page enseignant.html de RoutineSite (qui renvoie ici).
+   Version : 1.5 (28/12/2026 : routine « SES, finance et économie » ; 1.4 : 27/12/2026 : routine « Le maximum avec le minimum » : jours faits, notes, corrigés ; 1.3 : 05/12/2026 : outil « Examen FFJM : sujets et corrigés » ; 1.2 : MathSite > Concours · Quiz des patterns, route /admin/pat ; 1.1 : outil des évaluations MathSite intégré). Remplace l'ancienne page enseignant.html de RoutineSite (qui renvoie ici).
    Un seul lien y mène : « Espace enseignant » dans le menu du portail https://famzak.github.io/.
 
    Données (toutes derrière le mot de passe enseignant, sauf les notes publiques de MathSite) :
@@ -12,9 +12,9 @@
    Le code ZF n'est jamais affiché : on montre le prénom. */
 
 const CLE_ADMIN = "routinesite:admin";
-const NOMS = { probabilites: "Probabilités en 100 jours", technologie: "Technologie numérique en 50 jours", quantique: "La quantique en 20 jours", maximum: "Le maximum avec le minimum en 50 jours" };
+const NOMS = { probabilites: "Probabilités en 100 jours", technologie: "Technologie numérique en 50 jours", quantique: "La quantique en 20 jours", maximum: "Le maximum avec le minimum en 50 jours", ses: "SES, finance et économie en 50 jours" };
 const NOMS_ALL = { ...NOMS, parole: "Fluidité verbale en 100 jours" };
-const FICHIERS = { probabilites: "data/probabilites.json", technologie: "data/technologie.json", quantique: "data/quantique.json", maximum: "data/maximum.json" };
+const FICHIERS = { probabilites: "data/probabilites.json", technologie: "data/technologie.json", quantique: "data/quantique.json", maximum: "data/maximum.json", ses: "data/ses.json" };
 const ORDRE_ELEVES = ["MARC", "MIKAEL", "PAPA", "VIKA", "MAXIME"];
 const COULEURS_ELEVES = { MARC: "#7fe0c0", MIKAEL: "#7aa2ff", PAPA: "#6fd6ee", VIKA: "#ff8fb8", MAXIME: "#ffb26b" };
 const MATHSITE_DONNEES = "../MathSite/evaluations-data.js";
@@ -28,6 +28,7 @@ const SITES = [
     { id: "technologie", nom: "Routine · Technologie numérique", ico: "◷" },
     { id: "quantique", nom: "Routine · Quantique", ico: "◷" },
     { id: "maximum", nom: "Routine · Maximum avec le minimum", ico: "◷" },
+    { id: "ses", nom: "Routine · SES, finance et économie", ico: "◷" },
     { id: "parole", nom: "Routine · Fluidité verbale", ico: "◷" }
   ] },
   { id: "mathsite", nom: "MathSite", couleur: "#7aa2ff", signe: "Ω", activites: [
@@ -473,6 +474,7 @@ function activiteHtml(e, s, a) {
     "routinesite/probabilites": () => routineHtml(e, "probabilites"),
     "routinesite/technologie": () => routineHtml(e, "technologie"),
     "routinesite/quantique": () => routineHtml(e, "quantique"),
+    "routinesite/ses": () => routineHtml(e, "ses"),
     "routinesite/maximum": () => maximumHtml(e),
     "routinesite/parole": () => paroleHtml(e),
     "mathsite/evaluations": () => evaluationsHtml(e),
@@ -1278,7 +1280,7 @@ function routineCatalogueHtml(routine, d) {
     const jours = d.jours.filter(j => j.module === m.id);
     return `<div class="module-ens">
       <h3>${esc(m.titre)}<small>${m.niveau ? esc(m.niveau) + " · " : ""}jours ${jours[0].n} à ${jours[jours.length - 1].n}</small></h3>
-      <div class="grille-liens">${jours.map(j => `<a class="jour-lien${(d.jours.length === 100 && j.n % 10 === 0) || (routine === "technologie" && j.n % 5 === 0) ? " bilan" : ""}" href="corrige.html?r=${routine}&j=${j.n}" title="${esc("Jour " + j.n + " · " + (j.titreTxt || j.titre) + " — exercices et corrigés")}">${j.n}</a>`).join("")}</div>
+      <div class="grille-liens">${jours.map(j => `<a class="jour-lien${(d.jours.length === 100 && j.n % 10 === 0) || (routine === "technologie" && j.n % 5 === 0) || j.revision ? " bilan" : ""}" href="corrige.html?r=${routine}&j=${j.n}" title="${esc("Jour " + j.n + " · " + (j.titreTxt || j.titre) + " — exercices et corrigés")}">${j.n}</a>`).join("")}</div>
     </div>`;
   }).join("");
   return `<details open><summary>${esc(NOMS[routine])}<small>${d.jours.length} jours · ${d.jours[0].quiz ? "quiz et " : ""}${d.jours[0].exercices.length} exercices corrigés par jour</small></summary>${modules}</details>`;

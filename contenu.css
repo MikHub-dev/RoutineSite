@@ -69,3 +69,27 @@ pre.code code { background: none; padding: 0; font-size: inherit; }
 /* Figures animées des cours (routine quantique) */
 svg.ill { display: block; width: 100%; max-width: 440px; height: auto; margin: 4px auto 12px; font-family: inherit; cursor: pointer; }
 #defs-figures { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* Routine « ses » : tableaux de texte (.agents) et de nombres (.num), formules, réserves, cartes de révision */
+.content table.agents, .content table.num { margin: 0 0 16px; }
+.content table.agents { width: 100%; font-size: 16px; }
+.content .agents th, .content .agents td, .content .num th, .content .num td { text-align: left; vertical-align: top; white-space: normal; padding: 7px 12px; }
+.content .agents td:first-child { font-weight: 700; }
+.content p.formule { background: var(--surface-2); border-radius: 10px; padding: 12px 16px; font-weight: 700; color: #fff; }
+.content p.rsv { border-left: 3px solid var(--amber); padding-left: 14px; font-size: 16px; color: var(--ink-2); }
+.content p.rsv strong { color: var(--amber); }
+.content details.carte { border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 0; }
+.content .carte summary { padding: 12px 0; color: var(--ink); }
+.content .carte summary small { color: var(--ink-2); font-weight: 400; margin-right: 10px; font-size: 15px; }
+.content .carte p { padding-left: 4px; color: var(--green); }
+@media (max-width: 600px) {
+  .content .agents { background: none; }
+  .content .agents thead { display: none; }
+  .content .agents tr { display: block; padding: 10px 0; border-top: 1px solid var(--line); }
+  .content .agents td { display: block; border: 0; padding: 2px 0; }
+  .content .agents td[data-l]::before { content: attr(data-l) " : "; color: var(--ink-2); font-weight: 400; }
+  .content .num { font-size: 14px; }
+  .content .num th { font-size: inherit; }
+  .content .num th, .content .num td { padding: 6px 5px; }
+}
+@media (max-width: 420px) { .content .num { font-size: 12.5px; hyphens: auto; } .content .num th, .content .num td { padding: 6px 4px; } }
