@@ -74,9 +74,9 @@ async function classeDuCode(code) {
 const nomClasse = key => (CLASSES.find(k => k.key === key) || {}).nom || key;
 
 // Nombre de séances de chaque routine.
-const TOTAUX = { probabilites: 100, technologie: 50, quantique: 20, maximum: 50, ses: 50, parole: 100 };
-// Adresse de la séance d'un jour : « parole » et « maximum » ont leur propre page.
-const adresseJour = (routine, n) => routine === "parole" || routine === "maximum" ? `${routine}.html?j=${n}` : `jour.html?r=${routine}&j=${n}`;
+const TOTAUX = { probabilites: 100, technologie: 50, quantique: 20, maximum: 50, ses: 50, parole: 100, articulation: 25 };
+// Adresse de la séance d'un jour : « parole », « articulation » et « maximum » ont leur propre page.
+const adresseJour = (routine, n) => ["parole", "articulation", "maximum"].includes(routine) ? `${routine}.html?j=${n}` : `jour.html?r=${routine}&j=${n}`;
 
 // Figures animées des cours (routine « quantique ») : les dégradés communs sont ajoutés une fois à la page,
 // un appui sur une figure la met en pause, et elles démarrent en pause si l'appareil demande moins de mouvement.
@@ -196,9 +196,16 @@ const PALIERS_BADGES_50 = [
   { n: 25, icone: "🥇", nom: "Mi-parcours" },
   { n: 50, icone: "🏆", nom: "50 jours" }
 ];
+// Parcours de 25 jours (articulation).
+const PALIERS_BADGES_25 = [
+  { n: 1, icone: "🌱", nom: "Premier pas" },
+  { n: 5, icone: "🥉", nom: "5 jours" },
+  { n: 12, icone: "🥈", nom: "Mi-parcours" },
+  { n: 25, icone: "🏆", nom: "25 jours" }
+];
 // Badges d'une routine (nombre de jours faits), gagnés ou à venir.
 function badgesHtml(nbFaits, total = 100) {
-  return `<div class="badges" aria-label="Badges">${(total === 20 ? PALIERS_BADGES_COURTS : total === 50 ? PALIERS_BADGES_50 : PALIERS_BADGES).map(b => {
+  return `<div class="badges" aria-label="Badges">${(total === 20 ? PALIERS_BADGES_COURTS : total === 25 ? PALIERS_BADGES_25 : total === 50 ? PALIERS_BADGES_50 : PALIERS_BADGES).map(b => {
     const ok = nbFaits >= b.n;
     return `<span class="badge${ok ? " badge--ok" : ""}" title="${esc(b.nom)}${ok ? " : gagné" : ` : encore ${b.n - nbFaits} jour${b.n - nbFaits > 1 ? "s" : ""}`}"><i>${b.icone}</i>${esc(b.nom)}</span>`;
   }).join("")}</div>`;

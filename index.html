@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RoutineSite · 30 minutes par jour</title>
-<meta name="description" content="Un rituel de 30 minutes par jour : Probabilités et fluidité verbale en 100 jours, Technologie numérique en 50 jours, la quantique en 20 jours, le maximum avec le minimum en 50 jours, SES, finance et économie en 50 jours.">
+<meta name="description" content="Un rituel de 30 minutes par jour : Probabilités et fluidité verbale en 100 jours, Technologie numérique en 50 jours, la quantique en 20 jours, le maximum avec le minimum en 50 jours, SES, finance et économie en 50 jours, virelangues et articulation en 25 jours.">
 <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
@@ -60,7 +60,7 @@
 
 <main class="page" id="contenu"></main>
 
-<script src="commun.js?v=3"></script>
+<script src="commun.js?v=4"></script>
 <script src="accueil-3d.js?v=4" defer></script>
 <script>
 const ROUTINES = [
@@ -180,6 +180,25 @@ function paroleHtml(session) {
   </article>`;
 }
 
+function articulationHtml(session) {
+  const faits = lireJours("articulation", session.code);
+  return `<article class="routine">
+    <h3>Virelangues et articulation en 25 jours</h3>
+    <p>Parler nettement : chaque jour, 2 virelangues et 2 phrases d'articulation, à dire 3 fois (très lentement, moyennement lentement, normalement). Une note par répétition.</p>
+    <div class="stats">
+      <div class="stat"><b>${faits.length}/25</b><span>jours terminés</span></div>
+      <div class="stat"><b>12</b><span>répétitions par jour</span></div>
+      <div class="stat"><b>Chrome</b><span>micro requis</span></div>
+    </div>
+    ${badgesHtml(faits.length, 25)}
+    ${jourChoixHtml("articulation", faits)}
+    <div class="actions">
+      <a class="btn btn--secondaire" href="seances.html?r=articulation">Les 25 séances</a>
+      <a class="btn btn--secondaire" href="articulation.html#suivi">Mon suivi et mes notes</a>
+    </div>
+  </article>`;
+}
+
 async function afficher() {
   const c = document.getElementById("contenu");
   const quitter = document.getElementById("nav-quitter");
@@ -195,13 +214,13 @@ async function afficher() {
             <h2>Mon espace · ${esc(nomClasse(s.classe))}</h2>
             <button type="button" class="lien" onclick="sortir()">Changer de code ZF</button>
           </div>
-          <p class="niveau">Probabilités et fluidité verbale en 100 séances ; technologie numérique, maximum avec le minimum et SES, finance et économie en 50 ; la quantique en 20.</p>
+          <p class="niveau">Probabilités et fluidité verbale en 100 séances ; technologie numérique, maximum avec le minimum et SES, finance et économie en 50 ; virelangues et articulation en 25 ; la quantique en 20.</p>
           ${serieHtml(s.code)}
           <div class="recherche" role="search">
             <input class="input input--recherche" id="recherche" type="search" placeholder="Chercher dans les 270 séances : loi binomiale, Python, photon, crédit…" aria-label="Chercher dans les séances" autocomplete="off" spellcheck="false">
             <div class="resultats" id="resultats" hidden aria-live="polite"></div>
           </div>
-          <div class="routines">${ROUTINES.map(r => routineHtml(r, s) + (r.cle === "probabilites" ? paroleHtml(s) : "")).join("")}</div>
+          <div class="routines">${ROUTINES.map(r => routineHtml(r, s) + (r.cle === "probabilites" ? paroleHtml(s) + articulationHtml(s) : "")).join("")}</div>
         </section>
       </div>`;
   } else {

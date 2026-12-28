@@ -196,3 +196,7 @@ Même circuit que la quantique : envoi par `/reponses/envoyer`, correction par C
 ### Routine « Le maximum avec le minimum » (version 1.23)
 
 La page `maximum.html` corrige elle-même les questions, sans envoi à Claude. Quand l'élève demande sa note, elle appelle `/valider` avec `quiz` (« 5/6 » au collège, « 8/10 » au lycée) : le jour est marqué « fait » et la première note est gardée avec lui. `/admin/etat` la renvoie, l'espace enseignant l'affiche sous la grille des jours.
+
+## Virelangues et articulation (version 1.25)
+
+Routes `/articulation/enregistrer`, `/articulation/etat`, `/articulation/audio` (élève) et `/admin/articulation`, `/admin/articulation/noter`, `/admin/articulation/supprimer`, `/admin/articulation/reinitialiser` (enseignant, mot de passe). Clé KV : `articulation:<empreinte>:<jour>:<séance>`. La page envoie toute la séance après chaque répétition ; le serveur garde la version la plus récente de chacune et marque lui-même le jour « fait » quand les 12 répétitions y sont. Les enregistrements vont dans le dépôt privé, dossier `articulation/<classe>/<CODE>/jour-NNN/`, et s'écoutent par `/admin/parole/audio`. Remettre un jour à « non fait » efface ses notes, pas ses enregistrements. Une répétition refaite par l'élève perd la correction que l'enseignant avait faite sur l'ancienne. La page a besoin de cette version du Worker : tant qu'elle n'est pas publiée, les notes restent sur l'appareil et sont envoyées plus tard. Test : `node worker/test/articulation.test.mjs`.

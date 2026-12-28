@@ -1669,9 +1669,149 @@ async function adminPatSupprimer(env, c, cors, h, request) {
   return h.json({ ok: true, supprimes: existe ? 1 : 0 }, 200, cors);
 }
 
+// src/articulation.js
+var ART = { jours: 25, maxSeances: 150, maxAudio: 45e5, criteres: { rythme: 15, continuite: 15, exactitude: 10, articulation: 10 } };
+var REP = /^(v1|v2|a1|a2)-[123]$/;
+var NB_REPS = 12;
+var CLE = /^articulation:[0-9a-f]{64}:\d{1,2}:\d{10,14}$/;
+var SEANCE = /^\d{10,14}$/;
+var FICHIER = /^\d{10,14}-(v1|v2|a1|a2)-[123]-\d{8}T\d{6}\.(webm|ogg|m4a|mp3)$/;
+var TYPES = { "audio/webm": "webm", "audio/ogg": "ogg", "audio/mp4": "m4a", "audio/mpeg": "mp3" };
+async function routeArticulation(chemin, env, request, c, cors, h) {
+  const R = {
+    "/articulation/enregistrer": enregistrer,
+    "/articulation/etat": etat,
+    "/articulation/audio": audio,
+    "/admin/articulation": admin,
+    "/admin/articulation/noter": adminNoter,
+    "/admin/articulation/supprimer": adminSupprimer,
+    "/admin/articulation/reinitialiser": adminReinitialiser
+  };
+  const f = R[chemin];
+  return f ? await f(env, c, cors, h, request) : null;
+}
+var jourDe = (x) => {
+  const n = Number(x);
+  return Number.isInteger(n) && n >= 1 && n <= ART.jours ? n : null;
+};
+var nombre2 = (x) => x === null || x === void 0 || x === "" || !Number.isFinite(Number(x)) ? null : Math.round(Number(x) * 1e3) / 1e3;
+var notesValides = (n) => Object.fromEntries(Object.entries(ART.criteres).map(([k, max]) => {
+  const v = nombre2(n && n[k]);
+  return [k, v === null ? null : Math.min(max, Math.max(0, v))];
+}));
+var lire = async (env, cle) => JSON.parse(await env.SUIVI.get(cle) || "null");
+function repValide(r, id, seance, h) {
+  if (!r || typeof r !== "object" || r.aParle !== true) return null;
+  const s = { aParle: true, texte: h.texteBorne(r.texte, 3e3), le: Number(r.le) > 0 ? Math.floor(Number(r.le)) : 0, essais: Math.min(99, Math.max(1, Math.floor(Number(r.essais) || 1))) };
+  for (const k of ["delai", "parle", "pauses", "blancs", "plusLongue", "debit", "part", "partSons"]) s[k] = nombre2(r[k]);
+  s.manquants = (Array.isArray(r.manquants) ? r.manquants : []).slice(0, 60).map((m) => h.texteBorne(String(m), 40));
+  s.confus = r.confus && typeof r.confus === "object" ? Object.fromEntries(Object.entries(r.confus).slice(0, 20).map(([k, v]) => [k.slice(0, 2), nombre2(v)])) : {};
+  s.auto = notesValides(r.auto);
+  if (typeof r.audio === "string" && FICHIER.test(r.audio) && r.audio.startsWith(`${seance}-${id}-`)) s.audio = r.audio;
+  return s;
+}
+var nbReps = (v) => Object.keys(v.reps || {}).length;
+async function enregistrer(env, c, cors, h) {
+  const eleve = await h.identifier(env, c.classe, c.code);
+  if (!eleve) return h.json({ erreur: "Code inconnu" }, 403, cors);
+  const jour = jourDe(c.jour);
+  if (!jour) return h.json({ erreur: "Jour invalide" }, 400, cors);
+  if (typeof c.seance !== "string" || !SEANCE.test(c.seance)) return h.json({ erreur: "S\xE9ance invalide" }, 400, cors);
+  const recues = Object.entries(c.reps && typeof c.reps === "object" ? c.reps : {}).filter(([id]) => REP.test(id)).map(([id, r]) => [id, repValide(r, id, c.seance, h)]).filter(([, r]) => r);
+  if (!recues.length) return h.json({ erreur: "Aucune r\xE9p\xE9tition" }, 400, cors);
+  const cle = `articulation:${eleve.empreinte}:${jour}:${c.seance}`, ancien = await lire(env, cle);
+  if (!ancien && (await h.toutesLesCles(env, `articulation:${eleve.empreinte}:`)).length >= ART.maxSeances) return h.json({ erreur: "Trop de s\xE9ances enregistr\xE9es" }, 429, cors);
+  const maintenant = (/* @__PURE__ */ new Date()).toISOString();
+  const v = ancien || { code: eleve.code, classe: c.classe, jour, seance: c.seance, date: maintenant, reps: {}, notes: {}, retour: "" };
+  for (const [id, r] of recues) {
+    const avant = v.reps[id];
+    if (avant && avant.le > r.le) continue;
+    if (avant && avant.le === r.le) {
+      if (!r.audio && avant.audio) r.audio = avant.audio;
+    } else if (v.notes) delete v.notes[id];
+    v.reps[id] = r;
+  }
+  v.maj = maintenant;
+  await env.SUIVI.put(cle, JSON.stringify(v));
+  const complet = nbReps(v) === NB_REPS;
+  if (complet) await h.marquerFait(env, eleve, c.classe, "articulation", jour);
+  return h.json({ ok: true, complet }, 200, cors);
+}
+async function seancesDe(env, prefixe, h) {
+  const noms = await h.toutesLesCles(env, prefixe), valeurs = await Promise.all(noms.map((n) => env.SUIVI.get(n)));
+  return noms.map((n, i) => {
+    const v = JSON.parse(valeurs[i] || "null");
+    return v ? { cle: n, ...v } : null;
+  }).filter(Boolean).sort((a, b) => String(a.date).localeCompare(String(b.date)));
+}
+async function etat(env, c, cors, h) {
+  const eleve = await h.identifier(env, c.classe, c.code);
+  if (!eleve) return h.json({ erreur: "Code inconnu" }, 403, cors);
+  const seances = (await seancesDe(env, `articulation:${eleve.empreinte}:`, h)).map(({ cle, code, ...reste }) => reste);
+  return h.json({ ok: true, seances }, 200, cors);
+}
+async function audio(env, c, cors, h) {
+  const eleve = await h.identifier(env, c.classe, c.code);
+  if (!eleve) return h.json({ erreur: "Code inconnu" }, 403, cors);
+  const jour = jourDe(c.jour);
+  if (!jour) return h.json({ erreur: "Jour invalide" }, 400, cors);
+  if (typeof c.seance !== "string" || !SEANCE.test(c.seance)) return h.json({ erreur: "S\xE9ance invalide" }, 400, cors);
+  if (typeof c.rep !== "string" || !REP.test(c.rep)) return h.json({ erreur: "R\xE9p\xE9tition invalide" }, 400, cors);
+  const ext = TYPES[String(c.mime || "").split(";")[0].trim().toLowerCase()];
+  if (!ext) return h.json({ erreur: "Format audio non accept\xE9" }, 400, cors);
+  if (typeof c.audio !== "string" || c.audio.length < 100 || !/^[A-Za-z0-9+/]+={0,2}$/.test(c.audio)) return h.json({ erreur: "Audio invalide" }, 400, cors);
+  if (c.audio.length > ART.maxAudio) return h.json({ erreur: "Enregistrement trop volumineux" }, 413, cors);
+  const a = await h.archiveUtilisable(env, cors);
+  if (a.refus) return a.refus;
+  const fichier = `${c.seance}-${c.rep}-${(/* @__PURE__ */ new Date()).toISOString().replace(/[-:]/g, "").slice(0, 15)}.${ext}`;
+  const r = await h.appelGitHub(env, "PUT", `/repos/${a.depot}/contents/articulation/${c.classe}/${eleve.code}/jour-${String(jour).padStart(3, "0")}/${fichier}`, {
+    message: `Articulation ${await h.nomAffiche(env, c.classe, eleve.code)} jour ${jour} ${c.rep}`,
+    content: c.audio,
+    ...env.AUDIO_BRANCH ? { branch: env.AUDIO_BRANCH } : {}
+  });
+  if (!r.ok) return h.json({ erreur: `D\xE9p\xF4t d'archive : refus de GitHub (${r.status})` }, 502, cors);
+  return h.json({ ok: true, fichier }, 200, cors);
+}
+async function admin(env, c, cors, h, request) {
+  const refus = await h.verifierMotDePasse(env, request, c.motdepasse, cors);
+  if (refus) return refus;
+  return h.json({ ok: true, seances: await h.avecPrenoms(env, await seancesDe(env, "articulation:", h)) }, 200, cors);
+}
+async function adminNoter(env, c, cors, h, request) {
+  const refus = await h.verifierMotDePasse(env, request, c.motdepasse, cors);
+  if (refus) return refus;
+  if (typeof c.cle !== "string" || !CLE.test(c.cle)) return h.json({ erreur: "S\xE9ance invalide" }, 400, cors);
+  const v = await lire(env, c.cle);
+  if (!v) return h.json({ erreur: "S\xE9ance introuvable" }, 404, cors);
+  v.notes = {};
+  for (const [id, n] of Object.entries(c.notes && typeof c.notes === "object" ? c.notes : {})) if (REP.test(id) && v.reps[id]) v.notes[id] = notesValides(n);
+  v.retour = h.texteBorne(c.retour, 4e3);
+  v.notesLe = (/* @__PURE__ */ new Date()).toISOString();
+  await env.SUIVI.put(c.cle, JSON.stringify(v));
+  return h.json({ ok: true, notes: v.notes }, 200, cors);
+}
+async function adminSupprimer(env, c, cors, h, request) {
+  const refus = await h.verifierMotDePasse(env, request, c.motdepasse, cors);
+  if (refus) return refus;
+  if (typeof c.cle !== "string" || !CLE.test(c.cle)) return h.json({ erreur: "S\xE9ance invalide" }, 400, cors);
+  await env.SUIVI.delete(c.cle);
+  return h.json({ ok: true }, 200, cors);
+}
+async function adminReinitialiser(env, c, cors, h, request) {
+  const refus = await h.verifierMotDePasse(env, request, c.motdepasse, cors);
+  if (refus) return refus;
+  if (typeof c.empreinte !== "string" || !/^[0-9a-f]{64}$/.test(c.empreinte)) return h.json({ erreur: "\xC9l\xE8ve invalide" }, 400, cors);
+  const tous = c.jour === "tous", n = jourDe(c.jour);
+  if (!tous && !n) return h.json({ erreur: "Jour invalide" }, 400, cors);
+  const faits = (await h.toutesLesCles(env, `fait:${c.empreinte}:articulation:`)).filter((k) => tous || k === `fait:${c.empreinte}:articulation:${n}`);
+  const seances = await h.toutesLesCles(env, tous ? `articulation:${c.empreinte}:` : `articulation:${c.empreinte}:${n}:`);
+  for (const k of [...seances, ...faits]) await env.SUIVI.delete(k);
+  return h.json({ ok: true, supprimes: faits.length, seances: seances.length }, 200, cors);
+}
+
 // src/index.js
-var ROUTINES = ["probabilites", "technologie", "quantique", "maximum", "ses", "parole"];
-var TOTAUX = { probabilites: 100, technologie: 50, quantique: 20, maximum: 50, ses: 50, parole: 100 };
+var ROUTINES = ["probabilites", "technologie", "quantique", "maximum", "ses", "parole", "articulation"];
+var TOTAUX = { probabilites: 100, technologie: 50, quantique: 20, maximum: 50, ses: 50, parole: 100, articulation: 25 };
 var CLASSES = ["5e", "seconde", "famille"];
 var MAX_ECHECS = 10;
 var BLOCAGE_SECONDES = 900;
@@ -1702,7 +1842,7 @@ var index_default = {
       if (chemin === "/valider") return await valider(env, corps, cors);
       if (chemin === "/etat") return await etatEleve(env, corps, cors);
       if (chemin === "/admin/etat") return await adminEtat(env, request, corps, cors);
-      if (chemin === "/admin/reinitialiser") return await adminReinitialiser(env, request, corps, cors);
+      if (chemin === "/admin/reinitialiser") return await adminReinitialiser2(env, request, corps, cors);
       if (chemin === "/parole/enregistrer") return await paroleEnregistrer(env, ctx, corps, cors);
       if (chemin === "/parole/analyser") return await paroleAnalyser(env, ctx, corps, cors);
       if (chemin === "/parole/etat") return await paroleEtat(env, corps, cors);
@@ -1741,6 +1881,10 @@ var index_default = {
       }
       if (chemin.startsWith("/pat/") || chemin === "/admin/pat" || chemin.startsWith("/admin/pat/")) {
         const r = await routePatterns(chemin, env, request, corps, cors, OUTILS_EXAMEN);
+        if (r) return r;
+      }
+      if (chemin.startsWith("/articulation/") || chemin.startsWith("/admin/articulation")) {
+        const r = await routeArticulation(chemin, env, request, corps, cors, OUTILS_EXAMEN);
         if (r) return r;
       }
       if (chemin.startsWith("/examen/") || chemin.startsWith("/admin/examen")) {
@@ -1794,17 +1938,20 @@ async function valider(env, c, cors) {
   if (!ROUTINES.includes(c.routine)) return json({ erreur: "Routine inconnue" }, 400, cors);
   const n = Number(c.jour);
   if (!Number.isInteger(n) || n < 1 || n > TOTAUX[c.routine]) return json({ erreur: "Jour invalide" }, 400, cors);
-  const cle = `fait:${eleve.empreinte}:${c.routine}:${n}`;
-  if (!await env.SUIVI.get(cle)) {
-    const v = { code: eleve.code, classe: c.classe, date: (/* @__PURE__ */ new Date()).toISOString() };
-    if (typeof c.quiz === "string" && /^\d{1,2}\/\d{1,2}$/.test(c.quiz)) v.quiz = c.quiz;
-    await env.SUIVI.put(cle, JSON.stringify(v));
-    try {
-      await murApresJourFait(env, eleve, c.classe, c.routine, n);
-    } catch (e) {
-    }
-  }
+  if (c.routine === "articulation") return json({ erreur: "Ce jour est valid\xE9 par le serveur quand les 12 r\xE9p\xE9titions sont enregistr\xE9es" }, 400, cors);
+  await marquerFait(env, eleve, c.classe, c.routine, n, c.quiz);
   return json({ ok: true, jours: await joursDe(env, eleve.empreinte) }, 200, cors);
+}
+async function marquerFait(env, eleve, classe, routine, n, quiz) {
+  const cle = `fait:${eleve.empreinte}:${routine}:${n}`;
+  if (await env.SUIVI.get(cle)) return;
+  const v = { code: eleve.code, classe, date: (/* @__PURE__ */ new Date()).toISOString() };
+  if (typeof quiz === "string" && /^\d{1,2}\/\d{1,2}$/.test(quiz)) v.quiz = quiz;
+  await env.SUIVI.put(cle, JSON.stringify(v));
+  try {
+    await murApresJourFait(env, eleve, classe, routine, n);
+  } catch (e) {
+  }
 }
 async function etatEleve(env, c, cors) {
   const eleve = await identifier(env, c.classe, c.code);
@@ -1904,12 +2051,13 @@ async function adminEtat(env, request, c, cors) {
   liste.forEach((e) => ROUTINES.forEach((r) => e.jours[r].sort((x, y) => x.n - y.n)));
   return json({ ok: true, eleves: liste }, 200, cors);
 }
-async function adminReinitialiser(env, request, c, cors) {
+async function adminReinitialiser2(env, request, c, cors) {
   const refus = await verifierMotDePasse(env, request, c.motdepasse, cors);
   if (refus) return refus;
   if (typeof c.empreinte !== "string" || !/^[0-9a-f]{64}$/.test(c.empreinte)) return json({ erreur: "\xC9l\xE8ve invalide" }, 400, cors);
   if (!ROUTINES.includes(c.routine)) return json({ erreur: "Routine inconnue" }, 400, cors);
   if (c.routine === "parole") return json({ erreur: "Pour la fluidit\xE9 verbale, utilisez /admin/parole/reinitialiser (choix de conserver ou non les audios)" }, 400, cors);
+  if (c.routine === "articulation") return json({ erreur: "Pour cette routine, utilisez /admin/articulation/reinitialiser" }, 400, cors);
   let supprimes = 0;
   if (c.jour === "tous") {
     for (const nom of await toutesLesCles(env, `fait:${c.empreinte}:${c.routine}:`)) {
@@ -1931,7 +2079,7 @@ var MAX_SEANCES = 300;
 var CLE_SEANCE = /^parole:[0-9a-f]{64}:\d{1,3}:\d{10,14}$/;
 var texteBorne = (s, max) => typeof s === "string" ? s.slice(0, max) : "";
 var nombreOuNull = (x) => x === null || x === "" || x === void 0 || !Number.isFinite(Number(x)) ? null : Math.round(Number(x) * 100) / 100;
-function notesValides(n) {
+function notesValides2(n) {
   if (!n || typeof n !== "object") return null;
   const sortie = {};
   for (const ex of Object.keys(CRITERES)) {
@@ -2061,7 +2209,7 @@ async function paroleAudio(env, c, cors) {
   }
   return json({ ok: true, chemin }, 200, cors);
 }
-var CHEMIN_ARCHIVE = /^audio\/(5e|seconde|famille)\/[A-Z0-9]{6,20}\/jour-\d{3}\/[\w.-]+\.(webm|ogg|m4a|mp3|json)$/;
+var CHEMIN_ARCHIVE = /^(?:audio|articulation)\/(5e|seconde|famille)\/[A-Z0-9]{6,20}\/jour-\d{3}\/[\w.-]+\.(webm|ogg|m4a|mp3|json)$/;
 var TYPES_SERVIS = { webm: "audio/webm", ogg: "audio/ogg", m4a: "audio/mp4", mp3: "audio/mpeg", json: "application/json" };
 async function archiveUtilisable(env, cors) {
   const depot = env.AUDIO_REPO || "";
@@ -2079,7 +2227,7 @@ async function adminParoleArchive(env, request, c, cors) {
   if (r.status === 404 || r.status === 409) return json({ ok: true, fichiers: [], tronque: false }, 200, cors);
   if (!r.ok) return json({ erreur: `Archive : refus de GitHub (${r.status})` }, 502, cors);
   const d = await r.json().catch(() => ({}));
-  const fichiers = (d.tree || []).filter((x) => x.type === "blob" && CHEMIN_ARCHIVE.test(x.path)).map((x) => {
+  const fichiers = (d.tree || []).filter((x) => x.type === "blob" && x.path.startsWith("audio/") && CHEMIN_ARCHIVE.test(x.path)).map((x) => {
     const [, classe, code, jour, nom] = x.path.split("/");
     return { chemin: x.path, classe, code, jour: Number(jour.slice(5)), nom, taille: x.size || 0 };
   });
@@ -2199,7 +2347,7 @@ async function lancerAnalyse(env, cle) {
   const s0 = JSON.parse(await env.SUIVI.get(cle) || "null");
   if (!s0) return;
   const sig = signature(s0);
-  const historique = (await seancesDe(env, `parole:${cle.split(":")[1]}:`)).filter((x) => x.cle !== cle && (x.ex1 || x.ex2)).sort((a, b) => String(a.date).localeCompare(String(b.date)));
+  const historique = (await seancesDe2(env, `parole:${cle.split(":")[1]}:`)).filter((x) => x.cle !== cle && (x.ex1 || x.ex2)).sort((a, b) => String(a.date).localeCompare(String(b.date)));
   let resultat;
   try {
     resultat = await analyserSeance(env, s0, historique);
@@ -2242,7 +2390,7 @@ async function adminParoleAnalyser(env, ctx, request, c, cors) {
   if (typeof c.cle !== "string" || !CLE_SEANCE.test(c.cle)) return json({ erreur: "S\xE9ance invalide" }, 400, cors);
   return relancer(env, ctx, c.cle, { force: true, cors });
 }
-async function seancesDe(env, prefixe) {
+async function seancesDe2(env, prefixe) {
   const liste = [];
   for (const nom of await toutesLesCles(env, prefixe)) {
     const v = JSON.parse(await env.SUIVI.get(nom) || "null");
@@ -2253,7 +2401,7 @@ async function seancesDe(env, prefixe) {
 async function paroleEtat(env, c, cors) {
   const eleve = await identifier(env, c.classe, c.code);
   if (!eleve) return json({ erreur: "Code inconnu" }, 403, cors);
-  const seances = (await seancesDe(env, `parole:${eleve.empreinte}:`)).map(({ cle, bilan, audios, corrections, retoursAvantFusion, analyse, ...reste }) => {
+  const seances = (await seancesDe2(env, `parole:${eleve.empreinte}:`)).map(({ cle, bilan, audios, corrections, retoursAvantFusion, analyse, ...reste }) => {
     if (analyse) {
       const { indices, erreurEmbeddings, erreur, verifier, sig, ...visible } = analyse;
       reste.analyse = visible;
@@ -2265,7 +2413,7 @@ async function paroleEtat(env, c, cors) {
 async function adminParole(env, request, c, cors) {
   const refus = await verifierMotDePasse(env, request, c.motdepasse, cors);
   if (refus) return refus;
-  return json({ ok: true, seances: await avecPrenoms(env, await seancesDe(env, "parole:")) }, 200, cors);
+  return json({ ok: true, seances: await avecPrenoms(env, await seancesDe2(env, "parole:")) }, 200, cors);
 }
 async function adminParoleNoter(env, request, c, cors) {
   const refus = await verifierMotDePasse(env, request, c.motdepasse, cors);
@@ -2273,7 +2421,7 @@ async function adminParoleNoter(env, request, c, cors) {
   if (typeof c.cle !== "string" || !CLE_SEANCE.test(c.cle)) return json({ erreur: "S\xE9ance invalide" }, 400, cors);
   const v = JSON.parse(await env.SUIVI.get(c.cle) || "null");
   if (!v) return json({ erreur: "S\xE9ance introuvable" }, 404, cors);
-  v.notes = notesValides(c.notes);
+  v.notes = notesValides2(c.notes);
   v.corrections = [];
   if (v.notesAuto) for (const ex of Object.keys(CRITERES)) for (const cr of Object.keys(CRITERES[ex])) {
     const a = v.notesAuto[ex] && v.notesAuto[ex][cr], f = v.notes && v.notes[ex] && v.notes[ex][cr];
@@ -2372,7 +2520,7 @@ async function adminParoleCompleter(env, request, c, cors) {
   if (v.analyse && v.analyse.statut === "en_cours") return json({ erreur: "Une analyse est en cours : r\xE9essayez dans une minute" }, 409, cors);
   const ex = exerciceValide(c.exercice);
   if (!ex || !ex.aParle) return json({ erreur: "Mesures de l'exercice manquantes" }, 400, cors);
-  const n = notesValides({ [c.exo]: c.notes || {} });
+  const n = notesValides2({ [c.exo]: c.notes || {} });
   if (totalExercice(c.exo, n[c.exo]) == null) return json({ erreur: "Toutes les notes de l'exercice ajout\xE9 sont n\xE9cessaires" }, 400, cors);
   const autre = c.exo === "ex1" ? "ex2" : "ex1";
   ex.ajoutEnseignant = (/* @__PURE__ */ new Date()).toISOString();
@@ -2724,6 +2872,8 @@ var OUTILS_EXAMEN = {
   prenomDe: (...a) => prenomDe(...a),
   nomAffiche: (...a) => nomAffiche(...a),
   murAjouter: (...a) => murAjouter(...a),
+  avecPrenoms: (...a) => avecPrenoms(...a),
+  marquerFait: (...a) => marquerFait(...a),
   verifierMotDePasse: (...a) => verifierMotDePasse(...a),
   toutesLesCles: (...a) => toutesLesCles(...a),
   json: (...a) => json(...a)
@@ -2835,10 +2985,10 @@ var MUR_MODULES = {
 var dizaines = Array.from({ length: 10 }, (_, i) => [i * 10 + 1, i * 10 + 10]);
 var cinqJours = Array.from({ length: 10 }, (_, i) => [i * 5 + 1, i * 5 + 5]);
 var MUR_PLAGES = { probabilites: dizaines, technologie: cinqJours, quantique: [[1, 5], [6, 10], [11, 14], [15, 20]], maximum: cinqJours, ses: [[1, 4], [5, 9], [10, 14], [15, 22], [23, 29], [30, 36], [37, 50]] };
-var MUR_ROUTINES = { probabilites: "Probabilit\xE9s en 100 jours", technologie: "Technologie num\xE9rique en 50 jours", parole: "Fluidit\xE9 verbale en 100 jours", quantique: "La quantique en 20 jours", maximum: "Le maximum avec le minimum en 50 jours", ses: "SES, finance et \xE9conomie en 50 jours" };
+var MUR_ROUTINES = { probabilites: "Probabilit\xE9s en 100 jours", technologie: "Technologie num\xE9rique en 50 jours", parole: "Fluidit\xE9 verbale en 100 jours", quantique: "La quantique en 20 jours", maximum: "Le maximum avec le minimum en 50 jours", ses: "SES, finance et \xE9conomie en 50 jours", articulation: "Virelangues et articulation en 25 jours" };
 var MUR_PALIERS_JOURS = [[1, "\u{1F331} Premier pas"], [10, "\u{1F949} 10 jours"], [30, "\u{1F948} 30 jours"], [50, "\u{1F947} Mi-parcours"], [100, "\u{1F3C6} 100 jours"]];
-var murPaliers = (routine) => routine === "quantique" ? [[1, "\u{1F331} Premier pas"], [5, "\u{1F949} 5 jours"], [10, "\u{1F948} Mi-parcours"], [20, "\u{1F3C6} 20 jours"]] : TOTAUX[routine] === 50 ? [[1, "\u{1F331} Premier pas"], [5, "\u{1F949} 5 jours"], [15, "\u{1F948} 15 jours"], [25, "\u{1F947} Mi-parcours"], [50, "\u{1F3C6} 50 jours"]] : MUR_PALIERS_JOURS;
-var murGrandPalier = (routine) => routine === "quantique" ? 20 : TOTAUX[routine] === 50 ? 15 : 30;
+var murPaliers = (routine) => routine === "articulation" ? [[1, "\u{1F331} Premier pas"], [5, "\u{1F949} 5 jours"], [12, "\u{1F948} Mi-parcours"], [25, "\u{1F3C6} 25 jours"]] : routine === "quantique" ? [[1, "\u{1F331} Premier pas"], [5, "\u{1F949} 5 jours"], [10, "\u{1F948} Mi-parcours"], [20, "\u{1F3C6} 20 jours"]] : TOTAUX[routine] === 50 ? [[1, "\u{1F331} Premier pas"], [5, "\u{1F949} 5 jours"], [15, "\u{1F948} 15 jours"], [25, "\u{1F947} Mi-parcours"], [50, "\u{1F3C6} 50 jours"]] : MUR_PALIERS_JOURS;
+var murGrandPalier = (routine) => routine === "articulation" ? 12 : routine === "quantique" ? 20 : TOTAUX[routine] === 50 ? 15 : 30;
 var MUR_PALIERS_SERIE = [[3, "\u{1F525} S\xE9rie de 3 jours"], [7, "\u26A1 S\xE9rie de 7 jours"], [30, "\u{1F48E} S\xE9rie de 30 jours"]];
 var murTexte = (s, max) => String(typeof s === "string" ? s : "").replace(/[\u0000-\u001f\u007f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
 var murJourParis = (d) => new Intl.DateTimeFormat("fr-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
