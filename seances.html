@@ -67,7 +67,7 @@ const ROUTINES = {
         donnees.modules.push({ id: m, titre: `Jours ${(m - 1) * 10 + 1} à ${m * 10}`, niveau: "Association de mots + discours improvisé" });
         for (let n = (m - 1) * 10 + 1; n <= m * 10; n++) donnees.jours.push({ n, module: m, titre: "Séance de parole" });
       }
-    } else donnees = await (await fetch(ROUTINES[cle].fichier)).json();
+    } else donnees = await (await fetch(ROUTINES[cle].fichier, { cache: "no-cache" })).json();
   }
   catch (e) { c.innerHTML = `<p class="erreur">Impossible de charger les séances. <a class="lien" href="index.html">Retour</a></p>`; return; }
 

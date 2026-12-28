@@ -403,7 +403,7 @@ async function chargerCorrections() {
   if (!session) { location.replace("index.html"); return; }
   if (!cleRoutine) { c.innerHTML = `<p class="erreur">Routine inconnue. <a class="lien" href="index.html">Retour à mon espace</a></p>`; return; }
   try {
-    const rep = await fetch(ROUTINES[cleRoutine].fichier);
+    const rep = await fetch(ROUTINES[cleRoutine].fichier, { cache: "no-cache" });
     const donnees = await rep.json();
     tousJours = donnees.jours;
     jour = donnees.jours.find(j => j.n === numero);
@@ -416,7 +416,7 @@ async function chargerCorrections() {
   // Les figures sont un complément : sans elles, la séance s'affiche quand même.
   if (ROUTINES[cleRoutine].figures) {
     try {
-      const rep = await fetch(`${ROUTINES[cleRoutine].figures}-${numero}.json`);
+      const rep = await fetch(`${ROUTINES[cleRoutine].figures}-${numero}.json`, { cache: "no-cache" });
       if (rep.ok) figuresJour = await rep.json();
     } catch (e) {}
   }

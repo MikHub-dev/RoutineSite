@@ -160,7 +160,7 @@ async function chargerCatalogue() {
   const cat = {};
   for (const r of Object.keys(FICHIERS)) {
     try {
-      const d = await (await fetch(FICHIERS[r])).json();
+      const d = await (await fetch(FICHIERS[r], { cache: "no-cache" })).json();
       if (!Array.isArray(d.modules) || !Array.isArray(d.jours)) throw new Error("format");
       cat[r] = d;
     } catch (e) { cat[r] = null; }

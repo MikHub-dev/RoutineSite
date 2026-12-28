@@ -141,7 +141,7 @@ function afficherJour(jour) {
   if (!cleRoutine) { c.innerHTML = `<p class="erreur">Routine inconnue. <a class="lien" href="espace-enseignant.html#o/catalogue">Retour à l'espace enseignant</a></p>`; return; }
   let jour;
   try {
-    const donnees = await (await fetch(ROUTINES[cleRoutine].fichier)).json();
+    const donnees = await (await fetch(ROUTINES[cleRoutine].fichier, { cache: "no-cache" })).json();
     jour = donnees.jours.find(j => j.n === numero);
     defsFigures = donnees.defs || "";
     if (!jour) throw new Error("jour introuvable");

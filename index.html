@@ -227,7 +227,7 @@ function texteDe(html) {
 }
 function chargerSeances() {
   if (indexSeances) return indexSeances;
-  indexSeances = Promise.all(ROUTINES.map(r => fetch(`data/${r.cle}.json`).then(x => x.json()).then(d => {
+  indexSeances = Promise.all(ROUTINES.map(r => fetch(`data/${r.cle}.json`, { cache: "no-cache" }).then(x => x.json()).then(d => {
     const l = [];
     d.jours.forEach(j => {
       const url = adresseJour(r.cle, j.n), titre = `Jour ${j.n} · ${j.titreTxt || texteDe(j.titre)}`;
