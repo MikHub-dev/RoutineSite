@@ -1,4 +1,4 @@
-/* RoutineSite : les 6 scènes de l'accueil en 3D (SVG + petit moteur de projection, sans bibliothèque). */
+/* RoutineSite : les 7 scènes de l'accueil en 3D (SVG + petit moteur de projection, sans bibliothèque). */
 (function(){
 const F=600, D=600, NS='http://www.w3.org/2000/svg';
 const RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -210,6 +210,34 @@ function orateurDyn(t){
   return o;
 }
 
+/* ---------- 3 bis. L'articulation ---------- */
+/* Une grande bouche qui forme les sons un par un ; la langue suit, et chaque syllabe sort bien détachée. */
+const SONS=[['CHA',1,.0],['SSÉ',.35,.3],['TRI',.3,.9],['KO',.75,.2],['PA',1,.1],['PLU',.25,.6]];   // syllabe, ouverture de la bouche, langue levée
+function articulation(){return floor(118,'rFloorO','#ff9f5a');}
+function articulationDyn(t){
+  const o=[],pas=1.5,n=Math.floor(t/pas),u=(t/pas)%1,S=SONS[n%SONS.length],A=SONS[(n+SONS.length-1)%SONS.length];
+  const k=doux(Math.min(1,u/.3)),f=u>.7?1-.55*doux((u-.7)/.3):1,g=i=>(A[i]*(i===1?.45:1)+(S[i]-A[i]*(i===1?.45:1))*k)*f;
+  const ouv=8+34*g(1),lar=60-14*(S[0]==='KO'||S[0]==='PLU'?k*f:0),cy=2,N=22,z=x=>16-(x/60)*(x/60)*26;
+  const P=(a,r,h)=>{const x=Math.cos(a)*(lar+r),y=Math.sin(a);return [x,cy+y*(ouv+h),z(x)];};
+  o.push({t:'poly',p:ring(1,0,N*2,0,2*Math.PI,(r,a)=>{const q=P(a,0,0);return [q[0],q[1],q[2]-8];}),fill:'#3a0f14',b:-400});
+  const dents=(s)=>{for(let i=-3;i<=3;i++){const x=i*11.5,h=ouv*Math.sqrt(Math.max(0,1-(x/lar)*(x/lar))),y1=cy+s*h,y0=cy+s*Math.max(1.5,h-11);
+    o.push({t:'poly',p:[[x-5.2,y1,z(x)-5],[x+5.2,y1,z(x)-5],[x+4.8,y0,z(x)-5],[x-4.8,y0,z(x)-5]],fill:'#fff6ea',op:s>0?1:.85,b:-300});}};
+  const l=g(2),ly=cy-ouv*.62+ouv*.95*l;
+  o.push({t:'poly',p:ring(1,0,28,0,2*Math.PI,(r,a)=>[Math.cos(a)*lar*.52,ly+Math.sin(a)*Math.min(12,ouv*.42),z(0)-7]),fill:'#ff7f8c',b:-350});
+  dents(1);dents(-1);
+  for(let i=0;i<N;i++){const a=i/N*2*Math.PI,b=(i+1)/N*2*Math.PI,haut=Math.sin((a+b)/2)>0,arc=haut?4*Math.abs(Math.cos((a+b)/2)):0;
+    o.push({t:'cap',p:[P(a,5,6+arc),P(b,5,6+arc)],r:haut?8:9.5,c1:'#a8323f',c2:'#f0707a',o2:.6,b:100});}
+  /* ondes et syllabes qui sortent, l'une après l'autre */
+  for(let w=0;w<3;w++){const r=74+((t*22+w*16)%48),op=Math.max(0,.6*(1-(r-74)/48));
+    for(const s of [-1,1]){const W=[];for(let i=0;i<=10;i++){const a=-.5+i/10;W.push([s*r*Math.cos(a),cy+r*Math.sin(a),-4]);}o.push(...segs(W,{s:'#ffc08f',o:op,w:1.8},2));}}
+  for(let j=0;j<3;j++){const q=SONS[(n-j+SONS.length*2)%SONS.length],v=(u+j)/3,op=v<.1?v*10:v>.8?(1-v)*5:1;
+    o.push({t:'tx',p:[[-74+148*v,66+16*Math.sin(Math.PI*v),24]],s:q[0],fs:15.5,fw:700,fill:j?'#ffd3b0':'#fff',op:f1(op*10)/10,b:3000});}
+  /* trois vitesses : très lent, moyen, normal */
+  for(let i=0;i<3;i++){const vit=[.18,.34,.6][i],x0=-42,x=x0+84*((t*vit)%1),y=FY+14,zz=30-i*26;
+    o.push({t:'l',p:[[x0,y,zz],[42,y,zz]],s:'#ff9f5a',o:.35,w:1.6},{t:'b',p:[[x,y,zz]],r:5,fill:'url(#rBille)'});}
+  return o;
+}
+
 /* ---------- 4. La quantique ---------- */
 /* Un électron en nuage : s → p → d (onde stationnaire), un photon qui l'excite, puis la mesure le réduit à un point. */
 const QA=[20,14,0], QN=300, QT=12;           // centre de l'atome, nombre de points du nuage, durée du cycle (s)
@@ -350,6 +378,8 @@ quantique:`<radialGradient id="rFloorV"><stop offset="0" stop-color="#b58cff" st
 probas:`<radialGradient id="rFloorB"><stop offset="0" stop-color="#7aa2ff" stop-opacity=".4"/><stop offset="1" stop-color="#7aa2ff" stop-opacity=".03"/></radialGradient>`,
 techno:`<radialGradient id="rFloorG"><stop offset="0" stop-color="#5fc98a" stop-opacity=".35"/><stop offset="1" stop-color="#5fc98a" stop-opacity=".03"/></radialGradient>
 <radialGradient id="rNoeud" cx=".35" cy=".3"><stop offset="0" stop-color="#e9fff1"/><stop offset=".5" stop-color="#5fc98a"/><stop offset="1" stop-color="#1d5a3a"/></radialGradient>`,
+articulation:`<radialGradient id="rFloorO"><stop offset="0" stop-color="#ff9f5a" stop-opacity=".34"/><stop offset="1" stop-color="#ff9f5a" stop-opacity=".03"/></radialGradient>
+<radialGradient id="rBille" cx=".35" cy=".3"><stop offset="0" stop-color="#fff1e2"/><stop offset=".5" stop-color="#ff9f5a"/><stop offset="1" stop-color="#8a4310"/></radialGradient>`,
 orateur:`<radialGradient id="rFloorR"><stop offset="0" stop-color="#ff6b6b" stop-opacity=".35"/><stop offset="1" stop-color="#ff6b6b" stop-opacity=".03"/></radialGradient>`};
 const PEAU='<radialGradient id="rPeau" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#ffe2c8"/><stop offset=".6" stop-color="#e9b48c"/><stop offset="1" stop-color="#9a6a48"/></radialGradient>';
 const CFG={
@@ -357,6 +387,7 @@ const CFG={
   probas:{build:probas,dyn:probasDyn,pitch:.36,cx:180,cy:168,yaw0:-.35,auto:t=>.45*Math.sin(t*.3)},
   techno:{build:techno,dyn:technoDyn,pitch:.36,cx:180,cy:172,yaw0:.3,auto:t=>.4*Math.sin(t*.27)},
   orateur:{build:orateur,dyn:orateurDyn,pitch:.34,cx:180,cy:172,auto:t=>.45*Math.sin(t*.25)},
+  articulation:{build:articulation,dyn:articulationDyn,pitch:.16,cx:180,cy:178,auto:t=>.42*Math.sin(t*.26)},
   maximum:{build:maximum,dyn:maxDyn,pitch:.42,cx:180,cy:186,auto:t=>.5*Math.sin(t*.22)},
   quantique:{build:quantique,dyn:quantDyn,pitch:.34,cx:180,cy:180,auto:t=>.4*Math.sin(t*.23)}
 };
