@@ -150,11 +150,26 @@ Chaque jour : 4 matières de 30 minutes, à faire quand on veut dans la journée
 
 ### Énergie (jours 44 à 52)
 
-
+- **Jour 44** · Le courant électrique : un débit de charges : Relier l’intensité du courant au déplacement des charges.
+- **Jour 45** · Une vraie pile n’est pas idéale : Modéliser une source réelle de tension par une source idéale et une résistance.
+- **Jour 46** · Puissance, énergie et effet Joule : Calculer une puissance et une énergie électriques.
+- **Jour 47** · Le rendement d’un convertisseur : Calculer un rendement et suivre l’énergie dans une chaîne.
+- **Jour 48** · L’énergie cinétique : Calculer une énergie cinétique et comprendre le rôle du carré de la vitesse.
+- **Jour 49** · Le travail d’une force : Calculer le travail d’une force constante et dire s’il est moteur ou résistant.
+- **Jour 50** · Le théorème de l’énergie cinétique : Relier la variation d’énergie cinétique aux travaux des forces.
+- **Jour 51** · L’énergie potentielle de pesanteur : Définir l’énergie potentielle et distinguer les forces conservatives des autres.
+- **Jour 52** · L’énergie mécanique : Utiliser la conservation, ou la non-conservation, de l’énergie mécanique.
 
 ### Ondes et lumière (jours 53 à 60)
 
-
+- **Jour 53** · Les ondes progressives : Décrire une onde et calculer sa célérité et un retard.
+- **Jour 54** · Les ondes périodiques : Relier période, fréquence, longueur d’onde et célérité.
+- **Jour 55** · Les lentilles : calculer une image : Utiliser la relation de conjugaison et le grandissement.
+- **Jour 56** · Construire une image et mesurer une focale : Tracer trois rayons particuliers et déterminer une distance focale.
+- **Jour 57** · Voir les couleurs : Expliquer une couleur par la synthèse additive ou soustractive.
+- **Jour 58** · La lumière : une onde et des grains : Relier longueur d’onde, fréquence et énergie d’un photon.
+- **Jour 59** · Les niveaux d’énergie des atomes : Expliquer l’émission et l’absorption de lumière par un atome.
+- **Jour 60** · Bilan général de physique-chimie : Vérifier que l’essentiel de l’année est compris.
 
 ## Histoire-géographie et EMC
 
