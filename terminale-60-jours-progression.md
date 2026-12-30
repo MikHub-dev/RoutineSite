@@ -98,23 +98,50 @@ Chaque jour : 4 matières de 30 minutes, à faire quand on veut dans la journée
 
 ### Mesurer, acides et bases, dosages (jours 1 à 10)
 
-
+- **Jour 1** · Mesurer avec sérieux : incertitudes et comparaison : Écrire un résultat avec son incertitude, composer deux incertitudes et conclure.
+- **Jour 2** · Acides et bases de Brönsted : Reconnaître un couple acide/base et écrire la réaction entre un acide et une base.
+- **Jour 3** · Le pH et le logarithme décimal : Passer du pH à la concentration en ions oxonium, et inversement.
+- **Jour 4** · Absorbance et loi de Beer-Lambert : Trouver une concentration en mesurant la couleur d’une solution.
+- **Jour 5** · Conductance et loi de Kohlrausch : Trouver une concentration en mesurant la conductivité d’une solution ionique.
+- **Jour 6** · Spectres infrarouge et UV-visible : Identifier un groupe caractéristique et une espèce colorée avec un spectre.
+- **Jour 7** · Titre massique, densité et dilution : Trouver la concentration d’une solution commerciale et la diluer sans risque.
+- **Jour 8** · Titrage pH-métrique : Exploiter un titrage suivi au pH-mètre pour trouver une concentration.
+- **Jour 9** · Titrage conductimétrique : Prévoir l’allure de la courbe et repérer l’équivalence.
+- **Jour 10** · Bilan : choisir une méthode d’analyse : Choisir entre étalonnage et titrage, et mener une analyse complète.
 
 ### Vitesse des réactions (jours 11 à 15)
 
-
+- **Jour 11** · Réactions lentes ou rapides : Reconnaître les facteurs cinétiques et suivre une réaction dans le temps.
+- **Jour 12** · Vitesse volumique et temps de demi-réaction : Calculer une vitesse sur une courbe et mesurer la durée d’une réaction.
+- **Jour 13** · La loi de vitesse d’ordre 1 : Reconnaître une réaction d’ordre 1 et utiliser son évolution exponentielle.
+- **Jour 14** · Mécanismes réactionnels et flèches courbes : Lire un mécanisme et expliquer le mouvement des doublets d’électrons.
+- **Jour 15** · La catalyse et le monde microscopique : Expliquer le rôle d’un catalyseur et l’effet des chocs entre molécules.
 
 ### Transformations nucléaires (jours 16 à 18)
 
-
+- **Jour 16** · Stabilité des noyaux et équations nucléaires : Écrire l’équation d’une désintégration alpha ou bêta.
+- **Jour 17** · La loi de décroissance radioactive : Prévoir combien de noyaux restent après un certain temps.
+- **Jour 18** · Activité, datation, médecine et protection : Utiliser l’activité pour dater un objet et comprendre les usages de la radioactivité.
 
 ### Équilibres, piles et électrolyse (jours 19 à 27)
 
-
+- **Jour 19** · L’équilibre chimique : Reconnaître une transformation non totale et calculer son taux d’avancement final.
+- **Jour 20** · Quotient de réaction et sens d’évolution : Prévoir dans quel sens un système va évoluer.
+- **Jour 21** · Comment marche une pile : Écrire les réactions aux électrodes et trouver le sens du courant.
+- **Jour 22** · La capacité et l’usure d’une pile : Calculer combien de temps une pile peut alimenter un appareil.
+- **Jour 23** · Constante d’acidité et produit ionique de l’eau : Comparer la force des acides avec KA et pKA.
+- **Jour 24** · Acides forts et faibles : composition finale : Distinguer un acide fort d’un acide faible et calculer un pH.
+- **Jour 25** · Prédominance, indicateurs et solutions tampons : Savoir quelle forme domine selon le pH et comprendre un tampon.
+- **Jour 26** · L’électrolyse et le stockage de l’énergie : Comprendre une réaction forcée et calculer la quantité formée.
+- **Jour 27** · Bilan : équilibres et oxydoréduction : Relier quotient de réaction, acides, piles et électrolyse.
 
 ### Synthèse organique (jours 28 à 32)
 
-
+- **Jour 28** · Formules topologiques, familles et isomères : Lire une formule topologique et reconnaître une famille.
+- **Jour 29** · Polymères et noms des molécules : Nommer une molécule simple et reconnaître un polymère.
+- **Jour 30** · Optimiser la vitesse et le rendement : Choisir les conditions qui rendent une synthèse rapide et efficace.
+- **Jour 31** · Synthèse en plusieurs étapes et chimie verte : Comprendre une stratégie de synthèse et juger son impact.
+- **Jour 32** · Bilan de chimie : Vérifier les grands réflexes de chimie de Terminale.
 
 ### Mouvement et interactions (jours 33 à 42)
 
