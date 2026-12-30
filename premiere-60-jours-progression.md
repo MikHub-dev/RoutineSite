@@ -249,7 +249,16 @@ Chaque jour : 4 matières de 30 minutes, à faire quand on veut dans la journée
 
 ### Enseignement moral et civique (jours 51 à 60)
 
-
+- **Jour 51** · EMC : la fraternité et la solidarité : Comprendre comment la République transforme la fraternité en droits et en actions.
+- **Jour 52** · EMC : l’égalité entre les femmes et les hommes : Distinguer l’égalité en droit et l’égalité réelle.
+- **Jour 53** · EMC : discriminations, racisme et antisémitisme : Connaître la définition légale des discriminations et les moyens d’agir.
+- **Jour 54** · EMC : la laïcité, une liberté organisée : Savoir expliquer la laïcité et l’appliquer à des situations concrètes.
+- **Jour 55** · EMC : une République indivisible et décentralisée : Comprendre comment l’unité nationale s’accorde avec la diversité des territoires.
+- **Jour 56** · EMC : nationalité et citoyenneté : Distinguer nationalité et citoyenneté et connaître les façons de devenir français.
+- **Jour 57** · EMC : mémoire et histoire : Distinguer l’histoire de la mémoire et comprendre le rôle des commémorations.
+- **Jour 58** · EMC : défense, sécurité et numérique : Connaître les menaces actuelles, l’organisation de la défense et les formes d’engagement.
+- **Jour 59** · EMC : méthode du débat argumenté : Construire une argumentation, répondre à une objection et débattre avec respect.
+- **Jour 60** · Bilan : prêt pour la 1ère en histoire-géo et EMC : Vérifier l’essentiel des trois matières et préparer ton année.
 
 ## Français
 
