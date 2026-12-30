@@ -392,7 +392,34 @@ function premiereDyn(t){
   return o;
 }
 
+/* Un temple à quatre colonnes, une par matière ; elles s'élèvent l'une après l'autre, puis le toit se pose et s'illumine. */
+const COLONNES=[['#7aa2ff','∫'],['#5fc98a','λ'],['#ff9f5a','◍'],['#b58cff','Φ']];
+function terminale(){
+  const o=floor(118,'rFloorT','#7fe0c0');
+  o.push(...eleve(-74,34,1.05,'#7fe0c0',{mains:[[-14,-36,8],[16,16,20]],pas:1}));
+  return o;
+}
+function terminaleDyn(t){
+  if(RM)t=9.8;
+  const o=[],T=11,u=t%T,ordre=ORDRES[Math.floor(t/T)%3],Z=-20;
+  o.push(...box(26,Z,146,8,FY,rvb('#7fe0c0'),.5,'#7fe0c0'));
+  let faites=0;
+  COLONNES.forEach(([c,s],i)=>{
+    const debut=.8+ordre.indexOf(i)*1.9,k=doux(Math.max(0,Math.min(1,(u-debut)/.9))),h=10+66*k,x=-28+i*36;
+    if(k>=1)faites++;
+    o.push(...box(x,Z,17,h,FY+8,rvb(c),.28+.72*k,c));
+    o.push({t:'tx',p:[[x,FY+8+h*.5,Z+14]],s,fs:16,fw:700,fill:k>.5?'#fff':c,b:3000});
+  });
+  const l=doux(Math.max(0,Math.min(1,(u-8.2)/.9))),y=FY+84+34*(1-l),plein=faites===4&&l>=1;
+  if(l>0){
+    o.push({t:'poly',p:[[-46,y,Z+12],[98,y,Z+12],[98,y+9,Z+12],[-46,y+9,Z+12]],fill:'#2f7d68',s:'#7fe0c0',o:l,b:90});
+    o.push({t:'poly',p:[[-50,y+9,Z+12],[102,y+9,Z+12],[26,y+44,Z+12]],fill:plein?'#ffd23f':'#7fe0c0',s:'#e8fff7',o:l,b:95});
+  }
+  return o;
+}
+
 const DEFS={
+terminale:`<radialGradient id="rFloorT"><stop offset="0" stop-color="#7fe0c0" stop-opacity=".34"/><stop offset="1" stop-color="#7fe0c0" stop-opacity=".03"/></radialGradient>`,
 premiere:`<radialGradient id="rFloorP"><stop offset="0" stop-color="#ff8fb8" stop-opacity=".34"/><stop offset="1" stop-color="#ff8fb8" stop-opacity=".03"/></radialGradient>`,
 economie:`<radialGradient id="rFloorC"><stop offset="0" stop-color="#4fd0e0" stop-opacity=".34"/><stop offset="1" stop-color="#4fd0e0" stop-opacity=".03"/></radialGradient>`,
 maximum:`<radialGradient id="rFloorY"><stop offset="0" stop-color="#ffd23f" stop-opacity=".32"/><stop offset="1" stop-color="#ffd23f" stop-opacity=".03"/></radialGradient>`,
@@ -409,6 +436,7 @@ articulation:`<radialGradient id="rFloorO"><stop offset="0" stop-color="#ff9f5a"
 orateur:`<radialGradient id="rFloorR"><stop offset="0" stop-color="#ff6b6b" stop-opacity=".35"/><stop offset="1" stop-color="#ff6b6b" stop-opacity=".03"/></radialGradient>`};
 const PEAU='<radialGradient id="rPeau" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#ffe2c8"/><stop offset=".6" stop-color="#e9b48c"/><stop offset="1" stop-color="#9a6a48"/></radialGradient>';
 const CFG={
+  terminale:{build:terminale,dyn:terminaleDyn,pitch:.3,cx:176,cy:182,yaw0:-.12,auto:t=>.32*Math.sin(t*.24)},
   premiere:{build:premiere,dyn:premiereDyn,pitch:.34,cx:176,cy:182,yaw0:-.12,auto:t=>.36*Math.sin(t*.24)},
   economie:{build:economie,dyn:ecoDyn,pitch:.36,cx:172,cy:178,yaw0:-.1,auto:t=>.35*Math.sin(t*.24)},
   probas:{build:probas,dyn:probasDyn,pitch:.36,cx:180,cy:168,yaw0:-.35,auto:t=>.45*Math.sin(t*.3)},

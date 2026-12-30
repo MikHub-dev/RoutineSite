@@ -75,7 +75,8 @@ const nomClasse = key => (CLASSES.find(k => k.key === key) || {}).nom || key;
 
 // Nombre de séances de chaque routine.
 const TOTAUX = { probabilites: 100, technologie: 50, quantique: 20, maximum: 50, ses: 50, parole: 100, articulation: 25,
-  premiere: 60, "premiere-maths": 60, "premiere-pc": 60, "premiere-hg": 60, "premiere-fr": 60 };
+  premiere: 60, "premiere-maths": 60, "premiere-pc": 60, "premiere-hg": 60, "premiere-fr": 60,
+  terminale: 60, "terminale-maths": 60, "terminale-pc": 60, "terminale-hg": 60, "terminale-philo": 60 };
 // Routine « Se préparer à la 1ère » : une page par jour (premiere.html) et 4 matières de 30 minutes, à faire quand on veut
 // dans la journée. Chaque matière est suivie à part par le Worker ; le jour est terminé quand les 4 matières sont faites.
 const MATIERES_PREMIERE = [
@@ -84,11 +85,25 @@ const MATIERES_PREMIERE = [
   { cle: "premiere-hg", nom: "Histoire-géographie et EMC", court: "Histoire-géo et EMC", signe: "◍", couleur: "#ff9f5a" },
   { cle: "premiere-fr", nom: "Français", court: "Français", signe: "✒", couleur: "#ff8fb8" }
 ];
-// Réservée au lycée : ni carte, ni page, ni enregistrement pour une classe de collège.
-const accesPremiere = classe => (CLASSES.find(c => c.key === classe) || {}).niveau !== "Collège";
-const estPremiere = routine => MATIERES_PREMIERE.some(m => m.cle === routine);
-// Adresse de la séance d'un jour : « parole », « articulation », « maximum » et « premiere » ont leur propre page.
-const adresseJour = (routine, n) => ["parole", "articulation", "maximum", "premiere"].includes(routine) ? `${routine}.html?j=${n}` : `jour.html?r=${routine}&j=${n}`;
+// Routine « Se préparer à la Terminale » : même fonctionnement (terminale.html), la philosophie remplace le français.
+const MATIERES_TERMINALE = [
+  { cle: "terminale-maths", nom: "Spécialité mathématiques", court: "Maths", signe: "∫", couleur: "#7aa2ff" },
+  { cle: "terminale-pc", nom: "Spécialité physique-chimie", court: "Physique-chimie", signe: "λ", couleur: "#5fc98a" },
+  { cle: "terminale-hg", nom: "Histoire-géographie et EMC", court: "Histoire-géo et EMC", signe: "◍", couleur: "#ff9f5a" },
+  { cle: "terminale-philo", nom: "Philosophie", court: "Philosophie", signe: "Φ", couleur: "#b58cff" }
+];
+// Les deux parcours « 4 matières par jour ».
+const PARCOURS = [
+  { cle: "premiere", nom: "Se préparer à la 1ère", court: "1ère", matieres: MATIERES_PREMIERE },
+  { cle: "terminale", nom: "Se préparer à la Terminale", court: "Terminale", matieres: MATIERES_TERMINALE }
+];
+const MATIERES_PARCOURS = PARCOURS.flatMap(p => p.matieres.map(m => ({ ...m, parcours: p })));
+// Réservés au lycée : ni carte, ni page, ni enregistrement pour une classe de collège.
+const accesLycee = classe => (CLASSES.find(c => c.key === classe) || {}).niveau !== "Collège";
+// Parcours auquel appartient une matière, ou undefined pour une autre routine.
+const parcoursDe = routine => PARCOURS.find(p => p.matieres.some(m => m.cle === routine));
+// Adresse de la séance d'un jour : « parole », « articulation », « maximum », « premiere » et « terminale » ont leur propre page.
+const adresseJour = (routine, n) => ["parole", "articulation", "maximum", "premiere", "terminale"].includes(routine) ? `${routine}.html?j=${n}` : `jour.html?r=${routine}&j=${n}`;
 
 // Figures animées des cours (routine « quantique ») : les dégradés communs sont ajoutés une fois à la page,
 // un appui sur une figure la met en pause, et elles démarrent en pause si l'appareil demande moins de mouvement.
@@ -148,8 +163,9 @@ async function sessionValide() {
 // Jours terminés : mémorisés sur l'appareil, par code et par routine.
 function cleJours(routine, code) { return `routinesite:jours:${routine}:${normaliser(code)}`; }
 function lireJours(routine, code) {
-  if (routine === "premiere") {   // jours où les 4 matières sont faites
-    const [a, ...autres] = MATIERES_PREMIERE.map(m => lireJours(m.cle, code));
+  const parcours = PARCOURS.find(p => p.cle === routine);
+  if (parcours) {   // jours où les 4 matières sont faites
+    const [a, ...autres] = parcours.matieres.map(m => lireJours(m.cle, code));
     return a.filter(n => autres.every(l => l.includes(n)));
   }
   try { return JSON.parse(localStorage.getItem(cleJours(routine, code))) || []; } catch (e) { return []; }

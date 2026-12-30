@@ -47,7 +47,7 @@
 
 <main class="page seance" id="contenu"><p class="sous-titre">Chargement…</p></main>
 
-<script src="commun.js?v=5"></script>
+<script src="commun.js?v=6"></script>
 <script src="vendor/katex/katex.min.js"></script>
 <script>
 // Page réservée à l'enseignant : exercices d'un jour avec leurs corrigés, sans rien enregistrer dans le suivi.
@@ -59,7 +59,7 @@ const ROUTINES = {
   maximum: { nom: "Le maximum avec le minimum en 50 jours", court: "Maximum avec le minimum", fichier: "data/maximum.json" },
   ses: { nom: "SES, finance et économie en 50 jours", court: "SES, finance et économie", fichier: "data/ses.json" }
 };
-MATIERES_PREMIERE.forEach(m => { ROUTINES[m.cle] = { nom: `Se préparer à la 1ère · ${m.nom}`, court: `1ère · ${m.court}`, fichier: `data/${m.cle}.json` }; });
+MATIERES_PARCOURS.forEach(m => { ROUTINES[m.cle] = { nom: `${m.parcours.nom} · ${m.nom}`, court: `${m.parcours.court} · ${m.court}`, fichier: `data/${m.cle}.json` }; });
 
 const params = new URLSearchParams(location.search);
 const cleRoutine = ROUTINES[params.get("r")] ? params.get("r") : null;

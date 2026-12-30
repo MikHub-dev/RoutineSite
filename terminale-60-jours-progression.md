@@ -1,0 +1,201 @@
+# Se préparer à la Terminale en 60 jours
+
+Chaque jour : 4 matières de 30 minutes, à faire quand on veut dans la journée. Une séance = 7 min de mini-cours, 3 min de points de vigilance et de pièges, 20 min d'exercices (un ⭐, deux ⭐⭐).
+
+## Spécialité mathématiques
+
+### Compter sans énumérer (jours 1 à 5)
+
+- **Jour 1** · Compter sans énumérer : le principe multiplicatif : Choisir entre additionner et multiplier pour compter des possibilités.
+- **Jour 2** · Ranger dans l’ordre : permutations et factorielle : Compter les listes ordonnées sans répétition et utiliser la factorielle.
+- **Jour 3** · Choisir sans ordre : les combinaisons : Compter les groupes de k éléments et calculer un coefficient binomial.
+- **Jour 4** · Le triangle de Pascal : Utiliser la relation de Pascal et démontrer que la somme d’une ligne vaut 2 puissance n.
+- **Jour 5** · Bilan : choisir la bonne façon de compter : Reconnaître le bon modèle de dénombrement et relier dénombrement et probabilités.
+
+### Suites (jours 6 à 12)
+
+- **Jour 6** · Le raisonnement par récurrence : Démontrer qu’une propriété est vraie pour tous les entiers.
+- **Jour 7** · Limite infinie, limite finie : Donner un sens précis à la limite d’une suite.
+- **Jour 8** · Calculer avec les limites : Utiliser les opérations sur les limites et lever une forme indéterminée.
+- **Jour 9** · Comparaison et gendarmes : Trouver une limite en encadrant une suite.
+- **Jour 10** · La limite de q puissance n : Connaître la limite d’une suite géométrique et la démontrer.
+- **Jour 11** · Croissante et majorée, donc convergente : Prouver qu’une suite converge sans connaître sa limite.
+- **Jour 12** · Seuils avec Python, et bilan sur les suites : Trouver un seuil avec une boucle et réunir les méthodes sur les suites.
+
+### Limites de fonctions (jours 13 à 16)
+
+- **Jour 13** · Limites à l’infini et asymptotes horizontales : Étudier une fonction très loin à droite ou à gauche.
+- **Jour 14** · Limites en un point et asymptotes verticales : Étudier une fonction près d’une valeur interdite.
+- **Jour 15** · Calculer une limite : opérations et terme dominant : Choisir la bonne méthode devant une limite de fonction.
+- **Jour 16** · Croissances comparées : l’exponentielle gagne toujours : Comparer l’exponentielle et les puissances, et le démontrer.
+
+### Dérivation, convexité et continuité (jours 17 à 24)
+
+- **Jour 17** · Dériver une fonction composée : Reconnaître une fonction dans une fonction et la dériver.
+- **Jour 18** · L’étude complète d’une fonction : Enchaîner limites, dérivée, variations et courbe.
+- **Jour 19** · Dérivée seconde et convexité : Reconnaître une fonction convexe et le prouver avec la dérivée seconde.
+- **Jour 20** · Points d’inflexion et inégalités : Trouver un point d’inflexion et utiliser la convexité pour prouver une inégalité.
+- **Jour 21** · Continuité et valeurs intermédiaires : Comprendre la continuité et prouver qu’une équation a une solution.
+- **Jour 22** · Une seule solution : la trouver de plus en plus près : Prouver qu’une solution est unique et l’encadrer avec un algorithme.
+- **Jour 23** · Suites du type u(n+1) = f(u(n)) : Étudier une suite avec une fonction, du dessin à la limite.
+- **Jour 24** · Bilan : analyse, première partie : Réunir limites, dérivation, convexité et continuité dans un même problème.
+
+### Logarithme (jours 25 à 29)
+
+- **Jour 25** · Le logarithme : défaire l’exponentielle : Définir ln comme la fonction réciproque de l’exponentielle.
+- **Jour 26** · Transformer les produits en sommes : Utiliser les propriétés algébriques du logarithme.
+- **Jour 27** · Équations et inéquations avec ln : Résoudre une équation ou une inéquation en respectant le domaine.
+- **Jour 28** · Dériver et étudier avec ln : Connaître la dérivée de ln et étudier des fonctions qui le contiennent.
+- **Jour 29** · Limites du logarithme et croissances comparées : Connaître les limites de ln et savoir qui l’emporte à l’infini.
+
+### Sinus et cosinus (jours 30 à 32)
+
+- **Jour 30** · Sinus et cosinus : parité, période et courbes : Passer du cercle trigonométrique aux courbes de cos et sin.
+- **Jour 31** · Équations et inéquations trigonométriques : Résoudre cos x = a et cos x ≤ a en lisant le cercle.
+- **Jour 32** · Dériver et étudier une fonction trigonométrique : Connaître les dérivées de sin et cos et étudier une fonction périodique.
+
+### Primitives et équations différentielles (jours 33 à 37)
+
+- **Jour 33** · Primitives : dériver à l’envers : Trouver une fonction quand on connaît sa dérivée.
+- **Jour 34** · Primitives de fonctions composées : Reconnaître la forme u’ × v’(u) pour trouver une primitive.
+- **Jour 35** · L’équation y’ = ay : Résoudre l’équation des phénomènes dont la vitesse est proportionnelle à la quantité.
+- **Jour 36** · L’équation y’ = ay + b : Résoudre une équation avec second membre constant ou avec solution particulière.
+- **Jour 37** · La méthode d’Euler, et bilan : Construire pas à pas une solution approchée d’une équation différentielle.
+
+### Intégrales (jours 38 à 43)
+
+- **Jour 38** · L’intégrale : une aire sous une courbe : Comprendre l’intégrale d’une fonction positive et l’estimer.
+- **Jour 39** · Calculer une intégrale avec une primitive : Relier aire et primitive, puis calculer des intégrales exactes.
+- **Jour 40** · Propriétés de l’intégrale et valeur moyenne : Découper, comparer et calculer une moyenne avec l’intégrale.
+- **Jour 41** · Aire entre deux courbes : Calculer une aire quand la fonction change de signe ou entre deux courbes.
+- **Jour 42** · L’intégration par parties : Calculer l’intégrale d’un produit.
+- **Jour 43** · Suites d’intégrales, calcul numérique, et bilan : Étudier une suite définie par une intégrale et approcher une intégrale avec Python.
+
+### Géométrie dans l'espace (jours 44 à 51)
+
+- **Jour 44** · Vecteurs, droites et plans de l’espace : Se repérer dans l’espace et reconnaître les positions relatives.
+- **Jour 45** · Coplanarité, bases et repères : Décomposer un vecteur dans une base et tester la coplanarité.
+- **Jour 46** · Le produit scalaire dans l’espace : Calculer angles et longueurs dans l’espace.
+- **Jour 47** · Vecteur normal et orthogonalité : Prouver qu’une droite est perpendiculaire à un plan.
+- **Jour 48** · Représentation paramétrique d’une droite : Décrire une droite de l’espace avec un paramètre.
+- **Jour 49** · Équation cartésienne d’un plan : Écrire l’équation d’un plan et lire un vecteur normal.
+- **Jour 50** · Projeté orthogonal et distances : Trouver le point le plus proche d’un plan ou d’une droite.
+- **Jour 51** · Bilan de géométrie dans l’espace : Choisir la bonne méthode et mener un problème complet.
+
+### Probabilités (jours 52 à 60)
+
+- **Jour 52** · Épreuves indépendantes et schéma de Bernoulli : Modéliser une répétition d’épreuves et calculer la probabilité d’une issue.
+- **Jour 53** · La loi binomiale : Calculer la probabilité d’obtenir exactement k succès.
+- **Jour 54** · Seuils et intervalles avec la loi binomiale : Prendre une décision en cherchant un seuil.
+- **Jour 55** · Somme de variables aléatoires : l’espérance : Calculer une espérance en découpant une variable en morceaux simples.
+- **Jour 56** · Variance d’une somme et moyenne d’un échantillon : Comprendre pourquoi une moyenne varie moins qu’une seule mesure.
+- **Jour 57** · Bienaymé-Tchebychev et concentration : Majorer la probabilité de s’éloigner de la moyenne.
+- **Jour 58** · La loi des grands nombres : Comprendre pourquoi une fréquence se rapproche d’une probabilité.
+- **Jour 59** · Bilan de probabilités : Relier dénombrement, loi binomiale, espérance et concentration.
+- **Jour 60** · Bilan général : prêt pour la Terminale : Vérifier que l’essentiel de l’année est en place.
+
+## Spécialité physique-chimie
+
+### Mesurer, acides et bases, dosages (jours 1 à 10)
+
+
+
+### Vitesse des réactions (jours 11 à 15)
+
+
+
+### Transformations nucléaires (jours 16 à 18)
+
+
+
+### Équilibres, piles et électrolyse (jours 19 à 27)
+
+
+
+### Synthèse organique (jours 28 à 32)
+
+
+
+### Mouvement et interactions (jours 33 à 42)
+
+
+
+### Fluides (jours 43 à 44)
+
+
+
+### Énergie thermique (jours 45 à 49)
+
+
+
+### Ondes, lumière et électricité (jours 50 à 60)
+
+
+
+## Histoire-géographie et EMC
+
+### Crise, totalitarismes et guerre (1929-1945) (jours 1 à 9)
+
+
+
+### Un monde bipolaire (1945 - années 1970) (jours 10 à 19)
+
+
+
+### Les années 1970 à 1991 (jours 20 à 24)
+
+
+
+### Le monde depuis les années 1990 (jours 25 à 30)
+
+
+
+### Mers et océans (jours 31 à 35)
+
+
+
+### Coopérations et tensions (jours 36 à 39)
+
+
+
+### L'Union européenne et la France (jours 40 à 46)
+
+
+
+### Enseignement moral et civique (jours 47 à 56)
+
+
+
+### Entraînement au bac (jours 57 à 60)
+
+
+
+## Philosophie
+
+### Apprendre à philosopher (jours 1 à 5)
+
+
+
+### L'existence humaine et la culture (jours 6 à 22)
+
+
+
+### La morale et la politique (jours 23 à 33)
+
+
+
+### La connaissance (jours 34 à 42)
+
+
+
+### La dissertation (jours 43 à 48)
+
+
+
+### L'explication de texte (jours 49 à 53)
+
+
+
+### Vers le bac (jours 54 à 60)
+
+

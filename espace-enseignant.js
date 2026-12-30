@@ -13,10 +13,10 @@
 
 const CLE_ADMIN = "routinesite:admin";
 const NOMS = { probabilites: "Probabilités en 100 jours", technologie: "Technologie numérique en 50 jours", quantique: "La quantique en 20 jours", maximum: "Le maximum avec le minimum en 50 jours", ses: "SES, finance et économie en 50 jours" };
-MATIERES_PREMIERE.forEach(m => { NOMS[m.cle] = `Se préparer à la 1ère · ${m.nom}`; });
+MATIERES_PARCOURS.forEach(m => { NOMS[m.cle] = `${m.parcours.nom} · ${m.nom}`; });
 const NOMS_ALL = { ...NOMS, parole: "Fluidité verbale en 100 jours", articulation: "Virelangues et articulation en 25 jours" };
 const FICHIERS = { probabilites: "data/probabilites.json", technologie: "data/technologie.json", quantique: "data/quantique.json", maximum: "data/maximum.json", ses: "data/ses.json" };
-MATIERES_PREMIERE.forEach(m => { FICHIERS[m.cle] = `data/${m.cle}.json`; });
+MATIERES_PARCOURS.forEach(m => { FICHIERS[m.cle] = `data/${m.cle}.json`; });
 const ORDRE_ELEVES = ["MARC", "MIKAEL", "PAPA", "VIKA", "MAXIME"];
 const COULEURS_ELEVES = { MARC: "#7fe0c0", MIKAEL: "#7aa2ff", PAPA: "#6fd6ee", VIKA: "#ff8fb8", MAXIME: "#ffb26b" };
 const MATHSITE_DONNEES = "../MathSite/evaluations-data.js";
@@ -31,7 +31,7 @@ const SITES = [
     { id: "quantique", nom: "Routine · Quantique", ico: "◷" },
     { id: "maximum", nom: "Routine · Maximum avec le minimum", ico: "◷" },
     { id: "ses", nom: "Routine · SES, finance et économie", ico: "◷" },
-    ...MATIERES_PREMIERE.map(m => ({ id: m.cle, nom: `1ère · ${m.court}`, ico: "◷" })),
+    ...MATIERES_PARCOURS.map(m => ({ id: m.cle, nom: `${m.parcours.court} · ${m.court}`, ico: "◷" })),
     { id: "parole", nom: "Routine · Fluidité verbale", ico: "◷" },
     { id: "articulation", nom: "Routine · Virelangues et articulation", ico: "◷" }
   ] },
@@ -310,8 +310,8 @@ const site = id => SITES.find(s => s.id === id);
 const activite = (s, id) => s.activites.find(a => a.id === id);
 const eleveDe = cle => ELEVES.find(e => e.cle === cle);
 
-// « Se préparer à la 1ère » n'est montrée que pour les élèves de lycée.
-const activitesDe = (e, s) => s.activites.filter(a => !estPremiere(a.id) || [...e.classes].some(accesPremiere));
+// Les parcours « Se préparer à la 1ère » et « à la Terminale » ne sont montrés que pour les élèves de lycée.
+const activitesDe = (e, s) => s.activites.filter(a => !parcoursDe(a.id) || [...e.classes].some(accesLycee));
 
 // ---------- Arbre ----------
 function noeud(id, niveau, contenu, enfants, ouvert) {
@@ -488,7 +488,7 @@ function activiteHtml(e, s, a) {
     "routinesite/technologie": () => routineHtml(e, "technologie"),
     "routinesite/quantique": () => routineHtml(e, "quantique"),
     "routinesite/ses": () => routineHtml(e, "ses"),
-    ...Object.fromEntries(MATIERES_PREMIERE.map(m => ["routinesite/" + m.cle, () => routineHtml(e, m.cle)])),
+    ...Object.fromEntries(MATIERES_PARCOURS.map(m => ["routinesite/" + m.cle, () => routineHtml(e, m.cle)])),
     "routinesite/maximum": () => maximumHtml(e),
     "routinesite/parole": () => paroleHtml(e),
     "routinesite/articulation": () => articulationHtml(e),

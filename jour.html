@@ -79,7 +79,7 @@
 
 <main class="page seance" id="contenu"><p class="sous-titre">Chargement…</p></main>
 
-<script src="commun.js?v=5"></script>
+<script src="commun.js?v=6"></script>
 <script src="vendor/katex/katex.min.js"></script>
 <script>
 const ROUTINES = {
@@ -88,8 +88,8 @@ const ROUTINES = {
   quantique: { nom: "La quantique en 20 jours", court: "Quantique", fichier: "data/quantique.json", temps: [8, 7], corrigeApresNote: true },
   ses: { nom: "SES, finance et économie en 50 jours", court: "SES, finance et économie", fichier: "data/ses.json", temps: [12, 8, 10], corrigeApresNote: true, maxReponse: 3000 }
 };
-// Les 4 matières de « Se préparer à la 1ère » : 7 min de mini-cours, 3 min de pièges, 20 min d'exercices.
-MATIERES_PREMIERE.forEach(m => { ROUTINES[m.cle] = { nom: `Se préparer à la 1ère · ${m.nom}`, court: `1ère · ${m.court}`, fichier: `data/${m.cle}.json`, temps: [7, 20], corrigeApresNote: true, maxReponse: 3000 }; });
+// Les 4 matières de « Se préparer à la 1ère » et de « Se préparer à la Terminale » : 7 min de mini-cours, 3 min de pièges, 20 min d'exercices.
+MATIERES_PARCOURS.forEach(m => { ROUTINES[m.cle] = { nom: `${m.parcours.nom} · ${m.nom}`, court: `${m.parcours.court} · ${m.court}`, fichier: `data/${m.cle}.json`, temps: [7, 20], corrigeApresNote: true, maxReponse: 3000 }; });
 
 const params = new URLSearchParams(location.search);
 if (params.get("r") === "maximum") location.replace(adresseJour("maximum", parseInt(params.get("j"), 10) || 1));   // routine à page propre
@@ -129,7 +129,7 @@ function afficherJour() {
   const [minCours, minExos, minQuiz = 5] = jour.temps ? [jour.temps[0], jour.temps[2], jour.temps[1]] : R.temps || [12, 18];
   const suivant = numero < total ? `<a class="btn btn--secondaire" href="jour.html?r=${cleRoutine}&j=${numero + 1}">Jour ${numero + 1} →</a>` : "<span></span>";
   c.innerHTML = `
-    <p class="fil">${estPremiere(cleRoutine) ? `<a class="lien" href="premiere.html?j=${numero}">← Les 4 matières du jour ${numero}</a>` : `<a class="lien" href="index.html">← Mon espace</a>`} · ${esc(R.nom)} · ${esc(nomClasse(session.classe))}</p>
+    <p class="fil">${parcoursDe(cleRoutine) ? `<a class="lien" href="${parcoursDe(cleRoutine).cle}.html?j=${numero}">← Les 4 matières du jour ${numero}</a>` : `<a class="lien" href="index.html">← Mon espace</a>`} · ${esc(R.nom)} · ${esc(nomClasse(session.classe))}</p>
     <div class="seance-tete"><h1 class="titre">Jour ${numero} · ${esc(jour.titreTxt || jour.titre)}</h1></div>
     <p class="objectif">${[jour.niveau, jour.objectif].filter(Boolean).map(esc).join(" — ")}</p>
 
@@ -172,8 +172,8 @@ function afficherJour() {
     <section class="bloc" id="retenir" hidden><h2>À retenir</h2>
       <div class="content"><div class="box box-retenir"><div class="box-h">À retenir</div><p>${jour.retenir}</p></div></div></section>
 
-    ${estPremiere(cleRoutine) ? `<nav class="bloc matieres-jour" aria-label="Les autres matières du jour"><h2>Les autres matières du jour ${numero} <small>quand tu veux, même plusieurs heures plus tard</small></h2>
-      <div class="envoi">${MATIERES_PREMIERE.filter(m => m.cle !== cleRoutine).map(m => `<a class="btn btn--secondaire" href="${adresseJour(m.cle, numero)}">${lireJours(m.cle, session.code).includes(numero) ? "✓ " : ""}${esc(m.court)}</a>`).join("")}</div></nav>` : ""}
+    ${parcoursDe(cleRoutine) ? `<nav class="bloc matieres-jour" aria-label="Les autres matières du jour"><h2>Les autres matières du jour ${numero} <small>quand tu veux, même plusieurs heures plus tard</small></h2>
+      <div class="envoi">${parcoursDe(cleRoutine).matieres.filter(m => m.cle !== cleRoutine).map(m => `<a class="btn btn--secondaire" href="${adresseJour(m.cle, numero)}">${lireJours(m.cle, session.code).includes(numero) ? "✓ " : ""}${esc(m.court)}</a>`).join("")}</div></nav>` : ""}
     <div class="navjour">${precedent}${suivant}</div>`;
   jour.exercices.forEach((_, i) => {
     const t = document.getElementById(`rep-${i}`);
@@ -409,7 +409,7 @@ async function chargerCorrections() {
   session = await sessionValide();
   if (!session) { location.replace("index.html"); return; }
   if (!cleRoutine) { c.innerHTML = `<p class="erreur">Routine inconnue. <a class="lien" href="index.html">Retour à mon espace</a></p>`; return; }
-  if (estPremiere(cleRoutine) && !accesPremiere(session.classe)) { location.replace("index.html"); return; }
+  if (parcoursDe(cleRoutine) && !accesLycee(session.classe)) { location.replace("index.html"); return; }
   try {
     const rep = await fetch(ROUTINES[cleRoutine].fichier, { cache: "no-cache" });
     const donnees = await rep.json();

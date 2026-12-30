@@ -1,5 +1,7 @@
-// Routine « Se préparer à la 1ère » : fabrique data/premiere-<matière>.json et la progression en texte
-// à partir des séances écrites dans outils/premiere/<matière>-*.md. Usage : node outils/donnees-premiere.mjs
+// Routines « Se préparer à la 1ère » et « Se préparer à la Terminale » : fabrique data/<niveau>-<matière>.json et la progression
+// en texte à partir des séances écrites dans outils/<niveau>/<matière>-*.md.
+// Usage : node outils/donnees-premiere.mjs            (1ère)
+//         node outils/donnees-premiere.mjs terminale
 // Écriture d'une séance :
 //   # 12 | Titre            (n° du jour)
 //   > Objectif du jour
@@ -11,7 +13,9 @@
 import { readFileSync, writeFileSync, readdirSync } from "node:fs";
 import { createRequire } from "node:module";
 const racine = new URL("..", import.meta.url), katex = createRequire(import.meta.url)("../vendor/katex/katex.min.js");
-const PLAN = {
+const NIVEAU = process.argv[2] || "premiere";
+if (!["premiere", "terminale"].includes(NIVEAU)) throw new Error("niveau inconnu : " + NIVEAU);
+const PLAN = NIVEAU === "terminale" ? JSON.parse(readFileSync(new URL("outils/terminale/plan.json", racine), "utf8")) : {
   maths: { nom: "Spécialité mathématiques", modules: [["Second degré et logique", 1, 8], ["Suites", 9, 18], ["Dérivation", 19, 28], ["Variations des fonctions", 29, 35], ["Fonction exponentielle", 36, 41], ["Trigonométrie", 42, 46], ["Produit scalaire et géométrie repérée", 47, 53], ["Probabilités et variables aléatoires", 54, 60]] },
   pc: { nom: "Spécialité physique-chimie", modules: [["Mesurer et compter la matière", 1, 7], ["Réactions et titrages", 8, 16], ["Structure et cohésion", 17, 24], ["Chimie organique et énergie", 25, 33], ["Interactions, fluides et mouvement", 34, 43], ["Énergie", 44, 52], ["Ondes et lumière", 53, 60]] },
   hg: { nom: "Histoire-géographie et EMC", modules: [["L'Europe face aux révolutions", 1, 8], ["La France dans l'Europe des nationalités", 9, 16], ["La Troisième République", 17, 25], ["La Première Guerre mondiale", 26, 33], ["La métropolisation", 34, 38], ["Les espaces de production", 39, 42], ["Les espaces ruraux", 43, 46], ["La Chine", 47, 50], ["Enseignement moral et civique", 51, 60]] },
@@ -122,7 +126,7 @@ function seance(cle, texte) {
   const n = +t[1]; ou = `${cle} ${n}`;
   const [cours, ...parties] = texte.slice(t[0].length).split(/^@@ /m);
   if (/\$/.test(t[2] + t[3])) signaler("formule dans le titre ou l'objectif (texte simple seulement)");
-  const j = { n, module: PLAN[cle].modules.findIndex(m => n >= m[1] && n <= m[2]) + 1, titre: typo(t[2]), titreTxt: typo(t[2]), niveau: "Première", objectif: typo(t[3]), apprendre: bloc(cours), exercices: [] };
+  const j = { n, module: PLAN[cle].modules.findIndex(m => n >= m[1] && n <= m[2]) + 1, titre: typo(t[2]), titreTxt: typo(t[2]), niveau: NIVEAU === "terminale" ? "Terminale" : "Première", objectif: typo(t[3]), apprendre: bloc(cours), exercices: [] };
   for (const p of parties) {
     const k = p.indexOf("\n"), tete = p.slice(0, k).trim(), corps = p.slice(k + 1);
     if (tete === "pieges") j.pieges = bloc(corps);
@@ -135,19 +139,19 @@ function seance(cle, texte) {
   if (mots > 620) signaler(`mini-cours trop long (${mots} mots)`);
   return j;
 }
-let md = "# Se préparer à la 1ère en 60 jours\n\nChaque jour : 4 matières de 30 minutes, à faire quand on veut dans la journée. Une séance = 7 min de mini-cours, 3 min de points de vigilance et de pièges, 20 min d'exercices (un ⭐, deux ⭐⭐).\n";
+let md = "# Se préparer à " + (NIVEAU === "terminale" ? "la Terminale" : "la 1ère") + " en 60 jours\n\nChaque jour : 4 matières de 30 minutes, à faire quand on veut dans la journée. Une séance = 7 min de mini-cours, 3 min de points de vigilance et de pièges, 20 min d'exercices (un ⭐, deux ⭐⭐).\n";
 for (const [cle, plan] of Object.entries(PLAN)) {
   const jours = [];
-  for (const f of readdirSync(new URL("outils/premiere/", racine)).filter(f => f.startsWith(cle + "-") && f.endsWith(".md")).sort()) {
+  for (const f of readdirSync(new URL(`outils/${NIVEAU}/`, racine)).filter(f => f.startsWith(cle + "-") && f.endsWith(".md")).sort()) {
     ou = f;
-    for (const s of readFileSync(new URL("outils/premiere/" + f, racine), "utf8").split(/^(?=# \d+ \|)/m)) if (s.trim()) { const j = seance(cle, s); if (j) { if (jours.some(x => x.n === j.n)) signaler("jour en double"); jours.push(j); } }
+    for (const s of readFileSync(new URL(`outils/${NIVEAU}/${f}`, racine), "utf8").split(/^(?=# \d+ \|)/m)) if (s.trim()) { const j = seance(cle, s); if (j) { if (jours.some(x => x.n === j.n)) signaler("jour en double"); jours.push(j); } }
   }
   jours.sort((a, b) => a.n - b.n);
   const donnees = { modules: plan.modules.map((m, i) => ({ id: i + 1, titre: m[0], niveau: "" })), defs: "", jours };
-  writeFileSync(new URL(`data/premiere-${cle}.json`, racine), `{"modules":${JSON.stringify(donnees.modules)},"defs":"","jours":[\n${jours.map(j => JSON.stringify(j)).join(",\n")}\n]}\n`);
+  writeFileSync(new URL(`data/${NIVEAU}-${cle}.json`, racine), `{"modules":${JSON.stringify(donnees.modules)},"defs":"","jours":[\n${jours.map(j => JSON.stringify(j)).join(",\n")}\n]}\n`);
   md += `\n## ${plan.nom}\n`;
   plan.modules.forEach(m => { md += `\n### ${m[0]} (jours ${m[1]} à ${m[2]})\n\n${jours.filter(j => j.n >= m[1] && j.n <= m[2]).map(j => `- **Jour ${j.n}** · ${j.titre} : ${j.objectif}`).join("\n")}\n`; });
   console.log(`${cle} : ${jours.length}/60 séances`);
 }
-writeFileSync(new URL("premiere-60-jours-progression.md", racine), md);
+writeFileSync(new URL(`${NIVEAU}-60-jours-progression.md`, racine), md);
 if (erreurs.length) { console.error(erreurs.join("\n")); process.exit(1); }
