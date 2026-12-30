@@ -97,7 +97,7 @@ Imagine une ficelle graduée, infinie, collée en $I$. On l'enroule autour du ce
 - Un tour fait $2\pi$ : $x$ et $x+2\pi$ arrivent au **même point**.
 
 ```svg
-<svg viewBox="0 0 320 280" style="width:100%;max-width:380px" role="img" aria-label="Cercle trigonométrique avec les points associés à pi sur 6, pi sur 4, pi sur 3, pi sur 2, 2 pi sur 3, pi et moins pi sur 2"><circle cx="160" cy="140" r="95" fill="none" stroke="#8cb4ff" stroke-width="2.5"/><path d="M40 140h240M160 25v230" stroke="#6b7390"/><g fill="#f0b84f"><circle cx="255" cy="140" r="4.5"/><circle cx="242.3" cy="92.5" r="4.5"/><circle cx="227.2" cy="72.8" r="4.5"/><circle cx="207.5" cy="57.7" r="4.5"/><circle cx="160" cy="45" r="4.5"/><circle cx="112.5" cy="57.7" r="4.5"/><circle cx="65" cy="140" r="4.5"/><circle cx="160" cy="235" r="4.5"/></g><g fill="#e8eaf2" font-size="14"><text x="262" y="134">I (0)</text><text x="250" y="90">π/6</text><text x="234" y="68">π/4</text><text x="212" y="48">π/3</text><text x="166" y="36">π/2</text><text x="78" y="48">2π/3</text><text x="44" y="134">π</text><text x="166" y="254">−π/2</text></g><path d="M282 175a130 130 0 0 1-16 38" fill="none" stroke="#7dd3a0" stroke-width="0"/><path d="M268 60a130 130 0 0 0-30-32" fill="none" stroke="#7dd3a0" stroke-width="2.5"/><path d="M238 28l12 1-5 10z" fill="#7dd3a0"/><text x="262" y="38" fill="#7dd3a0" font-size="13">sens direct</text></svg>
+<svg viewBox="0 0 320 280" style="width:100%;max-width:380px" role="img" aria-label="Cercle trigonométrique avec les points associés à pi sur 6, pi sur 4, pi sur 3, pi sur 2, 2 pi sur 3, pi et moins pi sur 2"><circle cx="160" cy="140" r="95" fill="none" stroke="#8cb4ff" stroke-width="2.5"/><path d="M40 140h240M160 25v230" stroke="#6b7390"/><g fill="#f0b84f"><circle cx="255" cy="140" r="4.5"/><circle cx="242.3" cy="92.5" r="4.5"/><circle cx="227.2" cy="72.8" r="4.5"/><circle cx="207.5" cy="57.7" r="4.5"/><circle cx="160" cy="45" r="4.5"/><circle cx="112.5" cy="57.7" r="4.5"/><circle cx="65" cy="140" r="4.5"/><circle cx="160" cy="235" r="4.5"/></g><g fill="#e8eaf2" font-size="14"><text x="262" y="134">I (0)</text><text x="250" y="90">π/6</text><text x="234" y="68">π/4</text><text x="212" y="48">π/3</text><text x="166" y="36">π/2</text><text x="78" y="48">2π/3</text><text x="44" y="134">π</text><text x="166" y="254">−π/2</text></g><path d="M282 175a130 130 0 0 1-16 38" fill="none" stroke="#7dd3a0" stroke-width="0"/><path d="M268 60a130 130 0 0 0-30-32" fill="none" stroke="#7dd3a0" stroke-width="2.5"/><path d="M238 28l12 1-5 10z" fill="#7dd3a0"/><text x="318" y="30" fill="#7dd3a0" font-size="13" text-anchor="end">sens direct</text></svg>
 ```
 
 :::methode Placer un grand nombre
@@ -132,7 +132,7 @@ Pour chaque couple, dis si les deux réels ont la même image sur le cercle.
 3. Différence $2\pi$ : **oui**.
 4. Différence $5\pi$, soit deux tours et demi : **non**, points opposés.
 
-@@ 2 Ramener entre $-\pi$ et $\pi$
+@@ 2 Ramener entre −π et π
 
 Trouve le réel de $]-\pi\,;\pi]$ qui a la même image.
 
@@ -166,7 +166,7 @@ Pour placer un grand nombre, on enlève des tours complets.
 
 # 44 | Cosinus et sinus d'un réel
 
-> Définir $\cos x$ et $\sin x$ avec le cercle, et connaître les valeurs remarquables.
+> Définir cos x et sin x avec le cercle, et connaître les valeurs remarquables.
 
 Jusqu’ici, le cosinus vivait dans un triangle rectangle. Sur le cercle, il existe pour **tout** réel.
 
@@ -248,7 +248,7 @@ $\frac\pi6$ : $\left(\frac{\sqrt3}2\,;\frac12\right)$. $\frac\pi4$ : $\left(\fra
 
 # 45 | Angles associés : se servir des symétries
 
-> Exprimer le cosinus et le sinus de $-x$, $\pi-x$, $\pi+x$ et $\frac\pi2-x$.
+> Exprimer le cosinus et le sinus de −x, π − x, π + x et π/2 − x.
 
 Pas besoin d'apprendre une longue liste : un dessin du cercle suffit. Chaque transformation de $x$ correspond à une **symétrie** du point $M$.
 

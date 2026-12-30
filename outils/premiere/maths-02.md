@@ -1,6 +1,6 @@
 # 2 | Compléter le carré
 
-> Trouver la forme canonique d'un polynôme du second degré avec l'identité $x^2+2ax=(x+a)^2-a^2$.
+> Trouver la forme canonique d'un polynôme du second degré avec l'identité x² + 2ax = (x + a)² − a².
 
 La forme canonique donne le sommet de la parabole. Pour l'obtenir, une seule idée : fabriquer un carré parfait, puis corriger ce qu'on a ajouté en trop.
 

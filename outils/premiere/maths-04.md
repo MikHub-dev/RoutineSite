@@ -177,9 +177,9 @@ Arithmétique : $u_{n+1}=u_n+r$ et $u_n=u_0+nr$.
 On le prouve en montrant que $u_{n+1}-u_n$ est constant.
 Accroissement constant = croissance linéaire = points alignés.
 
-# 11 | Additionner de 1 à $n$ sans tout calculer
+# 11 | Additionner de 1 à n sans tout calculer
 
-> Calculer $1+2+\dots+n$ et la somme de termes consécutifs d'une suite arithmétique.
+> Calculer 1 + 2 + … + n et la somme de termes consécutifs d'une suite arithmétique.
 
 On raconte que Gauss, enfant, additionna les nombres de 1 à 100 en quelques secondes. Son idée : lire la somme à l'endroit et à l'envers.
 
@@ -357,7 +357,7 @@ Géométrique : $u_{n+1}=qu_n$ et $u_n=u_0q^n$.
 Évolution à taux constant = suite géométrique, avec $q=1\pm\dfrac t{100}$.
 Pas constant : arithmétique. Rapport constant : géométrique.
 
-# 13 | La somme $1+q+q^2+\dots+q^n$
+# 13 | La somme 1 + q + q² + … + qⁿ
 
 > Calculer la somme de termes consécutifs d'une suite géométrique.
 

@@ -173,7 +173,7 @@ Un produit ne se dérive pas terme par terme.
 
 # 25 | Dériver un produit
 
-> Utiliser la formule $(uv)'=u'v+uv'$.
+> Utiliser la formule (uv)′ = u′v + uv′.
 
 Un rectangle a pour côtés $u$ et $v$, qui grandissent tous les deux un petit peu. Son aire gagne une bande sur un côté **et** une bande sur l'autre.
 
@@ -256,7 +256,7 @@ On écrit d'abord $u$, $u'$, $v$, $v'$, puis on applique la formule avec des par
 
 # 26 | Dériver un inverse et un quotient
 
-> Dériver $\dfrac1v$ et $\dfrac uv$.
+> Dériver 1/v et u/v.
 
 :::prop Deux formules
 Sur un intervalle où $v$ ne s'annule pas :

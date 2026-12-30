@@ -80,7 +80,7 @@ On pose $c(x)=\dfrac{\mathrm e^x+\mathrm e^{-x}}2$ et $s(x)=\dfrac{\mathrm e^x-\
 $\exp'=\exp$ et $\mathrm e^0=1$. Toujours $\mathrm e^x>0$.
 $\mathrm e^{x+y}=\mathrm e^x\mathrm e^y$ ; $\mathrm e^{-x}=\dfrac1{\mathrm e^x}$ ; $(\mathrm e^x)^n=\mathrm e^{nx}$.
 
-# 37 | Équations et inéquations avec $\mathrm e^x$
+# 37 | Équations et inéquations avec eˣ
 
 > Résoudre des équations et des inéquations simples avec l'exponentielle.
 
@@ -163,7 +163,7 @@ $\mathrm e^a=\mathrm e^b$ équivaut à $a=b$, et l'ordre est conservé.
 $1=\mathrm e^0$, $\mathrm e=\mathrm e^1$ : on ramène tout à des exponentielles.
 $\mathrm e^x$ n'est jamais nul ni négatif.
 
-# 38 | Étudier des fonctions avec $\mathrm e^x$
+# 38 | Étudier des fonctions avec eˣ
 
 > Dériver et étudier des fonctions qui contiennent l'exponentielle.
 
@@ -208,7 +208,7 @@ $\mathrm e^x>0$ : le signe est celui de $x-1$. $f$ décroît sur $]-\infty\,;1]$
 2. $\mathrm e^x+x\mathrm e^x=(x+1)\mathrm e^x$
 3. $\dfrac{x\mathrm e^x-\mathrm e^x}{x^2}=\dfrac{(x-1)\mathrm e^x}{x^2}$
 
-@@ 2 Prouver que $\mathrm e^x\geq x+1$
+@@ 2 Prouver que eˣ ≥ x + 1
 
 On pose $f(x)=\mathrm e^x-x-1$.
 
@@ -242,9 +242,9 @@ $(\mathrm e^x)'=\mathrm e^x$, fonction strictement croissante et toujours positi
 Réflexe : factoriser la dérivée par $\mathrm e^x$, puis étudier l'autre facteur.
 Tangente en $0$ : $y=x+1$, toujours sous la courbe.
 
-# 39 | Les fonctions $\mathrm e^{kx}$
+# 39 | Les fonctions eᵏˣ
 
-> Dériver $\mathrm e^{kx}$ et étudier la croissance ou la décroissance exponentielle.
+> Dériver eᵏˣ et étudier la croissance ou la décroissance exponentielle.
 
 Un café refroidit, une population grandit, un noyau radioactif se désintègre : on retrouve chaque fois $\mathrm e^{kt}$.
 
@@ -306,7 +306,7 @@ La concentration d'un comprimé dans le sang, en mg/L, est $C(t)=4t\,\mathrm e^{
 3. $C'(0)=4$ : elle monte de **4 mg/L par heure**. $C'(4)=-4\mathrm e^{-2}\approx-0{,}54$ : elle baisse d'environ **0,54 mg/L par heure**.
 %% abs(8/Math.E-2.943)<0.001 && abs(4*exp(-2)-0.541)<0.001
 
-@@ 2 Trouver $A$ et $k$
+@@ 2 Trouver A et k
 
 Une population de bactéries suit $N(t)=A\mathrm e^{kt}$. Au départ, il y en a 1 000. Une heure plus tard, 1 500.
 
@@ -328,7 +328,7 @@ $f(t)=A\mathrm e^{kt}$ vérifie $f'=kf$ : la vitesse est proportionnelle à la g
 
 # 40 | Exponentielle et suites géométriques
 
-> Relier $\mathrm e^{kn}$ aux suites géométriques et choisir un modèle discret ou continu.
+> Relier eᵏⁿ aux suites géométriques et choisir un modèle discret ou continu.
 
 Un relevé par an, c'est une suite. Un phénomène qui évolue à chaque instant, c'est une fonction. L'exponentielle fait le pont.
 
@@ -413,7 +413,7 @@ $(\mathrm e^{na})$ est géométrique de raison $\mathrm e^a$.
 Suite géométrique = modèle par étapes ; $A\mathrm e^{kt}$ = modèle continu.
 Demi-vie : durée pour diviser par 2, toujours la même.
 
-# 41 | Euler et le nombre $\mathrm e$ : bilan
+# 41 | Euler et le nombre e : bilan
 
 > Approcher l'exponentielle avec un algorithme et faire le bilan du module.
 

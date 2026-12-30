@@ -45,7 +45,7 @@ Avec $h=1$ : pente 7. Avec $h=0{,}1$ : pente 6,1. On sent venir la suite…
 2. $\dfrac{3-6}{2}=$ **−1,5** : la fonction descend.
 3. $\dfrac{25-10}{5}=$ **3** : c'est le coefficient directeur. Pour une fonction affine, le taux est toujours le même.
 
-@@ 2 Avec $h$
+@@ 2 Avec h
 
 On pose $f(x)=x^2+2x$.
 
@@ -260,7 +260,7 @@ Tangente horizontale : $f'(a)=0$.
 
 # 22 | Calculer vite avec la tangente
 
-> Utiliser l'approximation $f(a+h)\approx f(a)+f'(a)h$.
+> Utiliser l'approximation f(a + h) ≈ f(a) + f′(a) × h.
 
 Combien vaut $3{,}02^2$ ? Et $\sqrt{16{,}2}$ ? Près de son point de contact, la tangente est presque confondue avec la courbe. On remplace donc une fonction compliquée par une fonction affine, facile à calculer.
 

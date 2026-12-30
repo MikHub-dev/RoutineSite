@@ -33,14 +33,27 @@ function formule(t, d) {
   try { katex.renderToString(t, { displayMode: d, throwOnError: true, strict: "ignore" }); } catch (e) { signaler(`formule « ${t} » : ${e.message}`); }
   return `<${d ? "div" : "span"} class="tex${d ? "-d" : ""}">${ech(t)}</${d ? "div" : "span"}>`;
 }
+// Équation chimique dans le texte : KaTeX ne peut passer à la ligne qu'entre des morceaux séparés, pas dans un seul \mathrm{…}.
+function coupable(t) {
+  const m = t.match(/^\\mathrm\{(.*)\}$/s);
+  if (!m || !/\\(right|left|long)\w*arrow|\\rightleftharpoons/.test(t)) return t;
+  let prof = 0, r = "";
+  for (let i = 0; i < m[1].length; i++) {
+    const c = m[1][i], f = prof === 0 && m[1].slice(i).match(/^\\(rightarrow|longrightarrow|rightleftharpoons) ?/);
+    if (c === "{") prof++; else if (c === "}" && --prof < 0) return t;
+    if (f) { r += `}\\${f[1]}\\mathrm{`; i += f[0].length - 1; }
+    else r += c === "+" && prof === 0 && m[1][i - 1] !== "^" ? "}+\\mathrm{" : c;
+  }
+  return `\\mathrm{${r}}`;
+}
 function ligne(s) {
   const garde = [], ranger = h => `\u0001${garde.push(h) - 1}\u0001`;
-  s = s.replace(/`([^`]+)`/g, (_, c) => ranger(`<code>${ech(c)}</code>`)).replace(/\$\$([^$]+)\$\$/g, (_, t) => ranger(formule(t, true))).replace(/\$([^$]+)\$/g, (_, t) => ranger(formule(t, false)));
+  s = s.replace(/`([^`]+)`/g, (_, c) => ranger(`<code>${ech(c)}</code>`)).replace(/\$\$([^$]+)\$\$/g, (_, t) => ranger(formule(t, true))).replace(/\$([^$]+)\$/g, (_, t) => ranger(formule(coupable(t), false)));
   if (s.includes("$")) signaler(`« $ » isolé : ${s.slice(0, 80)}`);
   s = typo(ech(s)).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/\*([^*]+)\*/g, "<em>$1</em>");
   if (/\*\*/.test(s)) signaler(`gras mal fermé : ${s.slice(0, 80)}`);
   // Une ponctuation ne passe pas à la ligne sans la formule courte qui la précède.
-  s = s.replace(/\(?\u0001(\d+)\u0001[,.)]+/g, (m, i) => garde[i].startsWith("<span") && garde[i].length < 60 ? `<span class="colle">${m}</span>` : m);
+  s = s.replace(/\(?\u0001(\d+)\u0001[,.)]+/g, (m, i) => garde[i].startsWith("<span") && garde[i].length < 44 ? `<span class="colle">${m}</span>` : m);
   return s.replace(/\u0001(\d+)\u0001/g, (_, i) => garde[i]);
 }
 const TITRES = { def: "Définition", prop: "Propriété", methode: "Méthode", exemple: "Exemple", attention: "Attention", info: "Le savais-tu", histoire: "Un peu d'histoire", python: "Python" };
@@ -97,12 +110,13 @@ function seance(cle, texte) {
   if (!t) { signaler("en-tête de séance illisible : " + texte.slice(0, 60)); return null; }
   const n = +t[1]; ou = `${cle} ${n}`;
   const [cours, ...parties] = texte.slice(t[0].length).split(/^@@ /m);
+  if (/\$/.test(t[2] + t[3])) signaler("formule dans le titre ou l'objectif (texte simple seulement)");
   const j = { n, module: PLAN[cle].modules.findIndex(m => n >= m[1] && n <= m[2]) + 1, titre: typo(t[2]), titreTxt: typo(t[2]), niveau: "Première", objectif: typo(t[3]), apprendre: bloc(cours), exercices: [] };
   for (const p of parties) {
     const k = p.indexOf("\n"), tete = p.slice(0, k).trim(), corps = p.slice(k + 1);
     if (tete === "pieges") j.pieges = bloc(corps);
     else if (tete === "retenir") j.retenir = corps.trim().split(/\n+/).map(ligne).join("</p><p>");
-    else { const m = tete.match(/^([12]) (.+)/), [e, c, trop] = corps.split(/^==$/m); if (!m || !c || trop) { signaler("exercice illisible : " + tete); continue; } j.exercices.push({ etoiles: +m[1], titre: typo(m[2]), enonce: bloc(e), correction: bloc(c) }); }
+    else { const m = tete.match(/^([12]) (.+)/), [e, c, trop] = corps.split(/^==$/m); if (!m || !c || trop) { signaler("exercice illisible : " + tete); continue; } if (/\$/.test(m[2])) signaler("formule dans un titre d'exercice : " + m[2]); j.exercices.push({ etoiles: +m[1], titre: typo(m[2]), enonce: bloc(e), correction: bloc(c) }); }
   }
   if (!j.pieges || !j.retenir) signaler("pièges ou « retenir » manquants");
   if (j.exercices.map(e => e.etoiles).join() !== "1,2,2") signaler("il faut 1 exercice ⭐ puis 2 exercices ⭐⭐");

@@ -254,7 +254,7 @@ $a^2=b^2+c^2-2bc\cos\widehat A$, avec $a$ en face de $\widehat A$.
 $\|\vec u+\vec v\|^2=\|\vec u\|^2+2\vec u\cdot\vec v+\|\vec v\|^2$.
 Al-Kashi sert à trouver un côté ou un angle dans tout triangle.
 
-# 50 | L'ensemble des points $M$ tels que $\overrightarrow{MA}\cdot\overrightarrow{MB}=0$
+# 50 | L'ensemble des points M qui voient [AB] sous un angle droit
 
 > Relier produit scalaire et cercle, et décomposer un vecteur avec un milieu.
 

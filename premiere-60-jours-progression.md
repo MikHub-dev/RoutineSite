@@ -7,7 +7,7 @@ Chaque jour : 4 matières de 30 minutes, à faire quand on veut dans la journée
 ### Second degré et logique (jours 1 à 8)
 
 - **Jour 1** · Les trois visages du second degré : Reconnaître une fonction polynôme du second degré et passer d’une forme à l’autre.
-- **Jour 2** · Compléter le carré : Trouver la forme canonique d’un polynôme du second degré avec l’identité $x^2+2ax=(x+a)^2-a^2$.
+- **Jour 2** · Compléter le carré : Trouver la forme canonique d’un polynôme du second degré avec l’identité x² + 2ax = (x + a)² − a².
 - **Jour 3** · Le discriminant décide : Résoudre toute équation du second degré avec le discriminant.
 - **Jour 4** · Somme et produit : factoriser de tête : Utiliser la somme et le produit des racines pour factoriser rapidement ou vérifier un calcul.
 - **Jour 5** · Le signe d’un trinôme : Dresser le tableau de signes d’un polynôme du second degré et résoudre une inéquation.
@@ -19,9 +19,9 @@ Chaque jour : 4 matières de 30 minutes, à faire quand on veut dans la journée
 
 - **Jour 9** · Une suite, c’est une liste numérotée : Calculer les termes d’une suite donnée par une formule, par une récurrence ou par un motif.
 - **Jour 10** · Suites arithmétiques : on ajoute toujours pareil : Reconnaître une suite arithmétique, calculer son terme général et modéliser un accroissement constant.
-- **Jour 11** · Additionner de 1 à $n$ sans tout calculer : Calculer $1+2+\dots+n$ et la somme de termes consécutifs d’une suite arithmétique.
+- **Jour 11** · Additionner de 1 à n sans tout calculer : Calculer 1 + 2 + … + n et la somme de termes consécutifs d’une suite arithmétique.
 - **Jour 12** · Suites géométriques : on multiplie toujours pareil : Reconnaître une suite géométrique, calculer son terme général et modéliser une évolution à taux constant.
-- **Jour 13** · La somme $1+q+q^2+\dots+q^n$ : Calculer la somme de termes consécutifs d’une suite géométrique.
+- **Jour 13** · La somme 1 + q + q² + … + qⁿ : Calculer la somme de termes consécutifs d’une suite géométrique.
 - **Jour 14** · Une suite monte ou descend ? : Déterminer le sens de variation d’une suite.
 - **Jour 15** · Modéliser : linéaire ou exponentiel ? : Choisir entre une suite arithmétique et une suite géométrique pour décrire une situation.
 - **Jour 16** · Vers l’infini : la limite et les seuils : Deviner la limite d’une suite et trouver à partir de quel rang elle dépasse un seuil.
@@ -33,11 +33,11 @@ Chaque jour : 4 matières de 30 minutes, à faire quand on veut dans la journée
 - **Jour 19** · Le taux de variation : une pente entre deux points : Calculer un taux de variation et le voir comme la pente d’une sécante.
 - **Jour 20** · Le nombre dérivé : la pente en un seul point : Calculer un nombre dérivé comme limite d’un taux de variation.
 - **Jour 21** · La tangente : Lire un nombre dérivé sur un graphique et écrire l’équation d’une tangente.
-- **Jour 22** · Calculer vite avec la tangente : Utiliser l’approximation $f(a+h)\approx f(a)+f’(a)h$.
+- **Jour 22** · Calculer vite avec la tangente : Utiliser l’approximation f(a + h) ≈ f(a) + f′(a) × h.
 - **Jour 23** · Les dérivées à connaître par cœur : Passer du nombre dérivé à la fonction dérivée et utiliser les formules de base.
 - **Jour 24** · Dériver une somme et un polynôme : Dériver n’importe quel polynôme, terme par terme.
-- **Jour 25** · Dériver un produit : Utiliser la formule $(uv)’=u’v+uv’$.
-- **Jour 26** · Dériver un inverse et un quotient : Dériver $\dfrac1v$ et $\dfrac uv$.
+- **Jour 25** · Dériver un produit : Utiliser la formule (uv)′ = u′v + uv′.
+- **Jour 26** · Dériver un inverse et un quotient : Dériver 1/v et u/v.
 - **Jour 27** · Quand la dérivée n’existe pas : Comprendre pourquoi la valeur absolue et la racine carrée ne sont pas dérivables en 0.
 - **Jour 28** · La dérivée dans la vraie vie : Interpréter une dérivée comme une vitesse ou un coût marginal, et faire le bilan sur la dérivation.
 
@@ -54,18 +54,18 @@ Chaque jour : 4 matières de 30 minutes, à faire quand on veut dans la journée
 ### Fonction exponentielle (jours 36 à 41)
 
 - **Jour 36** · La fonction exponentielle : Connaître la définition et les règles de calcul de l’exponentielle.
-- **Jour 37** · Équations et inéquations avec $\mathrm e^x$ : Résoudre des équations et des inéquations simples avec l’exponentielle.
-- **Jour 38** · Étudier des fonctions avec $\mathrm e^x$ : Dériver et étudier des fonctions qui contiennent l’exponentielle.
-- **Jour 39** · Les fonctions $\mathrm e^{kx}$ : Dériver $\mathrm e^{kx}$ et étudier la croissance ou la décroissance exponentielle.
-- **Jour 40** · Exponentielle et suites géométriques : Relier $\mathrm e^{kn}$ aux suites géométriques et choisir un modèle discret ou continu.
-- **Jour 41** · Euler et le nombre $\mathrm e$ : bilan : Approcher l’exponentielle avec un algorithme et faire le bilan du module.
+- **Jour 37** · Équations et inéquations avec eˣ : Résoudre des équations et des inéquations simples avec l’exponentielle.
+- **Jour 38** · Étudier des fonctions avec eˣ : Dériver et étudier des fonctions qui contiennent l’exponentielle.
+- **Jour 39** · Les fonctions eᵏˣ : Dériver eᵏˣ et étudier la croissance ou la décroissance exponentielle.
+- **Jour 40** · Exponentielle et suites géométriques : Relier eᵏⁿ aux suites géométriques et choisir un modèle discret ou continu.
+- **Jour 41** · Euler et le nombre e : bilan : Approcher l’exponentielle avec un algorithme et faire le bilan du module.
 
 ### Trigonométrie (jours 42 à 46)
 
 - **Jour 42** · Le radian et la longueur d’un arc : Mesurer un angle en radians et calculer une longueur d’arc.
 - **Jour 43** · Enrouler la droite sur le cercle : Placer sur le cercle trigonométrique le point associé à un réel.
-- **Jour 44** · Cosinus et sinus d’un réel : Définir $\cos x$ et $\sin x$ avec le cercle, et connaître les valeurs remarquables.
-- **Jour 45** · Angles associés : se servir des symétries : Exprimer le cosinus et le sinus de $-x$, $\pi-x$, $\pi+x$ et $\frac\pi2-x$.
+- **Jour 44** · Cosinus et sinus d’un réel : Définir cos x et sin x avec le cercle, et connaître les valeurs remarquables.
+- **Jour 45** · Angles associés : se servir des symétries : Exprimer le cosinus et le sinus de −x, π − x, π + x et π/2 − x.
 - **Jour 46** · Bilan : trigonométrie : Mobiliser radians, cercle et symétries dans des situations variées (jours 42 à 45).
 
 ### Produit scalaire et géométrie repérée (jours 47 à 53)
@@ -73,7 +73,7 @@ Chaque jour : 4 matières de 30 minutes, à faire quand on veut dans la journée
 - **Jour 47** · Le produit scalaire : multiplier deux vecteurs : Calculer un produit scalaire avec une projection ou avec un angle.
 - **Jour 48** · Le produit scalaire avec les coordonnées : Calculer avec les coordonnées et prouver que deux droites sont perpendiculaires.
 - **Jour 49** · Al-Kashi : Pythagore pour tous les triangles : Calculer une longueur ou un angle dans un triangle quelconque.
-- **Jour 50** · L’ensemble des points $M$ tels que $\overrightarrow{MA}\cdot\overrightarrow{MB}=0$ : Relier produit scalaire et cercle, et décomposer un vecteur avec un milieu.
+- **Jour 50** · L’ensemble des points M qui voient [AB] sous un angle droit : Relier produit scalaire et cercle, et décomposer un vecteur avec un milieu.
 - **Jour 51** · Vecteur normal et équation de droite : Utiliser un vecteur normal pour écrire l’équation d’une droite.
 - **Jour 52** · Projeté orthogonal et distance à une droite : Trouver les coordonnées d’un projeté orthogonal et la distance d’un point à une droite.
 - **Jour 53** · L’équation d’un cercle : Écrire l’équation d’un cercle et retrouver son centre et son rayon.
@@ -105,7 +105,7 @@ Chaque jour : 4 matières de 30 minutes, à faire quand on veut dans la journée
 - **Jour 8** · Oxydants et réducteurs : un échange d’électrons : Reconnaître un oxydant, un réducteur et un couple oxydant/réducteur.
 - **Jour 9** · Équilibrer une demi-équation : Écrire la demi-équation d’un couple qui contient des atomes d’oxygène.
 - **Jour 10** · L’équation d’une réaction redox : Combiner deux demi-équations pour écrire l’équation d’une réaction d’oxydoréduction.
-- **Jour 11** · Le tableau d’avancement : Suivre une transformation chimique avec l’avancement $x$.
+- **Jour 11** · Le tableau d’avancement : Suivre une transformation chimique avec l’avancement x.
 - **Jour 12** · Réactif limitant et mélange stœchiométrique : Trouver le réactif limitant et la composition finale.
 - **Jour 13** · Transformation totale ou non totale : Comparer l’avancement final à l’avancement maximal.
 - **Jour 14** · Le titrage : repérer l’équivalence : Comprendre le principe d’un titrage avec suivi coloré.
@@ -144,7 +144,7 @@ Chaque jour : 4 matières de 30 minutes, à faire quand on veut dans la journée
 - **Jour 38** · La pression d’un gaz : Relier la pression au comportement des molécules et appliquer la loi de Mariotte.
 - **Jour 39** · La force pressante : Relier la pression, la force pressante et la surface.
 - **Jour 40** · La pression dans l’eau : Calculer la pression à une profondeur donnée.
-- **Jour 41** · Le vecteur variation de vitesse : Construire le vecteur $\Delta\vec v$ sur une chronophotographie.
+- **Jour 41** · Le vecteur variation de vitesse : Construire le vecteur variation de vitesse Δv sur une chronophotographie.
 - **Jour 42** · Les forces changent la vitesse : Relier la somme des forces à la variation du vecteur vitesse.
 - **Jour 43** · Le rôle de la masse, et bilan de mécanique : Expliquer l’effet de la masse et exploiter une chronophotographie complète.
 
