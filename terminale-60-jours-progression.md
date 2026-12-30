@@ -145,19 +145,43 @@ Chaque jour : 4 matières de 30 minutes, à faire quand on veut dans la journée
 
 ### Mouvement et interactions (jours 33 à 42)
 
-
+- **Jour 33** · Position, vitesse et accélération : Dériver un vecteur position pour trouver la vitesse et l’accélération.
+- **Jour 34** · Mouvement circulaire et repère de Frenet : Décrire l’accélération dans un virage.
+- **Jour 35** · La deuxième loi de Newton : Relier forces et accélération.
+- **Jour 36** · Chute et projectile : les équations horaires : Trouver la position d’un projectile à chaque instant.
+- **Jour 37** · Trajectoire, portée et flèche : Trouver l’équation de la trajectoire et l’utiliser.
+- **Jour 38** · Une particule chargée dans un champ électrique : Prévoir la déviation d’un électron entre deux plaques.
+- **Jour 39** · L’énergie dans un champ uniforme : Utiliser l’énergie pour trouver une vitesse sans passer par le temps.
+- **Jour 40** · Satellites et mouvement circulaire : Trouver la vitesse et la période d’un satellite.
+- **Jour 41** · Les lois de Kepler : Décrire le mouvement des planètes et comparer leurs périodes.
+- **Jour 42** · Bilan de mécanique : Choisir entre Newton et l’énergie, et mener un problème complet.
 
 ### Fluides (jours 43 à 44)
 
-
+- **Jour 43** · La poussée d’Archimède : Expliquer pourquoi un objet flotte ou coule.
+- **Jour 44** · Débit et relation de Bernoulli : Relier vitesse, section et pression dans un fluide en mouvement.
 
 ### Énergie thermique (jours 45 à 49)
 
-
+- **Jour 45** · Le modèle du gaz parfait : Utiliser l’équation d’état et l’interpréter à l’échelle des molécules.
+- **Jour 46** · Énergie interne et premier principe : Faire un bilan d’énergie d’un système.
+- **Jour 47** · Flux thermique et résistance thermique : Calculer les pertes d’énergie d’un mur ou d’une fenêtre.
+- **Jour 48** · Le bilan radiatif de la Terre et l’effet de serre : Estimer la température de la Terre avec un modèle simple.
+- **Jour 49** · La loi de refroidissement de Newton : Prévoir la température d’un objet qui refroidit.
 
 ### Ondes, lumière et électricité (jours 50 à 60)
 
-
+- **Jour 50** · Intensité sonore et atténuation : Calculer un niveau sonore en décibels.
+- **Jour 51** · La diffraction : Reconnaître la diffraction et mesurer un objet très fin.
+- **Jour 52** · Les interférences : Prévoir les franges brillantes et sombres, et calculer l’interfrange.
+- **Jour 53** · L’effet Doppler : Calculer une vitesse à partir d’un décalage de fréquence.
+- **Jour 54** · La lunette astronomique : Tracer la marche des rayons et calculer un grossissement.
+- **Jour 55** · Photons et effet photoélectrique : Comprendre pourquoi la lumière peut arracher des électrons.
+- **Jour 56** · Le rendement d’une cellule photovoltaïque : Exploiter une caractéristique et calculer un rendement.
+- **Jour 57** · Le condensateur et sa capacité : Relier charge, tension et intensité dans un condensateur.
+- **Jour 58** · Le circuit RC : Établir et résoudre l’équation de la charge et de la décharge.
+- **Jour 59** · Bilan : ondes et signaux : Réunir ondes, lumière et circuits, et repérer les modèles communs.
+- **Jour 60** · Bilan général : prêt pour la Terminale : Vérifier l’essentiel et s’entraîner sur un sujet mêlant plusieurs thèmes.
 
 ## Histoire-géographie et EMC
 
