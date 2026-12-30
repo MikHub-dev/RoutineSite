@@ -7,10 +7,26 @@ Chaque jour : 4 matières de 30 minutes, à faire quand on veut dans la journée
 ### Second degré et logique (jours 1 à 8)
 
 - **Jour 1** · Les trois visages du second degré : Reconnaître une fonction polynôme du second degré et passer d’une forme à l’autre.
+- **Jour 2** · Compléter le carré : Trouver la forme canonique d’un polynôme du second degré avec l’identité $x^2+2ax=(x+a)^2-a^2$.
+- **Jour 3** · Le discriminant décide : Résoudre toute équation du second degré avec le discriminant.
+- **Jour 4** · Somme et produit : factoriser de tête : Utiliser la somme et le produit des racines pour factoriser rapidement ou vérifier un calcul.
+- **Jour 5** · Le signe d’un trinôme : Dresser le tableau de signes d’un polynôme du second degré et résoudre une inéquation.
+- **Jour 6** · Variations et extremum d’une parabole : Dresser le tableau de variations d’une fonction du second degré et trouver son maximum ou son minimum.
+- **Jour 7** · Choisir la bonne forme : Résoudre un problème en choisissant la forme développée, factorisée ou canonique.
+- **Jour 8** · Raisonner : si… alors… : Utiliser l’implication, la réciproque, la contraposée et le contre-exemple, avec le vocabulaire des ensembles.
 
 ### Suites (jours 9 à 18)
 
-
+- **Jour 9** · Une suite, c’est une liste numérotée : Calculer les termes d’une suite donnée par une formule, par une récurrence ou par un motif.
+- **Jour 10** · Suites arithmétiques : on ajoute toujours pareil : Reconnaître une suite arithmétique, calculer son terme général et modéliser un accroissement constant.
+- **Jour 11** · Additionner de 1 à $n$ sans tout calculer : Calculer $1+2+\dots+n$ et la somme de termes consécutifs d’une suite arithmétique.
+- **Jour 12** · Suites géométriques : on multiplie toujours pareil : Reconnaître une suite géométrique, calculer son terme général et modéliser une évolution à taux constant.
+- **Jour 13** · La somme $1+q+q^2+\dots+q^n$ : Calculer la somme de termes consécutifs d’une suite géométrique.
+- **Jour 14** · Une suite monte ou descend ? : Déterminer le sens de variation d’une suite.
+- **Jour 15** · Modéliser : linéaire ou exponentiel ? : Choisir entre une suite arithmétique et une suite géométrique pour décrire une situation.
+- **Jour 16** · Vers l’infini : la limite et les seuils : Deviner la limite d’une suite et trouver à partir de quel rang elle dépasse un seuil.
+- **Jour 17** · Les listes Python au service des suites : Créer, lire et parcourir une liste, puis l’utiliser pour étudier une suite.
+- **Jour 18** · Bilan : second degré, logique et suites : Revoir les jours 1 à 17 et repérer ce qui n’est pas encore solide.
 
 ### Dérivation (jours 19 à 28)
 
