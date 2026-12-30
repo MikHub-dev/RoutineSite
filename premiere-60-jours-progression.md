@@ -288,7 +288,14 @@ Chaque jour : 4 matières de 30 minutes, à faire quand on veut dans la journée
 
 ### Les quatre objets d'étude (jours 19 à 34)
 
-
+- **Jour 19** · Poésie : le romantisme, dire « je » : Situer la poésie romantique et analyser l’expression lyrique des sentiments.
+- **Jour 20** · Poésie : Baudelaire et la modernité : Comprendre comment la poésie trouve la beauté dans la ville, le mal et la musique.
+- **Jour 21** · Poésie : du XXe siècle à aujourd’hui : Se repérer dans la poésie moderne : liberté des formes, rêve et engagement.
+- **Jour 22** · Poésie : analyser un poème entier : Mener une lecture complète, du premier regard au plan.
+- **Jour 23** · Roman : des origines au XVIIIe siècle : Suivre la naissance du roman et de ses personnages jusqu’aux Lumières.
+- **Jour 24** · Roman : le XIXe siècle, peindre la société : Distinguer réalisme et naturalisme et analyser une description de Balzac.
+- **Jour 25** · Roman : le XXe siècle et l’époque actuelle : Comprendre comment le roman remet en cause le récit et le héros.
+- **Jour 26** · Roman : analyser un personnage et une page : Appliquer une méthode complète à un extrait de roman.
 
 ### Les exercices du bac (jours 35 à 40)
 
