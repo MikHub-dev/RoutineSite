@@ -324,7 +324,7 @@ Trois jeunes ont lavé des voitures et gagné 60 euros. Ali a travaillé 3 h, Be
 ==
 
 :::exemple Une réponse possible
-Obéir aux lois est d'ordinaire juste : sans elles, le plus fort imposerait sa volonté. Celui qui choisirait seul les lois à respecter se placerait au-dessus des autres. Mais une loi peut être elle-même injuste. Antigone enterre son frère malgré l'interdiction du roi, parce qu'elle reconnaît une règle plus haute. Au XX<sup>e</sup> siècle, Rosa Parks refuse de céder sa place dans un bus soumis à la ségrégation. Dans ces cas, la désobéissance ne cherche pas un avantage personnel. Elle est publique et elle accepte le risque de la sanction. Il est donc juste d'obéir en général, et parfois juste de désobéir, quand la loi nie la dignité d'une personne.
+Obéir aux lois est d'ordinaire juste : sans elles, le plus fort imposerait sa volonté. Celui qui choisirait seul les lois à respecter se placerait au-dessus des autres. Mais une loi peut être elle-même injuste. Antigone enterre son frère malgré l'interdiction du roi, parce qu'elle reconnaît une règle plus haute. Au XXe siècle, Rosa Parks refuse de céder sa place dans un bus soumis à la ségrégation. Dans ces cas, la désobéissance ne cherche pas un avantage personnel. Elle est publique et elle accepte le risque de la sanction. Il est donc juste d'obéir en général, et parfois juste de désobéir, quand la loi nie la dignité d'une personne.
 :::
 
 Vérifie : tu as donné la raison d'obéir **avant** l'exception.

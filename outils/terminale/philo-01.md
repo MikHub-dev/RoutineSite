@@ -28,7 +28,7 @@ Une **opinion** dit ce que je crois. Une **réflexion** dit pourquoi je le pense
 :::
 
 :::histoire Socrate
-Athènes, V<sup>e</sup> siècle av. J.-C. Socrate interroge les passants : qu'est-ce que le courage ? la justice ? Il n'écrit rien. On le connaît surtout par son élève **Platon**. En 399 av. J.-C., il est condamné à mort, accusé de corrompre la jeunesse et de ne pas respecter les dieux de la cité.
+Athènes, Ve siècle av. J.-C. Socrate interroge les passants : qu'est-ce que le courage ? la justice ? Il n'écrit rien. On le connaît surtout par son élève **Platon**. En 399 av. J.-C., il est condamné à mort, accusé de corrompre la jeunesse et de ne pas respecter les dieux de la cité.
 :::
 
 Le programme de Terminale compte **17 notions** (la liberté, l'art, la science…), des **repères** (des distinctions utiles) et des **auteurs**, de Platon à nos jours.

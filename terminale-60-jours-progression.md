@@ -313,7 +313,12 @@ Chaque jour : 4 matières de 30 minutes, à faire quand on veut dans la journée
 
 ### La dissertation (jours 43 à 48)
 
-
+- **Jour 43** · Analyser un sujet de dissertation : Lire un sujet mot à mot et éviter le hors-sujet.
+- **Jour 44** · Trouver la problématique : Passer de l’analyse du sujet à une problématique claire, annoncée en une phrase.
+- **Jour 45** · Construire un plan qui progresse : Bâtir un plan en deux ou trois parties qui avance vers une réponse.
+- **Jour 46** · Utiliser un auteur et un exemple : Faire servir une référence et un exemple à un raisonnement.
+- **Jour 47** · Introduction, transitions, conclusion : Rédiger les moments clés d’une dissertation.
+- **Jour 48** · Une dissertation complète : Voir une dissertation entière en réduction et en construire une à son tour.
 
 ### L'explication de texte (jours 49 à 53)
 
@@ -321,4 +326,10 @@ Chaque jour : 4 matières de 30 minutes, à faire quand on veut dans la journée
 
 ### Vers le bac (jours 54 à 60)
 
-
+- **Jour 54** · Les repères à connaître (1) : Maîtriser une première série de repères du programme et s’en servir.
+- **Jour 55** · Les repères à connaître (2) : Maîtriser une seconde série de repères et en combiner plusieurs.
+- **Jour 56** · Les grands auteurs en une frise : Situer les auteurs principaux dans le temps et retenir une idée pour chacun.
+- **Jour 57** · Relier plusieurs notions dans un sujet : Repérer les notions cachées dans un sujet et les faire travailler ensemble.
+- **Jour 58** · Choisir son sujet et gérer 4 heures : S’organiser le jour de l’épreuve, du choix du sujet à la relecture.
+- **Jour 59** · L’oral de rattrapage : Préparer l’épreuve orale de contrôle en philosophie.
+- **Jour 60** · Bilan général : prêt pour la Terminale : Faire le tour de ce que l’on sait et préparer la suite.

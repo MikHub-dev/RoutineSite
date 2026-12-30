@@ -396,7 +396,7 @@ Tire une notion au hasard. En une minute, à voix haute : une définition, un pr
 
 @@ 2 Une seule histoire, quatre notions
 
-Au XVII<sup>e</sup> siècle, Galilée observe avec sa lunette des taches sur le Soleil. Beaucoup de savants pensaient que les astres étaient parfaits. Relie cette histoire à la vérité, à la raison, à la science et à la nature, une phrase pour chacune.
+Au XVIIe siècle, Galilée observe avec sa lunette des taches sur le Soleil. Beaucoup de savants pensaient que les astres étaient parfaits. Relie cette histoire à la vérité, à la raison, à la science et à la nature, une phrase pour chacune.
 
 ==
 
