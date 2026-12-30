@@ -332,8 +332,16 @@ Chaque jour : 4 matières de 30 minutes, à faire quand on veut dans la journée
 
 ### Corneille, Le Menteur (jours 51 à 55)
 
-
+- **Jour 51** · Corneille, Le Menteur : l’intrigue : Connaître la pièce, ses personnages et le quiproquo qui la fait avancer.
+- **Jour 52** · Corneille, Le Menteur : l’art de mentir : Étudier les grands récits de Dorante et leur force théâtrale.
+- **Jour 53** · Corneille, Le Menteur : les ressorts du comique : Expliquer comment la pièce fait rire, et le rôle de Cliton.
+- **Jour 54** · Corneille, Le Menteur : la morale en question : Analyser la colère de Géronte et le dénouement ambigu.
+- **Jour 55** · Corneille, Le Menteur : bilan et parcours : Réviser le parcours « Mensonge et comédie » et s’entraîner à la dissertation.
 
 ### Zola, Pot-Bouille (jours 56 à 60)
 
-
+- **Jour 56** · Zola, Pot-Bouille : le roman et la maison : Entrer dans l’œuvre : naturalisme, titre, immeuble et personnages.
+- **Jour 57** · Zola, Pot-Bouille : façade et envers : Étudier l’opposition entre le grand escalier et la cour des cuisines.
+- **Jour 58** · Zola, Pot-Bouille : l’argent et le mariage : Comprendre comment les Josserand illustrent le règne de l’argent et des apparences.
+- **Jour 59** · Zola, Pot-Bouille : hypocrisie et domestiques : Analyser les gardiens de la morale et le regard des bonnes.
+- **Jour 60** · Zola, bilan : tu es prêt pour la première : Réviser le parcours « Dévoiler les rouages de la société » et relier les quatre œuvres.
