@@ -176,10 +176,24 @@ Chaque jour : 4 matières de 30 minutes, à faire quand on veut dans la journée
 ### L'Europe face aux révolutions (jours 1 à 8)
 
 - **Jour 1** · 1789 : la nation remplace le roi : Expliquer pourquoi 1789 est une rupture : la souveraineté passe du roi à la nation.
+- **Jour 2** · De la monarchie constitutionnelle à la République (1789-1793) : Comprendre pourquoi l’expérience de la monarchie constitutionnelle échoue en trois ans.
+- **Jour 3** · Sauver la République : Terreur et Directoire (1793-1799) : Expliquer comment une révolution née pour la liberté en vient à la Terreur, puis cherche la stabilité.
+- **Jour 4** · Bonaparte et Napoléon : stabiliser la France (1799-1815) : Montrer comment Napoléon garde une partie de la Révolution tout en supprimant des libertés.
+- **Jour 5** · L’Europe napoléonienne et le congrès de Vienne : Montrer que les conquêtes de Napoléon diffusent des idées et font naître des résistances.
+- **Jour 6** · La France entre rois et révolutions (1814-1848) : Comprendre pourquoi la monarchie n’arrive pas à se réinstaller durablement.
+- **Jour 7** · L’Europe des peuples se réveille (1815-1848) : Expliquer la montée des mouvements libéraux et nationaux, jusqu’au printemps des peuples.
+- **Jour 8** · Méthode : analyser un document : Maîtriser l’analyse de document et faire le bilan de 1789-1848.
 
 ### La France dans l'Europe des nationalités (jours 9 à 16)
 
-
+- **Jour 9** · 1848 : la IIe République, un grand espoir : Expliquer pourquoi la IIe République suscite tant d’espoir, puis déçoit en quelques mois.
+- **Jour 10** · Louis-Napoléon Bonaparte : de la République à l’Empire : Expliquer comment un président élu devient empereur et comment son régime évolue.
+- **Jour 11** · L’industrialisation transforme la France : Expliquer comment les machines, l’argent et les transports changent l’économie au XIXe siècle.
+- **Jour 12** · Paris haussmannien : une capitale refaite : Expliquer les buts et les effets de la transformation de Paris sous le Second Empire.
+- **Jour 13** · Ouvriers et paysans au temps de l’industrie : Décrire la condition ouvrière et le monde rural entre 1848 et 1870.
+- **Jour 14** · L’Italie s’unit (1859-1871) : Expliquer comment un pays divisé en sept États devient un royaume.
+- **Jour 15** · L’Allemagne s’unit contre la France (1864-1871) : Expliquer comment Bismarck réalise l’unité allemande par la guerre.
+- **Jour 16** · Méthode : répondre à une question problématisée : Construire une réponse organisée et faire le bilan de 1848-1871.
 
 ### La Troisième République (jours 17 à 25)
 
