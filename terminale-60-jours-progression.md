@@ -229,23 +229,48 @@ Chaque jour : 4 matières de 30 minutes, à faire quand on veut dans la journée
 
 ### Mers et océans (jours 31 à 35)
 
-
+- **Jour 31** · Les mers au cœur de la mondialisation : Montrer que la mondialisation passe d’abord par la mer.
+- **Jour 32** · Ressources, appropriation et liberté de circuler : Expliquer à qui appartient la mer et pourquoi elle est disputée.
+- **Jour 33** · Études de cas : mer de Chine méridionale et Malacca : Croiser enjeux économiques, géopolitiques et environnementaux dans un espace maritime.
+- **Jour 34** · La France, une puissance maritime ? : Mesurer les atouts et les limites de la France sur les mers.
+- **Jour 35** · Méthode : le croquis de géographie : Construire une légende organisée et choisir les bons figurés.
 
 ### Coopérations et tensions (jours 36 à 39)
 
-
+- **Jour 36** · Des territoires inégalement intégrés : Expliquer pourquoi tous les territoires ne profitent pas également de la mondialisation.
+- **Jour 37** · Coopérer et réguler à toutes les échelles : Présenter les coopérations entre États et leurs limites.
+- **Jour 38** · Études de cas : l’Asie du Sud-Est et la Russie : Comparer deux façons de s’insérer dans la mondialisation.
+- **Jour 39** · Le rayonnement de la France dans le monde : Montrer l’influence de la France, ses moyens et ses limites.
 
 ### L'Union européenne et la France (jours 40 à 46)
 
-
+- **Jour 40** · L’Union européenne entre compétitivité et cohésion : Expliquer comment l’UE cherche à être forte et solidaire à la fois.
+- **Jour 41** · L’Union européenne, un espace ouvert sur le monde : Décrire la place de l’UE dans la mondialisation et ses frontières.
+- **Jour 42** · Études de cas : l’Allemagne et la politique agricole commune : Analyser un État moteur de l’UE, puis une politique commune.
+- **Jour 43** · Les territoires transfrontaliers français : Expliquer comment une frontière peut séparer et rapprocher.
+- **Jour 44** · La France : lignes de force et recompositions : Décrire l’organisation du territoire français et ses évolutions.
+- **Jour 45** · Les régions françaises dans la mondialisation : Présenter une région : atouts, réseaux et inégalités.
+- **Jour 46** · Bilan de géographie : Relier les thèmes et répondre à une question de géographie.
 
 ### Enseignement moral et civique (jours 47 à 56)
 
-
+- **Jour 47** · EMC : débattre, une éthique de la discussion : Comprendre les règles d’un débat démocratique et les pratiquer.
+- **Jour 48** · EMC : partis politiques et pluralisme : Expliquer le rôle des partis dans la démocratie et la défiance qu’ils suscitent.
+- **Jour 49** · EMC : associations, syndicats et société civile : Montrer que la démocratie vit aussi en dehors des élections.
+- **Jour 50** · EMC : opinion publique et sondages : Lire un sondage avec esprit critique.
+- **Jour 51** · EMC : démocratie participative et référendums : Comparer les façons d’associer les citoyens aux décisions.
+- **Jour 52** · EMC : numérique, experts et fiabilité des sources : Vérifier une information et situer le rôle des experts dans le débat.
+- **Jour 53** · EMC : ce qui rend une décision légitime : Distinguer légalité et légitimité et repérer ce qui fonde une décision.
+- **Jour 54** · EMC : consensus ou majorité, du Parlement à l’ONU : Comparer les façons de décider à plusieurs.
+- **Jour 55** · EMC : voter la loi en France et dans l’Union européenne : Suivre le chemin d’une loi et d’une directive.
+- **Jour 56** · EMC : s’engager et accéder aux responsabilités politiques : Connaître les conditions pour être élu et les obstacles à l’égalité d’accès.
 
 ### Entraînement au bac (jours 57 à 60)
 
-
+- **Jour 57** · Entraînement : croquis et question de géographie : S’entraîner sur les deux exercices de géographie, en temps limité.
+- **Jour 58** · Entraînement : analyser deux documents d’histoire : Confronter deux documents dans une analyse organisée.
+- **Jour 59** · EMC : le débat argumenté : Préparer et mener un débat du début à la fin.
+- **Jour 60** · Bilan : prêt pour la Terminale en histoire-géo et EMC : Vérifier ses repères et relier les trois disciplines.
 
 ## Philosophie
 
