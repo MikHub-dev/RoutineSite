@@ -114,7 +114,14 @@ Chaque jour : 4 matières de 30 minutes, à faire quand on veut dans la journée
 
 ### Structure et cohésion (jours 17 à 24)
 
-
+- **Jour 17** · Dessiner une molécule : le schéma de Lewis : Établir le schéma de Lewis d’une molécule ou d’un ion simple.
+- **Jour 18** · La forme des molécules : Prévoir la géométrie d’une molécule à partir de son schéma de Lewis.
+- **Jour 19** · Molécules polaires et apolaires : Utiliser l’électronégativité pour savoir si une molécule est polaire.
+- **Jour 20** · Ce qui fait tenir la matière : Expliquer la cohésion des solides et des liquides par les interactions entre entités.
+- **Jour 21** · Dissoudre un solide ionique : Décrire et écrire la dissolution d’un solide ionique dans l’eau.
+- **Jour 22** · Concentration des ions dans une solution : Calculer la concentration effective de chaque ion.
+- **Jour 23** · Solubilité, miscibilité et extraction : Choisir un solvant et réaliser une extraction liquide-liquide.
+- **Jour 24** · Les savons, entre l’eau et la graisse : Expliquer comment agit un savon, puis faire le bilan sur la structure de la matière.
 
 ### Chimie organique et énergie (jours 25 à 33)
 
