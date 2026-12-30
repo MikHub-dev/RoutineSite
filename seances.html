@@ -40,7 +40,7 @@
 
 <main class="page" id="contenu"><p class="sous-titre">Chargement…</p></main>
 
-<script src="commun.js?v=4"></script>
+<script src="commun.js?v=5"></script>
 <script src="articulation-phrases.js"></script>
 <script>
 const ROUTINES = {
@@ -50,8 +50,10 @@ const ROUTINES = {
   maximum: { nom: "Le maximum avec le minimum en 50 jours", fichier: "data/maximum.json" },
   ses: { nom: "SES, finance et économie en 50 jours", fichier: "data/ses.json" },
   parole: { nom: "Fluidité verbale en 100 jours", fichier: null },
-  articulation: { nom: "Virelangues et articulation en 25 jours", fichier: null }
+  articulation: { nom: "Virelangues et articulation en 25 jours", fichier: null },
+  premiere: { nom: "Se préparer à la 1ère en 60 jours", fichier: null }
 };
+MATIERES_PREMIERE.forEach(m => { ROUTINES[m.cle] = { nom: `Se préparer à la 1ère · ${m.nom}`, fichier: `data/${m.cle}.json` }; });
 
 (async function () {
   const c = document.getElementById("contenu");
@@ -75,6 +77,13 @@ const ROUTINES = {
         donnees.modules.push({ id: m, titre: `Jours ${m * 5 - 4} à ${m * 5}`, niveau: "2 virelangues et 2 articulations par jour" });
         for (let n = m * 5 - 4; n <= m * 5; n++) donnees.jours.push({ n, module: m, titre: titreJourArt(n) });
       }
+    } else if (cle === "premiere") {   // un jour = les 4 matières : la bulle d'aide donne leurs 4 titres
+      const parMatiere = await Promise.all(MATIERES_PREMIERE.map(m => fetch(`data/${m.cle}.json`, { cache: "no-cache" }).then(r => r.json())));
+      donnees = { modules: [], jours: [] };
+      for (let m = 1; m <= 6; m++) {
+        donnees.modules.push({ id: m, titre: `Jours ${m * 10 - 9} à ${m * 10}`, niveau: "4 matières de 30 minutes par jour" });
+        for (let n = m * 10 - 9; n <= m * 10; n++) donnees.jours.push({ n, module: m, titre: parMatiere.map((d, i) => `${MATIERES_PREMIERE[i].court} : ${(d.jours.find(j => j.n === n) || {}).titre || "à venir"}`).join(" / ") });
+      }
     } else donnees = await (await fetch(ROUTINES[cle].fichier, { cache: "no-cache" })).json();
   }
   catch (e) { c.innerHTML = `<p class="erreur">Impossible de charger les séances. <a class="lien" href="index.html">Retour</a></p>`; return; }
@@ -95,6 +104,10 @@ const ROUTINES = {
     </section>`;
   }).join("");
 
+  // « Se préparer à la 1ère » : les jours commencés (1 à 3 matières faites) et le programme de chaque matière.
+  const nbMatieres = n => cle === "premiere" ? MATIERES_PREMIERE.filter(m => lireJours(m.cle, session.code).includes(n)).length : 0;
+  const programmes = cle === "premiere" || estPremiere(cle) ? `<div class="barre">${[...(cle === "premiere" ? [] : [{ cle: "premiere", court: "Les 4 matières" }]), ...MATIERES_PREMIERE.filter(m => m.cle !== cle)].map(m => `<a class="btn btn--secondaire" href="seances.html?r=${m.cle}">${esc(m.court)}</a>`).join("")}</div>` : "";
+
   document.title = `Les ${total} séances · ${ROUTINES[cle].nom} · RoutineSite`;
   c.innerHTML = `
     <p class="fil" style="color:var(--doux);font-size:14px"><a class="lien" href="index.html">← Mon espace</a> · ${esc(nomClasse(session.classe))}</p>
@@ -102,7 +115,9 @@ const ROUTINES = {
     <p class="sous-titre">Cliquez sur un jour pour ouvrir la séance. En vert : jours terminés.${pas ? ` Contour pointillé : séance de ${cle === "ses" ? "révision" : "bilan"}.` : ""}</p>
     <div class="barre"><a class="btn" href="${pageJour(prochain)}">Faire le jour ${prochain}</a>
       <span class="sous-titre" style="margin:0">${faits.length}/${total} jours terminés</span></div>
+    ${programmes}
     ${modules}`;
+  if (cle === "premiere") c.querySelectorAll(".case").forEach(a => { const k = nbMatieres(+a.textContent); if (k > 0 && k < 4) { a.classList.add("commence"); a.title += ` (${k}/4 matières faites)`; } });
 })();
 </script>
 </body>

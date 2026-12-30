@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Séance du jour · RoutineSite</title>
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="contenu.css?v=2">
+<link rel="stylesheet" href="contenu.css?v=3">
 <link rel="stylesheet" href="vendor/katex/katex.min.css">
 <style>
   .seance { max-width: none; }
@@ -57,6 +57,8 @@
   .qz button.ok { background: #143a2a; border-color: var(--vert); }
   .qz button.ko { border-color: var(--rouge); box-shadow: inset 0 0 0 1px var(--rouge); }
   .qz .fb { color: var(--doux); font-size: 15px; margin: 8px 0 0; }
+  .bloc-pieges { border-color: #6b5320; background: #221c10; }
+  .bloc-pieges h2 { color: var(--ambre, #e3b053); }
   [hidden] { display: none !important; }
 </style>
 </head>
@@ -77,7 +79,7 @@
 
 <main class="page seance" id="contenu"><p class="sous-titre">Chargement…</p></main>
 
-<script src="commun.js?v=4"></script>
+<script src="commun.js?v=5"></script>
 <script src="vendor/katex/katex.min.js"></script>
 <script>
 const ROUTINES = {
@@ -86,6 +88,8 @@ const ROUTINES = {
   quantique: { nom: "La quantique en 20 jours", court: "Quantique", fichier: "data/quantique.json", temps: [8, 7], corrigeApresNote: true },
   ses: { nom: "SES, finance et économie en 50 jours", court: "SES, finance et économie", fichier: "data/ses.json", temps: [12, 8, 10], corrigeApresNote: true, maxReponse: 3000 }
 };
+// Les 4 matières de « Se préparer à la 1ère » : 7 min de mini-cours, 3 min de pièges, 20 min d'exercices.
+MATIERES_PREMIERE.forEach(m => { ROUTINES[m.cle] = { nom: `Se préparer à la 1ère · ${m.nom}`, court: `1ère · ${m.court}`, fichier: `data/${m.cle}.json`, temps: [7, 20], corrigeApresNote: true, maxReponse: 3000 }; });
 
 const params = new URLSearchParams(location.search);
 if (params.get("r") === "maximum") location.replace(adresseJour("maximum", parseInt(params.get("j"), 10) || 1));   // routine à page propre
@@ -125,14 +129,15 @@ function afficherJour() {
   const [minCours, minExos, minQuiz = 5] = jour.temps ? [jour.temps[0], jour.temps[2], jour.temps[1]] : R.temps || [12, 18];
   const suivant = numero < total ? `<a class="btn btn--secondaire" href="jour.html?r=${cleRoutine}&j=${numero + 1}">Jour ${numero + 1} →</a>` : "<span></span>";
   c.innerHTML = `
-    <p class="fil"><a class="lien" href="index.html">← Mon espace</a> · ${esc(R.nom)} · ${esc(nomClasse(session.classe))}</p>
+    <p class="fil">${estPremiere(cleRoutine) ? `<a class="lien" href="premiere.html?j=${numero}">← Les 4 matières du jour ${numero}</a>` : `<a class="lien" href="index.html">← Mon espace</a>`} · ${esc(R.nom)} · ${esc(nomClasse(session.classe))}</p>
     <div class="seance-tete"><h1 class="titre">Jour ${numero} · ${esc(jour.titreTxt || jour.titre)}</h1></div>
     <p class="objectif">${[jour.niveau, jour.objectif].filter(Boolean).map(esc).join(" — ")}</p>
 
     ${jour.cartes ? `<section class="bloc" id="apprendre"><h2>Se souvenir <small>≈ ${minCours} minutes</small></h2>
       <div class="content"><p>Réponds à voix haute ou par écrit, puis ouvre la question pour vérifier. Si tu hésites, retourne voir le jour indiqué.</p>${cartesHtml(jour)}</div></section>`
-    : `<section class="bloc" id="apprendre"><h2>Apprendre <small>≈ ${minCours} minutes</small></h2>
+    : `<section class="bloc" id="apprendre"><h2>${jour.pieges ? "Mini-cours" : "Apprendre"} <small>≈ ${minCours} minutes</small></h2>
       <div class="content">${jour.apprendre}</div></section>`}
+    ${jour.pieges ? `<section class="bloc bloc-pieges" id="pieges"><h2>Points de vigilance et pièges <small>≈ 3 minutes</small></h2><div class="content">${jour.pieges}</div></section>` : ""}
 
     ${aQuiz() ? `<section class="bloc" id="quiz"><h2>Quiz <small>≈ ${minQuiz} minutes · corrigé tout de suite</small></h2><p class="info" id="tirage" style="margin:0 0 14px"></p><div id="questions"></div>
       <p class="score" id="score-quiz" role="status"></p>
@@ -167,6 +172,8 @@ function afficherJour() {
     <section class="bloc" id="retenir" hidden><h2>À retenir</h2>
       <div class="content"><div class="box box-retenir"><div class="box-h">À retenir</div><p>${jour.retenir}</p></div></div></section>
 
+    ${estPremiere(cleRoutine) ? `<nav class="bloc matieres-jour" aria-label="Les autres matières du jour"><h2>Les autres matières du jour ${numero} <small>quand tu veux, même plusieurs heures plus tard</small></h2>
+      <div class="envoi">${MATIERES_PREMIERE.filter(m => m.cle !== cleRoutine).map(m => `<a class="btn btn--secondaire" href="${adresseJour(m.cle, numero)}">${lireJours(m.cle, session.code).includes(numero) ? "✓ " : ""}${esc(m.court)}</a>`).join("")}</div></nav>` : ""}
     <div class="navjour">${precedent}${suivant}</div>`;
   jour.exercices.forEach((_, i) => {
     const t = document.getElementById(`rep-${i}`);

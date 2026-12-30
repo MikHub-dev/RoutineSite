@@ -167,7 +167,7 @@ details li { padding: 2px 0; break-inside: avoid; }
 .s3d { padding: 16px 24px 4px; background: radial-gradient(800px 500px at 20% 20%, rgba(122,162,255,.10), transparent 70%), radial-gradient(700px 500px at 85% 70%, rgba(255,107,107,.08), transparent 70%); }
 .s3d-cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 /* Chaque illustration mène à la carte de sa routine (cartes affichées une fois le code ZF entré). */
-.s3d-scenes { --n: 7; --e: 12px; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--e); max-width: 1200px; margin: 0 auto; }
+.s3d-scenes { --n: 8; --e: 12px; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--e); max-width: 1200px; margin: 0 auto; }
 .s3d-scene { flex: 0 0 calc((100% - (var(--n) - 1) * var(--e)) / var(--n) - .1px); min-width: 0; text-align: center; text-decoration: none; }
 .routine { scroll-margin-top: 84px; }
 .routine:target { border-color: var(--bleu); box-shadow: 0 0 0 2px var(--bleu); }
@@ -175,6 +175,25 @@ details li { padding: 2px 0; break-inside: avoid; }
 .s3d-k { letter-spacing: 1.5px; font-weight: 600; font-size: .72rem; margin-top: 4px; }
 .s3d-dot { display: block; width: 40px; height: 1px; margin: 4px auto; background: linear-gradient(90deg, transparent, currentColor, transparent); opacity: .7; }
 .s3d-v { font-size: .9rem; font-weight: 300; }
-.s3d-b { color: var(--bleu); } .s3d-g { color: var(--vert); } .s3d-r { color: var(--rouge); } .s3d-q { color: #b58cff; } .s3d-y { color: #ffd23f; } .s3d-c { color: #4fd0e0; } .s3d-o { color: #ff9f5a; }
+.s3d-b { color: var(--bleu); } .s3d-g { color: var(--vert); } .s3d-r { color: var(--rouge); } .s3d-q { color: #b58cff; } .s3d-y { color: #ffd23f; } .s3d-c { color: #4fd0e0; } .s3d-o { color: #ff9f5a; } .s3d-p { color: #ff8fb8; }
 @media (max-width: 900px) { .s3d-scenes { --n: 3; max-width: 560px; row-gap: 14px; } }
 @media (max-width: 520px) { .s3d { padding: 14px 12px 4px; } .s3d-scenes { --e: 8px; row-gap: 12px; } .s3d-scene svg { max-width: 92px; } .s3d-k { letter-spacing: .5px; font-size: .66rem; } .s3d-v { font-size: .82rem; } }
+
+/* Routine « Se préparer à la 1ère » : avancée par matière (accueil), page du jour (premiere.html) */
+.avancee-matieres { list-style: none; margin: 4px 0 16px; padding: 0; display: grid; gap: 8px; }
+.avancee-matieres li { display: grid; grid-template-columns: minmax(0, 10.5em) 1fr auto; gap: 10px; align-items: center; font-size: 14px; }
+.avancee-matieres a { color: var(--c); text-decoration: none; }
+.avancee-matieres a:hover, .avancee-matieres a:focus-visible { text-decoration: underline; }
+.avancee-matieres b { font-variant-numeric: tabular-nums; font-weight: 600; }
+.jauge { height: 6px; border-radius: 3px; background: var(--bord); overflow: hidden; }
+.jauge i { display: block; height: 100%; background: var(--c); border-radius: 3px; }
+.case.commence { box-shadow: inset 0 -4px 0 var(--bleu); }
+.matieres { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 0 0 22px; }
+.matiere { display: flex; flex-direction: column; background: var(--panneau); border: 1px solid var(--bord); border-top: 3px solid var(--c); border-radius: 12px; padding: 18px 20px; }
+.matiere-tete { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 0 0 10px; color: var(--c); font-weight: 600; font-size: 15px; }
+.matiere-tete .etat { color: var(--doux); font-weight: 400; font-size: 14px; white-space: nowrap; }
+.matiere--fait .matiere-tete .etat { color: var(--vert); }
+.matiere h2 { margin: 0 0 6px; font-size: 20px; line-height: 1.3; }
+.matiere p { margin: 0 0 16px; color: var(--doux); font-size: 16px; }
+.matiere .btn { margin-top: auto; align-self: flex-start; }
+@media (max-width: 720px) { .matieres { grid-template-columns: 1fr; } }
