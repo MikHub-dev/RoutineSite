@@ -209,7 +209,14 @@ Chaque jour : 4 matières de 30 minutes, à faire quand on veut dans la journée
 
 ### La Première Guerre mondiale (jours 26 à 33)
 
-
+- **Jour 26** · 1914 : l’Europe entre en guerre : Expliquer comment un attentat local devient une guerre européenne en six semaines.
+- **Jour 27** · Les grandes étapes de la guerre (1914-1918) : Se repérer dans quatre ans de guerre et comprendre pourquoi elle dure.
+- **Jour 28** · Les soldats : combattre et tenir : Décrire l’expérience des combattants et expliquer comment ils ont tenu.
+- **Jour 29** · Les civils dans une guerre totale : Expliquer comment les sociétés entières participent à la guerre et en souffrent.
+- **Jour 30** · 1915 : le génocide des Arméniens : Connaître les faits, les responsables et les traces du premier génocide de la guerre.
+- **Jour 31** · Faire la paix (1919-1923) : Expliquer les buts des traités de paix et les frustrations qu’ils créent.
+- **Jour 32** · Le poids de la guerre : bilan, deuil, espoirs de paix : Mesurer les conséquences de la guerre et les tentatives pour éviter qu’elle recommence.
+- **Jour 33** · Bilan d’histoire : 1789-1923 : Relier les quatre grands thèmes et s’entraîner aux deux exercices du bac.
 
 ### La métropolisation (jours 34 à 38)
 
