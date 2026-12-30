@@ -82,15 +82,26 @@ function courbe(def) {
   }
   return `<figure class="fig"><svg viewBox="0 0 ${L} ${H}" style="width:100%;max-width:420px" role="img" aria-label="${ech(alt).replace(/"/g, "&quot;")}">${s}</svg>${leg ? `<figcaption>${ligne(leg)}</figcaption>` : ""}</figure>`;
 }
+// « 1. … 2. … 3. … » écrit sur une seule ligne : une question ou une réponse par ligne.
+function numeros(x) {
+  if (!/^1\. /.test(x)) return [x];
+  const r = [];
+  for (let k = 2; ; k++) {
+    const m = x.match(new RegExp(`^(.*?[.;?!»)*]) ${k}\\. `));
+    if (!m) return [...r, x];
+    r.push(m[1].replace(/ ;$/, ""));
+    x = x.slice(m[1].length + 1);
+  }
+}
 function bloc(texte) {
-  const l = texte.replace(/^\n+|\s+$/g, "").split("\n"), out = [];
+  const l = texte.replace(/^\n+|\s+$/g, "").split("\n").flatMap(numeros), out = [];
   for (let i = 0; i < l.length; i++) {
     const x = l[i];
     if (!x.trim()) continue;
     let m;
     if (/^%%/.test(x)) { try { if (!new Function(`with(Math){return ${x.slice(2)}}`)()) signaler(`calcul faux :${x.slice(2)}`); } catch (e) { signaler(`calcul illisible :${x.slice(2)} (${e.message})`); } continue; }
     if ((m = x.match(/^```(\w*)/))) { const c = []; while (++i < l.length && !/^```/.test(l[i])) c.push(l[i]); out.push(m[1] === "svg" ? `<figure class="fig">${c.join("")}</figure>` : `<pre class="code"><code>${ech(c.join("\n"))}</code></pre>`); continue; }
-    if ((m = x.match(/^:::(\w+) ?(.*)/))) { if (!TITRES[m[1]]) signaler(`cadre inconnu ${m[1]}`); const c = []; while (++i < l.length && l[i].trim() !== ":::") c.push(l[i]); if (i >= l.length) signaler(`cadre non fermé : ${x}`); out.push(`<div class="box box-${m[1]}"><div class="box-h">${TITRES[m[1]]}${m[2] ? " · " + ligne(m[2]) : ""}</div>${bloc(c.join("\n"))}</div>`); continue; }
+    if ((m = x.match(/^:::(\w+) ?(.*)/))) { if (!TITRES[m[1]]) signaler(`cadre inconnu ${m[1]}`); const c = []; while (++i < l.length && l[i].trim() !== ":::") c.push(l[i]); if (i >= l.length) signaler(`cadre non fermé : ${x}`); out.push(`<div class="box box-${m[1]}"><div class="box-h">${m[1] === "exemple" && /^(Texte|Document|Une réponse|Un argument|Introduction|Conclusion)/.test(m[2]) ? ligne(m[2]) : TITRES[m[1]] + (m[2] ? " · " + ligne(m[2]) : "")}</div>${bloc(c.join("\n"))}</div>`); continue; }
     if (/^!courbe /.test(x)) { out.push(courbe(x.slice(8))); continue; }
     if (/^### /.test(x)) { out.push(`<h3 class="partie">${ligne(x.slice(4))}</h3>`); continue; }
     if (/^\|/.test(x)) { const r = [x]; while (i + 1 < l.length && /^\|/.test(l[i + 1])) r.push(l[++i]); const cel = q => q.replace(/^\||\|$/g, "").split("|").map(z => ligne(z.trim())); const nb = cel(r[0]).length; r.forEach(q => { if (cel(q).length !== nb) signaler(`tableau irrégulier : ${q}`); }); out.push(`<div class="tbl"><table${r.some(q => cel(q).some(z => z.replace(/<[^>]+>/g, "").length > 34)) ? " class=\"texte\"" : ""}><tr>${cel(r[0]).map(z => `<th>${z}</th>`).join("")}</tr>${r.slice(1).filter(q => !/^\|[-| ]+\|$/.test(q)).map(q => `<tr>${cel(q).map(z => `<td>${z}</td>`).join("")}</tr>`).join("")}</table></div>`); continue; }
