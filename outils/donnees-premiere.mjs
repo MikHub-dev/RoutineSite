@@ -34,6 +34,8 @@ function ligne(s) {
   if (s.includes("$")) signaler(`« $ » isolé : ${s.slice(0, 80)}`);
   s = typo(ech(s)).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/\*([^*]+)\*/g, "<em>$1</em>");
   if (/\*\*/.test(s)) signaler(`gras mal fermé : ${s.slice(0, 80)}`);
+  // Une ponctuation ne passe pas à la ligne sans la formule courte qui la précède.
+  s = s.replace(/\(?\u0001(\d+)\u0001[,.)]+/g, (m, i) => garde[i].startsWith("<span") && garde[i].length < 60 ? `<span class="colle">${m}</span>` : m);
   return s.replace(/\u0001(\d+)\u0001/g, (_, i) => garde[i]);
 }
 const TITRES = { def: "Définition", prop: "Propriété", methode: "Méthode", exemple: "Exemple", attention: "Attention", info: "Le savais-tu", histoire: "Un peu d'histoire", python: "Python" };
