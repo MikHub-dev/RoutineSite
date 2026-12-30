@@ -137,7 +137,16 @@ Chaque jour : 4 matières de 30 minutes, à faire quand on veut dans la journée
 
 ### Interactions, fluides et mouvement (jours 34 à 43)
 
-
+- **Jour 34** · Charge électrique et loi de Coulomb : Expliquer l’électrisation et calculer la force entre deux charges.
+- **Jour 35** · Gravitation et électricité : deux lois jumelles : Comparer la loi de Newton et la loi de Coulomb.
+- **Jour 36** · Le champ électrostatique : Définir le champ électrostatique et l’utiliser pour calculer une force.
+- **Jour 37** · Le champ de gravitation : Définir le champ de gravitation et le relier au poids.
+- **Jour 38** · La pression d’un gaz : Relier la pression au comportement des molécules et appliquer la loi de Mariotte.
+- **Jour 39** · La force pressante : Relier la pression, la force pressante et la surface.
+- **Jour 40** · La pression dans l’eau : Calculer la pression à une profondeur donnée.
+- **Jour 41** · Le vecteur variation de vitesse : Construire le vecteur $\Delta\vec v$ sur une chronophotographie.
+- **Jour 42** · Les forces changent la vitesse : Relier la somme des forces à la variation du vecteur vitesse.
+- **Jour 43** · Le rôle de la masse, et bilan de mécanique : Expliquer l’effet de la masse et exploiter une chronophotographie complète.
 
 ### Énergie (jours 44 à 52)
 
