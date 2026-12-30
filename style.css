@@ -167,7 +167,8 @@ details li { padding: 2px 0; break-inside: avoid; }
 .s3d { padding: 16px 24px 4px; background: radial-gradient(800px 500px at 20% 20%, rgba(122,162,255,.10), transparent 70%), radial-gradient(700px 500px at 85% 70%, rgba(255,107,107,.08), transparent 70%); }
 .s3d-cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 /* Chaque illustration mène à la carte de sa routine (cartes affichées une fois le code ZF entré). */
-.s3d-scenes { --n: 8; --e: 12px; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--e); max-width: 1200px; margin: 0 auto; }
+.s3d-scenes { --n: var(--total, 8); --e: 12px; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--e); max-width: 1200px; margin: 0 auto; }
+.s3d-scene[hidden] { display: none; }
 .s3d-scene { flex: 0 0 calc((100% - (var(--n) - 1) * var(--e)) / var(--n) - .1px); min-width: 0; text-align: center; text-decoration: none; }
 .routine { scroll-margin-top: 84px; }
 .routine:target { border-color: var(--bleu); box-shadow: 0 0 0 2px var(--bleu); }

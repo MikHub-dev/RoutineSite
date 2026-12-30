@@ -310,6 +310,9 @@ const site = id => SITES.find(s => s.id === id);
 const activite = (s, id) => s.activites.find(a => a.id === id);
 const eleveDe = cle => ELEVES.find(e => e.cle === cle);
 
+// « Se préparer à la 1ère » n'est montrée que pour les élèves de lycée.
+const activitesDe = (e, s) => s.activites.filter(a => !estPremiere(a.id) || [...e.classes].some(accesPremiere));
+
 // ---------- Arbre ----------
 function noeud(id, niveau, contenu, enfants, ouvert) {
   const aEnfants = !!enfants;
@@ -324,7 +327,7 @@ function arbreHtml() {
     const ide = `e/${e.cle}`, t = cumul(e);
     const sites = SITES.map(s => {
       const ids = `s/${e.cle}/${s.id}`, ts = cumul(e, s.id);
-      const acts = s.activites.map(a => {
+      const acts = activitesDe(e, s).map(a => {
         const r = resume(e, s.id, a.id);
         return noeud(`a/${e.cle}/${s.id}/${a.id}`, "act", `<span class="ico">${a.ico}</span><span class="t">${esc(a.nom)}</span>${puces(r)}<span class="compte">${r.n || ""}</span>`);
       }).join("");
@@ -465,7 +468,7 @@ function eleveHtml(e) {
 }
 function carteSite(e, s) {
   return `<div class="carte"><h3>${pastille(s)}<button type="button" class="lien" style="font-size:16px;font-weight:600" onclick="choisir('s/${e.cle}/${s.id}')">${esc(s.nom)}</button></h3>
-    <ul>${s.activites.map(a => { const r = resume(e, s.id, a.id); return `<li><button type="button" onclick="choisir('a/${e.cle}/${s.id}/${a.id}')"><span class="ico">${a.ico}</span>${esc(a.nom)}${puces(r)}<span class="compte">${esc(r.texte || "—")}</span></button></li>`; }).join("")}</ul></div>`;
+    <ul>${activitesDe(e, s).map(a => { const r = resume(e, s.id, a.id); return `<li><button type="button" onclick="choisir('a/${e.cle}/${s.id}/${a.id}')"><span class="ico">${a.ico}</span>${esc(a.nom)}${puces(r)}<span class="compte">${esc(r.texte || "—")}</span></button></li>`; }).join("")}</ul></div>`;
 }
 function siteHtml(e, s) {
   return `${filAriane([["Tous les élèves", "accueil"], [e.nom, `e/${e.cle}`], [s.nom, `s/${e.cle}/${s.id}`]])}

@@ -409,6 +409,7 @@ async function chargerCorrections() {
   session = await sessionValide();
   if (!session) { location.replace("index.html"); return; }
   if (!cleRoutine) { c.innerHTML = `<p class="erreur">Routine inconnue. <a class="lien" href="index.html">Retour à mon espace</a></p>`; return; }
+  if (estPremiere(cleRoutine) && !accesPremiere(session.classe)) { location.replace("index.html"); return; }
   try {
     const rep = await fetch(ROUTINES[cleRoutine].fichier, { cache: "no-cache" });
     const donnees = await rep.json();

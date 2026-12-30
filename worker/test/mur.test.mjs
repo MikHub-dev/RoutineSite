@@ -172,4 +172,13 @@ assert.ok(n1 > avant);
   assert.deepEqual(av.map(x => x.texte).sort(), ["a fait [[100 %]] des évaluations : 5 sur 5 à faire"], JSON.stringify(av.map(x => x.texte)));
   assert.ok(!JSON.parse(kv.get("mur:fil")).some(x => x.e === eC), "élève sans prénom : rien");
 }
+
+// « Se préparer à la 1ère » : le badge vient quand les 4 matières d'un même jour sont faites.
+const badges1ere = () => [...kv].filter(([, v]) => String(v).includes("Se préparer à la 1ère")).length;
+for (const m of ["maths", "pc", "hg"]) await appel("/valider", { ...B, routine: "premiere-" + m, jour: 5 });
+await appel("/valider", { ...B, routine: "premiere-fr", jour: 6 });
+assert.equal(badges1ere(), 0, "jamais 4 matières le même jour : pas de badge");
+await appel("/valider", { ...B, routine: "premiere-fr", jour: 5 });
+assert.ok(badges1ere() > 0, "4 matières faites : badge");
+
 console.log("mur.test.mjs : OK");

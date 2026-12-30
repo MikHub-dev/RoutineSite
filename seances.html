@@ -61,6 +61,7 @@ MATIERES_PREMIERE.forEach(m => { ROUTINES[m.cle] = { nom: `Se préparer à la 1�
   if (!session) { location.replace("index.html"); return; }
   const cle = ROUTINES[new URLSearchParams(location.search).get("r")] ? new URLSearchParams(location.search).get("r") : null;
   if (!cle) { c.innerHTML = `<p class="erreur">Routine inconnue. <a class="lien" href="index.html">Retour</a></p>`; return; }
+  if ((cle === "premiere" || estPremiere(cle)) && !accesPremiere(session.classe)) { location.replace("index.html"); return; }
   let donnees;
   const parole = cle === "parole";
   const pageJour = n => adresseJour(cle, n);

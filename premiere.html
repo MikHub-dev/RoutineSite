@@ -50,7 +50,7 @@ function matiereHtml(m, jour, session) {
 (async function () {
   const c = document.getElementById("contenu");
   const session = await sessionValide();
-  if (!session) { location.replace("index.html"); return; }
+  if (!session || !accesPremiere(session.classe)) { location.replace("index.html"); return; }
   const jours = await Promise.all(MATIERES_PREMIERE.map(m => fetch(`data/${m.cle}.json`, { cache: "no-cache" })
     .then(r => r.json()).then(d => d.jours.find(j => j.n === numero) || null).catch(() => null)));
   const dessiner = () => {

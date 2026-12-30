@@ -357,7 +357,10 @@ assert.equal(r.statut, 429, "blocage après trop d'échecs");
 // Routine « ses » : 50 jours.
 r = await appel("/valider", { classe: "5e", code: "ESSAIC", routine: "ses", jour: 50 }); assert.deepEqual(r.corps.jours.ses, [50]);
 r = await appel("/valider", { classe: "5e", code: "ESSAIC", routine: "ses", jour: 51 }); assert.equal(r.statut, 400);
-r = await appel("/valider", { classe: "5e", code: "ESSAIC", routine: "premiere-maths", jour: 60 }); assert.deepEqual(r.corps.jours["premiere-maths"], [60]);
-r = await appel("/valider", { classe: "5e", code: "ESSAIC", routine: "premiere-maths", jour: 61 }); assert.equal(r.statut, 400);
+// « Se préparer à la 1ère » : réservée au lycée.
+r = await appel("/valider", { classe: "5e", code: "ESSAIC", routine: "premiere-maths", jour: 1 }); assert.equal(r.statut, 403, "routine refusée au collège");
+r = await appel("/reponses/envoyer", { classe: "5e", code: "ESSAIC", routine: "premiere-fr", jour: 1, envoi: "1700000000000", reponses: ["a", "b", "c"] }); assert.equal(r.statut, 403);
+r = await appel("/valider", { classe: "seconde", code: "ESSAIS", routine: "premiere-maths", jour: 60 }); assert.deepEqual(r.corps.jours["premiere-maths"], [60]);
+r = await appel("/valider", { classe: "seconde", code: "ESSAIS", routine: "premiere-maths", jour: 61 }); assert.equal(r.statut, 400);
 
 console.log("Worker : tous les tests passent");

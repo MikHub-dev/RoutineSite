@@ -213,6 +213,7 @@ async function valider(env, c, cors) {
   const eleve = await identifier(env, c.classe, c.code);
   if (!eleve) return json({ erreur: "Code inconnu" }, 403, cors);
   if (!ROUTINES.includes(c.routine)) return json({ erreur: "Routine inconnue" }, 400, cors);
+  if (reserveeLycee(c.routine, c.classe)) return json({ erreur: "Routine réservée au lycée" }, 403, cors);
   const n = Number(c.jour);
   if (!Number.isInteger(n) || n < 1 || n > TOTAUX[c.routine]) return json({ erreur: "Jour invalide" }, 400, cors);
   if (c.routine === "articulation") return json({ erreur: "Ce jour est validé par le serveur quand les 12 répétitions sont enregistrées" }, 400, cors);
@@ -867,6 +868,8 @@ async function adminParoleFusionner(env, request, c, cors) {
 // (reponses/<classe>/<CODE>/<routine>/jour-NNN/<envoi>.json). Ce dépôt contient la GitHub Action qui fait corriger
 // chaque envoi par Claude (abonnement de l'enseignant) et écrit corrections/<même chemin>. Le Worker va chercher
 // cette correction quand l'élève (ou l'enseignant) consulte ses envois.
+// « Se préparer à la 1ère » est réservée au lycée.
+const reserveeLycee = (routine, classe) => String(routine).startsWith("premiere-") && classe === "5e";
 const ROUTINES_ECRITES = ["probabilites", "technologie", "quantique", "ses", "premiere-maths", "premiere-pc", "premiere-hg", "premiere-fr"];
 const CLE_REPONSE = /^rep:[0-9a-f]{64}:(probabilites|technologie|quantique|ses|premiere-(?:maths|pc|hg|fr)):\d{1,3}:\d{10,14}$/;
 const MAX_ENVOIS_JOUR = 20;               // envois par élève et par jour calendaire (protège le quota Claude)
@@ -952,6 +955,7 @@ async function reponsesEnvoyer(env, c, cors) {
   const eleve = await identifier(env, c.classe, c.code);
   if (!eleve) return json({ erreur: "Code inconnu" }, 403, cors);
   if (!ROUTINES_ECRITES.includes(c.routine)) return json({ erreur: "Routine inconnue" }, 400, cors);
+  if (reserveeLycee(c.routine, c.classe)) return json({ erreur: "Routine réservée au lycée" }, 403, cors);
   const jour = Number(c.jour);
   if (!Number.isInteger(jour) || jour < 1 || jour > TOTAUX[c.routine]) return json({ erreur: "Jour invalide" }, 400, cors);
   if (typeof c.envoi !== "string" || !/^\d{10,14}$/.test(c.envoi)) return json({ erreur: "Envoi invalide" }, 400, cors);

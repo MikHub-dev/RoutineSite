@@ -235,6 +235,9 @@ async function afficher() {
   let s = lireSession();
   if (s && !(await codeValable(s.classe, s.code))) { ecrireSession(null); s = null; }
   quitter.hidden = !s;
+  const lycee = !s || accesPremiere(s.classe);   // « Se préparer à la 1ère » : lycée seulement
+  document.querySelector(".s3d-p").hidden = !lycee;
+  document.querySelector(".s3d-scenes").style.setProperty("--total", lycee ? 8 : 7);
   if (s) await synchroniserJours(s);
   if (s) {
     c.innerHTML = `<p class="sous-titre">Un rituel de 30 minutes par jour : ≈ 12 min d'apprentissage, puis des exercices corrigés.</p>
@@ -244,13 +247,13 @@ async function afficher() {
             <h2>Mon espace · ${esc(nomClasse(s.classe))}</h2>
             <button type="button" class="lien" onclick="sortir()">Changer de code ZF</button>
           </div>
-          <p class="niveau">Se préparer à la 1ère en 60 jours ; probabilités et fluidité verbale en 100 séances ; technologie numérique, maximum avec le minimum et SES, finance et économie en 50 ; virelangues et articulation en 25 ; la quantique en 20.</p>
+          <p class="niveau">${lycee ? "Se préparer à la 1ère en 60 jours ; p" : "P"}robabilités et fluidité verbale en 100 séances ; technologie numérique, maximum avec le minimum et SES, finance et économie en 50 ; virelangues et articulation en 25 ; la quantique en 20.</p>
           ${serieHtml(s.code)}
           <div class="recherche" role="search">
-            <input class="input input--recherche" id="recherche" type="search" placeholder="Chercher dans les 510 séances : loi binomiale, Python, photon, crédit…" aria-label="Chercher dans les séances" autocomplete="off" spellcheck="false">
+            <input class="input input--recherche" id="recherche" type="search" placeholder="Chercher dans les ${lycee ? 510 : 270} séances : loi binomiale, Python, photon, crédit…" aria-label="Chercher dans les séances" autocomplete="off" spellcheck="false">
             <div class="resultats" id="resultats" hidden aria-live="polite"></div>
           </div>
-          <div class="routines">${premiereHtml(s)}${ROUTINES.map(r => routineHtml(r, s) + (r.cle === "probabilites" ? paroleHtml(s) + articulationHtml(s) : "")).join("")}</div>
+          <div class="routines">${lycee ? premiereHtml(s) : ""}${ROUTINES.map(r => routineHtml(r, s) + (r.cle === "probabilites" ? paroleHtml(s) + articulationHtml(s) : "")).join("")}</div>
         </section>
       </div>`;
   } else {
@@ -276,7 +279,7 @@ function texteDe(html) {
 }
 function chargerSeances() {
   if (indexSeances) return indexSeances;
-  const premiere = MATIERES_PREMIERE.map(m => ({ cle: m.cle, titre: `Se préparer à la 1ère · ${m.court}` }));
+  const premiere = !accesPremiere((lireSession() || {}).classe) ? [] : MATIERES_PREMIERE.map(m => ({ cle: m.cle, titre: `Se préparer à la 1ère · ${m.court}` }));
   indexSeances = Promise.all([...ROUTINES, ...premiere].map(r => fetch(`data/${r.cle}.json`, { cache: "no-cache" }).then(x => x.json()).then(d => {
     const l = [];
     d.jours.forEach(j => {

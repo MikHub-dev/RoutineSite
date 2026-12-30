@@ -84,6 +84,8 @@ const MATIERES_PREMIERE = [
   { cle: "premiere-hg", nom: "Histoire-géographie et EMC", court: "Histoire-géo et EMC", signe: "◍", couleur: "#ff9f5a" },
   { cle: "premiere-fr", nom: "Français", court: "Français", signe: "✒", couleur: "#ff8fb8" }
 ];
+// Réservée au lycée : ni carte, ni page, ni enregistrement pour une classe de collège.
+const accesPremiere = classe => (CLASSES.find(c => c.key === classe) || {}).niveau !== "Collège";
 const estPremiere = routine => MATIERES_PREMIERE.some(m => m.cle === routine);
 // Adresse de la séance d'un jour : « parole », « articulation », « maximum » et « premiere » ont leur propre page.
 const adresseJour = (routine, n) => ["parole", "articulation", "maximum", "premiere"].includes(routine) ? `${routine}.html?j=${n}` : `jour.html?r=${routine}&j=${n}`;
