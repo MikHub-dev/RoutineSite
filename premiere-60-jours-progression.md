@@ -125,7 +125,15 @@ Chaque jour : 4 matières de 30 minutes, à faire quand on veut dans la journée
 
 ### Chimie organique et énergie (jours 25 à 33)
 
-
+- **Jour 25** · Écrire une molécule organique : Passer d’une formule à l’autre : brute, semi-développée, topologique.
+- **Jour 26** · Les familles de molécules : Reconnaître les groupes caractéristiques et les familles.
+- **Jour 27** · Donner un nom à une molécule : Nommer une molécule simple et retrouver une formule à partir d’un nom.
+- **Jour 28** · Le spectre infrarouge : Identifier des groupes caractéristiques avec un spectre infrarouge.
+- **Jour 29** · Synthétiser une espèce chimique : Connaître les quatre étapes d’une synthèse et le matériel associé.
+- **Jour 30** · Le rendement d’une synthèse : Calculer un rendement et comparer deux synthèses.
+- **Jour 31** · Les combustions et l’énergie libérée : Écrire une combustion et calculer l’énergie libérée.
+- **Jour 32** · D’où vient l’énergie d’une combustion ? : Estimer une énergie de réaction avec les énergies de liaison.
+- **Jour 33** · Bilan : chimie organique et énergie : Relier structure, familles, synthèse et énergie (jours 17 à 32).
 
 ### Interactions, fluides et mouvement (jours 34 à 43)
 
