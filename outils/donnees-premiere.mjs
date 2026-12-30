@@ -24,7 +24,12 @@ const ech = s => s.replace(/&(?!#?\w+;)/g, "&amp;").replace(/</g, "&lt;").replac
 // Espaces insécables du français : avant ; : ! ? » %, après «, entre un nombre et son unité ou ses milliers.
 const typo = s => s.replace(/'/g, "’").replace(/ ([;:!?»%€])/g, "\u00a0$1").replace(/« /g, "«\u00a0").replace(/(\d) (?=\d{3}(?!\d))/g, "$1\u202f")
   .replace(/(\d) (?=(?:km|cm|mm|nm|µm|m|kg|g|mg|L|mL|mol|s|min|h|V|A|W|kW|J|kJ|MJ|N|Pa|hPa|Hz|C|eV|°C|ans|élèves|habitants|millions?|milliards?)(?![\wéèàê]))/g, "$1\u00a0");
+// Les indices et exposants écrits en Unicode (H₂O, SO₄²⁻) sont convertis pour KaTeX.
+const INDICES = "₀₁₂₃₄₅₆₇₈₉", EXPOSANTS = "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻";
+const chimie = t => t.replace(/\\text\{([^{}]*[₀-₉⁰¹²³⁴-⁹⁺⁻][^{}]*)\}/g, (_, c) => `{\\mathrm{${c.replace(/ /g, "\\ ")}}}`)
+  .replace(/[₀-₉]+/g, c => `_{${[...c].map(x => INDICES.indexOf(x)).join("")}}`).replace(/[⁰¹²³⁴-⁹⁺⁻]+/g, c => `^{${[...c].map(x => "0123456789+-"[EXPOSANTS.indexOf(x)]).join("")}}`);
 function formule(t, d) {
+  t = chimie(t);
   try { katex.renderToString(t, { displayMode: d, throwOnError: true, strict: "ignore" }); } catch (e) { signaler(`formule « ${t} » : ${e.message}`); }
   return `<${d ? "div" : "span"} class="tex${d ? "-d" : ""}">${ech(t)}</${d ? "div" : "span"}>`;
 }

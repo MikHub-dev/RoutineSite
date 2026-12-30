@@ -93,10 +93,24 @@ Chaque jour : 4 matières de 30 minutes, à faire quand on veut dans la journée
 ### Mesurer et compter la matière (jours 1 à 7)
 
 - **Jour 1** · Mesurer sans se mentir : les incertitudes : Écrire un résultat de mesure avec son incertitude et le comparer à une valeur de référence.
+- **Jour 2** · La mole : compter les atomes par paquets : Relier la masse, la quantité de matière et le nombre d’entités.
+- **Jour 3** · Les gaz : un volume, une quantité : Calculer une quantité de matière à partir d’un volume de gaz.
+- **Jour 4** · Solutions : dissoudre et diluer : Calculer une concentration et préparer une solution par dissolution ou par dilution.
+- **Jour 5** · L’absorbance : mesurer une couleur : Relier l’absorbance d’une solution à sa concentration avec la loi de Beer-Lambert.
+- **Jour 6** · Pourquoi une solution est-elle colorée ? : Prévoir la couleur d’une solution à partir de son spectre d’absorption.
+- **Jour 7** · Doser avec une droite d’étalonnage : Déterminer une concentration inconnue par un dosage par étalonnage.
 
 ### Réactions et titrages (jours 8 à 16)
 
-
+- **Jour 8** · Oxydants et réducteurs : un échange d’électrons : Reconnaître un oxydant, un réducteur et un couple oxydant/réducteur.
+- **Jour 9** · Équilibrer une demi-équation : Écrire la demi-équation d’un couple qui contient des atomes d’oxygène.
+- **Jour 10** · L’équation d’une réaction redox : Combiner deux demi-équations pour écrire l’équation d’une réaction d’oxydoréduction.
+- **Jour 11** · Le tableau d’avancement : Suivre une transformation chimique avec l’avancement $x$.
+- **Jour 12** · Réactif limitant et mélange stœchiométrique : Trouver le réactif limitant et la composition finale.
+- **Jour 13** · Transformation totale ou non totale : Comparer l’avancement final à l’avancement maximal.
+- **Jour 14** · Le titrage : repérer l’équivalence : Comprendre le principe d’un titrage avec suivi coloré.
+- **Jour 15** · Exploiter un titrage : Calculer une concentration à partir du volume équivalent.
+- **Jour 16** · Bilan : de la mole au titrage : Relier toutes les méthodes du début d’année (jours 1 à 15).
 
 ### Structure et cohésion (jours 17 à 24)
 
