@@ -197,7 +197,15 @@ Chaque jour : 4 matières de 30 minutes, à faire quand on veut dans la journée
 
 ### La Troisième République (jours 17 à 25)
 
-
+- **Jour 17** · 1870-1875 : la République naît dans la défaite : Expliquer comment la République s’installe malgré la guerre, la Commune et une majorité royaliste.
+- **Jour 18** · Enraciner la République : libertés, école, symboles : Montrer comment les républicains font aimer leur régime entre 1879 et 1889.
+- **Jour 19** · La République face aux crises : Expliquer comment la République résiste à Boulanger et sort renforcée de l’affaire Dreyfus.
+- **Jour 20** · 1905 : l’Église et l’État se séparent : Comprendre la loi du 9 décembre 1905, son contexte et ses principes.
+- **Jour 21** · Le monde ouvrier s’organise (1871-1914) : Expliquer comment les ouvriers obtiennent des droits par la grève, les syndicats et la politique.
+- **Jour 22** · Femmes, campagnes et expositions : une société qui change : Montrer que la société de la Belle Époque évolue, mais reste inégale.
+- **Jour 23** · La République conquiert un empire colonial : Expliquer les raisons de la colonisation, ses acteurs et les rivalités qu’elle provoque.
+- **Jour 24** · Vivre dans les colonies : des sociétés inégales : Décrire le fonctionnement et les inégalités des sociétés coloniales.
+- **Jour 25** · Méthode : analyser une image ou une affiche : Savoir faire parler une image et faire le bilan de la IIIe République avant 1914.
 
 ### La Première Guerre mondiale (jours 26 à 33)
 
