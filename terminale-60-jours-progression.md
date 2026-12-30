@@ -276,19 +276,40 @@ Chaque jour : 4 matières de 30 minutes, à faire quand on veut dans la journée
 
 ### Apprendre à philosopher (jours 1 à 5)
 
-
+- **Jour 1** · Une question philosophique, c’est quoi ? : Reconnaître une question philosophique et la distinguer d’une question de fait ou de science.
+- **Jour 2** · Définir et distinguer : les premiers repères : Définir une notion et utiliser une distinction pour éclaircir une question.
+- **Jour 3** · Construire un argument, trouver une objection : Justifier une thèse par un argument et lui opposer une objection sérieuse.
+- **Jour 4** · De la question au problème : Transformer un sujet en problème philosophique.
+- **Jour 5** · Lire un texte : thèse, étapes, enjeu : Trouver la thèse, le problème, les étapes et l’enjeu d’un texte philosophique.
 
 ### L'existence humaine et la culture (jours 6 à 22)
 
-
+- **Jour 6** · La conscience : le problème et les grandes réponses : Définir la conscience et se demander si elle nous fait vraiment connaître qui nous sommes.
+- **Jour 8** · L’inconscient : le problème et les grandes réponses : Comprendre l’hypothèse de l’inconscient et la question de responsabilité qu’elle pose.
+- **Jour 10** · Le temps : le problème et les grandes réponses : Distinguer le temps mesuré et le temps vécu, et réfléchir à ce que le temps nous retire et nous donne.
+- **Jour 12** · Le langage : le problème et les grandes réponses : Se demander si le langage traduit fidèlement la pensée, ou s’il la façonne.
+- **Jour 14** · L’art : le problème et les grandes réponses : Distinguer l’art de l’artisanat et réfléchir à ce qu’une œuvre nous apporte.
+- **Jour 16** · Le travail : le problème et les grandes réponses : Se demander si le travail nous rabaisse ou nous réalise.
+- **Jour 18** · La technique : le problème et les grandes réponses : Se demander si la technique est un simple outil ou si elle nous transforme.
+- **Jour 20** · La religion : le problème et les grandes réponses : Distinguer croyance, foi et savoir, et comprendre plusieurs interprétations de la religion.
+- **Jour 22** · Bilan : l’existence humaine et la culture : Relier les huit premières notions et vérifier qu’on sait s’en servir.
 
 ### La morale et la politique (jours 23 à 33)
 
-
+- **Jour 23** · La liberté : le problème et les grandes réponses : Distinguer plusieurs sens de la liberté et affronter la question du déterminisme.
+- **Jour 25** · Le devoir : le problème et les grandes réponses : Comprendre ce qu’est un devoir moral et comparer la morale de l’intention et celle des conséquences.
+- **Jour 27** · Le bonheur : le problème et les grandes réponses : Distinguer plaisir, joie et bonheur, et se demander si le bonheur dépend de nous.
+- **Jour 29** · La justice : le problème et les grandes réponses : Distinguer égalité et équité, justice et droit, et se demander ce qui fonde une loi juste.
+- **Jour 31** · L’État : le problème et les grandes réponses : Comprendre pourquoi les hommes acceptent un pouvoir commun, et à quelles limites il doit se tenir.
+- **Jour 33** · Bilan : la morale et la politique : Relier liberté, devoir, bonheur, justice et État, et s’entraîner sur un cas complet.
 
 ### La connaissance (jours 34 à 42)
 
-
+- **Jour 34** · La vérité : le problème et les grandes réponses : Définir la vérité et se demander si nous pouvons l’atteindre.
+- **Jour 36** · La raison : le problème et les grandes réponses : Comprendre ce que peut la raison, par rapport à l’expérience et aux passions.
+- **Jour 38** · La science : le problème et les grandes réponses : Comprendre ce qui rend un savoir scientifique et quelles sont ses limites.
+- **Jour 40** · La nature : le problème et les grandes réponses : Distinguer les sens du mot nature et réfléchir à notre place en elle.
+- **Jour 42** · Bilan : la connaissance : Relier vérité, raison, science et nature, et contrôler toutes les notions du programme.
 
 ### La dissertation (jours 43 à 48)
 
