@@ -265,6 +265,15 @@ Chaque jour : 4 matières de 30 minutes, à faire quand on veut dans la journée
 ### La boîte à outils (jours 1 à 10)
 
 - **Jour 1** · Entrer dans un texte : qui parle, à qui, pourquoi ? : Analyser l’énonciation et le registre d’un texte avant de chercher les procédés.
+- **Jour 2** · Les figures par image : Reconnaître comparaison, métaphore, personnification et allégorie, et surtout expliquer leur effet.
+- **Jour 3** · Opposer, insister, atténuer : Reconnaître les figures qui jouent sur les contrastes, l’intensité et le sous-entendu.
+- **Jour 4** · Lire un poème : vers, rimes, strophes : Compter les syllabes, nommer les vers et les rimes, et dire à quoi ils servent.
+- **Jour 5** · Le rythme et les sons au service du sens : Interpréter coupes, enjambements et sonorités, y compris dans le vers libre.
+- **Jour 6** · Le récit : narrateur et point de vue : Distinguer auteur, narrateur et personnage, et identifier le point de vue.
+- **Jour 7** · Le récit : temps, descriptions, paroles : Analyser la valeur des temps, le rôle d’une description et les paroles rapportées.
+- **Jour 8** · Le théâtre : un texte fait pour être joué : Analyser une scène en pensant au spectacle, à la parole et au public.
+- **Jour 9** · L’argumentation : convaincre, persuader : Repérer la thèse, les arguments et les exemples, puis la stratégie d’un auteur.
+- **Jour 10** · Bilan : écrire un paragraphe d’analyse : Réunir tous les outils dans un paragraphe solide.
 
 ### La langue (jours 11 à 18)
 
