@@ -265,7 +265,7 @@ Chaque jour : 4 matières de 30 minutes, à faire quand on veut dans la journée
 - **Jour 55** · EMC : voter la loi en France et dans l’Union européenne : Suivre le chemin d’une loi et d’une directive.
 - **Jour 56** · EMC : s’engager et accéder aux responsabilités politiques : Connaître les conditions pour être élu et les obstacles à l’égalité d’accès.
 
-### Entraînement au bac (jours 57 à 60)
+### Entraînement final (jours 57 à 60)
 
 - **Jour 57** · Entraînement : croquis et question de géographie : S’entraîner sur les deux exercices de géographie, en temps limité.
 - **Jour 58** · Entraînement : analyser deux documents d’histoire : Confronter deux documents dans une analyse organisée.
