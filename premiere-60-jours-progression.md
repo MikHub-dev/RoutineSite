@@ -277,7 +277,14 @@ Chaque jour : 4 matières de 30 minutes, à faire quand on veut dans la journée
 
 ### La langue (jours 11 à 18)
 
-
+- **Jour 11** · La phrase complexe : repérer les propositions : Découper une phrase complexe et nommer ses propositions sans se tromper.
+- **Jour 12** · Exprimer la cause, la conséquence et le but : Reconnaître et manier trois rapports logiques proches.
+- **Jour 13** · Exprimer la condition et la concession : Maîtriser les phrases avec « si » et les rapports d’opposition.
+- **Jour 14** · L’interrogation : Reconnaître les formes de la question, directe ou indirecte, et ses valeurs.
+- **Jour 15** · La négation : Analyser la forme, la portée et l’effet d’une négation.
+- **Jour 16** · Le lexique : sens, familles, connotations : Analyser un mot de texte littéraire et enrichir son vocabulaire.
+- **Jour 17** · La question de grammaire à l’oral du bac : S’entraîner à la question de grammaire, notée sur 2 points.
+- **Jour 18** · Bilan de langue : écrire juste : Corriger les erreurs fréquentes et améliorer son style.
 
 ### Les quatre objets d'étude (jours 19 à 34)
 
