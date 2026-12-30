@@ -43,23 +43,50 @@ Chaque jour : 4 matières de 30 minutes, à faire quand on veut dans la journée
 
 ### Variations des fonctions (jours 29 à 35)
 
-
+- **Jour 29** · Fonctions paires, impaires et symétries : Reconnaître la parité d’une fonction et s’en servir pour gagner du temps.
+- **Jour 30** · Le signe de la dérivée donne les variations : Dresser le tableau de variations d’une fonction grâce à sa dérivée.
+- **Jour 31** · Extremums : les sommets et les creux : Trouver le maximum et le minimum d’une fonction.
+- **Jour 32** · Optimiser : trouver le meilleur choix : Modéliser un problème par une fonction et trouver sa valeur optimale.
+- **Jour 33** · Prouver une inégalité avec une étude de fonction : Comparer deux expressions et étudier la position relative de deux courbes.
+- **Jour 34** · La méthode de Newton : Résoudre une équation de façon approchée en suivant les tangentes.
+- **Jour 35** · Bilan : dérivation et étude de fonctions : Mener une étude complète et repérer les points à revoir (jours 19 à 34).
 
 ### Fonction exponentielle (jours 36 à 41)
 
-
+- **Jour 36** · La fonction exponentielle : Connaître la définition et les règles de calcul de l’exponentielle.
+- **Jour 37** · Équations et inéquations avec $\mathrm e^x$ : Résoudre des équations et des inéquations simples avec l’exponentielle.
+- **Jour 38** · Étudier des fonctions avec $\mathrm e^x$ : Dériver et étudier des fonctions qui contiennent l’exponentielle.
+- **Jour 39** · Les fonctions $\mathrm e^{kx}$ : Dériver $\mathrm e^{kx}$ et étudier la croissance ou la décroissance exponentielle.
+- **Jour 40** · Exponentielle et suites géométriques : Relier $\mathrm e^{kn}$ aux suites géométriques et choisir un modèle discret ou continu.
+- **Jour 41** · Euler et le nombre $\mathrm e$ : bilan : Approcher l’exponentielle avec un algorithme et faire le bilan du module.
 
 ### Trigonométrie (jours 42 à 46)
 
-
+- **Jour 42** · Le radian et la longueur d’un arc : Mesurer un angle en radians et calculer une longueur d’arc.
+- **Jour 43** · Enrouler la droite sur le cercle : Placer sur le cercle trigonométrique le point associé à un réel.
+- **Jour 44** · Cosinus et sinus d’un réel : Définir $\cos x$ et $\sin x$ avec le cercle, et connaître les valeurs remarquables.
+- **Jour 45** · Angles associés : se servir des symétries : Exprimer le cosinus et le sinus de $-x$, $\pi-x$, $\pi+x$ et $\frac\pi2-x$.
+- **Jour 46** · Bilan : trigonométrie : Mobiliser radians, cercle et symétries dans des situations variées (jours 42 à 45).
 
 ### Produit scalaire et géométrie repérée (jours 47 à 53)
 
-
+- **Jour 47** · Le produit scalaire : multiplier deux vecteurs : Calculer un produit scalaire avec une projection ou avec un angle.
+- **Jour 48** · Le produit scalaire avec les coordonnées : Calculer avec les coordonnées et prouver que deux droites sont perpendiculaires.
+- **Jour 49** · Al-Kashi : Pythagore pour tous les triangles : Calculer une longueur ou un angle dans un triangle quelconque.
+- **Jour 50** · L’ensemble des points $M$ tels que $\overrightarrow{MA}\cdot\overrightarrow{MB}=0$ : Relier produit scalaire et cercle, et décomposer un vecteur avec un milieu.
+- **Jour 51** · Vecteur normal et équation de droite : Utiliser un vecteur normal pour écrire l’équation d’une droite.
+- **Jour 52** · Projeté orthogonal et distance à une droite : Trouver les coordonnées d’un projeté orthogonal et la distance d’un point à une droite.
+- **Jour 53** · L’équation d’un cercle : Écrire l’équation d’un cercle et retrouver son centre et son rayon.
 
 ### Probabilités et variables aléatoires (jours 54 à 60)
 
-
+- **Jour 54** · Probabilités conditionnelles et arbres : Calculer une probabilité conditionnelle et utiliser un arbre pondéré.
+- **Jour 55** · Indépendance : Savoir si deux événements sont indépendants, et enchaîner deux épreuves indépendantes.
+- **Jour 56** · Répéter une épreuve à deux issues : Modéliser une répétition d’épreuves de Bernoulli par un arbre, jusqu’à 4 épreuves.
+- **Jour 57** · Variables aléatoires et lois : Définir une variable aléatoire et dresser sa loi de probabilité.
+- **Jour 58** · Espérance, variance et écart type : Calculer et interpréter l’espérance et l’écart type d’une variable aléatoire.
+- **Jour 59** · Simuler le hasard : Simuler une variable aléatoire en Python et estimer une probabilité ou une aire.
+- **Jour 60** · Bilan général : prêt pour la première : Vérifier que l’essentiel des sept chapitres est en place.
 
 ## Spécialité physique-chimie
 
