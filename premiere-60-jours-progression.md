@@ -316,11 +316,19 @@ Chaque jour : 4 matières de 30 minutes, à faire quand on veut dans la journée
 
 ### Aragon, Le Roman inachevé (jours 41 à 45)
 
-
+- **Jour 41** · Aragon : l’homme et le livre : Connaître Aragon, comprendre le titre et le parcours « Écrire l’Histoire, écrire son histoire ».
+- **Jour 42** · Aragon : la jeunesse et la guerre : Étudier comment le poète revoit le jeune homme qu’il était, et la guerre de 14-18.
+- **Jour 43** · Aragon : les mots, l’amour, le désespoir : Comprendre la deuxième partie : le pouvoir du langage et les amours malheureuses.
+- **Jour 44** · Aragon : l’Histoire et l’engagement : Étudier « Strophes pour se souvenir » et la question de l’engagement.
+- **Jour 45** · Aragon : Elsa, et le bilan de l’œuvre : Étudier l’amour sauveur et préparer dissertation et oral sur le recueil.
 
 ### La Boétie, Discours de la servitude volontaire (jours 46 à 50)
 
-
+- **Jour 46** · La Boétie : l’homme, le livre, le paradoxe : Comprendre la question centrale du *Discours de la servitude volontaire*.
+- **Jour 47** · La Boétie : ne plus servir : Étudier le passage le plus célèbre et sa force oratoire.
+- **Jour 48** · La Boétie : liberté naturelle et habitude : Comprendre pourquoi les hommes, nés libres, oublient leur liberté.
+- **Jour 49** · La Boétie : les outils de la tyrannie : Analyser les divertissements et la chaîne des complices.
+- **Jour 50** · La Boétie : l’amitié, et le bilan : Comprendre la fin du *Discours* et préparer dissertation et contraction.
 
 ### Corneille, Le Menteur (jours 51 à 55)
 
