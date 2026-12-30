@@ -296,10 +296,23 @@ Chaque jour : 4 matières de 30 minutes, à faire quand on veut dans la journée
 - **Jour 24** · Roman : le XIXe siècle, peindre la société : Distinguer réalisme et naturalisme et analyser une description de Balzac.
 - **Jour 25** · Roman : le XXe siècle et l’époque actuelle : Comprendre comment le roman remet en cause le récit et le héros.
 - **Jour 26** · Roman : analyser un personnage et une page : Appliquer une méthode complète à un extrait de roman.
+- **Jour 27** · Théâtre : comédie et tragédie au XVIIe siècle : Comprendre le théâtre classique et ses règles, avec Molière, Racine et Corneille.
+- **Jour 28** · Théâtre : du XVIIIe au XIXe siècle : Voir comment le théâtre met en scène l’ordre social, puis se libère des règles.
+- **Jour 29** · Théâtre : XXe et XXIe siècles : Découvrir un théâtre qui remet en question le langage, le héros et l’histoire.
+- **Jour 30** · Théâtre : lire en metteur en scène : Analyser une scène entière et justifier des choix de mise en scène.
+- **Jour 31** · Littérature d’idées : l’humanisme au XVIe siècle : Comprendre la confiance humaniste dans l’homme, ses espoirs et ses doutes.
+- **Jour 32** · Littérature d’idées : les moralistes du XVIIe siècle : Analyser des formes brèves qui observent l’homme sans illusion.
+- **Jour 33** · Littérature d’idées : les Lumières : Connaître les combats des philosophes et leurs armes littéraires.
+- **Jour 34** · Littérature d’idées : analyser un texte d’idées : Reconstituer le raisonnement d’un auteur et faire le bilan des quatre objets d’étude.
 
 ### Les exercices du bac (jours 35 à 40)
 
-
+- **Jour 35** · Le bac : l’explication linéaire : Préparer et présenter l’explication orale d’un texte étudié en classe.
+- **Jour 36** · Le bac : le commentaire : Construire un commentaire organisé, de la lecture au plan détaillé.
+- **Jour 37** · Le bac : la dissertation : Analyser un sujet de dissertation et construire un plan sur une œuvre.
+- **Jour 38** · Le bac : introduction, transitions, conclusion : Soigner les moments de la copie que le correcteur lit en premier et en dernier.
+- **Jour 39** · Le bac : l’entretien et le carnet de lecture : Présenter une œuvre avec conviction et répondre aux questions.
+- **Jour 40** · Bilan : un entraînement complet : Mobiliser toutes les méthodes sur un même texte avant d’aborder tes œuvres.
 
 ### Aragon, Le Roman inachevé (jours 41 à 45)
 
