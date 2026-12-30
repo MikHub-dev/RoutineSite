@@ -187,19 +187,45 @@ Chaque jour : 4 matières de 30 minutes, à faire quand on veut dans la journée
 
 ### Crise, totalitarismes et guerre (1929-1945) (jours 1 à 9)
 
-
+- **Jour 1** · 1929 : la crise devient mondiale : Expliquer comment un krach à New York devient une crise mondiale.
+- **Jour 2** · Répondre à la crise : New Deal et Front populaire : Comparer deux réponses démocratiques à la crise.
+- **Jour 3** · Le régime soviétique et la Grande Terreur : Décrire le totalitarisme stalinien et expliquer la Grande Terreur.
+- **Jour 4** · L’Italie fasciste et l’Allemagne nazie : Comparer deux totalitarismes et expliquer leur arrivée au pouvoir.
+- **Jour 5** · Vers la guerre : Espagne, expansions, alliances : Comprendre comment l’Europe marche vers la guerre entre 1935 et 1939.
+- **Jour 6** · Une guerre mondiale et d’anéantissement : Donner les phases de la guerre et expliquer l’expression « guerre d’anéantissement ».
+- **Jour 7** · La Shoah et le génocide des Tsiganes : Retracer les étapes des génocides et utiliser un vocabulaire exact.
+- **Jour 8** · La France de 1940 à 1944 : Distinguer Vichy, l’occupation, la collaboration et la Résistance.
+- **Jour 9** · Méthode : la question problématisée, et bilan : Construire une réponse organisée à une question d’histoire.
 
 ### Un monde bipolaire (1945 - années 1970) (jours 10 à 19)
 
-
+- **Jour 10** · 1945 : reconstruire le monde : Montrer comment l’après-guerre veut éviter le retour de la guerre et de la misère.
+- **Jour 11** · Les débuts de la guerre froide : Expliquer la formation de deux blocs entre 1947 et 1953.
+- **Jour 12** · Le Proche-Orient et la naissance d’Israël : Présenter avec précision la naissance d’Israël et le premier conflit israélo-arabe.
+- **Jour 13** · Cuba, Berlin : la guerre froide en crises : Montrer comment les crises de 1961-1962 mènent au bord de la guerre, puis à la détente.
+- **Jour 14** · L’Indochine et le Vietnam : Expliquer comment une guerre coloniale devient un conflit de guerre froide.
+- **Jour 15** · Décolonisation, tiers-monde et Chine de Mao : Montrer que de nouveaux acteurs apparaissent entre les deux blocs.
+- **Jour 16** · La IVe République et la construction européenne : Dresser un bilan nuancé de la IVe République et raconter les débuts de l’Europe.
+- **Jour 17** · La guerre d’Algérie et ses mémoires : Expliquer la guerre d’Algérie et distinguer histoire et mémoire.
+- **Jour 18** · 1958 : la Ve République du général de Gaulle : Expliquer les institutions de la Ve République et la politique gaullienne.
+- **Jour 19** · Méthode : analyser un document d’histoire, et bilan : Analyser un document en le critiquant et en l’expliquant.
 
 ### Les années 1970 à 1991 (jours 20 à 24)
 
-
+- **Jour 20** · Chocs pétroliers et nouveau capitalisme : Expliquer la fin de la forte croissance et le tournant libéral.
+- **Jour 21** · 1979 : la révolution iranienne : Expliquer la révolution iranienne et ses effets sur la région.
+- **Jour 22** · Démocraties nouvelles et fin du bloc soviétique : Expliquer la démocratisation en Europe du Sud et l’effondrement de l’URSS.
+- **Jour 23** · La France de 1974 à 1988 : l’alternance : Expliquer l’alternance de 1981 et la première cohabitation.
+- **Jour 24** · Une société qui change : IVG, peine de mort, jeunesse, sida : Montrer comment la société française évolue entre 1970 et 1990.
 
 ### Le monde depuis les années 1990 (jours 25 à 30)
 
-
+- **Jour 25** · Puissances, terrorisme et 11 septembre 2001 : Comprendre les nouvelles rivalités et le tournant du 11 septembre 2001.
+- **Jour 26** · Rwanda, ex-Yougoslavie et justice internationale : Expliquer deux crimes de masse des années 1990 et la réponse de la justice.
+- **Jour 27** · Fin de l’apartheid et gouvernance mondiale : Raconter la fin de l’apartheid et expliquer les essais de coopération mondiale.
+- **Jour 28** · L’Union européenne : élargir, approfondir, douter : Raconter la construction européenne depuis 1992 et ses difficultés.
+- **Jour 29** · La République : laïcité, parité, décentralisation : Montrer comment la République s’adapte depuis les années 1990.
+- **Jour 30** · Bilan d’histoire : Relier les quatre thèmes et s’entraîner sur une question longue.
 
 ### Mers et océans (jours 31 à 35)
 
