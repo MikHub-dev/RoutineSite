@@ -30,7 +30,16 @@ Chaque jour : 4 matières de 30 minutes, à faire quand on veut dans la journée
 
 ### Dérivation (jours 19 à 28)
 
-
+- **Jour 19** · Le taux de variation : une pente entre deux points : Calculer un taux de variation et le voir comme la pente d’une sécante.
+- **Jour 20** · Le nombre dérivé : la pente en un seul point : Calculer un nombre dérivé comme limite d’un taux de variation.
+- **Jour 21** · La tangente : Lire un nombre dérivé sur un graphique et écrire l’équation d’une tangente.
+- **Jour 22** · Calculer vite avec la tangente : Utiliser l’approximation $f(a+h)\approx f(a)+f’(a)h$.
+- **Jour 23** · Les dérivées à connaître par cœur : Passer du nombre dérivé à la fonction dérivée et utiliser les formules de base.
+- **Jour 24** · Dériver une somme et un polynôme : Dériver n’importe quel polynôme, terme par terme.
+- **Jour 25** · Dériver un produit : Utiliser la formule $(uv)’=u’v+uv’$.
+- **Jour 26** · Dériver un inverse et un quotient : Dériver $\dfrac1v$ et $\dfrac uv$.
+- **Jour 27** · Quand la dérivée n’existe pas : Comprendre pourquoi la valeur absolue et la racine carrée ne sont pas dérivables en 0.
+- **Jour 28** · La dérivée dans la vraie vie : Interpréter une dérivée comme une vitesse ou un coût marginal, et faire le bilan sur la dérivation.
 
 ### Variations des fonctions (jours 29 à 35)
 
