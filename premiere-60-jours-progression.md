@@ -220,19 +220,32 @@ Chaque jour : 4 matières de 30 minutes, à faire quand on veut dans la journée
 
 ### La métropolisation (jours 34 à 38)
 
-
+- **Jour 34** · Les villes attirent : la métropolisation : Définir la métropolisation et mesurer l’essor des villes dans le monde.
+- **Jour 35** · Des métropoles inégales et en mouvement : Montrer que la métropolisation transforme et divise l’intérieur des villes.
+- **Jour 36** · Études de cas : Londres et Mumbai : Comparer deux métropoles, l’une au sommet depuis longtemps, l’autre en pleine ascension.
+- **Jour 37** · La France et ses métropoles : Expliquer le poids de Paris et le rôle des métropoles régionales.
+- **Jour 38** · Méthode : passer d’un texte à un croquis : Savoir transformer un texte en croquis organisé.
 
 ### Les espaces de production (jours 39 à 42)
 
-
+- **Jour 39** · Les espaces productifs se spécialisent : Comprendre où et comment on produit dans une économie mondialisée.
+- **Jour 40** · Littoraux et flux : la production se tourne vers la mer : Expliquer pourquoi les activités se rapprochent des côtes et comment circulent les marchandises.
+- **Jour 41** · Études de cas : Singapour et la Silicon Valley : Étudier deux espaces productifs très différents et ce qui fait leur force.
+- **Jour 42** · La France : des espaces productifs en mutation : Décrire les transformations de l’économie française et leurs effets sur les territoires.
 
 ### Les espaces ruraux (jours 43 à 46)
 
-
+- **Jour 43** · Des campagnes de plus en plus différentes : Comprendre pourquoi les espaces ruraux du monde se fragmentent.
+- **Jour 44** · Campagnes multifonctionnelles et conflits d’usage : Montrer que les campagnes ont plusieurs fonctions et que leurs usages s’opposent parfois.
+- **Jour 45** · Études de cas : la Toscane et les campagnes indiennes : Comparer une campagne de prestige et des campagnes sous pression.
+- **Jour 46** · La France rurale : renouveau et fragilités : Décrire la diversité des campagnes françaises et les politiques qui les soutiennent.
 
 ### La Chine (jours 47 à 50)
 
-
+- **Jour 47** · La Chine : un développement rapide et inégal : Mesurer le développement chinois et ses inégalités sociales et spatiales.
+- **Jour 48** · La Chine : ressources sous pression et environnement : Expliquer les besoins de la Chine en ressources et ses choix face aux dégradations.
+- **Jour 49** · La Chine : un territoire en recomposition : Expliquer comment littoral, villes et campagnes se transforment.
+- **Jour 50** · Méthode : analyser un document de géographie : Analyser cartes, tableaux et textes, et faire le bilan de la géographie.
 
 ### Enseignement moral et civique (jours 51 à 60)
 
