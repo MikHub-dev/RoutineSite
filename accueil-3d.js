@@ -29,7 +29,9 @@ function box(x,z,w,h,y0,col,alpha,edge){
 function Scene(svg,cfg){
   this.svg=svg;this.cfg=cfg;this.yaw=0;this.uy=0;this.up=0;this.hy=0;this.hp=0;this.thy=0;this.thp=0;
   this.g=document.createElementNS(NS,'g');svg.appendChild(this.g);
-  if(cfg.over){const o=document.createElementNS(NS,'g');o.innerHTML=cfg.over;svg.appendChild(o);}
+  /* Le dessin est refait à chaque image : s'il recevait l'appui, la forme touchée aurait disparu au relâchement et le navigateur n'enverrait pas de clic. */
+  this.g.style.pointerEvents='none';
+  if(cfg.over){const o=document.createElementNS(NS,'g');o.innerHTML=cfg.over;o.style.pointerEvents='none';svg.appendChild(o);}
   this.static=cfg.build();
   let drag=null;this.moved=false;
   svg.style.touchAction='pan-y';svg.style.cursor='grab';
@@ -37,7 +39,7 @@ function Scene(svg,cfg){
   window.addEventListener('pointerup',()=>{if(drag){drag=null;svg.style.cursor='grab';}});
   svg.addEventListener('pointermove',e=>{
     const r=svg.getBoundingClientRect();
-    if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)this.moved=true;
+    if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>8)this.moved=true;
       this.uy=drag.uy+dx*.012;this.up=Math.max(-.35,Math.min(.5,drag.up+dy*.006));}
     else{this.thy=((e.clientX-r.left)/r.width-.5)*.7;this.thp=((e.clientY-r.top)/r.height-.5)*.35;}
   });
