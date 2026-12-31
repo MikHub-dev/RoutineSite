@@ -1,4 +1,4 @@
-/* famzak-mur.js — mur des réussites de la famille FamZakSites (v1.1 : date d'origine possible).
+/* famzak-mur.js — mur des réussites de la famille FamZakSites (v1.2 : bandeau sur le portail seulement).
    Un seul fichier, servi par RoutineSite. Chargé :
    - sur les 6 sites, par famzak-verrou.js dès que le code ZF est connu (rien à ajouter dans les pages) ;
    - sur le portail famzak.github.io (page mur.html et accueil), par une balise <script>.
@@ -11,7 +11,8 @@
      Les réussites de RoutineSite (jours, modules, badges, séries, bonne correction) sont publiées par le serveur lui-même.
      Les notes d'évaluation de MathSite sont publiées par evaluations.js (FamZakMur.publier).
      Chaque réussite n'est publiée qu'une fois (le serveur s'en souvient).
-   - Affiche le bandeau « Dernière réussite de la famille » là où la page a un <div id="famzak-mur-bandeau">.
+   - Affiche le bandeau « Dernière réussite de la famille » sur l'accueil du portail seulement (<div id="famzak-mur-bandeau">),
+     jamais sur les sites, même si une page a encore ce <div> (demande d'Armen, 31/12/2026).
    - Donne à la page du mur (portail) de quoi lire le mur, dire « Bravo » et cacher une de ses réussites.
    Le mur ne montre que des prénoms, jamais un code ZF : le serveur ne renvoie ni code ni empreinte. */
 (function () {
@@ -168,6 +169,7 @@
   }
   var COEUR = '<svg viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21C4 14 1 10 1 6.5 1 3 3.8 1 6.5 1 9 1 11 2.5 12 4.5 13 2.5 15 1 17.5 1 20.2 1 23 3 23 6.5 23 10 20 14 12 21Z"/></svg>';
   function rafraichirBandeau() {
+    if (ici !== "portail") return;
     var zone = document.getElementById("famzak-mur-bandeau");
     if (!zone || !acces()) return;
     appel("/mur/lire", { limite: 40 }).then(function (d) {
