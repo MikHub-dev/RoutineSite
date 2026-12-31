@@ -1,5 +1,5 @@
 /* espace-enseignant.js — espace enseignant de FamZakSites, en arborescence : élève > site > activité.
-   Version : 1.9 (31/12/2026 : routine « Géopolitique en 50 jours », réponses corrigées par Claude ; 1.8 : 31/12/2026 : routine « Parler, lire et écrire le coréen », voir coreen/enseignant.js ; 1.7 : 31/12/2026 : routine « Parler chinois », voir chinois/enseignant.js ; 1.6 : 28/12/2026 : routine « Virelangues et articulation », voir articulation-enseignant.js ; 1.5 : 28/12/2026 : routine « SES, finance et économie » ; 1.4 : 27/12/2026 : routine « Le maximum avec le minimum » : jours faits, notes, corrigés ; 1.3 : 05/12/2026 : outil « Examen FFJM : sujets et corrigés » ; 1.2 : MathSite > Concours · Quiz des patterns, route /admin/pat ; 1.1 : outil des évaluations MathSite intégré). Remplace l'ancienne page enseignant.html de RoutineSite (qui renvoie ici).
+   Version : 1.10 (31/12/2026 : « Exercices et corrigés » liste aussi les quatre routines orales : Fluidité verbale, Virelangues et articulation, Parler chinois, Parler, lire et écrire le coréen ; 1.9 : 31/12/2026 : routine « Géopolitique en 50 jours », réponses corrigées par Claude ; 1.8 : 31/12/2026 : routine « Parler, lire et écrire le coréen », voir coreen/enseignant.js ; 1.7 : 31/12/2026 : routine « Parler chinois », voir chinois/enseignant.js ; 1.6 : 28/12/2026 : routine « Virelangues et articulation », voir articulation-enseignant.js ; 1.5 : 28/12/2026 : routine « SES, finance et économie » ; 1.4 : 27/12/2026 : routine « Le maximum avec le minimum » : jours faits, notes, corrigés ; 1.3 : 05/12/2026 : outil « Examen FFJM : sujets et corrigés » ; 1.2 : MathSite > Concours · Quiz des patterns, route /admin/pat ; 1.1 : outil des évaluations MathSite intégré). Remplace l'ancienne page enseignant.html de RoutineSite (qui renvoie ici).
    Un seul lien y mène : « Espace enseignant » dans le menu du portail https://famzak.github.io/.
 
    Données (toutes derrière le mot de passe enseignant, sauf les notes publiques de MathSite) :
@@ -164,6 +164,10 @@ async function chargerTitres() {
     return JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1));
   } catch (e) { return {}; }
 }
+// Routines orales : pas de corrigé écrit dans corrige.html. Chaque jour ouvre sa propre séance (adresseJour).
+// Chinois et coréen ont un fichier de modules et de titres ; Fluidité verbale et Virelangues n'en ont pas : on affiche les jours.
+const ROUTINES_ORALES = ["parole", "articulation", "chinois", "coreen"];
+const FICHIERS_ORALES = { chinois: "data/chinois.json", coreen: "data/coreen.json" };
 let catalogueMemo = null;
 async function chargerCatalogue() {
   if (catalogueMemo) return catalogueMemo;
@@ -175,7 +179,13 @@ async function chargerCatalogue() {
       cat[r] = d;
     } catch (e) { cat[r] = null; }
   }
-  if (Object.values(cat).every(Boolean)) catalogueMemo = cat;
+  for (const r of Object.keys(FICHIERS_ORALES)) {
+    try {
+      const d = await (await fetch(FICHIERS_ORALES[r], { cache: "no-cache" })).json();
+      cat[r] = Array.isArray(d.modules) && Array.isArray(d.jours) ? d : null;
+    } catch (e) { cat[r] = null; }
+  }
+  if (Object.keys(FICHIERS).every(r => cat[r])) catalogueMemo = cat;
   return cat;
 }
 
@@ -1299,7 +1309,7 @@ function outilHtml(id) {
   const o = OUTILS.find(x => x.id === id);
   const tete = `${filAriane([["Outils de l'enseignant", "outils"], [o.nom, "o/" + id]])}<h1 class="ee-titre">${esc(o.nom)}</h1>`;
   if (id === "catalogue") return tete + `<p class="ee-sous">Cliquez sur un jour pour ouvrir ses exercices avec leurs corrigés. Cette vue ne change rien au suivi des élèves.</p>
-    <section class="catalogue">${Object.keys(NOMS).map(r => routineCatalogueHtml(r, D.catalogue[r])).join("")}</section>`;
+    <section class="catalogue">${Object.keys(NOMS_ALL).map(r => routineCatalogueHtml(r, D.catalogue[r])).join("")}</section>`;
   if (id === "grille") return tete + `<div class="bloc-ee">${grilleHtml()}</div>`;
   if (id === "archive") return tete + `<p class="ee-sous">Tous les enregistrements archivés de la fluidité verbale, y compris ceux d'un jour remis à zéro avec conservation des audios. Les fichiers ne sont servis qu'après vérification du mot de passe.</p>
     <div class="bloc-ee"><div class="barre"><button class="btn btn--secondaire" type="button" onclick="chargerArchive()">Charger l'archive</button><span class="small" id="archive-msg"></span></div><div id="archive-liste"></div></div>`;
@@ -1309,6 +1319,7 @@ function outilHtml(id) {
     <div id="content" class="ee-mathsite"></div>`;
 }
 function routineCatalogueHtml(routine, d) {
+  if (ROUTINES_ORALES.includes(routine)) return oralCatalogueHtml(routine, d);
   if (!d) return `<details><summary>${esc(NOMS[routine])}</summary><p class="erreur">Impossible de charger les séances (ouvrez le site depuis son adresse en ligne).</p></details>`;
   const modules = d.modules.map(m => {
     const jours = d.jours.filter(j => j.module === m.id);
@@ -1318,6 +1329,25 @@ function routineCatalogueHtml(routine, d) {
     </div>`;
   }).join("");
   return `<details open><summary>${esc(NOMS[routine])}<small>${d.jours.length} jours · ${d.jours[0].quiz ? "quiz et " : ""}${d.jours[0].exercices.length} exercices corrigés par jour</small></summary>${modules}</details>`;
+}
+
+function oralCatalogueHtml(routine, d) {
+  const total = TOTAUX[routine];
+  const lien = (n, titre) => `<a class="jour-lien" href="${adresseJour(routine, n)}" title="${esc("Jour " + n + (titre ? " · " + titre : "") + " — ouvrir la séance")}">${n}</a>`;
+  let corps;
+  if (d) {
+    corps = d.modules.map(m => {
+      const jours = d.jours.filter(j => j.module === m.id);
+      if (!jours.length) return "";
+      return `<div class="module-ens">
+        <h3>${esc(m.titre)}<small>jours ${jours[0].n} à ${jours[jours.length - 1].n}</small></h3>
+        <div class="grille-liens">${jours.map(j => lien(j.n, j.titre)).join("")}</div>
+      </div>`;
+    }).join("");
+  } else {
+    corps = `<div class="module-ens"><div class="grille-liens">${Array.from({ length: total }, (_, i) => lien(i + 1, "")).join("")}</div></div>`;
+  }
+  return `<details open><summary>${esc(NOMS_ALL[routine])}<small>${total} jours · séance orale du jour, à ouvrir</small></summary>${corps}</details>`;
 }
 
 // ---------- Évaluations MathSite : l'outil de MathSite (evaluations.js) affiché dans le panneau ----------
