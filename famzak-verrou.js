@@ -244,7 +244,7 @@
     }, function () { demander(); });
     return;
   }
-  // Mur des réussites de la famille : repère les réussites des jeux et affiche le bandeau (famzak-mur.js, servi ici).
+  // Mur des réussites de la famille : repère les réussites des jeux (famzak-mur.js, servi ici ; le bandeau n'est affiché que sur le portail).
   function chargerMur() {
     if (window.FamZakMur || document.querySelector("script[data-famzak-mur]")) return;
     var s = document.createElement("script");
