@@ -17,12 +17,17 @@
 .content li > p { margin: 0; }
 .content strong { font-weight: 700; }
 .content code { font-family: var(--font-mono); font-size: .86em; background: var(--surface-2); padding: 1px 5px; border-radius: 5px; }
+/* Les formules cachées pour lecteurs d'écran (KaTeX) sont en position absolue : sans ce repère, elles élargissent la page sur téléphone. */
+.content .tbl, .content .tex-d, .content .katex { position: relative; }
 .content .tex-d { margin: 10px 0 16px; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
 .content table { border-collapse: collapse; font-variant-numeric: tabular-nums; background: var(--surface); }
 .content th, .content td { border: 1px solid var(--line); padding: 5px 12px; text-align: center; white-space: nowrap; }
 .content th { background: var(--surface-2); font-weight: 600; font-size: 15px; }
 .content td:first-child, .content th:first-child { text-align: left; }
-.tbl { overflow-x: auto; margin: 4px 0 16px; }
+.tbl { position: relative; overflow-x: auto; margin: 4px 0 16px; }
+.content table.texte th, .content table.texte td { white-space: normal; text-align: left; vertical-align: top; min-width: 6.5em; }
+@media (max-width: 720px) { .content table.texte th, .content table.texte td { min-width: 0; padding: 5px 7px; font-size: 14px; line-height: 1.45; overflow-wrap: break-word; } }
+.content .colle { white-space: nowrap; }
 pre.code { font-family: var(--font-mono); font-size: 14px; line-height: 1.55; background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; overflow-x: auto; margin: 6px 0 16px; }
 pre.code code { background: none; padding: 0; font-size: inherit; }
 .py-k { color: var(--violet); font-weight: 600; }

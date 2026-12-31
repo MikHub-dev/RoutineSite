@@ -13,8 +13,10 @@
 
 const CLE_ADMIN = "routinesite:admin";
 const NOMS = { probabilites: "Probabilités en 100 jours", technologie: "Technologie numérique en 50 jours", quantique: "La quantique en 20 jours", maximum: "Le maximum avec le minimum en 50 jours", ses: "SES, finance et économie en 50 jours" };
+MATIERES_PARCOURS.forEach(m => { NOMS[m.cle] = `${m.parcours.nom} · ${m.nom}`; });
 const NOMS_ALL = { ...NOMS, parole: "Fluidité verbale en 100 jours", articulation: "Virelangues et articulation en 25 jours" };
 const FICHIERS = { probabilites: "data/probabilites.json", technologie: "data/technologie.json", quantique: "data/quantique.json", maximum: "data/maximum.json", ses: "data/ses.json" };
+MATIERES_PARCOURS.forEach(m => { FICHIERS[m.cle] = `data/${m.cle}.json`; });
 const ORDRE_ELEVES = ["MARC", "MIKAEL", "PAPA", "VIKA", "MAXIME"];
 const COULEURS_ELEVES = { MARC: "#7fe0c0", MIKAEL: "#7aa2ff", PAPA: "#6fd6ee", VIKA: "#ff8fb8", MAXIME: "#ffb26b" };
 const MATHSITE_DONNEES = "../MathSite/evaluations-data.js";
@@ -29,6 +31,7 @@ const SITES = [
     { id: "quantique", nom: "Routine · Quantique", ico: "◷" },
     { id: "maximum", nom: "Routine · Maximum avec le minimum", ico: "◷" },
     { id: "ses", nom: "Routine · SES, finance et économie", ico: "◷" },
+    ...MATIERES_PARCOURS.map(m => ({ id: m.cle, nom: `${m.parcours.court} · ${m.court}`, ico: "◷" })),
     { id: "parole", nom: "Routine · Fluidité verbale", ico: "◷" },
     { id: "articulation", nom: "Routine · Virelangues et articulation", ico: "◷" }
   ] },
@@ -307,6 +310,9 @@ const site = id => SITES.find(s => s.id === id);
 const activite = (s, id) => s.activites.find(a => a.id === id);
 const eleveDe = cle => ELEVES.find(e => e.cle === cle);
 
+// Les parcours « Se préparer à la 1ère » et « à la Terminale » ne sont montrés que pour les élèves de lycée.
+const activitesDe = (e, s) => s.activites.filter(a => !parcoursDe(a.id) || [...e.classes].some(accesLycee));
+
 // ---------- Arbre ----------
 function noeud(id, niveau, contenu, enfants, ouvert) {
   const aEnfants = !!enfants;
@@ -321,7 +327,7 @@ function arbreHtml() {
     const ide = `e/${e.cle}`, t = cumul(e);
     const sites = SITES.map(s => {
       const ids = `s/${e.cle}/${s.id}`, ts = cumul(e, s.id);
-      const acts = s.activites.map(a => {
+      const acts = activitesDe(e, s).map(a => {
         const r = resume(e, s.id, a.id);
         return noeud(`a/${e.cle}/${s.id}/${a.id}`, "act", `<span class="ico">${a.ico}</span><span class="t">${esc(a.nom)}</span>${puces(r)}<span class="compte">${r.n || ""}</span>`);
       }).join("");
@@ -462,7 +468,7 @@ function eleveHtml(e) {
 }
 function carteSite(e, s) {
   return `<div class="carte"><h3>${pastille(s)}<button type="button" class="lien" style="font-size:16px;font-weight:600" onclick="choisir('s/${e.cle}/${s.id}')">${esc(s.nom)}</button></h3>
-    <ul>${s.activites.map(a => { const r = resume(e, s.id, a.id); return `<li><button type="button" onclick="choisir('a/${e.cle}/${s.id}/${a.id}')"><span class="ico">${a.ico}</span>${esc(a.nom)}${puces(r)}<span class="compte">${esc(r.texte || "—")}</span></button></li>`; }).join("")}</ul></div>`;
+    <ul>${activitesDe(e, s).map(a => { const r = resume(e, s.id, a.id); return `<li><button type="button" onclick="choisir('a/${e.cle}/${s.id}/${a.id}')"><span class="ico">${a.ico}</span>${esc(a.nom)}${puces(r)}<span class="compte">${esc(r.texte || "—")}</span></button></li>`; }).join("")}</ul></div>`;
 }
 function siteHtml(e, s) {
   return `${filAriane([["Tous les élèves", "accueil"], [e.nom, `e/${e.cle}`], [s.nom, `s/${e.cle}/${s.id}`]])}
@@ -482,6 +488,7 @@ function activiteHtml(e, s, a) {
     "routinesite/technologie": () => routineHtml(e, "technologie"),
     "routinesite/quantique": () => routineHtml(e, "quantique"),
     "routinesite/ses": () => routineHtml(e, "ses"),
+    ...Object.fromEntries(MATIERES_PARCOURS.map(m => ["routinesite/" + m.cle, () => routineHtml(e, m.cle)])),
     "routinesite/maximum": () => maximumHtml(e),
     "routinesite/parole": () => paroleHtml(e),
     "routinesite/articulation": () => articulationHtml(e),

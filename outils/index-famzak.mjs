@@ -252,10 +252,12 @@ function ia(depot) {
   return l;
 }
 
-/* ---------- RoutineSite : les 270 séances (sans corrigés ni « À retenir ») ---------- */
+/* ---------- RoutineSite : les 750 séances (sans corrigés ni « À retenir ») ---------- */
 function routine(depot) {
   const l = [];
-  const ROUTINES = [["probabilites", "Probabilités"], ["technologie", "Technologie numérique"], ["quantique", "Quantique"], ["maximum", "Le maximum avec le minimum"], ["ses", "SES, finance et économie"]];
+  const ROUTINES = [["probabilites", "Probabilités"], ["technologie", "Technologie numérique"], ["quantique", "Quantique"], ["maximum", "Le maximum avec le minimum"], ["ses", "SES, finance et économie"],
+    ["premiere-maths", "1ère · Maths"], ["premiere-pc", "1ère · Physique-chimie"], ["premiere-hg", "1ère · Histoire-géo et EMC"], ["premiere-fr", "1ère · Français"],
+    ["terminale-maths", "Terminale · Maths"], ["terminale-pc", "Terminale · Physique-chimie"], ["terminale-hg", "Terminale · Histoire-géo et EMC"], ["terminale-philo", "Terminale · Philosophie"]];
   ROUTINES.forEach(([cle, nom]) => {
     const brut = lire(depot, "data/" + cle + ".json");
     if (!brut) return;

@@ -74,9 +74,36 @@ async function classeDuCode(code) {
 const nomClasse = key => (CLASSES.find(k => k.key === key) || {}).nom || key;
 
 // Nombre de séances de chaque routine.
-const TOTAUX = { probabilites: 100, technologie: 50, quantique: 20, maximum: 50, ses: 50, parole: 100, articulation: 25 };
-// Adresse de la séance d'un jour : « parole », « articulation » et « maximum » ont leur propre page.
-const adresseJour = (routine, n) => ["parole", "articulation", "maximum"].includes(routine) ? `${routine}.html?j=${n}` : `jour.html?r=${routine}&j=${n}`;
+const TOTAUX = { probabilites: 100, technologie: 50, quantique: 20, maximum: 50, ses: 50, parole: 100, articulation: 25,
+  premiere: 60, "premiere-maths": 60, "premiere-pc": 60, "premiere-hg": 60, "premiere-fr": 60,
+  terminale: 60, "terminale-maths": 60, "terminale-pc": 60, "terminale-hg": 60, "terminale-philo": 60 };
+// Routine « Se préparer à la 1ère » : une page par jour (premiere.html) et 4 matières de 30 minutes, à faire quand on veut
+// dans la journée. Chaque matière est suivie à part par le Worker ; le jour est terminé quand les 4 matières sont faites.
+const MATIERES_PREMIERE = [
+  { cle: "premiere-maths", nom: "Spécialité mathématiques", court: "Maths", signe: "∑", couleur: "#7aa2ff" },
+  { cle: "premiere-pc", nom: "Spécialité physique-chimie", court: "Physique-chimie", signe: "⚗", couleur: "#5fc98a" },
+  { cle: "premiere-hg", nom: "Histoire-géographie et EMC", court: "Histoire-géo et EMC", signe: "◍", couleur: "#ff9f5a" },
+  { cle: "premiere-fr", nom: "Français", court: "Français", signe: "✒", couleur: "#ff8fb8" }
+];
+// Routine « Se préparer à la Terminale » : même fonctionnement (terminale.html), la philosophie remplace le français.
+const MATIERES_TERMINALE = [
+  { cle: "terminale-maths", nom: "Spécialité mathématiques", court: "Maths", signe: "∫", couleur: "#7aa2ff" },
+  { cle: "terminale-pc", nom: "Spécialité physique-chimie", court: "Physique-chimie", signe: "λ", couleur: "#5fc98a" },
+  { cle: "terminale-hg", nom: "Histoire-géographie et EMC", court: "Histoire-géo et EMC", signe: "◍", couleur: "#ff9f5a" },
+  { cle: "terminale-philo", nom: "Philosophie", court: "Philosophie", signe: "Φ", couleur: "#b58cff" }
+];
+// Les deux parcours « 4 matières par jour ».
+const PARCOURS = [
+  { cle: "premiere", nom: "Se préparer à la 1ère", court: "1ère", matieres: MATIERES_PREMIERE },
+  { cle: "terminale", nom: "Se préparer à la Terminale", court: "Terminale", matieres: MATIERES_TERMINALE }
+];
+const MATIERES_PARCOURS = PARCOURS.flatMap(p => p.matieres.map(m => ({ ...m, parcours: p })));
+// Réservés au lycée : ni carte, ni page, ni enregistrement pour une classe de collège.
+const accesLycee = classe => (CLASSES.find(c => c.key === classe) || {}).niveau !== "Collège";
+// Parcours auquel appartient une matière, ou undefined pour une autre routine.
+const parcoursDe = routine => PARCOURS.find(p => p.matieres.some(m => m.cle === routine));
+// Adresse de la séance d'un jour : « parole », « articulation », « maximum », « premiere » et « terminale » ont leur propre page.
+const adresseJour = (routine, n) => ["parole", "articulation", "maximum", "premiere", "terminale"].includes(routine) ? `${routine}.html?j=${n}` : `jour.html?r=${routine}&j=${n}`;
 
 // Figures animées des cours (routine « quantique ») : les dégradés communs sont ajoutés une fois à la page,
 // un appui sur une figure la met en pause, et elles démarrent en pause si l'appareil demande moins de mouvement.
@@ -136,6 +163,11 @@ async function sessionValide() {
 // Jours terminés : mémorisés sur l'appareil, par code et par routine.
 function cleJours(routine, code) { return `routinesite:jours:${routine}:${normaliser(code)}`; }
 function lireJours(routine, code) {
+  const parcours = PARCOURS.find(p => p.cle === routine);
+  if (parcours) {   // jours où les 4 matières sont faites
+    const [a, ...autres] = parcours.matieres.map(m => lireJours(m.cle, code));
+    return a.filter(n => autres.every(l => l.includes(n)));
+  }
   try { return JSON.parse(localStorage.getItem(cleJours(routine, code))) || []; } catch (e) { return []; }
 }
 function ajouterJour(routine, code, n) {
@@ -203,9 +235,16 @@ const PALIERS_BADGES_25 = [
   { n: 12, icone: "🥈", nom: "Mi-parcours" },
   { n: 25, icone: "🏆", nom: "25 jours" }
 ];
+// Parcours de 60 jours (se préparer à la 1ère).
+const PALIERS_BADGES_60 = [
+  { n: 1, icone: "🌱", nom: "Premier pas" },
+  { n: 10, icone: "🥉", nom: "10 jours" },
+  { n: 30, icone: "🥇", nom: "Mi-parcours" },
+  { n: 60, icone: "🏆", nom: "60 jours" }
+];
 // Badges d'une routine (nombre de jours faits), gagnés ou à venir.
 function badgesHtml(nbFaits, total = 100) {
-  return `<div class="badges" aria-label="Badges">${(total === 20 ? PALIERS_BADGES_COURTS : total === 25 ? PALIERS_BADGES_25 : total === 50 ? PALIERS_BADGES_50 : PALIERS_BADGES).map(b => {
+  return `<div class="badges" aria-label="Badges">${(total === 20 ? PALIERS_BADGES_COURTS : total === 25 ? PALIERS_BADGES_25 : total === 50 ? PALIERS_BADGES_50 : total === 60 ? PALIERS_BADGES_60 : PALIERS_BADGES).map(b => {
     const ok = nbFaits >= b.n;
     return `<span class="badge${ok ? " badge--ok" : ""}" title="${esc(b.nom)}${ok ? " : gagné" : ` : encore ${b.n - nbFaits} jour${b.n - nbFaits > 1 ? "s" : ""}`}"><i>${b.icone}</i>${esc(b.nom)}</span>`;
   }).join("")}</div>`;

@@ -1,4 +1,4 @@
-/* RoutineSite : les 7 scènes de l'accueil en 3D (SVG + petit moteur de projection, sans bibliothèque). */
+/* RoutineSite : les 8 scènes de l'accueil en 3D (SVG + petit moteur de projection, sans bibliothèque). */
 (function(){
 const F=600, D=600, NS='http://www.w3.org/2000/svg';
 const RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -367,7 +367,60 @@ function ecoDyn(t){
   return o;
 }
 
+/* Un escalier de quatre marches, une par matière ; elles s'allument l'une après l'autre, dans un ordre libre, et le drapeau se lève. */
+const MARCHES=[['#7aa2ff','∑'],['#5fc98a','⚗'],['#ff9f5a','◍'],['#ff8fb8','✒']],ORDRES=[[0,1,2,3],[2,0,3,1],[3,1,0,2]];
+const rvb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+function premiere(){
+  const o=floor(118,'rFloorP','#ff8fb8');
+  o.push(...eleve(-70,26,1.05,'#ff8fb8',{mains:[[-14,-36,8],[16,16,20]],pas:1}));
+  return o;
+}
+function premiereDyn(t){
+  if(RM)t=9.5;
+  const o=[],T=11,u=t%T,ordre=ORDRES[Math.floor(t/T)%3];
+  let faites=0;
+  MARCHES.forEach(([c,s],i)=>{
+    const debut=.8+ordre.indexOf(i)*1.9,k=doux(Math.max(0,Math.min(1,(u-debut)/.9))),h=22*(i+1),x=-24+i*33;
+    if(k>=1)faites++;
+    o.push(...box(x,-20,31,h,FY,rvb(c),.28+.72*k,c));
+    o.push({t:'tx',p:[[x,FY+h+16+3*Math.sin(t*1.6+i)*k,-20]],s,fs:17,fw:700,fill:k>.5?'#fff':c,b:3000});
+  });
+  const l=doux(Math.max(0,Math.min(1,(u-8.2)/.8))),x=75,y=FY+88,z=-32;
+  o.push({t:'l',p:[[x,y,z],[x,y+58,z]],s:'#e6e9f2',o:.9,w:2.6,b:60});
+  const Y=y+14+30*l,f=n=>4*Math.sin(t*4+n);
+  o.push({t:'poly',p:[[x,Y,z],[x+17,Y+f(0)*l,z],[x+34,Y+f(1)*l,z],[x+34,Y+15+f(1)*l,z],[x+17,Y+15+f(0)*l,z],[x,Y+15,z]],fill:faites===4?'#ffd23f':'#6a7084',b:80});
+  return o;
+}
+
+/* Un temple à quatre colonnes, une par matière ; elles s'élèvent l'une après l'autre, puis le toit se pose et s'illumine. */
+const COLONNES=[['#7aa2ff','∫'],['#5fc98a','λ'],['#ff9f5a','◍'],['#b58cff','Φ']];
+function terminale(){
+  const o=floor(118,'rFloorT','#7fe0c0');
+  o.push(...eleve(-74,34,1.05,'#7fe0c0',{mains:[[-14,-36,8],[16,16,20]],pas:1}));
+  return o;
+}
+function terminaleDyn(t){
+  if(RM)t=9.8;
+  const o=[],T=11,u=t%T,ordre=ORDRES[Math.floor(t/T)%3],Z=-20;
+  o.push(...box(26,Z,146,8,FY,rvb('#7fe0c0'),.5,'#7fe0c0'));
+  let faites=0;
+  COLONNES.forEach(([c,s],i)=>{
+    const debut=.8+ordre.indexOf(i)*1.9,k=doux(Math.max(0,Math.min(1,(u-debut)/.9))),h=10+66*k,x=-28+i*36;
+    if(k>=1)faites++;
+    o.push(...box(x,Z,17,h,FY+8,rvb(c),.28+.72*k,c));
+    o.push({t:'tx',p:[[x,FY+8+h*.5,Z+14]],s,fs:16,fw:700,fill:k>.5?'#fff':c,b:3000});
+  });
+  const l=doux(Math.max(0,Math.min(1,(u-8.2)/.9))),y=FY+84+34*(1-l),plein=faites===4&&l>=1;
+  if(l>0){
+    o.push({t:'poly',p:[[-46,y,Z+12],[98,y,Z+12],[98,y+9,Z+12],[-46,y+9,Z+12]],fill:'#2f7d68',s:'#7fe0c0',o:l,b:90});
+    o.push({t:'poly',p:[[-50,y+9,Z+12],[102,y+9,Z+12],[26,y+44,Z+12]],fill:plein?'#ffd23f':'#7fe0c0',s:'#e8fff7',o:l,b:95});
+  }
+  return o;
+}
+
 const DEFS={
+terminale:`<radialGradient id="rFloorT"><stop offset="0" stop-color="#7fe0c0" stop-opacity=".34"/><stop offset="1" stop-color="#7fe0c0" stop-opacity=".03"/></radialGradient>`,
+premiere:`<radialGradient id="rFloorP"><stop offset="0" stop-color="#ff8fb8" stop-opacity=".34"/><stop offset="1" stop-color="#ff8fb8" stop-opacity=".03"/></radialGradient>`,
 economie:`<radialGradient id="rFloorC"><stop offset="0" stop-color="#4fd0e0" stop-opacity=".34"/><stop offset="1" stop-color="#4fd0e0" stop-opacity=".03"/></radialGradient>`,
 maximum:`<radialGradient id="rFloorY"><stop offset="0" stop-color="#ffd23f" stop-opacity=".32"/><stop offset="1" stop-color="#ffd23f" stop-opacity=".03"/></radialGradient>`,
 quantique:`<radialGradient id="rFloorV"><stop offset="0" stop-color="#b58cff" stop-opacity=".42"/><stop offset="1" stop-color="#b58cff" stop-opacity=".03"/></radialGradient>
@@ -383,6 +436,8 @@ articulation:`<radialGradient id="rFloorO"><stop offset="0" stop-color="#ff9f5a"
 orateur:`<radialGradient id="rFloorR"><stop offset="0" stop-color="#ff6b6b" stop-opacity=".35"/><stop offset="1" stop-color="#ff6b6b" stop-opacity=".03"/></radialGradient>`};
 const PEAU='<radialGradient id="rPeau" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#ffe2c8"/><stop offset=".6" stop-color="#e9b48c"/><stop offset="1" stop-color="#9a6a48"/></radialGradient>';
 const CFG={
+  terminale:{build:terminale,dyn:terminaleDyn,pitch:.3,cx:176,cy:182,yaw0:-.12,auto:t=>.32*Math.sin(t*.24)},
+  premiere:{build:premiere,dyn:premiereDyn,pitch:.34,cx:176,cy:182,yaw0:-.12,auto:t=>.36*Math.sin(t*.24)},
   economie:{build:economie,dyn:ecoDyn,pitch:.36,cx:172,cy:178,yaw0:-.1,auto:t=>.35*Math.sin(t*.24)},
   probas:{build:probas,dyn:probasDyn,pitch:.36,cx:180,cy:168,yaw0:-.35,auto:t=>.45*Math.sin(t*.3)},
   techno:{build:techno,dyn:technoDyn,pitch:.36,cx:180,cy:172,yaw0:.3,auto:t=>.4*Math.sin(t*.27)},

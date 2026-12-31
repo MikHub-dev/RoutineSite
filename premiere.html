@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<script src="famzak-verrou.js?v=3" onerror="document.documentElement.hidden=true"></script>
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Se préparer à la 1ère · RoutineSite</title>
+<link rel="stylesheet" href="style.css?v=9">
+</head>
+<body>
+
+<header id="navbar">
+  <div class="nav-left"><a class="famzak-retour" href="https://famzak.github.io/" title="Retour à FamZakSites" style="flex:none;white-space:nowrap;font-size:.85rem;color:#9fb3d6;text-decoration:none;margin-right:1rem">&larr; FamZakSites</a>
+    <div class="logo-mark" aria-hidden="true">30'</div>
+    <div class="logo-text">
+      <span class="logo">RoutineSite</span>
+      <span class="logo-tagline">30 minutes par jour</span>
+    </div>
+  </div>
+  <nav class="nav-links" aria-label="Navigation">
+    <a href="index.html">Accueil</a>
+  </nav>
+</header>
+
+<main class="page" id="contenu"><p class="sous-titre">Chargement…</p></main>
+
+<script src="commun.js?v=6"></script>
+<script>
+// Page du jour de la routine « Se préparer à la 1ère » : 4 matières indépendantes, chacune ouvre jour.html.
+// Les réponses commencées sont gardées par jour.html (brouillons sur l'appareil) : on peut s'arrêter et reprendre plus tard.
+const total = TOTAUX.premiere;
+let numero = parseInt(new URLSearchParams(location.search).get("j"), 10);
+if (!(numero >= 1 && numero <= total)) numero = 1;
+
+function brouillon(cle, code) {
+  try { return [0, 1, 2].some(i => (localStorage.getItem(`routinesite:brouillon:${cle}:${numero}:${normaliser(code)}:${i}`) || "").trim()); }
+  catch (e) { return false; }
+}
+function matiereHtml(m, jour, session) {
+  const fait = lireJours(m.cle, session.code).includes(numero), commence = !fait && brouillon(m.cle, session.code);
+  return `<section class="matiere${fait ? " matiere--fait" : ""}" style="--c:${m.couleur}">
+    <div class="matiere-tete"><span><span aria-hidden="true">${m.signe}</span> ${esc(m.nom)}</span><span class="etat">${fait ? "✓ Faite" : commence ? "Commencée" : "30 min"}</span></div>
+    <h2>${jour ? esc(jour.titre) : "Séance en préparation"}</h2>
+    <p>${jour ? esc(jour.objectif) : "Cette séance n'est pas encore disponible."}</p>
+    ${jour ? `<a class="btn${fait ? " btn--secondaire" : ""}" href="${adresseJour(m.cle, numero)}">${fait ? "Revoir la séance" : commence ? "Reprendre" : "Commencer"}<span class="s3d-cache"> : ${esc(m.nom)}</span></a>` : ""}
+  </section>`;
+}
+
+(async function () {
+  const c = document.getElementById("contenu");
+  const session = await sessionValide();
+  if (!session || !accesLycee(session.classe)) { location.replace("index.html"); return; }
+  const jours = await Promise.all(MATIERES_PREMIERE.map(m => fetch(`data/${m.cle}.json`, { cache: "no-cache" })
+    .then(r => r.json()).then(d => d.jours.find(j => j.n === numero) || null).catch(() => null)));
+  const dessiner = () => {
+    const faites = MATIERES_PREMIERE.filter(m => lireJours(m.cle, session.code).includes(numero)).length;
+    const lien = (n, t) => `<a class="btn btn--secondaire" href="premiere.html?j=${n}">${t}</a>`;
+    c.innerHTML = `
+      <p style="color:var(--doux);font-size:14px"><a class="lien" href="index.html">← Mon espace</a> · <a class="lien" href="seances.html?r=premiere">Les 60 jours</a></p>
+      <h1 class="titre">Se préparer à la 1ère · Jour ${numero}</h1>
+      <p class="sous-titre" role="status">${faites === 4 ? "Les 4 matières sont faites : le jour est terminé." : faites ? `${faites} matière${faites > 1 ? "s" : ""} sur 4 : reprends quand tu veux, dans l'ordre que tu veux.`
+        : "4 matières de 30 minutes. Commence par celle que tu veux et fais des pauses, même de plusieurs heures : tes réponses restent sur cet appareil."}</p>
+      <div class="matieres">${MATIERES_PREMIERE.map((m, i) => matiereHtml(m, jours[i], session)).join("")}</div>
+      <div class="barre" style="justify-content:space-between">${numero > 1 ? lien(numero - 1, `← Jour ${numero - 1}`) : "<span></span>"}${numero < total ? lien(numero + 1, `Jour ${numero + 1} →`) : "<span></span>"}</div>`;
+  };
+  document.title = `Jour ${numero} · Se préparer à la 1ère · RoutineSite`;
+  dessiner();
+  if (await synchroniserJours(session)) dessiner();
+  addEventListener("pageshow", e => { if (e.persisted) dessiner(); });   // retour depuis une séance
+})();
+</script>
+</body>
+</html>

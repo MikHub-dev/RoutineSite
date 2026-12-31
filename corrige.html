@@ -7,7 +7,7 @@
 <title>Exercices et corrigés · Espace enseignant · RoutineSite</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="contenu.css?v=2">
+<link rel="stylesheet" href="contenu.css?v=3">
 <link rel="stylesheet" href="vendor/katex/katex.min.css">
 <style>
   .seance { max-width: none; }
@@ -47,7 +47,7 @@
 
 <main class="page seance" id="contenu"><p class="sous-titre">Chargement…</p></main>
 
-<script src="commun.js?v=4"></script>
+<script src="commun.js?v=6"></script>
 <script src="vendor/katex/katex.min.js"></script>
 <script>
 // Page réservée à l'enseignant : exercices d'un jour avec leurs corrigés, sans rien enregistrer dans le suivi.
@@ -59,6 +59,7 @@ const ROUTINES = {
   maximum: { nom: "Le maximum avec le minimum en 50 jours", court: "Maximum avec le minimum", fichier: "data/maximum.json" },
   ses: { nom: "SES, finance et économie en 50 jours", court: "SES, finance et économie", fichier: "data/ses.json" }
 };
+MATIERES_PARCOURS.forEach(m => { ROUTINES[m.cle] = { nom: `${m.parcours.nom} · ${m.nom}`, court: `${m.parcours.court} · ${m.court}`, fichier: `data/${m.cle}.json` }; });
 
 const params = new URLSearchParams(location.search);
 const cleRoutine = ROUTINES[params.get("r")] ? params.get("r") : null;
@@ -118,8 +119,8 @@ function afficherJour(jour) {
 
     <section class="bloc"><div class="content"><div class="box box-retenir"><div class="box-h">À retenir</div><p>${jour.retenir}</p></div></div></section>
 
-    ${jour.cartes ? `<section class="bloc" id="cours"><h2>Se souvenir</h2><div class="content">${cartesHtml(jour)}</div></section>` : `<section class="bloc" id="cours"><details class="cours"><summary>Cours du jour <small style="font-weight:400;color:var(--doux)">≈ ${cleRoutine === "quantique" ? 8 : 12} minutes</small></summary>
-      <div class="content">${jour.apprendre}</div></details></section>`}
+    ${jour.cartes ? `<section class="bloc" id="cours"><h2>Se souvenir</h2><div class="content">${cartesHtml(jour)}</div></section>` : `<section class="bloc" id="cours"><details class="cours"><summary>Cours du jour <small style="font-weight:400;color:var(--doux)">≈ ${cleRoutine === "quantique" ? 8 : jour.pieges ? 10 : 12} minutes</small></summary>
+      <div class="content">${jour.apprendre}${jour.pieges ? `<h3 class="partie">Points de vigilance et pièges</h3>${jour.pieges}` : ""}</div></details></section>`}
 
     <div class="navjour">${precedent}${suivant}</div>`;
   document.title = `Jour ${numero} · ${R.court} · Exercices et corrigés · RoutineSite`;
