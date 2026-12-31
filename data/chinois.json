@@ -1,0 +1,466 @@
+{
+"modules": [
+{
+"id": 1,
+"titre": "Les 4 tons, saluer"
+},
+{
+"id": 2,
+"titre": "Les sons difficiles, se présenter"
+},
+{
+"id": 3,
+"titre": "Nombres, âge et dates"
+},
+{
+"id": 4,
+"titre": "La famille"
+},
+{
+"id": 5,
+"titre": "Manger et commander"
+},
+{
+"id": 6,
+"titre": "Acheter, demander un prix"
+},
+{
+"id": 7,
+"titre": "L'heure et la journée"
+},
+{
+"id": 8,
+"titre": "Se déplacer"
+},
+{
+"id": 9,
+"titre": "Loisirs, envies, capacités"
+},
+{
+"id": 10,
+"titre": "Raconter, converser"
+},
+{
+"id": 11,
+"titre": "Bonus : parler de sciences"
+}
+],
+"jours": [
+{
+"n": 1,
+"module": 1,
+"titre": "Les 4 tons, saluer",
+"niveau": "Les 4 tons, saluer",
+"objectif": "Entendre les 4 tons et te présenter en 15 secondes.",
+"apprendre": "<p>Nǐ hǎo! : Bonjour ! Nǐ jiào shénme? : Comment tu t'appelles ? Nǐ hǎo! Wǒ jiào Mǎkè. : Bonjour ! Je m'appelle Marc. Nǐ ne? : Et toi ? Wǒ jiào Lǐ Nà. : Je m'appelle Li Na. Zàijiàn, Lǐ Nà! : Au revoir, Li Na ! Zàijiàn! : Au revoir !</p><p>Zhōngguó : la Chine ; lǎoshī : professeur ; zàijiàn : au revoir ; nǐhǎo : bonjour</p><p>Deux 3ᵉˢ tons de suite. Le premier devient un 2ᵉ ton. On écrit <b lang=\"zh-Latn\">nǐ hǎo</b>, on dit <b lang=\"zh-Latn\">ní hǎo</b>. Le pinyin garde le ton d'origine, et la mélodie dessinée au-dessus montre toujours le ton que tu entends.</p>"
+},
+{
+"n": 2,
+"module": 1,
+"titre": "Comment vas-tu ?",
+"niveau": "Les 4 tons, saluer",
+"objectif": "Demander des nouvelles et répondre.",
+"apprendre": "<p>Nǐ hǎo ma? : Comment vas-tu ? Wǒ hěn hǎo, xièxie! Nǐ ne? : Je vais bien, merci ! Et toi ? Wǒ yě hěn hǎo. : Moi aussi, je vais bien. Nǐ máng ma? : Tu es occupée ? Wǒ bù máng. : Je ne suis pas occupée. Hǎo, zàijiàn! : Bon, au revoir ! Míngtiān jiàn! : À demain !</p><p>hěn hǎo : très bien ; xièxie : merci ; bù máng : pas occupé ; míngtiān : demain ; wǒ : je, moi ; nǐ : tu, toi</p><p>Poser une question avec ma. Ajoute <b lang=\"zh-Latn\">ma</b> à la fin d'une phrase, sans rien changer d'autre. <b lang=\"zh-Latn\">Nǐ máng</b> : tu es occupé. <b lang=\"zh-Latn\">Nǐ máng ma?</b> : es-tu occupé ? Et devant un adjectif, le chinois met <b lang=\"zh-Latn\">hěn</b> (très) là où le français met « être » : <b lang=\"zh-Latn\">wǒ hěn hǎo</b>.</p>"
+},
+{
+"n": 3,
+"module": 1,
+"titre": "Les mots de la politesse",
+"niveau": "Les 4 tons, saluer",
+"objectif": "Saluer un professeur, remercier, répondre « de rien ».",
+"apprendre": "<p>Zǎoshang hǎo! : Bonjour ! (le matin) Lǎoshī hǎo! : Bonjour, professeur ! Qǐng jìn. : Entre, je t'en prie. Xièxie lǎoshī! : Merci, professeur ! Bú kèqi. : De rien. Qǐng zuò. : Assieds-toi, je t'en prie. Lǎoshī, zàijiàn! : Au revoir, professeur !</p><p>zǎoshang : le matin ; lǎoshī : professeur ; qǐng jìn : entrez ; qǐng zuò : asseyez-vous ; bú kèqi : de rien ; wǎnshang : le soir</p><p>Le mot bù change de ton. <b lang=\"zh-Latn\">Bù</b> (ne… pas) est au 4ᵉ ton : <b lang=\"zh-Latn\">bù máng</b>. Devant un autre 4ᵉ ton, il passe au 2ᵉ : <b lang=\"zh-Latn\">bú kèqi</b>. Ici, on l'écrit toujours comme il se prononce. Pour saluer quelqu'un, dis son titre puis <b lang=\"zh-Latn\">hǎo</b> : <b lang=\"zh-Latn\">lǎoshī hǎo</b>.</p>"
+},
+{
+"n": 4,
+"module": 1,
+"titre": "S'excuser, faire connaissance",
+"niveau": "Les 4 tons, saluer",
+"objectif": "Dire pardon, dire qui tu es, dire « enchanté ».",
+"apprendre": "<p>Duìbuqǐ! : Pardon ! Méi guānxi. : Ce n'est pas grave. Nǐ shì Lǐ lǎoshī ma? : Vous êtes le professeur Li ? Bú shì, wǒ shì xuésheng. : Non, je suis élève. Nǐ jiào shénme míngzi? : Comment t'appelles-tu ? Wǒ jiào Lǐ Nà. : Je m'appelle Li Na. Hěn gāoxìng rènshi nǐ! : Enchanté !</p><p>duìbuqǐ : pardon ; méi guānxi : ce n'est pas grave ; xuésheng : élève ; míngzi : nom, prénom ; gāoxìng : content ; rènshi : connaître</p><p>Être, c'est shì. <b lang=\"zh-Latn\">Wǒ shì xuésheng</b> : je suis élève. <b lang=\"zh-Latn\">Shì</b> sert entre deux noms, jamais devant un adjectif : pour « je suis content », dis <b lang=\"zh-Latn\">wǒ hěn gāoxìng</b>. Pour répondre non, répète le verbe avec <b lang=\"zh-Latn\">bù</b> : <b lang=\"zh-Latn\">bú shì</b>.</p>"
+},
+{
+"n": 5,
+"module": 1,
+"titre": "Bilan : première rencontre",
+"niveau": "Les 4 tons, saluer",
+"objectif": "Répondre à 5 questions posées en chinois.",
+"apprendre": "<p>Nǐ hǎo! Nǐ jiào shénme míngzi? : Bonjour ! Comment t'appelles-tu ? Nǐ hǎo! Wǒ jiào Mǎkè. : Bonjour ! Je m'appelle Marc. Hěn gāoxìng rènshi nǐ! : Enchantée ! Wǒ yě hěn gāoxìng. : Moi aussi. Nǐ shì xuésheng ma? : Es-tu élève ? Shì, wǒ shì xuésheng. : Oui, je suis élève. Míngtiān jiàn! : À demain !</p><p>wǒmen : nous ; nǐmen : vous ; tāmen : ils, eux ; dàjiā : tout le monde ; péngyou : ami ; xuésheng : élève</p><p>Dire oui. Il n'y a pas de mot unique pour « oui ». On reprend le verbe de la question. <b lang=\"zh-Latn\">Nǐ shì xuésheng ma?</b> : <b lang=\"zh-Latn\">shì</b>. <b lang=\"zh-Latn\">Nǐ máng ma?</b> : <b lang=\"zh-Latn\">máng</b>, ou <b lang=\"zh-Latn\">bù máng</b>. Ajoute <b lang=\"zh-Latn\">men</b> pour le pluriel des personnes : <b lang=\"zh-Latn\">wǒmen</b>, nous.</p>"
+},
+{
+"n": 6,
+"module": 2,
+"titre": "Les sons zh, ch, sh, r",
+"niveau": "Les sons difficiles, se présenter",
+"objectif": "Dire ta nationalité.",
+"apprendre": "<p>Nǐ shì nǎ guó rén? : De quel pays es-tu ? Wǒ shì Fǎguó rén. Nǐ ne? : Je suis français. Et toi ? Wǒ shì Zhōngguó rén. : Je suis chinoise. Nǐ shì lǎoshī ma? : Es-tu professeur ? Bú shì, wǒ shì xuésheng. : Non, je suis élève. Wǒ yě shì xuésheng. : Moi aussi, je suis élève. Rènshi nǐ hěn gāoxìng! : Ravie de te connaître !</p><p>Fǎguó : la France ; Zhōngguó : la Chine ; Měiguó : les États-Unis ; Yīngguó : l'Angleterre ; Rìběn : le Japon ; nǎ guó : quel pays</p><p>La langue relevée. Pour <b lang=\"zh-Latn\">zh, ch, sh, r</b>, relève le bout de la langue vers le palais, comme pour un r anglais, et garde-la là. Pour la nationalité, dis le pays puis <b lang=\"zh-Latn\">rén</b> (personne) : <b lang=\"zh-Latn\">Fǎguó rén</b>, français ou française.</p>"
+},
+{
+"n": 7,
+"module": 2,
+"titre": "Les sons j, q, x",
+"niveau": "Les sons difficiles, se présenter",
+"objectif": "Dire quelles langues tu parles.",
+"apprendre": "<p>Nǐ huì shuō Zhōngwén ma? : Sais-tu parler chinois ? Wǒ huì shuō yìdiǎn Zhōngwén. : Je parle un peu chinois. Nǐ shuō de hěn hǎo! : Tu parles très bien ! Xièxie! Nǐ huì shuō Fǎyǔ ma? : Merci ! Sais-tu parler français ? Bú huì, wǒ xuéxí Yīngyǔ. : Non, j'apprends l'anglais. Wǒ zài xuéxí Zhōngwén. : Je suis en train d'apprendre le chinois. Jiāyóu! : Courage !</p><p>Zhōngwén : le chinois ; Fǎyǔ : le français ; Yīngyǔ : l'anglais ; xuéxí : apprendre, étudier ; yìdiǎn : un peu ; jiāyóu : courage !</p><p>La langue en bas. Pour <b lang=\"zh-Latn\">j, q, x</b>, fais l'inverse de zh, ch, sh : le bout de la langue touche les dents du bas et tu souris. <b lang=\"zh-Latn\">Huì</b> veut dire « savoir faire » quelque chose qu'on a appris : <b lang=\"zh-Latn\">wǒ huì shuō Zhōngwén</b>.</p>"
+},
+{
+"n": 8,
+"module": 2,
+"titre": "Les sons z, c, s",
+"niveau": "Les sons difficiles, se présenter",
+"objectif": "Dire où tu habites.",
+"apprendre": "<p>Nǐ zhù zài nǎlǐ? : Où habites-tu ? Wǒ zhù zài Bālí. : J'habite à Paris. Bālí hěn piàoliang! : Paris est très beau ! Shì de. Nǐ jiā zài nǎlǐ? : Oui. Où est ta maison ? Wǒ jiā zài Běijīng. : Ma maison est à Pékin. Běijīng dà ma? : Pékin est grand ? Běijīng hěn dà, rén hěn duō. : Pékin est très grand, il y a beaucoup de monde.</p><p>Bālí : Paris ; Běijīng : Pékin ; Shànghǎi : Shanghai ; chéngshì : ville ; piàoliang : beau, belle ; nǎlǐ : où</p><p>Où ?. <b lang=\"zh-Latn\">Zài</b> veut dire « être quelque part », <b lang=\"zh-Latn\">nǎlǐ</b> veut dire « où ». Le mot interrogatif reste à la place de la réponse : <b lang=\"zh-Latn\">nǐ jiā zài nǎlǐ?</b>, <b lang=\"zh-Latn\">wǒ jiā zài Bālí</b>. La phrase ne change pas d'ordre.</p>"
+},
+{
+"n": 9,
+"module": 2,
+"titre": "Le son ü, parler de ce qu'on fait",
+"niveau": "Les sons difficiles, se présenter",
+"objectif": "Dire ton école ou ton métier.",
+"apprendre": "<p>Nǐ zuò shénme gōngzuò? : Quel est ton travail ? Wǒ shì xuésheng, wǒ zài shàng gāozhōng. : Je suis élève, je suis au lycée. Nǐ xǐhuan xuéxiào ma? : Aimes-tu l'école ? Xǐhuan, wǒ de lǎoshī hěn hǎo. : Oui, mes professeurs sont très bien. Nǐ ne? : Et toi ? Wǒ shì yīshēng, zài yīyuàn gōngzuò. : Je suis médecin, je travaille à l'hôpital. Wǒ hěn máng! : Je suis très occupée !</p><p>gōngzuò : travail, travailler ; gāozhōng : lycée ; chūzhōng : collège ; yīshēng : médecin ; yīyuàn : hôpital ; xuéxiào : école</p><p>Le mot de. <b lang=\"zh-Latn\">De</b> relie le possesseur à la chose, dans l'ordre inverse du français : <b lang=\"zh-Latn\">wǒ de lǎoshī</b>, mon professeur. Le lieu se place avant le verbe : <b lang=\"zh-Latn\">zài yīyuàn gōngzuò</b>, travailler à l'hôpital. Le <b lang=\"zh-Latn\">ü</b> est le u de « lune » ; après j, q, x, y, il s'écrit u.</p>"
+},
+{
+"n": 10,
+"module": 2,
+"titre": "Bilan : se présenter",
+"niveau": "Les sons difficiles, se présenter",
+"objectif": "Tenir une présentation complète.",
+"apprendre": "<p>Nǐ hǎo! Qǐng jièshào yíxià nǐ zìjǐ. : Bonjour ! Présente-toi, s'il te plaît. Dàjiā hǎo! Wǒ jiào Mǎkè. : Bonjour à tous ! Je m'appelle Marc. Wǒ shì Fǎguó rén, zhù zài Bālí. : Je suis français, j'habite à Paris. Wǒ shì xuésheng, zài xuéxí Zhōngwén. : Je suis élève, j'apprends le chinois. Nǐ wèishénme xuéxí Zhōngwén? : Pourquoi apprends-tu le chinois ? Yīnwèi wǒ xǐhuan Zhōngguó. : Parce que j'aime la Chine. Tài hǎo le! : Formidable !</p><p>jièshào : présenter ; zìjǐ : soi-même ; dàjiā : tout le monde ; wèishénme : pourquoi ; yīnwèi : parce que ; tài hǎo le : formidable</p><p>Le mot yī change de ton. <b lang=\"zh-Latn\">Yī</b> (un) est au 1ᵉʳ ton quand on compte. Devant un 4ᵉ ton, il passe au 2ᵉ : <b lang=\"zh-Latn\">yíxià</b>. Devant les autres tons, il passe au 4ᵉ : <b lang=\"zh-Latn\">yìdiǎn</b>. La mélodie au-dessus te le montre à chaque fois.</p>"
+},
+{
+"n": 11,
+"module": 3,
+"titre": "Compter jusqu'à 10",
+"niveau": "Nombres, âge et dates",
+"objectif": "Dire un numéro de téléphone.",
+"apprendre": "<p>Nǐ de diànhuà hàomǎ shì duōshao? : Quel est ton numéro de téléphone ? Wǒ de hàomǎ shì liù èr bā jiǔ sì. : Mon numéro est le 6 2 8 9 4. Liù èr bā qī sì? : 6 2 8 7 4 ? Bú shì qī, shì jiǔ. : Pas 7, c'est 9. Liù èr bā jiǔ sì, duì ma? : 6 2 8 9 4, c'est ça ? Duì! : C'est ça ! Xièxie, wǒ gěi nǐ dǎ diànhuà. : Merci, je t'appellerai.</p><p>yī : un ; èr : deux ; sān : trois ; sì : quatre ; wǔ : cinq ; liù : six ; qī : sept ; bā : huit ; jiǔ : neuf ; shí : dix</p><p>Au téléphone. Pour dicter un numéro, beaucoup de Chinois disent <b lang=\"zh-Latn\">yāo</b> au lieu de <b lang=\"zh-Latn\">yī</b>, car <b lang=\"zh-Latn\">yī</b> se confond facilement avec <b lang=\"zh-Latn\">qī</b> (sept). Entraîne-toi à opposer <b lang=\"zh-Latn\">sì</b> (quatre) et <b lang=\"zh-Latn\">shí</b> (dix) : langue plate, puis langue relevée.</p>"
+},
+{
+"n": 12,
+"module": 3,
+"titre": "Les nombres jusqu'à 99, l'âge",
+"niveau": "Nombres, âge et dates",
+"objectif": "Dire et demander l'âge.",
+"apprendre": "<p>Nǐ duō dà? : Quel âge as-tu ? Wǒ shíwǔ suì. : J'ai 15 ans. Nǐ de péngyou ne? : Et ton ami ? Tā shíliù suì. : Il a 16 ans. Nǐ de lǎoshī duō dà? : Quel âge a ton professeur ? Tā sìshíbā suì. : Il a 48 ans. Wǒ èrshísān suì. : J'ai 23 ans. Nǐ hěn niánqīng! : Tu es jeune !</p><p>shíwǔ : 15 ; shíliù : 16 ; èrshí : 20 ; èrshísān : 23 ; sìshíbā : 48 ; jiǔshíjiǔ : 99 ; niánqīng : jeune</p><p>Les nombres se construisent. 11 se dit dix-un, <b lang=\"zh-Latn\">shíyī</b> ; 20 se dit deux-dix, <b lang=\"zh-Latn\">èrshí</b> ; 48 se dit quatre-dix-huit, <b lang=\"zh-Latn\">sìshíbā</b>. Avec dix mots, tu comptes jusqu'à 99. Pour l'âge, pas de verbe : <b lang=\"zh-Latn\">wǒ shíwǔ suì</b>, « moi quinze ans ».</p>"
+},
+{
+"n": 13,
+"module": 3,
+"titre": "Les jours et la date",
+"niveau": "Nombres, âge et dates",
+"objectif": "Dire quel jour on est.",
+"apprendre": "<p>Jīntiān jǐ hào? : Le combien sommes-nous ? Jīntiān wǔ yuè sān hào. : Nous sommes le 3 mai. Jīntiān xīngqī jǐ? : Quel jour sommes-nous ? Jīntiān xīngqīwǔ. : Nous sommes vendredi. Míngtiān shì xīngqīliù! : Demain, c'est samedi ! Tài hǎo le, míngtiān méiyǒu kè. : Super, demain il n'y a pas cours. Xīngqīyī jiàn! : À lundi !</p><p>jīntiān : aujourd'hui ; míngtiān : demain ; zuótiān : hier ; xīngqīyī : lundi ; xīngqīwǔ : vendredi ; xīngqītiān : dimanche</p><p>Du plus grand au plus petit. La date va du mois au jour : <b lang=\"zh-Latn\">wǔ yuè sān hào</b>, « cinq mois trois numéro ». Les mois et les jours sont numérotés : janvier est <b lang=\"zh-Latn\">yī yuè</b>, lundi est <b lang=\"zh-Latn\">xīngqīyī</b>. Seul dimanche change : <b lang=\"zh-Latn\">xīngqītiān</b>.</p>"
+},
+{
+"n": 14,
+"module": 3,
+"titre": "L'anniversaire",
+"niveau": "Nombres, âge et dates",
+"objectif": "Dire ta date de naissance, inviter, souhaiter.",
+"apprendre": "<p>Nǐ de shēngrì shì jǐ yuè jǐ hào? : Quelle est la date de ton anniversaire ? Wǒ de shēngrì shì shí yuè èr hào. : Mon anniversaire est le 2 octobre. Shì xià ge xīngqī! : C'est la semaine prochaine ! Duì, nǐ lái wǒ jiā ma? : Oui, tu viens chez moi ? Hǎo a! Wǒ yídìng lái. : D'accord ! Je viendrai, c'est sûr. Wǒmen yìqǐ chī dàngāo. : On mangera un gâteau ensemble. Zhù nǐ shēngrì kuàilè! : Joyeux anniversaire !</p><p>shēngrì : anniversaire ; kuàilè : joyeux ; dàngāo : gâteau ; lǐwù : cadeau ; yìqǐ : ensemble ; yídìng : certainement</p><p>Le petit mot jǐ. <b lang=\"zh-Latn\">Jǐ</b> veut dire « combien » pour un petit nombre, ou un numéro : <b lang=\"zh-Latn\">jǐ yuè jǐ hào</b>, quel mois, quel jour. Pour un grand nombre ou un prix, on dit <b lang=\"zh-Latn\">duōshao</b>. Le mot <b lang=\"zh-Latn\">zhù</b> (souhaiter) ouvre tous les vœux.</p>"
+},
+{
+"n": 15,
+"module": 3,
+"titre": "Bilan : nombres, âge et dates",
+"niveau": "Nombres, âge et dates",
+"objectif": "Répondre à des questions avec des nombres.",
+"apprendre": "<p>Mǎkè, nǐ jīnnián duō dà? : Marc, quel âge as-tu cette année ? Wǒ jīnnián shíwǔ suì. : J'ai 15 ans. Nǐ shì nǎ nián chūshēng de? : En quelle année es-tu né ? Wǒ shì èr líng yī yī nián chūshēng de. : Je suis né en 2011. Jīntiān shì jǐ yuè jǐ hào? : Quelle est la date d'aujourd'hui ? Jīntiān shì liù yuè shí hào. : Nous sommes le 10 juin. Nà míngtiān shì xīngqī jǐ? : Alors, demain, c'est quel jour ? Míngtiān shì xīngqīsì. : Demain, c'est jeudi.</p><p>jīnnián : cette année ; qùnián : l'année dernière ; míngnián : l'année prochaine ; chūshēng : naître ; yīyuè : janvier ; shíèryuè : décembre</p><p>Les années chiffre par chiffre. 2011 se dit « deux zéro un un année » : <b lang=\"zh-Latn\">èr líng yī yī nián</b>. Ici, <b lang=\"zh-Latn\">yī</b> garde son 1ᵉʳ ton, comme dans tous les numéros. L'ordre complet est année, mois, jour, puis jour de la semaine.</p>"
+},
+{
+"n": 16,
+"module": 4,
+"titre": "Ma famille",
+"niveau": "La famille",
+"objectif": "Dire qui compose ta famille.",
+"apprendre": "<p>Nǐ jiā yǒu jǐ kǒu rén? : Combien êtes-vous dans ta famille ? Wǒ jiā yǒu sì kǒu rén. : Nous sommes quatre. Dōu yǒu shuí? : Qui y a-t-il ? Bàba, māma, mèimei hé wǒ. : Papa, maman, ma petite sœur et moi. Nǐ yǒu gēge ma? : As-tu un grand frère ? Méiyǒu, wǒ méiyǒu gēge. : Non, je n'ai pas de grand frère. Wǒ yǒu yí ge dìdi. : Moi, j'ai un petit frère.</p><p>bàba : papa ; māma : maman ; gēge : grand frère ; jiějie : grande sœur ; dìdi : petit frère ; mèimei : petite sœur</p><p>Avoir et ne pas avoir. <b lang=\"zh-Latn\">Yǒu</b> (avoir) ne se met jamais avec <b lang=\"zh-Latn\">bù</b>. On dit <b lang=\"zh-Latn\">méiyǒu</b> : <b lang=\"zh-Latn\">wǒ méiyǒu gēge</b>. Et le chinois distingue toujours l'aîné du cadet : <b lang=\"zh-Latn\">gēge</b> ou <b lang=\"zh-Latn\">dìdi</b>, <b lang=\"zh-Latn\">jiějie</b> ou <b lang=\"zh-Latn\">mèimei</b>. La deuxième syllabe est légère, sans ton.</p>"
+},
+{
+"n": 17,
+"module": 4,
+"titre": "Décrire quelqu'un",
+"niveau": "La famille",
+"objectif": "Dire comment est une personne.",
+"apprendre": "<p>Zhè shì shuí? : Qui est-ce ? Zhè shì wǒ mèimei. : C'est ma petite sœur. Tā hěn kěài! : Elle est mignonne ! Tā jīnnián bā suì. : Elle a 8 ans. Tā gāo ma? : Est-elle grande ? Bù gāo, kěshì tā pǎo de hěn kuài. : Non, mais elle court très vite. Tā de tóufa hěn cháng. : Elle a les cheveux longs.</p><p>kěài : mignon ; tóufa : cheveux ; yǎnjing : yeux ; kěshì : mais ; gāo : grand ; ǎi : petit de taille</p><p>Verbe, de, adjectif. Pour dire comment on fait une action, place <b lang=\"zh-Latn\">de</b> après le verbe : <b lang=\"zh-Latn\">pǎo de hěn kuài</b>, « courir au point très vite ». Avec les proches, on peut enlever le <b lang=\"zh-Latn\">de</b> du possessif : <b lang=\"zh-Latn\">wǒ mèimei</b>, ma petite sœur. « Qui » se dit <b lang=\"zh-Latn\">shuí</b> ; tu entendras aussi <b lang=\"zh-Latn\">shéi</b>, c'est le même mot.</p>"
+},
+{
+"n": 18,
+"module": 4,
+"titre": "Les métiers des parents",
+"niveau": "La famille",
+"objectif": "Dire où et comment ils travaillent.",
+"apprendre": "<p>Nǐ bàba zuò shénme gōngzuò? : Quel est le travail de ton père ? Tā shì gōngchéngshī. : Il est ingénieur. Nǐ māma yě gōngzuò ma? : Ta mère travaille aussi ? Tā zài yínháng gōngzuò. : Elle travaille dans une banque. Tāmen máng ma? : Sont-ils occupés ? Hěn máng, měitiān qī diǎn chūmén. : Très, ils partent tous les jours à 7 heures. Wǒ bàba shì sījī. : Mon père est chauffeur.</p><p>gōngchéngshī : ingénieur ; yínháng : banque ; sījī : chauffeur ; hùshi : infirmier ; měitiān : tous les jours ; chūmén : sortir</p><p>Il et elle sonnent pareil. <b lang=\"zh-Latn\">Tā</b> veut dire « il » ou « elle » : à l'oral, seul le contexte fait la différence. Le temps se place avant le verbe : <b lang=\"zh-Latn\">měi tiān qī diǎn chūmén</b>, « chaque jour sept heures sortir ».</p>"
+},
+{
+"n": 19,
+"module": 4,
+"titre": "Les animaux de la maison",
+"niveau": "La famille",
+"objectif": "Compter avec le bon petit mot.",
+"apprendre": "<p>Nǐ jiā yǒu xiǎo dòngwù ma? : As-tu un animal chez toi ? Yǒu, wǒmen yǒu yì zhī māo. : Oui, nous avons un chat. Tā jiào shénme míngzi? : Comment s'appelle-t-il ? Tā jiào Mīmī. : Il s'appelle Mimi. Wǒ nǎinai yǒu liǎng zhī gǒu. : Ma grand-mère a deux chiens. Wǒ xiǎng kànkan nǐ de gǒu! : J'aimerais voir tes chiens ! Zhōumò lái wǒ jiā ba. : Viens chez moi ce week-end.</p><p>māo : chat ; gǒu : chien ; dòngwù : animal ; yéye : grand-père ; nǎinai : grand-mère ; zhōumò : week-end</p><p>Les classificateurs. Entre un nombre et un nom, il faut un petit mot : <b lang=\"zh-Latn\">yì zhī māo</b>, un chat ; <b lang=\"zh-Latn\">sì kǒu rén</b>, quatre personnes d'une famille. Si tu hésites, <b lang=\"zh-Latn\">ge</b> marche presque partout : <b lang=\"zh-Latn\">yí ge dìdi</b>. Et « deux » devant ce mot se dit <b lang=\"zh-Latn\">liǎng</b>, pas <b lang=\"zh-Latn\">èr</b>.</p>"
+},
+{
+"n": 20,
+"module": 4,
+"titre": "Bilan : parler de sa famille",
+"niveau": "La famille",
+"objectif": "Répondre à des questions sur tes proches.",
+"apprendre": "<p>Gěi wǒ kànkan nǐ de zhàopiàn. : Montre-moi tes photos. Hǎo, zhè shì wǒ de jiārén. : D'accord, voici ma famille. Zhè shì nǐ bàba ma? : C'est ton père ? Duì, tā wǔshí suì, tā hěn xǐhuan zuòfàn. : Oui, il a 50 ans, il aime beaucoup cuisiner. Nǐ zhǎng de xiàng shuí? : À qui ressembles-tu ? Wǒ xiàng māma. : Je ressemble à maman. Nǐ de jiā zhēn xìngfú! : Ta famille a l'air heureuse !</p><p>zhàopiàn : photo ; jiārén : les proches ; zuòfàn : cuisiner ; xìngfú : heureux ; zhēn : vraiment ; xiàng : ressembler</p><p>Adoucir avec un verbe doublé. <b lang=\"zh-Latn\">Kàn</b> veut dire regarder ; <b lang=\"zh-Latn\">kànkan</b>, jeter un coup d'œil. Doubler le verbe rend la demande plus légère et plus polie. La deuxième fois, la syllabe perd son ton.</p>"
+},
+{
+"n": 21,
+"module": 5,
+"titre": "Dire ce qu'on aime manger",
+"niveau": "Manger et commander",
+"objectif": "Parler de tes goûts.",
+"apprendre": "<p>Nǐ xǐhuan chī shénme? : Qu'aimes-tu manger ? Wǒ xǐhuan chī miàntiáo. : J'aime les nouilles. Nǐ xǐhuan chī yú ma? : Aimes-tu le poisson ? Bú tài xǐhuan. : Pas trop. Nà nǐ xǐhuan hē shénme? : Et qu'aimes-tu boire ? Wǒ zuì xǐhuan hē chá. : Ce que je préfère, c'est le thé. Wǒ yě shì! : Moi aussi !</p><p>miàntiáo : nouilles ; mǐfàn : riz ; shuǐguǒ : fruits ; shūcài : légumes ; jīròu : poulet ; niúnǎi : lait</p><p>Garder le verbe. En chinois, on aime « manger des nouilles », pas « les nouilles » : <b lang=\"zh-Latn\">wǒ xǐhuan chī miàntiáo</b>. Même chose pour boire, <b lang=\"zh-Latn\">hē</b>. Pour « préférer », ajoute <b lang=\"zh-Latn\">zuì</b> (le plus) : <b lang=\"zh-Latn\">zuì xǐhuan</b>.</p>"
+},
+{
+"n": 22,
+"module": 5,
+"titre": "J'ai faim !",
+"niveau": "Manger et commander",
+"objectif": "Proposer d'aller manger.",
+"apprendre": "<p>Nǐ è ma? : As-tu faim ? Wǒ hěn è, yě hěn kě. : J'ai très faim, et soif aussi. Wǒmen qù chīfàn ba. : Allons manger. Qù nǎlǐ chī? : On va manger où ? Nà jiā fànguǎn hěn hǎochī. : Ce restaurant est très bon. Hǎo, wǒmen zǒu ba! : D'accord, allons-y ! Wǒ qǐng nǐ chīfàn. : Je t'invite.</p><p>fànguǎn : restaurant ; hǎochī : bon à manger ; hǎohē : bon à boire ; zǎofàn : petit déjeuner ; wǔfàn : déjeuner ; wǎnfàn : dîner</p><p>Proposer avec ba. <b lang=\"zh-Latn\">Ba</b> à la fin d'une phrase en fait une proposition : <b lang=\"zh-Latn\">wǒmen zǒu ba</b>, allons-y. Celui qui dit <b lang=\"zh-Latn\">wǒ qǐng nǐ</b> (je t'invite) paie pour tout le monde.</p>"
+},
+{
+"n": 23,
+"module": 5,
+"titre": "Commander au restaurant",
+"niveau": "Manger et commander",
+"objectif": "Appeler le serveur et passer commande.",
+"apprendre": "<p>Nǐmen hǎo! Jǐ wèi? : Bonjour ! Combien êtes-vous ? Liǎng ge rén. : Deux personnes. Qǐng zuò, zhè shì càidān. : Asseyez-vous, voici la carte. Fúwùyuán, wǒ yào diǎncài! : S'il vous plaît, je voudrais commander ! Wǒ yào yì wǎn niúròu miàn. : Je voudrais un bol de nouilles au bœuf. Yào hē shénme? : Et comme boisson ? Yì bēi lǜchá, xièxie. : Un thé vert, merci. Hǎo, qǐng děng yíxià. : Bien, un instant s'il vous plaît.</p><p>fúwùyuán : serveur ; càidān : la carte ; niúròu : bœuf ; lǜchá : thé vert ; yì bēi : un verre de ; yì wǎn : un bol de</p><p>Commander sans détour. On appelle le serveur à voix haute, <b lang=\"zh-Latn\">fúwùyuán</b>, et c'est poli. <b lang=\"zh-Latn\">Wǒ yào</b> (je veux) est la formule normale pour commander, elle n'a rien de brusque. Les contenants servent de classificateurs : <b lang=\"zh-Latn\">yì bēi chá</b>, <b lang=\"zh-Latn\">yì wǎn mǐfàn</b>.</p>"
+},
+{
+"n": 24,
+"module": 5,
+"titre": "Le goût, l'addition",
+"niveau": "Manger et commander",
+"objectif": "Donner ton avis et payer.",
+"apprendre": "<p>Wèidao zěnmeyàng? : Comment trouvez-vous le goût ? Hěn hǎochī, kěshì yǒudiǎn là. : C'est très bon, mais un peu épicé. Nǐ bù néng chī là ma? : Vous ne mangez pas épicé ? Néng chī yìdiǎn. : Un peu, si. Hái yào biéde ma? : Désirez-vous autre chose ? Bú yào le, xièxie. Mǎidān! : Non merci. L'addition ! Yígòng liùshí kuài. : Soixante yuans en tout. Kěyǐ shuā kǎ ma? : Puis-je payer par carte ? Kěyǐ. : Oui.</p><p>wèidao : goût ; zěnmeyàng : comment ; yǒudiǎn : un peu (trop) ; mǎidān : l'addition ; yígòng : en tout ; kěyǐ : pouvoir, d'accord</p><p>Deux façons de dire « un peu ». <b lang=\"zh-Latn\">Yǒudiǎn</b> se met devant un adjectif et exprime souvent un petit reproche : <b lang=\"zh-Latn\">yǒudiǎn là</b>, un peu trop épicé. <b lang=\"zh-Latn\">Yìdiǎn</b> vient après le verbe : <b lang=\"zh-Latn\">chī yìdiǎn</b>, manger un peu.</p>"
+},
+{
+"n": 25,
+"module": 5,
+"titre": "Bilan : au restaurant",
+"niveau": "Manger et commander",
+"objectif": "Commander de l'arrivée à l'addition.",
+"apprendre": "<p>Nǐ xiǎng chī shénme? : Que veux-tu manger ? Wǒ xiǎng chī jiǎozi. : J'aimerais des raviolis. Hǎo, lái èrshí ge jiǎozi hé yì wǎn tāng. : Bien, vingt raviolis et un bol de soupe. Búyào tài là. : Pas trop épicé. Nǐ huì yòng kuàizi ma? : Sais-tu te servir de baguettes ? Huì, kěshì yòng de bù hǎo. : Oui, mais pas bien. Méi guānxi, mànmàn chī! : Ce n'est pas grave, prends ton temps !</p><p>jiǎozi : raviolis ; bāozi : brioche farcie ; kuàizi : baguettes ; sháozi : cuillère ; tāng : soupe ; mànmàn : doucement</p><p>Bon appétit. <b lang=\"zh-Latn\">Mànmàn chī</b>, « mange lentement », est ce qu'on dit à quelqu'un qui commence ou continue son repas. Beaucoup de noms d'objets finissent par <b lang=\"zh-Latn\">zi</b>, sans ton : <b lang=\"zh-Latn\">jiǎozi, kuàizi, sháozi</b>.</p>"
+},
+{
+"n": 26,
+"module": 6,
+"titre": "C'est combien ?",
+"niveau": "Acheter, demander un prix",
+"objectif": "Demander un prix et réagir.",
+"apprendre": "<p>Zhège duōshao qián? : C'est combien ? Sānshíwǔ kuài. : Trente-cinq yuans. Tài guì le! : C'est trop cher ! Zhège piányi, èrshí kuài. : Celui-ci est bon marché, vingt yuans. Hǎo, wǒ mǎi zhège. : Bien, je prends celui-ci. Hái yào shénme? : Et avec ceci ? Bú yào le, xièxie. : Rien d'autre, merci.</p><p>zhège : celui-ci ; nàge : celui-là ; duōshao qián : combien (prix) ; piányi : bon marché ; guì : cher ; mǎi : acheter</p><p>Tài… le. Pour dire « trop », encadre l'adjectif : <b lang=\"zh-Latn\">tài guì le</b>, trop cher ; <b lang=\"zh-Latn\">tài dà le</b>, trop grand. La monnaie s'appelle officiellement <b lang=\"zh-Latn\">yuán</b>, mais à l'oral tout le monde dit <b lang=\"zh-Latn\">kuài</b>.</p>"
+},
+{
+"n": 27,
+"module": 6,
+"titre": "Au marché",
+"niveau": "Acheter, demander un prix",
+"objectif": "Négocier et choisir une quantité.",
+"apprendre": "<p>Píngguǒ zěnme mài? : À combien sont les pommes ? Bā kuài yì jīn. : Huit yuans la livre. Kěyǐ piányi yìdiǎn ma? : Vous pouvez baisser un peu ? Hǎo ba, qī kuài. : Bon, d'accord, sept. Wǒ yào liǎng jīn. : J'en veux deux livres. Xiāngjiāo yào ma? Hěn tián! : Et des bananes ? Elles sont bien sucrées ! Hǎo, zài lái yì jīn xiāngjiāo. : D'accord, ajoutez une livre de bananes.</p><p>píngguǒ : pomme ; xiāngjiāo : banane ; xīguā : pastèque ; pútao : raisin ; tián : sucré ; mài : vendre</p><p>Deux verbes à ne pas confondre. <b lang=\"zh-Latn\">Mǎi</b> (3ᵉ ton) veut dire acheter, <b lang=\"zh-Latn\">mài</b> (4ᵉ ton) veut dire vendre. Seul le ton les sépare ! Au marché, on compte en <b lang=\"zh-Latn\">jīn</b> : un demi-kilo. Négocier est normal au marché, pas au supermarché.</p>"
+},
+{
+"n": 28,
+"module": 6,
+"titre": "Acheter un vêtement",
+"niveau": "Acheter, demander un prix",
+"objectif": "Parler des couleurs et des tailles.",
+"apprendre": "<p>Nǐ xiǎng mǎi shénme? : Que voulez-vous acheter ? Wǒ xiǎng mǎi yí jiàn yīfu. : Je voudrais acheter un vêtement. Nǐ xǐhuan shénme yánsè? : Quelle couleur aimez-vous ? Wǒ xǐhuan lánsè. : J'aime le bleu. Zhè jiàn zěnmeyàng? : Que dites-vous de celui-ci ? Yǒudiǎn dà, yǒu xiǎo de ma? : Un peu grand, vous avez plus petit ? Yǒu, nǐ shìshi. : Oui, essayez-le. Hěn héshì, wǒ mǎi le! : Il me va bien, je le prends !</p><p>yīfu : vêtement ; yánsè : couleur ; lánsè : bleu ; hóngsè : rouge ; hēisè : noir ; báisè : blanc ; héshì : qui convient</p><p>Le nom peut disparaître. <b lang=\"zh-Latn\">Xiǎo de</b>, « petit de », suffit pour dire « un petit » quand on sait de quoi on parle. <b lang=\"zh-Latn\">Hóng de</b>, le rouge. Pour les vêtements du haut, le classificateur est <b lang=\"zh-Latn\">jiàn</b> ; pour les pantalons, <b lang=\"zh-Latn\">tiáo</b>.</p>"
+},
+{
+"n": 29,
+"module": 6,
+"titre": "Chaussures et réductions",
+"niveau": "Acheter, demander un prix",
+"objectif": "Les nombres au-dessus de 100.",
+"apprendre": "<p>Qǐngwèn, yǒu xiézi ma? : Excusez-moi, avez-vous des chaussures ? Yǒu, nǐ chuān duō dà de? : Oui, quelle est votre pointure ? Sìshíèr hào. : Du 42. Zhè shuāng liǎngbǎi bāshí kuài. : Cette paire est à 280 yuans. Kěyǐ dǎzhé ma? : Vous faites une réduction ? Jīntiān dǎ bā zhé. : Aujourd'hui, 20 % de réduction. Kěyǐ yòng shǒujī fù qián ma? : Puis-je payer avec mon téléphone ? Dāngrán kěyǐ. : Bien sûr.</p><p>qǐngwèn : excusez-moi (question) ; xiézi : chaussures ; yìbǎi : cent ; yìqiān : mille ; dǎzhé : faire une réduction ; shǒujī : téléphone portable ; dāngrán : bien sûr</p><p>Attention aux réductions. <b lang=\"zh-Latn\">Dǎ bā zhé</b> veut dire qu'on paie 8 dixièmes du prix, donc 20 % de réduction, et non 80 %. <b lang=\"zh-Latn\">Dǎ wǔ zhé</b>, c'est moitié prix. Pour poser une question à un inconnu, commence par <b lang=\"zh-Latn\">qǐngwèn</b>.</p>"
+},
+{
+"n": 30,
+"module": 6,
+"titre": "Bilan : acheter un cadeau",
+"niveau": "Acheter, demander un prix",
+"objectif": "Mener un achat complet.",
+"apprendre": "<p>Huānyíng guānglín! : Bienvenue ! Wǒ xiǎng mǎi yí ge lǐwù. : Je voudrais acheter un cadeau. Sòng gěi shuí? : C'est pour qui ? Sòng gěi wǒ māma. : Pour ma mère. Zhè tiáo wéijīn hěn piàoliang. : Cette écharpe est très jolie. Duōshao qián? Yǒu hóngsè de ma? : Combien coûte-t-elle ? Vous l'avez en rouge ? Yǒu, yìbǎi èrshí kuài. : Oui, 120 yuans. Hǎo, wǒ yào hóngsè de. : Très bien, je prends la rouge.</p><p>huānyíng : bienvenue ; lǐwù : cadeau ; wéijīn : écharpe ; shāngdiàn : magasin ; chāoshì : supermarché ; sòng gěi : offrir à</p><p>Offrir à quelqu'un. <b lang=\"zh-Latn\">Sòng gěi</b> suivi de la personne : <b lang=\"zh-Latn\">sòng gěi māma</b>. En Chine, on tend et on reçoit un cadeau à deux mains, et celui qui reçoit l'ouvre souvent plus tard, par politesse.</p>"
+},
+{
+"n": 31,
+"module": 7,
+"titre": "Quelle heure est-il ?",
+"niveau": "L'heure et la journée",
+"objectif": "Dire l'heure et presser quelqu'un.",
+"apprendre": "<p>Xiànzài jǐ diǎn? : Quelle heure est-il ? Xiànzài bā diǎn bàn. : Il est 8 heures et demie. Diànyǐng jǐ diǎn kāishǐ? : À quelle heure commence le film ? Jiǔ diǎn shí fēn. : À 9 h 10. Wǒmen hái yǒu shíjiān. : Nous avons encore le temps. Kuài diǎn, wǒmen zǒu ba! : Vite, allons-y ! Bié zháojí! : Ne t'inquiète pas !</p><p>xiànzài : maintenant ; shíjiān : temps ; kāishǐ : commencer ; liǎng diǎn : 2 heures ; jiǔ diǎn bàn : 9 heures et demie ; zháojí : s'inquiéter</p><p>Dire l'heure. Le nombre puis <b lang=\"zh-Latn\">diǎn</b>. La demie se dit <b lang=\"zh-Latn\">bàn</b>, le quart <b lang=\"zh-Latn\">yí kè</b>. Deux heures se dit <b lang=\"zh-Latn\">liǎng diǎn</b>, jamais « èr diǎn ». Pour interdire ou déconseiller, mets <b lang=\"zh-Latn\">bié</b> devant le verbe : <b lang=\"zh-Latn\">bié zháojí</b>.</p>"
+},
+{
+"n": 32,
+"module": 7,
+"titre": "Ma matinée",
+"niveau": "L'heure et la journée",
+"objectif": "Raconter tes habitudes dans l'ordre.",
+"apprendre": "<p>Nǐ měitiān jǐ diǎn qǐchuáng? : À quelle heure te lèves-tu chaque jour ? Wǒ liù diǎn bàn qǐchuáng. : Je me lève à 6 heures et demie. Ránhòu ne? : Et ensuite ? Ránhòu wǒ shuāyá, xǐliǎn, chī zǎofàn. : Ensuite je me brosse les dents, je me lave le visage et je déjeune. Nǐ jǐ diǎn qù xuéxiào? : À quelle heure vas-tu à l'école ? Wǒ qī diǎn bàn qù xuéxiào. : J'y vais à 7 heures et demie. Nǐ qǐ de zhēn zǎo! : Tu te lèves vraiment tôt !</p><p>qǐchuáng : se lever ; shuāyá : se brosser les dents ; xǐliǎn : se laver le visage ; xǐzǎo : se doucher ; shuìjiào : dormir ; ránhòu : ensuite</p><p>Qui, quand, quoi. L'ordre est toujours le même : la personne, le moment, puis l'action. <b lang=\"zh-Latn\">Wǒ liù diǎn bàn qǐchuáng.</b> Le moment ne se met jamais à la fin de la phrase, contrairement au français.</p>"
+},
+{
+"n": 33,
+"module": 7,
+"titre": "Les cours de la journée",
+"niveau": "L'heure et la journée",
+"objectif": "Parler du matin, de l'après-midi et du soir.",
+"apprendre": "<p>Nǐ jīntiān yǒu shénme kè? : Quels cours as-tu aujourd'hui ? Shàngwǔ yǒu shùxué hé Yīngyǔ. : Le matin, j'ai maths et anglais. Xiàwǔ ne? : Et l'après-midi ? Xiàwǔ yǒu tǐyù kè. : L'après-midi, j'ai sport. Nǐ jǐ diǎn xiàkè? : À quelle heure finis-tu les cours ? Wǒ wǔ diǎn xiàkè. : Je finis à 5 heures. Wǎnshang nǐ zuò shénme? : Que fais-tu le soir ? Wǎnshang wǒ xiě zuòyè. : Le soir, je fais mes devoirs.</p><p>shàngwǔ : matinée ; xiàwǔ : après-midi ; shùxué : mathématiques ; tǐyù : sport (cours) ; zuòyè : devoirs ; xiàkè : finir les cours</p><p>Monter et descendre. <b lang=\"zh-Latn\">Shàng</b> (monter) et <b lang=\"zh-Latn\">xià</b> (descendre) servent partout : <b lang=\"zh-Latn\">shàngkè</b>, commencer les cours ; <b lang=\"zh-Latn\">xiàkè</b>, les finir ; <b lang=\"zh-Latn\">shàngwǔ</b>, avant midi ; <b lang=\"zh-Latn\">xiàwǔ</b>, après midi. <b lang=\"zh-Latn\">Zǎoshang</b> désigne le tout début du jour, <b lang=\"zh-Latn\">shàngwǔ</b> la matinée.</p>"
+},
+{
+"n": 34,
+"module": 7,
+"titre": "Prendre rendez-vous",
+"niveau": "L'heure et la journée",
+"objectif": "Proposer un jour, une heure et un lieu.",
+"apprendre": "<p>Nǐ zhōumò yǒukòng ma? : Es-tu libre ce week-end ? Xīngqīliù wǒ hěn máng, xīngqītiān kěyǐ. : Samedi je suis occupé, dimanche c'est possible. Wǒmen qù kàn diànyǐng ba. : Allons voir un film. Hǎo a! Jǐ diǎn jiànmiàn? : D'accord ! On se retrouve à quelle heure ? Xiàwǔ sān diǎn, zěnmeyàng? : À 3 heures de l'après-midi, ça te va ? Kěyǐ. Zài nǎlǐ jiàn? : Ça va. On se voit où ? Zài diànyǐngyuàn ménkǒu jiàn. : Devant l'entrée du cinéma.</p><p>yǒukòng : être libre ; jiànmiàn : se retrouver ; diànyǐng : film ; diànyǐngyuàn : cinéma ; ménkǒu : entrée ; zhōumò : week-end</p><p>Zěnmeyàng ?. Placé à la fin, <b lang=\"zh-Latn\">zěnmeyàng</b> demande l'avis de l'autre : « ça te va ? ». Un rendez-vous complet suit l'ordre jour, moment, heure, lieu, puis <b lang=\"zh-Latn\">jiàn</b> : <b lang=\"zh-Latn\">xīngqītiān xiàwǔ sān diǎn zài ménkǒu jiàn</b>.</p>"
+},
+{
+"n": 35,
+"module": 7,
+"titre": "Bilan : raconter sa journée",
+"niveau": "L'heure et la journée",
+"objectif": "Décrire une journée entière.",
+"apprendre": "<p>Nǐ de yì tiān zěnmeyàng? : Comment se passe ta journée ? Wǒ zǎoshang qī diǎn qǐchuáng. : Je me lève à 7 heures du matin. Wǒ bā diǎn shàngkè, sì diǎn xiàkè. : Je commence les cours à 8 heures et je finis à 4 heures. Nǐ wǎnshang jǐ diǎn shuìjiào? : À quelle heure te couches-tu le soir ? Wǒ shí diǎn bàn shuìjiào. : Je me couche à 10 heures et demie. Nǐ měitiān dōu xué Zhōngwén ma? : Étudies-tu le chinois tous les jours ? Duì, měitiān xué sānshí fēnzhōng! : Oui, 30 minutes par jour ! Zhēn bàng! : Bravo !</p><p>shàngkè : commencer les cours ; fēnzhōng : minute ; xiǎoshí : heure (durée) ; zǎo : tôt ; wǎn : tard ; shuìjiào : dormir</p><p>L'heure et la durée. Le moment se met avant le verbe : <b lang=\"zh-Latn\">wǒ qī diǎn qǐchuáng</b>. La durée se met après : <b lang=\"zh-Latn\">xué sānshí fēnzhōng</b>, étudier 30 minutes. <b lang=\"zh-Latn\">Diǎn</b> donne l'heure de l'horloge, <b lang=\"zh-Latn\">xiǎoshí</b> compte des heures.</p>"
+},
+{
+"n": 36,
+"module": 8,
+"titre": "Demander son chemin",
+"niveau": "Se déplacer",
+"objectif": "Trouver le métro à pied.",
+"apprendre": "<p>Qǐngwèn, dìtiězhàn zài nǎlǐ? : Excusez-moi, où est la station de métro ? Zài qiánmiàn, bù yuǎn. : Devant, ce n'est pas loin. Zěnme zǒu? : Comment y va-t-on ? Yìzhí zǒu, ránhòu zuǒ zhuǎn. : Tout droit, puis à gauche. Yào zǒu duō cháng shíjiān? : Il faut marcher combien de temps ? Wǔ fēnzhōng jiù dào le. : Vous y serez en cinq minutes. Tài xièxie nǐ le! : Merci beaucoup !</p><p>dìtiězhàn : station de métro ; qiánmiàn : devant ; hòumiàn : derrière ; zuǒbian : à gauche ; yòubian : à droite ; yìzhí : tout droit</p><p>Les directions. <b lang=\"zh-Latn\">Zuǒ</b> est la gauche, <b lang=\"zh-Latn\">yòu</b> la droite : <b lang=\"zh-Latn\">zuǒ zhuǎn</b>, tourner à gauche. Ajoute <b lang=\"zh-Latn\">bian</b> ou <b lang=\"zh-Latn\">mian</b> pour nommer un côté : <b lang=\"zh-Latn\">zuǒbian, qiánmiàn</b>. <b lang=\"zh-Latn\">Jiù</b> veut dire que c'est rapide : <b lang=\"zh-Latn\">wǔ fēnzhōng jiù dào le</b>.</p>"
+},
+{
+"n": 37,
+"module": 8,
+"titre": "Les transports",
+"niveau": "Se déplacer",
+"objectif": "Dire comment tu te déplaces.",
+"apprendre": "<p>Nǐ zěnme qù xuéxiào? : Comment vas-tu à l'école ? Wǒ zuò gōnggòngqìchē qù. : J'y vais en bus. Yào duō cháng shíjiān? : Combien de temps faut-il ? Èrshí fēnzhōng zuǒyòu. : Environ 20 minutes. Wǒ qí zìxíngchē qù. : Moi, j'y vais à vélo. Qí chē hěn fāngbiàn. : Le vélo, c'est pratique.</p><p>gōnggòngqìchē : bus ; zìxíngchē : vélo ; dìtiě : métro ; chūzūchē : taxi ; fēijī : avion ; huǒchē : train ; fāngbiàn : pratique</p><p>Assis ou à cheval. On dit <b lang=\"zh-Latn\">zuò</b> (être assis) pour le bus, le train, l'avion, et <b lang=\"zh-Latn\">qí</b> (chevaucher) pour le vélo et la moto. Le moyen vient avant le verbe « aller » : <b lang=\"zh-Latn\">wǒ zuò dìtiě qù</b>. À pied se dit <b lang=\"zh-Latn\">zǒulù</b>.</p>"
+},
+{
+"n": 38,
+"module": 8,
+"titre": "En taxi",
+"niveau": "Se déplacer",
+"objectif": "Donner une destination et demander l'arrêt.",
+"apprendre": "<p>Nǐ hǎo! Qù nǎlǐ? : Bonjour ! Où allez-vous ? Wǒ qù huǒchēzhàn. : Je vais à la gare. Jǐ diǎn de huǒchē? : Votre train est à quelle heure ? Sì diǎn de, qǐng kuài yìdiǎn. : À 4 heures, un peu plus vite s'il vous plaît. Méi wèntí! : Pas de problème ! Qǐng zài zhèlǐ tíngchē. : Arrêtez-vous ici, s'il vous plaît. Dào le, sānshí kuài. : Nous y sommes, 30 yuans. Gěi nǐ, búyòng zhǎo le. : Tenez, gardez la monnaie.</p><p>huǒchēzhàn : gare ; jīchǎng : aéroport ; wèntí : problème, question ; tíngchē : s'arrêter ; zhèlǐ : ici ; nàlǐ : là-bas</p><p>Comparer sans que. Un adjectif suivi de <b lang=\"zh-Latn\">yìdiǎn</b> veut dire « un peu plus » : <b lang=\"zh-Latn\">kuài yìdiǎn</b>, un peu plus vite ; <b lang=\"zh-Latn\">màn yìdiǎn</b>, plus lentement. <b lang=\"zh-Latn\">Búyòng</b> veut dire « pas la peine ». Le pourboire n'est pas l'usage dans les taxis en Chine.</p>"
+},
+{
+"n": 39,
+"module": 8,
+"titre": "À la gare",
+"niveau": "Se déplacer",
+"objectif": "Acheter un billet de train.",
+"apprendre": "<p>Wǒ yào mǎi yì zhāng qù Shànghǎi de piào. : Je voudrais un billet pour Shanghai. Nǎ tiān de? : Pour quel jour ? Míngtiān shàngwǔ de. : Demain matin. Jiǔ diǎn yǒu yí tàng, kěyǐ ma? : Il y en a un à 9 heures, ça va ? Kěyǐ. Yào zuò jǐ ge xiǎoshí? : Ça va. Combien d'heures dure le trajet ? Sì ge bàn xiǎoshí. : Quatre heures et demie. Zài jǐ hào zhàntái? : C'est sur quel quai ? Sān hào zhàntái. : Quai numéro 3.</p><p>chēpiào : billet ; zhàntái : quai ; xiǎoshí : heure (durée) ; hùzhào : passeport ; xíngli : bagages ; bīnguǎn : hôtel</p><p>Une longue phrase avec de. Tout ce qui décrit le nom vient avant lui, relié par <b lang=\"zh-Latn\">de</b> : <b lang=\"zh-Latn\">qù Shànghǎi de piào</b>, « aller Shanghai de billet ». Les objets plats se comptent avec <b lang=\"zh-Latn\">zhāng</b> : un billet, une photo, une table.</p>"
+},
+{
+"n": 40,
+"module": 8,
+"titre": "Bilan : je suis perdu",
+"niveau": "Se déplacer",
+"objectif": "Te faire aider et répondre en route.",
+"apprendre": "<p>Duìbuqǐ, wǒ mílù le. : Pardon, je suis perdu. Nǐ yào qù nǎlǐ? : Où voulez-vous aller ? Wǒ yào qù bīnguǎn. : Je veux aller à l'hôtel. Bīnguǎn zài yínháng pángbiān. : L'hôtel est à côté de la banque. Lí zhèlǐ yuǎn ma? : C'est loin d'ici ? Bù yuǎn, zǒulù shí fēnzhōng. : Non, dix minutes à pied. Nǐ kěyǐ bāng wǒ ma? : Pouvez-vous m'aider ? Kěyǐ, gēn wǒ lái! : Oui, suivez-moi !</p><p>mílù : se perdre ; pángbiān : à côté ; duìmiàn : en face ; zǒulù : marcher ; bāngmáng : aider ; yuǎn : loin ; jìn : près</p><p>Loin de, près de. Avec une distance, utilise <b lang=\"zh-Latn\">lí</b> : <b lang=\"zh-Latn\">bīnguǎn lí zhèlǐ hěn jìn</b>, l'hôtel est près d'ici. Pour situer, le repère vient d'abord : <b lang=\"zh-Latn\">yínháng pángbiān</b>, « banque côté », à côté de la banque.</p>"
+},
+{
+"n": 41,
+"module": 9,
+"titre": "Les loisirs",
+"niveau": "Loisirs, envies, capacités",
+"objectif": "Parler de ce que tu fais souvent.",
+"apprendre": "<p>Nǐ yǒu shénme àihào? : Quels sont tes loisirs ? Wǒ xǐhuan tī zúqiú. : J'aime jouer au football. Nǐ chángcháng tī ma? : Tu joues souvent ? Wǒ měige xīngqī tī liǎng cì. : Je joue deux fois par semaine. Wǒ xǐhuan tīng yīnyuè. : Moi, j'aime écouter de la musique. Wǒ yě xǐhuan yīnyuè! : Moi aussi, j'aime la musique !</p><p>àihào : loisir ; zúqiú : football ; yīnyuè : musique ; yóuyǒng : nager ; kàn shū : lire ; huà huà : dessiner ; chángcháng : souvent</p><p>À chaque sport son verbe. <b lang=\"zh-Latn\">Tī</b> (donner un coup de pied) pour le football, <b lang=\"zh-Latn\">dǎ</b> (frapper) pour les sports joués à la main : <b lang=\"zh-Latn\">dǎ lánqiú</b>. Pour la fréquence, le nombre de fois vient après le verbe : <b lang=\"zh-Latn\">tī liǎng cì</b>, jouer deux fois.</p>"
+},
+{
+"n": 42,
+"module": 9,
+"titre": "Dire ce qu'on a envie de faire",
+"niveau": "Loisirs, envies, capacités",
+"objectif": "Exprimer un souhait et un projet.",
+"apprendre": "<p>Nǐ xiǎng zuò shénme? : Qu'as-tu envie de faire ? Wǒ xiǎng qù hǎibiān. : J'ai envie d'aller à la mer. Jīntiān tiānqì hěn hǎo. : Il fait beau aujourd'hui. Wǒ xiǎng yóuyǒng, nǐ ne? : J'ai envie de nager, et toi ? Wǒ bù xiǎng yóuyǒng, wǒ xiǎng shuìjiào. : Je n'ai pas envie de nager, j'ai envie de dormir. Nà wǒmen yìqǐ qù ba! : Alors, allons-y ensemble ! Hǎo, wǒ yào dài yì běn shū. : D'accord, je vais emporter un livre.</p><p>hǎibiān : bord de mer ; tiānqì : temps, météo ; xiàyǔ : pleuvoir ; tàiyang : soleil ; lǚxíng : voyager ; dài : emporter</p><p>Xiǎng ou yào ?. <b lang=\"zh-Latn\">Xiǎng</b> exprime une envie, encore douce : <b lang=\"zh-Latn\">wǒ xiǎng qù</b>. <b lang=\"zh-Latn\">Yào</b> exprime une volonté ou un projet décidé : <b lang=\"zh-Latn\">wǒ yào qù</b>. Pour refuser poliment, <b lang=\"zh-Latn\">bù xiǎng</b> est plus doux que <b lang=\"zh-Latn\">bú yào</b>.</p>"
+},
+{
+"n": 43,
+"module": 9,
+"titre": "Savoir, pouvoir",
+"niveau": "Loisirs, envies, capacités",
+"objectif": "Distinguer huì, néng et kěyǐ.",
+"apprendre": "<p>Nǐ huì yóuyǒng ma? : Sais-tu nager ? Huì, wǒ yóu de hěn kuài. : Oui, je nage très vite. Nǐ néng jiāo wǒ ma? : Peux-tu m'apprendre ? Dāngrán néng! : Bien sûr ! Zhèlǐ kěyǐ yóuyǒng ma? : A-t-on le droit de nager ici ? Bù kěyǐ, shuǐ tài lěng le. : Non, l'eau est trop froide.</p><p>kāichē : conduire ; chànggē : chanter ; tiàowǔ : danser ; lěng : froid ; rè : chaud ; dāngrán : bien sûr</p><p>Trois façons de pouvoir. <b lang=\"zh-Latn\">Huì</b> : je sais le faire, je l'ai appris. <b lang=\"zh-Latn\">Néng</b> : j'en suis capable maintenant. <b lang=\"zh-Latn\">Kěyǐ</b> : c'est permis. On peut savoir nager (<b lang=\"zh-Latn\">huì</b>), mais ne pas pouvoir aujourd'hui (<b lang=\"zh-Latn\">bù néng</b>), ou ne pas en avoir le droit ici (<b lang=\"zh-Latn\">bù kěyǐ</b>).</p>"
+},
+{
+"n": 44,
+"module": 9,
+"titre": "Donner son avis",
+"niveau": "Loisirs, envies, capacités",
+"objectif": "Comparer deux choses.",
+"apprendre": "<p>Nǐ juéde zhè běn shū zěnmeyàng? : Que penses-tu de ce livre ? Wǒ juéde hěn yǒuyìsi. : Je le trouve très intéressant. Diànyǐng yě hǎokàn ma? : Le film est bien aussi ? Shū bǐ diànyǐng hǎokàn. : Le livre est mieux que le film. Wǒ juéde Zhōngwén hěn nán. : Je trouve le chinois difficile. Wǒ juéde bù nán! : Moi, je ne trouve pas !</p><p>juéde : trouver, penser ; yǒuyìsi : intéressant ; wúliáo : ennuyeux ; hǎokàn : beau, bien à voir ; nán : difficile ; róngyì : facile</p><p>Comparer avec bǐ. A <b lang=\"zh-Latn\">bǐ</b> B, puis l'adjectif : <b lang=\"zh-Latn\">shū bǐ diànyǐng hǎokàn</b>, « livre comparé film beau ». N'ajoute surtout pas <b lang=\"zh-Latn\">hěn</b> dans une comparaison. Pour une nuance, termine par <b lang=\"zh-Latn\">yìdiǎn</b> : un peu plus.</p>"
+},
+{
+"n": 45,
+"module": 9,
+"titre": "Bilan : inviter un ami",
+"niveau": "Loisirs, envies, capacités",
+"objectif": "Proposer, accepter, fixer une sortie.",
+"apprendre": "<p>Míngtiān nǐ xiǎng zuò shénme? : Qu'as-tu envie de faire demain ? Wǒ xiǎng qù dǎ lánqiú. : J'ai envie d'aller jouer au basket. Wǒ bú huì dǎ lánqiú. : Je ne sais pas jouer au basket. Méi guānxi, wǒ kěyǐ jiāo nǐ. : Ce n'est pas grave, je peux t'apprendre. Tài hǎo le! Jǐ diǎn qù? : Super ! On y va à quelle heure ? Xiàwǔ liǎng diǎn, hǎo ma? : À 2 heures de l'après-midi, d'accord ? Hǎo, bújiànbúsàn! : D'accord, sans faute !</p><p>lánqiú : basket ; yóuxì : jeu ; gōngyuán : parc ; yùndòng : sport ; yǒukòng : être libre ; bújiànbúsàn : sans faute !</p><p>Une expression de quatre syllabes. <b lang=\"zh-Latn\">Bú jiàn bú sàn</b> : « tant qu'on ne s'est pas vus, on ne se sépare pas ». C'est la formule parfaite pour confirmer un rendez-vous. Beaucoup d'expressions chinoises ont ainsi quatre syllabes.</p>"
+},
+{
+"n": 46,
+"module": 10,
+"titre": "Hier",
+"niveau": "Raconter, converser",
+"objectif": "Raconter une action terminée avec le.",
+"apprendre": "<p>Nǐ zuótiān zuò le shénme? : Qu'as-tu fait hier ? Wǒ qù le péngyou jiā. : Je suis allé chez un ami. Nǐmen zuò le shénme? : Qu'avez-vous fait ? Wǒmen kàn le yí ge diànyǐng. : Nous avons vu un film. Hǎokàn ma? : C'était bien ? Hěn hǎokàn, wǒmen xiào le hěn jiǔ. : Très bien, nous avons ri longtemps. Wǒ zuótiān méiyǒu chūmén. : Moi, hier, je ne suis pas sortie.</p><p>zuótiān : hier ; qiántiān : avant-hier ; zuótiān wǎnshang : hier soir ; chūmén : sortir ; huíjiā : rentrer chez soi ; xiào : rire</p><p>Le passé sans conjugaison. Le verbe ne change jamais. <b lang=\"zh-Latn\">Le</b> juste après lui dit que l'action est accomplie : <b lang=\"zh-Latn\">kàn le</b>, avoir vu. À la forme négative, on met <b lang=\"zh-Latn\">méiyǒu</b> devant et <b lang=\"zh-Latn\">le</b> disparaît : <b lang=\"zh-Latn\">wǒ méiyǒu chūmén</b>.</p>"
+},
+{
+"n": 47,
+"module": 10,
+"titre": "L'as-tu déjà fait ?",
+"niveau": "Raconter, converser",
+"objectif": "Parler de tes expériences avec guo.",
+"apprendre": "<p>Nǐ qù guo Zhōngguó ma? : Es-tu déjà allé en Chine ? Méi qù guo, kěshì wǒ hěn xiǎng qù. : Non, mais j'aimerais beaucoup y aller. Nǐ chī guo Zhōngguó cài ma? : As-tu déjà mangé chinois ? Chī guo hěn duō cì! : Oui, de nombreuses fois ! Nǐ zuì xǐhuan shénme cài? : Quel est ton plat préféré ? Wǒ zuì xǐhuan Běijīng kǎoyā. : Je préfère le canard laqué de Pékin. Xiàcì wǒ gěi nǐ zuò. : La prochaine fois, je t'en ferai.</p><p>qù guo : être déjà allé ; chī guo : avoir déjà mangé ; kàn guo : avoir déjà vu ; kǎoyā : canard laqué ; xiàcì : la prochaine fois ; kěshì : mais</p><p>Le ou guo ?. <b lang=\"zh-Latn\">Le</b> raconte un fait : <b lang=\"zh-Latn\">wǒ qù le</b>, j'y suis allé (cette fois-là). <b lang=\"zh-Latn\">Guo</b> parle d'expérience : <b lang=\"zh-Latn\">wǒ qù guo</b>, j'y suis déjà allé (au moins une fois dans ma vie). Négation : <b lang=\"zh-Latn\">méi qù guo</b>, jamais allé.</p>"
+},
+{
+"n": 48,
+"module": 10,
+"titre": "Raconter ses vacances",
+"niveau": "Raconter, converser",
+"objectif": "Enchaîner plusieurs événements.",
+"apprendre": "<p>Nǐ de jiàqī zěnmeyàng? : Comment étaient tes vacances ? Fēicháng hǎo! Wǒ gēn jiārén qù le hǎibiān. : Excellentes ! Je suis allé à la mer avec ma famille. Nǐmen zěnme qù de? : Comment y êtes-vous allés ? Wǒmen zuò huǒchē qù de. : Nous y sommes allés en train. Tiānqì hǎo ma? : Il a fait beau ? Dìyī tiān xiàyǔ, hòulái dōu shì qíngtiān. : Le premier jour il a plu, ensuite il a toujours fait beau. Nǐmen chī le shénme? : Qu'avez-vous mangé ? Wǒmen chī le hěn duō yú. : Nous avons mangé beaucoup de poisson.</p><p>jiàqī : vacances ; fēicháng : extrêmement ; hòulái : ensuite, plus tard ; qíngtiān : beau temps ; dìyī tiān : le premier jour ; zhàoxiàng : prendre des photos</p><p>Les mots pour enchaîner. <b lang=\"zh-Latn\">Ránhòu</b> (ensuite) relie des actions qui se suivent, <b lang=\"zh-Latn\">hòulái</b> (par la suite) ne sert que pour le passé. Pour insister sur la manière d'un fait connu, termine par <b lang=\"zh-Latn\">de</b> : <b lang=\"zh-Latn\">zuò huǒchē qù de</b>, c'est en train qu'on y est allés.</p>"
+},
+{
+"n": 49,
+"module": 10,
+"titre": "Projets, et phrases de secours",
+"niveau": "Raconter, converser",
+"objectif": "Parler de l'avenir et ne jamais rester bloqué.",
+"apprendre": "<p>Xué wán wǔshí tiān, nǐ yǒu shénme dǎsuàn? : Après ces 50 jours, quels sont tes projets ? Wǒ dǎsuàn jìxù xuéxí. : J'ai l'intention de continuer. Nǐ xiǎng qù Zhōngguó ma? : As-tu envie d'aller en Chine ? Xiǎng, wǒ míngnián yào qù Běijīng. : Oui, l'année prochaine je vais à Pékin. Nǐ kěyǐ gēn Zhōngguó rén liáotiān le! : Tu pourras discuter avec des Chinois ! Wǒ tīng bu dǒng, zěnme bàn? : Et si je ne comprends pas, que faire ? Nǐ jiù shuō, qǐng zài shuō yí biàn. : Dis simplement : répétez, s'il vous plaît.</p><p>dǎsuàn : avoir l'intention de ; jìxù : continuer ; míngnián : l'année prochaine ; liáotiān : discuter ; tīng bu dǒng : ne pas comprendre (à l'oral) ; zài shuō yí biàn : répéter</p><p>Trois phrases qui sauvent. <b lang=\"zh-Latn\">Qǐng zài shuō yí biàn</b> : répétez, s'il vous plaît. <b lang=\"zh-Latn\">Qǐng shuō màn yìdiǎn</b> : parlez plus lentement, s'il vous plaît. <b lang=\"zh-Latn\">Zhè ge zěnme shuō?</b> : comment dit-on cela ? Avec elles, une conversation ne s'arrête jamais.</p>"
+},
+{
+"n": 50,
+"module": 10,
+"titre": "Bilan final : deux minutes de conversation",
+"niveau": "Raconter, converser",
+"objectif": "Répondre à 9 questions sur tout le parcours.",
+"apprendre": "<p>Wǔshí tiān le! Nǐ juéde zěnmeyàng? : Cinquante jours ! Qu'en penses-tu ? Wǒ juéde hěn gāoxìng! : Je suis très content ! Kāishǐ de shíhou nán ma? : C'était difficile, au début ? Kāishǐ hěn nán, xiànzài hǎo duō le. : Au début oui, maintenant ça va beaucoup mieux. Nǐ xué le duō cháng shíjiān? : Combien de temps as-tu étudié ? Wǒ xué le wǔshí tiān, měitiān sānshí fēnzhōng. : Cinquante jours, trente minutes par jour. Nǐ de Zhōngwén zhēn búcuò! : Ton chinois est vraiment bon ! Xièxie, wǒ huì jìxù jiāyóu! : Merci, je vais continuer mes efforts !</p><p>shíhou : moment ; xiànzài : maintenant ; búcuò : pas mal, bien ; jìnbù : progrès ; gōngxǐ : félicitations ; jìxù : continuer</p><p>Et maintenant ?. Tu sais te présenter, compter, commander, acheter, te déplacer, inviter et raconter. Pour garder ce niveau, refais une journée bilan chaque semaine et parle avec quelqu'un dès que tu peux. <b lang=\"zh-Latn\">Gōngxǐ nǐ!</b></p>"
+},
+{
+"n": 51,
+"module": 11,
+"titre": "Parler de mathématiques",
+"niveau": "Bonus : parler de sciences",
+"objectif": "Lire un calcul et discuter de maths.",
+"apprendre": "<p>Nǐ xǐhuan shùxué ma? : Aimes-tu les maths ? Xǐhuan, wǒ juéde shùxué hěn měi. : Oui, je trouve les maths très belles. Sān jiā wǔ děngyú jǐ? : Combien font 3 plus 5 ? Sān jiā wǔ děngyú bā. : 3 plus 5 égale 8. Nǐ huì jiě zhège fāngchéng ma? : Sais-tu résoudre cette équation ? Huì, dáàn shì èr. : Oui, la réponse est 2. Nǐ zěnme zhèngmíng? : Comment le démontres-tu ? Wǒ yòng zhège gōngshì. : J'utilise cette formule.</p><p>jiā : plus ; jiǎn : moins ; chéng : fois ; chúyǐ : divisé par ; děngyú : égale ; fāngchéng : équation ; gōngshì : formule ; zhèngmíng : démontrer ; dáàn : réponse, solution ; dàishù : algèbre ; jǐhé : géométrie ; shùxué : mathématiques</p><p>Lire un calcul. On lit de gauche à droite, comme en français : <b lang=\"zh-Latn\">èr chéng sān děngyú liù</b>, 2 fois 3 égale 6 ; <b lang=\"zh-Latn\">liù chúyǐ èr děngyú sān</b>, 6 divisé par 2 égale 3. Seules les fractions s'inversent, car on dit d'abord le dénominateur : trois quarts se dit <b lang=\"zh-Latn\">sì fēn zhī sān</b>, « de quatre parts, trois ».</p>"
+},
+{
+"n": 52,
+"module": 11,
+"titre": "Parler de physique quantique",
+"niveau": "Bonus : parler de sciences",
+"objectif": "Discuter d'ondes, de particules et de probabilités.",
+"apprendre": "<p>Nǐ liǎojiě liàngzǐ wùlǐ ma? : Connais-tu la physique quantique ? Liǎojiě yìdiǎn, hěn yǒuyìsi. : Un peu, c'est très intéressant. Diànzǐ shì bō háishi lìzǐ? : L'électron est-il une onde ou une particule ? Tā yǒu bō de tèdiǎn, yě yǒu lìzǐ de tèdiǎn. : Il a des propriétés d'onde, et aussi des propriétés de particule. Nà Xuēdìngè de māo ne? : Et le chat de Schrödinger ? Nà shì yí ge sīxiǎng shíyàn. : C'est une expérience de pensée. Cèliáng yǐqián, wǒmen zhīdao jiéguǒ ma? : Avant la mesure, connaît-on le résultat ? Bù zhīdao, wǒmen zhǐ néng suàn gàilǜ. : Non, on peut seulement calculer des probabilités.</p><p>wùlǐ : physique ; liàngzǐ wùlǐ : physique quantique ; yuánzǐ : atome ; diànzǐ : électron ; guāngzǐ : photon ; lìzǐ : particule ; bō : onde ; cèliáng : mesurer ; gàilǜ : probabilité ; shíyàn : expérience ; jiéguǒ : résultat ; tèdiǎn : propriété, caractéristique</p><p>Une onde ou une particule ?. Dans une question, « ou » se dit <b lang=\"zh-Latn\">háishi</b> : <b lang=\"zh-Latn\">bō háishi lìzǐ?</b> L'électron n'est ni une vague ni une petite bille : selon l'expérience, il montre des propriétés de l'une ou de l'autre. D'où la réponse avec <b lang=\"zh-Latn\">yě yǒu</b> (« a aussi »). Remarque le <b lang=\"zh-Latn\">zǐ</b> au 3ᵉ ton de <b lang=\"zh-Latn\">diànzǐ, yuánzǐ, guāngzǐ</b> : il se prononce nettement, contrairement au <b lang=\"zh-Latn\">zi</b> léger de <b lang=\"zh-Latn\">jiǎozi</b>.</p>"
+}
+]
+}

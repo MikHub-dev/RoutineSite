@@ -167,7 +167,7 @@ details li { padding: 2px 0; break-inside: avoid; }
 .s3d { padding: 16px 24px 4px; background: radial-gradient(800px 500px at 20% 20%, rgba(122,162,255,.10), transparent 70%), radial-gradient(700px 500px at 85% 70%, rgba(255,107,107,.08), transparent 70%); }
 .s3d-cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 /* Chaque illustration mène à la carte de sa routine (cartes affichées une fois le code ZF entré). */
-.s3d-scenes { --n: var(--total, 9); --e: 12px; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--e); max-width: 1200px; margin: 0 auto; }
+.s3d-scenes { --n: var(--total, 10); --e: 12px; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--e); max-width: 1200px; margin: 0 auto; }
 .s3d-scene[hidden] { display: none; }
 .s3d-scene { flex: 0 0 calc((100% - (var(--n) - 1) * var(--e)) / var(--n) - .1px); min-width: 0; text-align: center; text-decoration: none; }
 .routine { scroll-margin-top: 84px; }
@@ -176,7 +176,7 @@ details li { padding: 2px 0; break-inside: avoid; }
 .s3d-k { letter-spacing: 1.5px; font-weight: 600; font-size: .72rem; margin-top: 4px; }
 .s3d-dot { display: block; width: 40px; height: 1px; margin: 4px auto; background: linear-gradient(90deg, transparent, currentColor, transparent); opacity: .7; }
 .s3d-v { font-size: .9rem; font-weight: 300; }
-.s3d-b { color: var(--bleu); } .s3d-g { color: var(--vert); } .s3d-r { color: var(--rouge); } .s3d-q { color: #b58cff; } .s3d-y { color: #ffd23f; } .s3d-c { color: #4fd0e0; } .s3d-o { color: #ff9f5a; } .s3d-p { color: #ff8fb8; } .s3d-t { color: #7fe0c0; }
+.s3d-b { color: var(--bleu); } .s3d-g { color: var(--vert); } .s3d-r { color: var(--rouge); } .s3d-q { color: #b58cff; } .s3d-y { color: #ffd23f; } .s3d-c { color: #4fd0e0; } .s3d-o { color: #ff9f5a; } .s3d-p { color: #ff8fb8; } .s3d-t { color: #7fe0c0; } .s3d-z { color: #c3e86b; }
 @media (max-width: 900px) { .s3d-scenes { --n: 3; max-width: 560px; row-gap: 14px; } }
 @media (max-width: 520px) { .s3d { padding: 14px 12px 4px; } .s3d-scenes { --e: 8px; row-gap: 12px; } .s3d-scene svg { max-width: 92px; } .s3d-k { letter-spacing: .5px; font-size: .66rem; } .s3d-v { font-size: .82rem; } }
 

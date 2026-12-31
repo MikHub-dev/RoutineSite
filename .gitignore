@@ -1,2 +1,6 @@
 .wrangler/
 node_modules/
+outils/chinois/wav/
+outils/chinois/modeles/
+outils/chinois/lex-*.txt
+__pycache__/

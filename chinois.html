@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<script src="famzak-verrou.js?v=3" onerror="document.documentElement.hidden=true"></script>
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parler chinois en 50 jours · RoutineSite</title>
+<link rel="stylesheet" href="style.css?v=9">
+<style>
+:root { --t1:#4fd0e0; --t2:#5fc98a; --t3:#ffd23f; --t4:#ff7d7d; --t0:#a3acbb; }
+.zh { --doux:#a3acbb; color-scheme:dark; } .zh * { min-width:0; } .zh h1,.zh h2,.zh h3,.zh p { margin:0; } .zh h1 { font-size:1.35rem; line-height:1.25; } .zh h2 { font-size:1.25rem; line-height:1.25; } .zh h3 { font-size:1.02rem; }
+.zh button { font:inherit; font-size:.94rem; min-height:44px; cursor:pointer; border-radius:8px; border:1px solid var(--bord); background:var(--panneau-2); color:var(--texte); padding:8px 14px; }
+.zh button:hover:not(:disabled) { border-color:var(--bleu); } .zh button:focus-visible { outline:2px solid var(--bleu); outline-offset:2px; }
+.zh button.plein { background:var(--bleu); border-color:var(--bleu); color:#0f1116; font-weight:700; } .zh button.stop { background:var(--rouge); border-color:var(--rouge); color:#0f1116; font-weight:700; }
+.zh button:disabled { opacity:.45; cursor:default; } .zh button.joue { border-color:var(--bleu); box-shadow:0 0 0 1px var(--bleu); }
+.tete-jour { display:flex; align-items:center; gap:10px 20px; flex-wrap:wrap; }
+#sauvegarde { min-height:1.4em; } #sauvegarde.ok { color:var(--vert); } #sauvegarde.ko { color:var(--t3); }
+.doux { color:var(--doux); } .petit { font-size:.88rem; }
+.ligne { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+.bloc { background:var(--panneau); border:1px solid var(--bord); border-radius:12px; padding:16px 18px; }
+.t1{color:var(--t1)}.t2{color:var(--t2)}.t3{color:var(--t3)}.t4{color:var(--t4)}.t0{color:var(--t0)}
+[hidden] { display:none !important; }
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.essai { margin-left:auto; flex-wrap:nowrap; } .essai button { flex:none; }
+.carte .jauge, .dit .jauge { visibility:hidden; } .carte:has(.stop) .jauge, .dit:has(.stop) .jauge, .dit.encours .jauge { visibility:visible; }
+@media (max-width:640px) { .essai { width:100%; } .essai select { flex:1 1 0; } }
+.zh select { font:inherit; font-size:.94rem; min-height:44px; max-width:min(100%,340px); border-radius:8px; border:1px solid var(--bord); background:var(--panneau-2); color:var(--texte); padding:6px 10px; }
+#etapes { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; }
+#etapes button { text-align:left; line-height:1.25; padding:8px 12px; }
+#etapes button small { display:block; color:var(--doux); font-size:.82rem; }
+#etapes [aria-current] { border-color:var(--bleu); box-shadow:inset 0 3px 0 var(--bleu); background:var(--panneau); }
+#etapes .fait { color:var(--vert); }
+.zh { padding:18px 24px 40px; display:grid; gap:14px; }
+.zh > section { display:grid; gap:14px; }
+@media (max-width:640px) { .zh { padding-left:14px; padding-right:14px; } #etapes { display:flex; overflow-x:auto; padding-bottom:4px; } #etapes button { flex:0 0 auto; } .essai { margin-left:0; } }
+.module { display:grid; grid-template-columns:minmax(170px,1fr) 5fr; gap:10px 16px; align-items:center; border-top:1px solid var(--bord); padding-top:12px; }
+.module h3 span { display:block; color:var(--doux); font-weight:400; font-size:.86rem; }
+.tuiles { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; }
+.tuiles button { text-align:left; display:grid; gap:2px; align-content:start; min-height:74px; line-height:1.3; }
+.tuiles b { color:var(--bleu); } .tuiles .ok { border-color:var(--vert); } .tuiles .ok b { color:var(--vert); } .tuiles .ici { box-shadow:0 0 0 2px var(--bleu); }
+@media (max-width:900px) { .module { grid-template-columns:minmax(0,1fr); } }
+@media (max-width:640px) { .tuiles { grid-template-columns:minmax(0,1fr); gap:6px; } .tuiles button { min-height:44px; grid-template-columns:4.4em minmax(0,1fr); } }
+.dialogue { display:grid; gap:8px; max-width:900px; }
+.bulle { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:12px; align-items:center; background:var(--panneau); border:1px solid var(--bord); border-radius:14px; padding:10px 14px; width:min(100%,640px); }
+.bulle.B { justify-self:end; background:#1c2436; } .bulle.actif { border-color:var(--bleu); box-shadow:0 0 0 1px var(--bleu); }
+.qui { width:64px; font-size:.85rem; color:var(--doux); }
+.phrase { display:flex; flex-wrap:wrap; gap:2px 14px; font-size:1.3rem; font-weight:600; } .mot { display:inline-flex; }
+.syl { display:inline-grid; justify-items:center; line-height:1.3; } .syl svg { width:34px; height:20px; display:block; }
+.cache .syl i { visibility:hidden; height:0; } .syl i { font-style:normal; }
+.trad { font-size:.94rem; color:var(--doux); margin-top:2px; }
+.sans-trad .trad { display:none; }
+.astuces { list-style:none; margin:0; padding:0; font-size:.9rem; line-height:1.45; color:var(--doux); } .astuces b { color:var(--texte); }
+.zh .rond { width:44px; padding:0; display:grid; place-items:center; border-radius:50%; } .rond svg { width:16px; height:16px; fill:currentColor; }
+.quatre { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+.zh .carte { display:grid; gap:8px; align-content:start; }
+.carte .titre { font-size:1rem; margin:0; display:flex; align-items:baseline; gap:10px; } .carte .titre b { font-size:1.7rem; line-height:1.1; }
+.courbe { width:100%; height:130px; display:block; background:var(--panneau-2); border-radius:8px; }
+.courbe .moi { stroke:#fff; stroke-width:3; } .courbe path { fill:none; stroke-linecap:round; stroke-linejoin:round; } .courbe text { font-size:12px; fill:var(--doux); }
+.avis { min-height:1.5em; font-size:.92rem; } .avis.ok { color:var(--vert); } .avis.non { color:var(--t3); }
+.jauge { height:6px; border-radius:6px; background:var(--bord); overflow:hidden; } .jauge i { display:block; height:100%; width:0; background:var(--vert); }
+@media (max-width:1000px) { .quatre { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:560px) { .quatre { grid-template-columns:minmax(0,1fr); } }
+.repet { display:grid; gap:10px; }
+.replique { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px 16px; align-items:center; }
+.replique.actif { border-color:var(--bleu); box-shadow:0 0 0 1px var(--bleu); }
+.replique .astuce { grid-column:1/-1; display:grid; gap:6px; }
+.replique .astuces { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:6px 24px; }
+#tour { min-height:1.6em; font-weight:700; color:var(--bleu); }
+@media (max-width:760px) { .replique { grid-template-columns:minmax(0,1fr); } }
+#quiz { display:grid; gap:12px; justify-items:start; }
+.choix { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; width:min(100%,760px); }
+.choix button { display:grid; justify-items:center; gap:2px; padding:12px 6px; } .choix svg { width:60px; height:36px; }
+.choix.phrases { grid-template-columns:repeat(2,minmax(0,1fr)); } .choix.phrases button { justify-items:start; text-align:left; padding:12px 14px; } .choix .paire { display:flex; }
+.choix .juste { border-color:var(--vert); box-shadow:0 0 0 2px var(--vert); opacity:1; } .choix .faux { border-color:var(--rouge); box-shadow:0 0 0 2px var(--rouge); opacity:1; }
+.elements { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+.elements li { border:1px solid var(--bord); border-radius:10px; padding:10px 12px; background:var(--panneau-2); } .elements li.oui { border-color:var(--vert); } .elements small { display:block; color:var(--doux); font-size:.86rem; }
+.elements li.oui small { color:var(--vert); }
+.exo { display:grid; gap:12px; }
+audio { width:min(100%,420px); height:40px; margin-top:10px; }
+.lignes { display:grid; gap:10px; margin-top:12px; }
+.dit { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,260px) auto; gap:8px 18px; align-items:center; border:1px solid var(--bord); border-radius:10px; padding:12px 14px; background:var(--panneau-2); }
+.dit.oui { border-color:var(--vert); } .dit.encours { border-color:var(--bleu); box-shadow:0 0 0 1px var(--bleu); } .dit .courbe { height:84px; background:var(--fond); } .dit .fr { font-weight:700; }
+.groupe { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr)); gap:10px; } .groupe > div { display:grid; gap:6px; align-content:start; } .groupe button { justify-self:start; font-size:1.15rem; font-weight:700; }
+@media (max-width:760px) { .elements { grid-template-columns:repeat(2,minmax(0,1fr)); } .dit { grid-template-columns:minmax(0,1fr); } .choix { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.cartes { display:grid; grid-template-columns:repeat(auto-fit,minmax(215px,1fr)); gap:12px; }
+.cartes .bloc { display:grid; gap:10px; align-content:space-between; min-height:170px; }
+.cartes .jour { color:var(--doux); font-size:.86rem; } .zh details.vues { border:0; padding:0; font-size:.9rem; color:var(--doux); } .zh details.vues summary { font-weight:400; cursor:pointer; color:var(--bleu); padding:4px 0; } details.vues ul { margin-top:6px; }
+.cartes .fr { font-size:1.15rem; font-weight:700; }
+#bilan { display:grid; gap:10px; } #bilan .chiffres { display:flex; gap:10px 36px; flex-wrap:wrap; } #bilan .chiffres b { display:block; font-size:2rem; line-height:1.15; color:var(--vert); }
+</style>
+</head>
+<body>
+
+<header id="navbar">
+  <div class="nav-left"><a class="famzak-retour" href="https://famzak.github.io/" title="Retour à FamZakSites" style="flex:none;white-space:nowrap;font-size:.85rem;color:#9fb3d6;text-decoration:none;margin-right:1rem">&larr; FamZakSites</a>
+    <div class="logo-mark" aria-hidden="true">30'</div>
+    <div class="logo-text">
+      <span class="logo">RoutineSite</span>
+      <span class="logo-tagline">30 minutes par jour</span>
+    </div>
+  </div>
+  <nav class="nav-links" aria-label="Navigation">
+    <a href="index.html">Accueil</a>
+  </nav>
+</header>
+
+<main class="zh" id="contenu" hidden>
+<div class="tete-jour"><div><h1>Parler chinois en 50 jours</h1><p class="doux" id="sousTitre"></p></div>
+  <div class="essai ligne"><button id="jPrec" aria-label="Jour précédent">‹</button><select id="choixJour" aria-label="Choisir un jour"></select><button id="jSuiv" aria-label="Jour suivant">›</button><button id="versProg">Programme</button></div></div>
+<nav id="etapes" aria-label="Étapes du jour"></nav>
+<p id="sauvegarde" role="status"></p>
+<section id="programme" hidden>
+  <div><h2>Le programme : 10 modules de 5 jours, et 2 bonus</h2><p class="doux" id="avancee"></p></div>
+  <div id="modules" style="display:grid;gap:14px"></div>
+</section>
+
+<section id="e1" hidden>
+  <div><h2 id="titreJour"></h2><p class="doux" id="butJour"></p></div>
+  <div class="ligne"><button class="plein" id="dlg">Écouter le dialogue</button><button id="dlgLent">Écouter au ralenti</button><button id="voirPin" aria-pressed="true">Masquer le pinyin</button><button id="voirTrad" aria-pressed="true">Masquer la traduction</button></div>
+  <div class="dialogue" id="dialogue"></div>
+  <p class="petit doux">Écoute-le 2 fois en lisant. Pour te tester, masque ensuite le pinyin ou la traduction et réécoute.</p>
+</section>
+
+<section id="e2" hidden>
+  <div id="blocQuatre"><div><h2>Le ton change le mot</h2><p class="doux">La même syllabe, dite sur 4 mélodies, donne 4 mots différents. Écoute chacune 3 fois, puis répète à voix haute.</p></div><div class="quatre" id="tons" style="margin-top:14px"></div></div>
+  <div id="blocSons"><div><h2>Les sons à distinguer</h2><p class="doux">Écoute les syllabes d'une même ligne l'une après l'autre, puis répète-les.</p></div><div id="sons" style="display:grid;gap:10px;margin-top:14px"></div></div>
+  <div><h2>Les mots du jour</h2><p class="doux">Écoute, enregistre-toi, et compare ta courbe blanche à celle du modèle.</p></div>
+  <div class="quatre" id="mots"></div>
+  <div class="bloc"><h3 id="savoirT"></h3><p id="savoir" style="max-width:80ch"></p></div>
+</section>
+
+<section id="e3" hidden>
+  <div><h2>Répète le dialogue, phrase par phrase</h2><p class="doux">Le site dit la phrase lentement, te laisse la place, puis la redit à vitesse normale. Fais 2 tours complets. Les astuces donnent le son français le plus proche : en cas de doute, fie-toi à la voix.</p></div>
+  <div class="ligne"><button class="plein" id="guide">Lancer un tour guidé</button><span id="tour" role="status"></span></div>
+  <div class="repet" id="repet"></div>
+</section>
+
+<section id="e4" hidden>
+  <div class="bloc exo"><div><h2>Exercice 1 : tends l'oreille</h2><p class="doux" id="consigne1"></p></div><div id="quiz"></div></div>
+  <div class="bloc exo"><div><h2 id="titre2"></h2><p class="doux" id="consigne2"></p></div><div id="ex2"></div></div>
+  <div class="bloc exo"><div><h2 id="titre3"></h2><p class="doux" id="consigne3"></p></div>
+    <div id="exParler"><ul class="elements" id="elements"></ul>
+    <div class="ligne" style="margin-top:12px"><button class="plein" id="pres">Commencer à parler</button><span id="presEtat" role="status"></span></div>
+    <div class="jauge" id="presJauge" hidden style="margin-top:10px"><i></i></div><div id="presSon"></div></div>
+    <div id="exConv"><div class="ligne"><button class="plein" id="lancer">Lancer la conversation</button><span id="convEtat" role="status"></span></div><div class="lignes" id="conv"></div></div>
+  </div>
+</section>
+
+<section id="e5" hidden>
+  <div><h2>Dis-le en chinois, puis vérifie</h2><p class="doux" id="consigne5"></p></div>
+  <div class="cartes" id="cartes"></div>
+  <div class="bloc" id="bilan"></div>
+</section>
+<p class="bloc" id="alerte" role="alert" hidden></p>
+<p class="petit doux" id="pied">Tes enregistrements vont dans une archive privée, que seul ton enseignant peut écouter. Utilise Chrome avec un micro.</p>
+<div class="ligne" id="bas"><button id="prec">Étape précédente</button><button class="plein" id="suiv">Étape suivante</button></div>
+</main>
+
+<script src="commun.js?v=7"></script>
+<script src="chinois/jours.js?v=1"></script>
+<script src="chinois/mesures.js?v=1"></script>
+<script src="chinois/moteur.js?v=1"></script>
+</body>
+</html>

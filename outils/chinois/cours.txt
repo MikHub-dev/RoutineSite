@@ -1,0 +1,647 @@
+# 1 | Les 4 tons, saluer | Entendre les 4 tons et te présenter en 15 secondes.
+A* 你 好 ! | Bonjour !
+A* 你 叫 什么 ? | Comment tu t'appelles ?
+B 你 好 ! 我 叫 马克 。 | Bonjour ! Je m'appelle Marc.
+B* 你 呢 ? | Et toi ?
+A* 我 叫 李 娜 。 | Je m'appelle Li Na.
+B 再见 , 李 娜 ! | Au revoir, Li Na !
+A* 再见 ! | Au revoir !
+M 中国=la Chine ; 老师=professeur ; 再见=au revoir ; 你好=bonjour
+T ma mā maman ; má chanvre ; mǎ cheval ; mà gronder
+S Deux 3ᵉˢ tons de suite : Le premier devient un 2ᵉ ton. On écrit **nǐ hǎo**, on dit **ní hǎo**. Le pinyin garde le ton d'origine, et la mélodie dessinée au-dessus montre toujours le ton que tu entends.
+E Dis bonjour=你好 ; Dis ton prénom=我叫… ; Demande « Et toi ? »=你呢 ; Dis au revoir=再见
+# 2 | Comment vas-tu ? | Demander des nouvelles et répondre.
+A* 你 好 吗 ? | Comment vas-tu ?
+B* 我 很 好 , 谢谢 ! 你 呢 ? | Je vais bien, merci ! Et toi ?
+A 我 也 很 好 。 | Moi aussi, je vais bien.
+B 你 忙 吗 ? | Tu es occupée ?
+A* 我 不 忙 。 | Je ne suis pas occupée.
+B 好 , 再见 ! | Bon, au revoir !
+A* 明天 见 ! | À demain !
+M 很 好=très bien ; 谢谢=merci ; 不 忙=pas occupé ; 明天=demain ; 我=je, moi ; 你=tu, toi
+T ba bā huit ; bá arracher ; bǎ tenir ; bà papa
+S Poser une question avec ma : Ajoute **ma** à la fin d'une phrase, sans rien changer d'autre. **Nǐ máng** : tu es occupé. **Nǐ máng ma?** : es-tu occupé ? Et devant un adjectif, le chinois met **hěn** (très) là où le français met « être » : **wǒ hěn hǎo**.
+E Demande « Comment vas-tu ? »=你好吗 ; Dis que tu vas bien=我很好|很好 ; Dis merci=谢谢 ; Dis « à demain »=明天见
+# 3 | Les mots de la politesse | Saluer un professeur, remercier, répondre « de rien ».
+A* 早上 好 ! | Bonjour ! (le matin)
+B* 老师 好 ! | Bonjour, professeur !
+A 请 进 。 | Entre, je t'en prie.
+B* 谢谢 老师 ! | Merci, professeur !
+A* 不 客气 。 | De rien.
+A 请 坐 。 | Assieds-toi, je t'en prie.
+B 老师 , 再见 ! | Au revoir, professeur !
+M 早上=le matin ; 老师=professeur ; 请 进=entrez ; 请 坐=asseyez-vous ; 不 客气=de rien ; 晚上=le soir
+T yi yī un ; yí tante ; yǐ chaise ; yì cent millions
+S Le mot bù change de ton : **Bù** (ne… pas) est au 4ᵉ ton : **bù máng**. Devant un autre 4ᵉ ton, il passe au 2ᵉ : **bú kèqi**. Ici, on l'écrit toujours comme il se prononce. Pour saluer quelqu'un, dis son titre puis **hǎo** : **lǎoshī hǎo**.
+E Salue le matin=早上好 ; Salue ton professeur=老师好 ; Dis merci=谢谢 ; Réponds « de rien »=不客气
+# 4 | S'excuser, faire connaissance | Dire pardon, dire qui tu es, dire « enchanté ».
+B* 对不起 ! | Pardon !
+A* 没 关系 。 | Ce n'est pas grave.
+B 你 是 李 老师 吗 ? | Vous êtes le professeur Li ?
+A* 不 是 , 我 是 学生 。 | Non, je suis élève.
+B 你 叫 什么 名字 ? | Comment t'appelles-tu ?
+A 我 叫 李 娜 。 | Je m'appelle Li Na.
+B* 很 高兴 认识 你 ! | Enchanté !
+M 对不起=pardon ; 没 关系=ce n'est pas grave ; 学生=élève ; 名字=nom, prénom ; 高兴=content ; 认识=connaître
+T tang tāng soupe ; táng sucre ; tǎng s'allonger ; tàng brûlant
+S Être, c'est shì : **Wǒ shì xuésheng** : je suis élève. **Shì** sert entre deux noms, jamais devant un adjectif : pour « je suis content », dis **wǒ hěn gāoxìng**. Pour répondre non, répète le verbe avec **bù** : **bú shì**.
+E Dis pardon=对不起 ; Dis que ce n'est pas grave=没关系 ; Dis que tu es élève=我是学生|是学生 ; Dis « enchanté »=很高兴认识你|认识你
+# 5 | Bilan : première rencontre | Répondre à 5 questions posées en chinois.
+A 你 好 ! 你 叫 什么 名字 ? | Bonjour ! Comment t'appelles-tu ?
+B 你 好 ! 我 叫 马克 。 | Bonjour ! Je m'appelle Marc.
+A* 很 高兴 认识 你 ! | Enchantée !
+B* 我 也 很 高兴 。 | Moi aussi.
+A* 你 是 学生 吗 ? | Es-tu élève ?
+B* 是 , 我 是 学生 。 | Oui, je suis élève.
+A 明天 见 ! | À demain !
+M 我们=nous ; 你们=vous ; 他们=ils, eux ; 大家=tout le monde ; 朋友=ami ; 学生=élève
+S Dire oui : Il n'y a pas de mot unique pour « oui ». On reprend le verbe de la question. **Nǐ shì xuésheng ma?** : **shì**. **Nǐ máng ma?** : **máng**, ou **bù máng**. Ajoute **men** pour le pluriel des personnes : **wǒmen**, nous.
+C 你 好 ! 你 好 吗 ? | Bonjour ! Comment vas-tu ? | 好 | Dis que tu vas bien
+C 你 叫 什么 名字 ? | Comment t'appelles-tu ? | 我叫…|我是… | Donne ton prénom
+C 你 是 学生 吗 ? | Es-tu élève ? | 是 | Dis oui, tu es élève
+C 你 忙 吗 ? | Es-tu occupé ? | 忙 | Réponds oui ou non
+C 好 , 再见 ! | Bon, au revoir ! | 再见|明天见 | Dis au revoir
+# 6 | Les sons zh, ch, sh, r | Dire ta nationalité.
+A* 你 是 哪 国 人 ? | De quel pays es-tu ?
+B* 我 是 法国 人 。 你 呢 ? | Je suis français. Et toi ?
+A* 我 是 中国 人 。 | Je suis chinoise.
+B 你 是 老师 吗 ? | Es-tu professeur ?
+A 不 是 , 我 是 学生 。 | Non, je suis élève.
+B* 我 也 是 学生 。 | Moi aussi, je suis élève.
+A 认识 你 很 高兴 ! | Ravie de te connaître !
+M 法国=la France ; 中国=la Chine ; 美国=les États-Unis ; 英国=l'Angleterre ; 日本=le Japon ; 哪 国=quel pays
+K zhi1 chi1 shi1 ri4 ; zhe4 che4 she4 re4 ; zhu1 chu1 shu1 ru2
+S La langue relevée : Pour **zh, ch, sh, r**, relève le bout de la langue vers le palais, comme pour un r anglais, et garde-la là. Pour la nationalité, dis le pays puis **rén** (personne) : **Fǎguó rén**, français ou française.
+E Dis bonjour=你好 ; Dis que tu es français (ou autre)=我是…人|国人 ; Demande « De quel pays es-tu ? »=你是哪国人|哪国人 ; Dis « Ravi de te connaître »=认识你
+# 7 | Les sons j, q, x | Dire quelles langues tu parles.
+A* 你 会 说 中文 吗 ? | Sais-tu parler chinois ?
+B* 我 会 说 一点 中文 。 | Je parle un peu chinois.
+A 你 说 得[de5] 很 好 ! | Tu parles très bien !
+B 谢谢 ! 你 会 说 法语 吗 ? | Merci ! Sais-tu parler français ?
+A* 不 会 , 我 学习 英语 。 | Non, j'apprends l'anglais.
+B* 我 在 学习 中文 。 | Je suis en train d'apprendre le chinois.
+A 加油 ! | Courage !
+M 中文=le chinois ; 法语=le français ; 英语=l'anglais ; 学习=apprendre, étudier ; 一点=un peu ; 加油=courage !
+K ji1 qi1 xi1 ; jia1 qia1 xia1 ; xu1 shu1 ; ju2 zhu2 ; qu4 chu4
+S La langue en bas : Pour **j, q, x**, fais l'inverse de zh, ch, sh : le bout de la langue touche les dents du bas et tu souris. **Huì** veut dire « savoir faire » quelque chose qu'on a appris : **wǒ huì shuō Zhōngwén**.
+E Dis que tu parles un peu chinois=会说一点|一点中文|说中文 ; Dis que tu parles français=法语|法文 ; Demande « Sais-tu parler anglais ? »=你会说英语吗|英语吗|英文吗 ; Dis « Courage ! »=加油
+# 8 | Les sons z, c, s | Dire où tu habites.
+A* 你 住 在 哪里 ? | Où habites-tu ?
+B* 我 住 在 巴黎 。 | J'habite à Paris.
+A 巴黎 很 漂亮 ! | Paris est très beau !
+B 是 的 。 你 家 在 哪里 ? | Oui. Où est ta maison ?
+A* 我 家 在 北京 。 | Ma maison est à Pékin.
+B 北京 大 吗 ? | Pékin est grand ?
+A* 北京 很 大 , 人 很 多 。 | Pékin est très grand, il y a beaucoup de monde.
+M 巴黎=Paris ; 北京=Pékin ; 上海=Shanghai ; 城市=ville ; 漂亮=beau, belle ; 哪里=où
+K zi4 ci4 si4 ; zai4 cai4 sai4 ; zi1 zhi1 ; si4 shi4 ; cu4 chu4
+S Où ? : **Zài** veut dire « être quelque part », **nǎlǐ** veut dire « où ». Le mot interrogatif reste à la place de la réponse : **nǐ jiā zài nǎlǐ?**, **wǒ jiā zài Bālí**. La phrase ne change pas d'ordre.
+E Dis où tu habites=我住在…|住在… ; Dis que ta ville est belle=很漂亮|漂亮 ; Demande « Où habites-tu ? »=你住在哪里|住在哪|住哪 ; Dis que Pékin est grand=北京很大|很大
+# 9 | Le son ü, parler de ce qu'on fait | Dire ton école ou ton métier.
+A* 你 做 什么 工作 ? | Quel est ton travail ?
+B* 我 是 学生 , 我 在 上 高中 。 | Je suis élève, je suis au lycée.
+A 你 喜欢 学校 吗 ? | Aimes-tu l'école ?
+B* 喜欢 , 我 的 老师 很 好 。 | Oui, mes professeurs sont très bien.
+B 你 呢 ? | Et toi ?
+A* 我 是 医生 , 在 医院 工作 。 | Je suis médecin, je travaille à l'hôpital.
+A 我 很 忙 ! | Je suis très occupée !
+M 工作=travail, travailler ; 高中=lycée ; 初中=collège ; 医生=médecin ; 医院=hôpital ; 学校=école
+K lu4 lv4 ; nu3 nv3 ; yu2 wu2 ; ju2 zhu2 ; xue2 shuo1
+S Le mot de : **De** relie le possesseur à la chose, dans l'ordre inverse du français : **wǒ de lǎoshī**, mon professeur. Le lieu se place avant le verbe : **zài yīyuàn gōngzuò**, travailler à l'hôpital. Le **ü** est le u de « lune » ; après j, q, x, y, il s'écrit u.
+E Dis que tu es élève (ou ton métier)=我是…|学生 ; Dis où tu étudies ou travailles=在…|高中|初中|学校 ; Dis que tu aimes ton école=喜欢 ; Demande « Quel est ton travail ? »=你做什么工作|什么工作
+# 10 | Bilan : se présenter | Tenir une présentation complète.
+A 你 好 ! 请 介绍 一下 你 自己 。 | Bonjour ! Présente-toi, s'il te plaît.
+B* 大家 好 ! 我 叫 马克 。 | Bonjour à tous ! Je m'appelle Marc.
+B* 我 是 法国 人 , 住 在 巴黎 。 | Je suis français, j'habite à Paris.
+B* 我 是 学生 , 在 学习 中文 。 | Je suis élève, j'apprends le chinois.
+A 你 为什么 学习 中文 ? | Pourquoi apprends-tu le chinois ?
+B* 因为 我 喜欢 中国 。 | Parce que j'aime la Chine.
+A 太 好 了 ! | Formidable !
+M 介绍=présenter ; 自己=soi-même ; 大家=tout le monde ; 为什么=pourquoi ; 因为=parce que ; 太 好 了=formidable
+S Le mot yī change de ton : **Yī** (un) est au 1ᵉʳ ton quand on compte. Devant un 4ᵉ ton, il passe au 2ᵉ : **yíxià**. Devant les autres tons, il passe au 4ᵉ : **yìdiǎn**. La mélodie au-dessus te le montre à chaque fois.
+C 你 好 ! 你 叫 什么 名字 ? | Bonjour ! Comment t'appelles-tu ? | 我叫…|我是… | Donne ton prénom
+C 你 是 哪 国 人 ? | De quel pays es-tu ? | 我是…|人 | Dis ta nationalité
+C 你 住 在 哪里 ? | Où habites-tu ? | 住在…|在… | Dis ta ville
+C 你 会 说 中文 吗 ? | Sais-tu parler chinois ? | 会|一点 | Dis que tu parles un peu
+C 你 为什么 学习 中文 ? | Pourquoi apprends-tu le chinois ? | 因为…|喜欢 | Commence par yīnwèi
+# 11 | Compter jusqu'à 10 | Dire un numéro de téléphone.
+A* 你 的 电话 号码 是 多少 ? | Quel est ton numéro de téléphone ?
+B* 我 的 号码 是 六 二 八 九 四 。 | Mon numéro est le 6 2 8 9 4.
+A 六 二 八 七 四 ? | 6 2 8 7 4 ?
+B* 不 是 七 , 是 九 。 | Pas 7, c'est 9.
+A 六 二 八 九 四 , 对 吗 ? | 6 2 8 9 4, c'est ça ?
+B* 对 ! | C'est ça !
+A 谢谢 , 我 给 你 打 电话 。 | Merci, je t'appellerai.
+M 一=un ; 二=deux ; 三=trois ; 四=quatre ; 五=cinq ; 六=six ; 七=sept ; 八=huit ; 九=neuf ; 十=dix
+S Au téléphone : Pour dicter un numéro, beaucoup de Chinois disent **yāo** au lieu de **yī**, car **yī** se confond facilement avec **qī** (sept). Entraîne-toi à opposer **sì** (quatre) et **shí** (dix) : langue plate, puis langue relevée.
+E Compte de 1 à 5=一二三四五 ; Compte de 6 à 10=六七八九十 ; Demande un numéro de téléphone=电话号码|号码是多少 ; Dis « C'est ça »=对
+# 12 | Les nombres jusqu'à 99, l'âge | Dire et demander l'âge.
+A* 你 多 大 ? | Quel âge as-tu ?
+B* 我 十五 岁 。 | J'ai 15 ans.
+A 你 的 朋友 呢 ? | Et ton ami ?
+B 他 十六 岁 。 | Il a 16 ans.
+A* 你 的 老师 多 大 ? | Quel âge a ton professeur ?
+B 他 四十八 岁 。 | Il a 48 ans.
+A 我 二十三 岁 。 | J'ai 23 ans.
+B* 你 很 年轻 ! | Tu es jeune !
+M 十五=15 ; 十六=16 ; 二十=20 ; 二十三=23 ; 四十八=48 ; 九十九=99 ; 年轻=jeune
+S Les nombres se construisent : 11 se dit dix-un, **shíyī** ; 20 se dit deux-dix, **èrshí** ; 48 se dit quatre-dix-huit, **sìshíbā**. Avec dix mots, tu comptes jusqu'à 99. Pour l'âge, pas de verbe : **wǒ shíwǔ suì**, « moi quinze ans ».
+E Dis ton âge=岁 ; Demande l'âge de quelqu'un=你多大|多大 ; Dis 20=二十 ; Dis 99=九十九
+# 13 | Les jours et la date | Dire quel jour on est.
+A* 今天 几 号 ? | Le combien sommes-nous ?
+B* 今天 五 月 三 号 。 | Nous sommes le 3 mai.
+A 今天 星期 几 ? | Quel jour sommes-nous ?
+B* 今天 星期五 。 | Nous sommes vendredi.
+A 明天 是 星期六 ! | Demain, c'est samedi !
+B* 太 好 了 , 明天 没有 课 。 | Super, demain il n'y a pas cours.
+A 星期一 见 ! | À lundi !
+M 今天=aujourd'hui ; 明天=demain ; 昨天=hier ; 星期一=lundi ; 星期五=vendredi ; 星期天=dimanche
+S Du plus grand au plus petit : La date va du mois au jour : **wǔ yuè sān hào**, « cinq mois trois numéro ». Les mois et les jours sont numérotés : janvier est **yī yuè**, lundi est **xīngqīyī**. Seul dimanche change : **xīngqītiān**.
+E Dis quel jour on est=今天星期…|星期 ; Dis la date=月 ; Demande « Quel jour sommes-nous ? »=今天星期几|星期几 ; Dis « À lundi »=星期一见
+# 14 | L'anniversaire | Dire ta date de naissance, inviter, souhaiter.
+A* 你 的 生日 是 几 月 几 号 ? | Quelle est la date de ton anniversaire ?
+B* 我 的 生日 是 十 月 二 号 。 | Mon anniversaire est le 2 octobre.
+A 是 下 个 星期 ! | C'est la semaine prochaine !
+B* 对 , 你 来 我 家 吗 ? | Oui, tu viens chez moi ?
+A 好 啊 ! 我 一定 来 。 | D'accord ! Je viendrai, c'est sûr.
+B 我们 一起 吃 蛋糕 。 | On mangera un gâteau ensemble.
+A* 祝 你 生日 快乐 ! | Joyeux anniversaire !
+M 生日=anniversaire ; 快乐=joyeux ; 蛋糕=gâteau ; 礼物=cadeau ; 一起=ensemble ; 一定=certainement
+S Le petit mot jǐ : **Jǐ** veut dire « combien » pour un petit nombre, ou un numéro : **jǐ yuè jǐ hào**, quel mois, quel jour. Pour un grand nombre ou un prix, on dit **duōshao**. Le mot **zhù** (souhaiter) ouvre tous les vœux.
+E Dis la date de ton anniversaire=我的生日是…|生日是… ; Demande la date de l'anniversaire de l'autre=几月几号 ; Invite chez toi=来我家 ; Souhaite un joyeux anniversaire=生日快乐
+# 15 | Bilan : nombres, âge et dates | Répondre à des questions avec des nombres.
+A 马克 , 你 今年 多 大 ? | Marc, quel âge as-tu cette année ?
+B* 我 今年 十五 岁 。 | J'ai 15 ans.
+A 你 是 哪 年 出生 的 ? | En quelle année es-tu né ?
+B* 我 是 二 零 一 一 年 出生 的 。 | Je suis né en 2011.
+A 今天 是 几 月 几 号 ? | Quelle est la date d'aujourd'hui ?
+B* 今天 是 六 月 十 号 。 | Nous sommes le 10 juin.
+A* 那 明天 是 星期 几 ? | Alors, demain, c'est quel jour ?
+B 明天 是 星期四 。 | Demain, c'est jeudi.
+M 今年=cette année ; 去年=l'année dernière ; 明年=l'année prochaine ; 出生=naître ; 一月=janvier ; 十二月=décembre
+S Les années chiffre par chiffre : 2011 se dit « deux zéro un un année » : **èr líng yī yī nián**. Ici, **yī** garde son 1ᵉʳ ton, comme dans tous les numéros. L'ordre complet est année, mois, jour, puis jour de la semaine.
+C 你 多 大 ? | Quel âge as-tu ? | 岁|…十… | Dis ton âge
+C 你 的 生日 是 几 月 几 号 ? | Quelle est la date de ton anniversaire ? | 月 | Dis le mois, puis le jour
+C 今天 星期 几 ? | Quel jour sommes-nous ? | 星期… | Dis le jour
+C 明天 几 号 ? | Demain, c'est le combien ? | 号|月 | Dis la date
+C 你 的 电话 号码 是 多少 ? | Quel est ton numéro de téléphone ? | 一|二|三|四|五|六|七|八|九|零 | Invente un numéro
+# 16 | Ma famille | Dire qui compose ta famille.
+A* 你 家 有 几 口 人 ? | Combien êtes-vous dans ta famille ?
+B* 我 家 有 四 口 人 。 | Nous sommes quatre.
+A 都 有 谁 ? | Qui y a-t-il ?
+B* 爸爸 、 妈妈 、 妹妹 和 我 。 | Papa, maman, ma petite sœur et moi.
+A* 你 有 哥哥 吗 ? | As-tu un grand frère ?
+B 没有 , 我 没有 哥哥 。 | Non, je n'ai pas de grand frère.
+A 我 有 一 个 弟弟 。 | Moi, j'ai un petit frère.
+M 爸爸=papa ; 妈妈=maman ; 哥哥=grand frère ; 姐姐=grande sœur ; 弟弟=petit frère ; 妹妹=petite sœur
+S Avoir et ne pas avoir : **Yǒu** (avoir) ne se met jamais avec **bù**. On dit **méiyǒu** : **wǒ méiyǒu gēge**. Et le chinois distingue toujours l'aîné du cadet : **gēge** ou **dìdi**, **jiějie** ou **mèimei**. La deuxième syllabe est légère, sans ton.
+E Dis combien vous êtes=我家有…|口人 ; Cite deux personnes de ta famille=爸爸|妈妈|哥哥|姐姐|弟弟|妹妹 ; Dis ce que tu n'as pas=没有 ; Demande « As-tu un grand frère ? »=你有哥哥吗|哥哥吗
+# 17 | Décrire quelqu'un | Dire comment est une personne.
+A* 这 是 谁 ? | Qui est-ce ?
+B* 这 是 我 妹妹 。 | C'est ma petite sœur.
+A 她 很 可爱 ! | Elle est mignonne !
+B 她 今年 八 岁 。 | Elle a 8 ans.
+A* 她 高 吗 ? | Est-elle grande ?
+B* 不 高 , 可是 她 跑 得[de5] 很 快 。 | Non, mais elle court très vite.
+A 她 的 头发 很 长[chang2] 。 | Elle a les cheveux longs.
+M 可爱=mignon ; 头发=cheveux ; 眼睛=yeux ; 可是=mais ; 高=grand ; 矮=petit de taille
+S Verbe, de, adjectif : Pour dire comment on fait une action, place **de** après le verbe : **pǎo de hěn kuài**, « courir au point très vite ». Avec les proches, on peut enlever le **de** du possessif : **wǒ mèimei**, ma petite sœur. « Qui » se dit **shuí** ; tu entendras aussi **shéi**, c'est le même mot.
+E Dis « C'est ma petite sœur » (ou une autre personne)=这是我… ; Dis son âge=岁 ; Dis si elle est grande=高|矮 ; Parle de ses cheveux ou de ses yeux=头发|眼睛
+# 18 | Les métiers des parents | Dire où et comment ils travaillent.
+A* 你 爸爸 做 什么 工作 ? | Quel est le travail de ton père ?
+B* 他 是 工程师 。 | Il est ingénieur.
+A 你 妈妈 也 工作 吗 ? | Ta mère travaille aussi ?
+B* 她 在 银行 工作 。 | Elle travaille dans une banque.
+A 他们 忙 吗 ? | Sont-ils occupés ?
+B 很 忙 , 每天 七 点 出门 。 | Très, ils partent tous les jours à 7 heures.
+A* 我 爸爸 是 司机 。 | Mon père est chauffeur.
+M 工程师=ingénieur ; 银行=banque ; 司机=chauffeur ; 护士=infirmier ; 每天=tous les jours ; 出门=sortir
+S Il et elle sonnent pareil : **Tā** veut dire « il » ou « elle » : à l'oral, seul le contexte fait la différence. Le temps se place avant le verbe : **měi tiān qī diǎn chūmén**, « chaque jour sept heures sortir ».
+E Dis le métier de ton père ou de ta mère=是…|工作 ; Dis où il ou elle travaille=在…工作|在… ; Dis s'il ou elle est occupé=忙 ; Demande « Quel est le travail de ton père ? »=你爸爸做什么|什么工作
+# 19 | Les animaux de la maison | Compter avec le bon petit mot.
+A* 你 家 有 小 动物 吗 ? | As-tu un animal chez toi ?
+B* 有 , 我们 有 一 只[zhi1] 猫 。 | Oui, nous avons un chat.
+A 它 叫 什么 名字 ? | Comment s'appelle-t-il ?
+B 它 叫 咪咪 。 | Il s'appelle Mimi.
+A* 我 奶奶 有 两 只[zhi1] 狗 。 | Ma grand-mère a deux chiens.
+B* 我 想 看看 你 的 狗 ! | J'aimerais voir tes chiens !
+A 周末 来 我 家 吧 。 | Viens chez moi ce week-end.
+M 猫=chat ; 狗=chien ; 动物=animal ; 爷爷=grand-père ; 奶奶=grand-mère ; 周末=week-end
+S Les classificateurs : Entre un nombre et un nom, il faut un petit mot : **yì zhī māo**, un chat ; **sì kǒu rén**, quatre personnes d'une famille. Si tu hésites, **ge** marche presque partout : **yí ge dìdi**. Et « deux » devant ce mot se dit **liǎng**, pas **èr**.
+E Dis si tu as un animal=有|没有 ; Dis « deux chiens »=两只狗|两个狗 ; Dis « Comment s'appelle-t-il ? »=它叫什么|叫什么名字 ; Invite pour le week-end=周末来我家|来我家
+# 20 | Bilan : parler de sa famille | Répondre à des questions sur tes proches.
+A* 给 我 看看 你 的 照片 。 | Montre-moi tes photos.
+B 好 , 这 是 我 的 家人 。 | D'accord, voici ma famille.
+A 这 是 你 爸爸 吗 ? | C'est ton père ?
+B* 对 , 他 五十 岁 , 他 很 喜欢 做饭 。 | Oui, il a 50 ans, il aime beaucoup cuisiner.
+A 你 长[zhang3] 得[de5] 像 谁 ? | À qui ressembles-tu ?
+B* 我 像 妈妈 。 | Je ressemble à maman.
+A* 你 的 家 真 幸福 ! | Ta famille a l'air heureuse !
+M 照片=photo ; 家人=les proches ; 做饭=cuisiner ; 幸福=heureux ; 真=vraiment ; 像=ressembler
+S Adoucir avec un verbe doublé : **Kàn** veut dire regarder ; **kànkan**, jeter un coup d'œil. Doubler le verbe rend la demande plus légère et plus polie. La deuxième fois, la syllabe perd son ton.
+C 你 家 有 几 口 人 ? | Combien êtes-vous dans ta famille ? | 口|个人|有… | Commence par wǒ jiā yǒu
+C 你 有 哥哥 吗 ? | As-tu un grand frère ? | 有 | Réponds yǒu ou méiyǒu
+C 你 妈妈 做 什么 工作 ? | Quel est le travail de ta mère ? | 是…|工作|在… | Dis son métier ou son lieu de travail
+C 你 爸爸 多 大 ? | Quel âge a ton père ? | 岁|十 | Dis son âge
+C 你 家 有 小 动物 吗 ? | As-tu un animal chez toi ? | 有 | Réponds, et dis lequel
+# 21 | Dire ce qu'on aime manger | Parler de tes goûts.
+A* 你 喜欢 吃 什么 ? | Qu'aimes-tu manger ?
+B* 我 喜欢 吃 面条 。 | J'aime les nouilles.
+A 你 喜欢 吃 鱼 吗 ? | Aimes-tu le poisson ?
+B* 不 太 喜欢 。 | Pas trop.
+A 那 你 喜欢 喝 什么 ? | Et qu'aimes-tu boire ?
+B* 我 最 喜欢 喝 茶 。 | Ce que je préfère, c'est le thé.
+A 我 也 是 ! | Moi aussi !
+M 面条=nouilles ; 米饭=riz ; 水果=fruits ; 蔬菜=légumes ; 鸡肉=poulet ; 牛奶=lait
+S Garder le verbe : En chinois, on aime « manger des nouilles », pas « les nouilles » : **wǒ xǐhuan chī miàntiáo**. Même chose pour boire, **hē**. Pour « préférer », ajoute **zuì** (le plus) : **zuì xǐhuan**.
+E Dis ce que tu aimes manger=喜欢吃… ; Dis ce que tu n'aimes pas trop=不太喜欢|不喜欢 ; Dis ta boisson préférée=喝… ; Demande « Qu'aimes-tu manger ? »=你喜欢吃什么
+# 22 | J'ai faim ! | Proposer d'aller manger.
+A* 你 饿 吗 ? | As-tu faim ?
+B* 我 很 饿 , 也 很 渴 。 | J'ai très faim, et soif aussi.
+A 我们 去 吃饭 吧 。 | Allons manger.
+B* 去 哪里 吃 ? | On va manger où ?
+A 那 家 饭馆 很 好吃 。 | Ce restaurant est très bon.
+B* 好 , 我们 走 吧 ! | D'accord, allons-y !
+A 我 请 你 吃饭 。 | Je t'invite.
+M 饭馆=restaurant ; 好吃=bon à manger ; 好喝=bon à boire ; 早饭=petit déjeuner ; 午饭=déjeuner ; 晚饭=dîner
+S Proposer avec ba : **Ba** à la fin d'une phrase en fait une proposition : **wǒmen zǒu ba**, allons-y. Celui qui dit **wǒ qǐng nǐ** (je t'invite) paie pour tout le monde.
+E Dis que tu as faim=我很饿|饿 ; Dis que tu as soif=渴 ; Propose d'aller manger=去吃饭|吃饭吧 ; Dis « allons-y »=走吧
+# 23 | Commander au restaurant | Appeler le serveur et passer commande.
+A 你们 好 ! 几 位 ? | Bonjour ! Combien êtes-vous ?
+B* 两 个 人 。 | Deux personnes.
+A 请 坐 , 这 是 菜单 。 | Asseyez-vous, voici la carte.
+B* 服务员 , 我 要 点菜 ! | S'il vous plaît, je voudrais commander !
+B* 我 要 一 碗 牛肉 面 。 | Je voudrais un bol de nouilles au bœuf.
+A 要 喝 什么 ? | Et comme boisson ?
+B* 一 杯 绿茶 , 谢谢 。 | Un thé vert, merci.
+A 好 , 请 等 一下 。 | Bien, un instant s'il vous plaît.
+M 服务员=serveur ; 菜单=la carte ; 牛肉=bœuf ; 绿茶=thé vert ; 一 杯=un verre de ; 一 碗=un bol de
+S Commander sans détour : On appelle le serveur à voix haute, **fúwùyuán**, et c'est poli. **Wǒ yào** (je veux) est la formule normale pour commander, elle n'a rien de brusque. Les contenants servent de classificateurs : **yì bēi chá**, **yì wǎn mǐfàn**.
+E Appelle le serveur=服务员 ; Commande un plat=我要…|一碗… ; Commande une boisson=一杯…|茶|水 ; Dis merci=谢谢
+# 24 | Le goût, l'addition | Donner ton avis et payer.
+A 味道 怎么样 ? | Comment trouvez-vous le goût ?
+B* 很 好吃 , 可是 有点 辣 。 | C'est très bon, mais un peu épicé.
+A 你 不 能 吃 辣 吗 ? | Vous ne mangez pas épicé ?
+B 能 吃 一点 。 | Un peu, si.
+A 还 要 别的 吗 ? | Désirez-vous autre chose ?
+B* 不 要 了 , 谢谢 。 买单 ! | Non merci. L'addition !
+A 一共 六十 块 。 | Soixante yuans en tout.
+B* 可以 刷 卡 吗 ? | Puis-je payer par carte ?
+A* 可以 。 | Oui.
+M 味道=goût ; 怎么样=comment ; 有点=un peu (trop) ; 买单=l'addition ; 一共=en tout ; 可以=pouvoir, d'accord
+S Deux façons de dire « un peu » : **Yǒudiǎn** se met devant un adjectif et exprime souvent un petit reproche : **yǒudiǎn là**, un peu trop épicé. **Yìdiǎn** vient après le verbe : **chī yìdiǎn**, manger un peu.
+E Dis que c'est très bon=很好吃|好吃 ; Dis que c'est un peu épicé=有点辣|辣 ; Demande l'addition=买单 ; Demande si tu peux payer par carte=可以刷卡|刷卡
+# 25 | Bilan : au restaurant | Commander de l'arrivée à l'addition.
+A 你 想 吃 什么 ? | Que veux-tu manger ?
+B* 我 想 吃 饺子 。 | J'aimerais des raviolis.
+A 好 , 来 二十 个 饺子 和 一 碗 汤 。 | Bien, vingt raviolis et un bol de soupe.
+B* 不要 太 辣 。 | Pas trop épicé.
+A* 你 会 用 筷子 吗 ? | Sais-tu te servir de baguettes ?
+B* 会 , 可是 用 得[de5] 不 好 。 | Oui, mais pas bien.
+A 没 关系 , 慢慢 吃 ! | Ce n'est pas grave, prends ton temps !
+M 饺子=raviolis ; 包子=brioche farcie ; 筷子=baguettes ; 勺子=cuillère ; 汤=soupe ; 慢慢=doucement
+S Bon appétit : **Mànmàn chī**, « mange lentement », est ce qu'on dit à quelqu'un qui commence ou continue son repas. Beaucoup de noms d'objets finissent par **zi**, sans ton : **jiǎozi, kuàizi, sháozi**.
+C 你 好 ! 几 位 ? | Bonjour ! Combien êtes-vous ? | 个人|位|个|一|两 | Dis un nombre de personnes
+C 你 想 吃 什么 ? | Que veux-tu manger ? | 我要…|我想…|吃… | Commande un plat
+C 要 喝 什么 ? | Et comme boisson ? | 茶|水|要…|喝…|杯 | Commande une boisson
+C 好吃 吗 ? | C'est bon ? | 好吃|不错|辣 | Donne ton avis
+C 一共 五十 块 。 | Cinquante yuans en tout. | 刷卡|给你|好|谢谢|可以 | Réponds et paie
+# 26 | C'est combien ? | Demander un prix et réagir.
+B* 这个 多少 钱 ? | C'est combien ?
+A 三十五 块 。 | Trente-cinq yuans.
+B* 太 贵 了 ! | C'est trop cher !
+A 这个 便宜 , 二十 块 。 | Celui-ci est bon marché, vingt yuans.
+B* 好 , 我 买 这个 。 | Bien, je prends celui-ci.
+A 还 要 什么 ? | Et avec ceci ?
+B* 不 要 了 , 谢谢 。 | Rien d'autre, merci.
+M 这个=celui-ci ; 那个=celui-là ; 多少 钱=combien (prix) ; 便宜=bon marché ; 贵=cher ; 买=acheter
+S Tài… le : Pour dire « trop », encadre l'adjectif : **tài guì le**, trop cher ; **tài dà le**, trop grand. La monnaie s'appelle officiellement **yuán**, mais à l'oral tout le monde dit **kuài**.
+E Demande le prix=多少钱 ; Dis que c'est trop cher=太贵了|太贵 ; Dis que tu achètes celui-ci=买这个|要这个 ; Dis que tu ne veux rien d'autre=不要了|不要
+# 27 | Au marché | Négocier et choisir une quantité.
+B* 苹果 怎么 卖 ? | À combien sont les pommes ?
+A 八 块 一 斤 。 | Huit yuans la livre.
+B* 可以 便宜 一点 吗 ? | Vous pouvez baisser un peu ?
+A 好 吧 , 七 块 。 | Bon, d'accord, sept.
+B* 我 要 两 斤 。 | J'en veux deux livres.
+A 香蕉 要 吗 ? 很 甜 ! | Et des bananes ? Elles sont bien sucrées !
+B* 好 , 再 来 一 斤 香蕉 。 | D'accord, ajoutez une livre de bananes.
+M 苹果=pomme ; 香蕉=banane ; 西瓜=pastèque ; 葡萄=raisin ; 甜=sucré ; 卖=vendre
+S Deux verbes à ne pas confondre : **Mǎi** (3ᵉ ton) veut dire acheter, **mài** (4ᵉ ton) veut dire vendre. Seul le ton les sépare ! Au marché, on compte en **jīn** : un demi-kilo. Négocier est normal au marché, pas au supermarché.
+E Demande le prix des pommes=苹果怎么卖|苹果多少钱 ; Demande une baisse=便宜一点|便宜 ; Dis « deux livres »=两斤 ; Ajoute des bananes=香蕉
+# 28 | Acheter un vêtement | Parler des couleurs et des tailles.
+A 你 想 买 什么 ? | Que voulez-vous acheter ?
+B* 我 想 买 一 件 衣服 。 | Je voudrais acheter un vêtement.
+A 你 喜欢 什么 颜色 ? | Quelle couleur aimez-vous ?
+B* 我 喜欢 蓝色 。 | J'aime le bleu.
+A 这 件 怎么样 ? | Que dites-vous de celui-ci ?
+B* 有点 大 , 有 小 的 吗 ? | Un peu grand, vous avez plus petit ?
+A 有 , 你 试试 。 | Oui, essayez-le.
+B* 很 合适 , 我 买 了 ! | Il me va bien, je le prends !
+M 衣服=vêtement ; 颜色=couleur ; 蓝色=bleu ; 红色=rouge ; 黑色=noir ; 白色=blanc ; 合适=qui convient
+S Le nom peut disparaître : **Xiǎo de**, « petit de », suffit pour dire « un petit » quand on sait de quoi on parle. **Hóng de**, le rouge. Pour les vêtements du haut, le classificateur est **jiàn** ; pour les pantalons, **tiáo**.
+E Dis ce que tu veux acheter=想买…|我要… ; Dis ta couleur préférée=喜欢…色|色 ; Demande plus petit ou plus grand=小的|大的|小一点|大一点 ; Dis que ça te va=合适
+# 29 | Chaussures et réductions | Les nombres au-dessus de 100.
+B* 请问 , 有 鞋子 吗 ? | Excusez-moi, avez-vous des chaussures ?
+A 有 , 你 穿 多 大 的 ? | Oui, quelle est votre pointure ?
+B* 四十二 号 。 | Du 42.
+A 这 双 两百 八十 块 。 | Cette paire est à 280 yuans.
+B* 可以 打折 吗 ? | Vous faites une réduction ?
+A 今天 打 八 折 。 | Aujourd'hui, 20 % de réduction.
+B* 可以 用 手机 付 钱 吗 ? | Puis-je payer avec mon téléphone ?
+A 当然 可以 。 | Bien sûr.
+M 请问=excusez-moi (question) ; 鞋子=chaussures ; 一百=cent ; 一千=mille ; 打折=faire une réduction ; 手机=téléphone portable ; 当然=bien sûr
+S Attention aux réductions : **Dǎ bā zhé** veut dire qu'on paie 8 dixièmes du prix, donc 20 % de réduction, et non 80 %. **Dǎ wǔ zhé**, c'est moitié prix. Pour poser une question à un inconnu, commence par **qǐngwèn**.
+E Aborde le vendeur=请问 ; Demande s'il y a des chaussures=有鞋子吗|鞋 ; Demande une réduction=打折 ; Demande à payer avec ton téléphone=手机
+# 30 | Bilan : acheter un cadeau | Mener un achat complet.
+A 欢迎 光临 ! | Bienvenue !
+B* 我 想 买 一 个 礼物 。 | Je voudrais acheter un cadeau.
+A 送 给 谁 ? | C'est pour qui ?
+B* 送 给 我 妈妈 。 | Pour ma mère.
+A 这 条 围巾 很 漂亮 。 | Cette écharpe est très jolie.
+B* 多少 钱 ? 有 红色 的 吗 ? | Combien coûte-t-elle ? Vous l'avez en rouge ?
+A 有 , 一百 二十 块 。 | Oui, 120 yuans.
+B* 好 , 我 要 红色 的 。 | Très bien, je prends la rouge.
+M 欢迎=bienvenue ; 礼物=cadeau ; 围巾=écharpe ; 商店=magasin ; 超市=supermarché ; 送 给=offrir à
+S Offrir à quelqu'un : **Sòng gěi** suivi de la personne : **sòng gěi māma**. En Chine, on tend et on reçoit un cadeau à deux mains, et celui qui reçoit l'ouvre souvent plus tard, par politesse.
+C 你 好 ! 你 想 买 什么 ? | Bonjour ! Que voulez-vous acheter ? | 买…|要… | Dis ce que tu cherches
+C 你 喜欢 什么 颜色 ? | Quelle couleur aimez-vous ? | 色|红|蓝|黑|白 | Donne une couleur
+C 这个 一百 块 , 可以 吗 ? | Celui-ci est à 100 yuans, ça va ? | 贵|便宜|可以|好 | Accepte ou négocie
+C 你 要 几 个 ? | Combien en voulez-vous ? | 个|一|两|三 | Donne une quantité
+C 还 要 别的 吗 ? | Désirez-vous autre chose ? | 不要|要|没有|不用 | Termine poliment
+# 31 | Quelle heure est-il ? | Dire l'heure et presser quelqu'un.
+A* 现在 几 点 ? | Quelle heure est-il ?
+B* 现在 八 点 半 。 | Il est 8 heures et demie.
+A 电影 几 点 开始 ? | À quelle heure commence le film ?
+B* 九 点 十 分 。 | À 9 h 10.
+A 我们 还 有 时间 。 | Nous avons encore le temps.
+B* 快 点 , 我们 走 吧 ! | Vite, allons-y !
+A 别 着急 ! | Ne t'inquiète pas !
+M 现在=maintenant ; 时间=temps ; 开始=commencer ; 两 点=2 heures ; 九 点 半=9 heures et demie ; 着急=s'inquiéter
+S Dire l'heure : Le nombre puis **diǎn**. La demie se dit **bàn**, le quart **yí kè**. Deux heures se dit **liǎng diǎn**, jamais « èr diǎn ». Pour interdire ou déconseiller, mets **bié** devant le verbe : **bié zháojí**.
+E Demande l'heure=现在几点|几点 ; Dis qu'il est 8 heures et demie=八点半 ; Dis « 2 heures »=两点 ; Dis « Allons-y »=走吧
+# 32 | Ma matinée | Raconter tes habitudes dans l'ordre.
+A* 你 每天 几 点 起床 ? | À quelle heure te lèves-tu chaque jour ?
+B* 我 六 点 半 起床 。 | Je me lève à 6 heures et demie.
+A 然后 呢 ? | Et ensuite ?
+B 然后 我 刷牙 、 洗脸 、 吃 早饭 。 | Ensuite je me brosse les dents, je me lave le visage et je déjeune.
+A* 你 几 点 去 学校 ? | À quelle heure vas-tu à l'école ?
+B* 我 七 点 半 去 学校 。 | J'y vais à 7 heures et demie.
+A 你 起 得[de5] 真 早 ! | Tu te lèves vraiment tôt !
+M 起床=se lever ; 刷牙=se brosser les dents ; 洗脸=se laver le visage ; 洗澡=se doucher ; 睡觉=dormir ; 然后=ensuite
+S Qui, quand, quoi : L'ordre est toujours le même : la personne, le moment, puis l'action. **Wǒ liù diǎn bàn qǐchuáng.** Le moment ne se met jamais à la fin de la phrase, contrairement au français.
+E Dis à quelle heure tu te lèves=点起床|点半起床|起床 ; Dis « Ensuite… »=然后 ; Dis que tu prends ton petit déjeuner=吃早饭 ; Dis à quelle heure tu vas à l'école ou au travail=去学校|上课|上班|去工作
+# 33 | Les cours de la journée | Parler du matin, de l'après-midi et du soir.
+A* 你 今天 有 什么 课 ? | Quels cours as-tu aujourd'hui ?
+B* 上午 有 数学 和 英语 。 | Le matin, j'ai maths et anglais.
+A 下午 呢 ? | Et l'après-midi ?
+B 下午 有 体育 课 。 | L'après-midi, j'ai sport.
+A* 你 几 点 下课 ? | À quelle heure finis-tu les cours ?
+B* 我 五 点 下课 。 | Je finis à 5 heures.
+A 晚上 你 做 什么 ? | Que fais-tu le soir ?
+B 晚上 我 写 作业 。 | Le soir, je fais mes devoirs.
+M 上午=matinée ; 下午=après-midi ; 数学=mathématiques ; 体育=sport (cours) ; 作业=devoirs ; 下课=finir les cours
+S Monter et descendre : **Shàng** (monter) et **xià** (descendre) servent partout : **shàngkè**, commencer les cours ; **xiàkè**, les finir ; **shàngwǔ**, avant midi ; **xiàwǔ**, après midi. **Zǎoshang** désigne le tout début du jour, **shàngwǔ** la matinée.
+E Cite deux cours=数学|英语|法语|中文|体育 ; Dis à quel moment=上午|下午 ; Dis à quelle heure tu finis=点下课|下课 ; Dis ce que tu fais le soir=晚上…
+# 34 | Prendre rendez-vous | Proposer un jour, une heure et un lieu.
+A* 你 周末 有空[kong4] 吗 ? | Es-tu libre ce week-end ?
+B* 星期六 我 很 忙 , 星期天 可以 。 | Samedi je suis occupé, dimanche c'est possible.
+A 我们 去 看 电影 吧 。 | Allons voir un film.
+B* 好 啊 ! 几 点 见面 ? | D'accord ! On se retrouve à quelle heure ?
+A 下午 三 点 , 怎么样 ? | À 3 heures de l'après-midi, ça te va ?
+B 可以 。 在 哪里 见 ? | Ça va. On se voit où ?
+A* 在 电影院 门口 见 。 | Devant l'entrée du cinéma.
+M 有空[kong4]=être libre ; 见面=se retrouver ; 电影=film ; 电影院=cinéma ; 门口=entrée ; 周末=week-end
+S Zěnmeyàng ? : Placé à la fin, **zěnmeyàng** demande l'avis de l'autre : « ça te va ? ». Un rendez-vous complet suit l'ordre jour, moment, heure, lieu, puis **jiàn** : **xīngqītiān xiàwǔ sān diǎn zài ménkǒu jiàn**.
+E Demande si l'autre est libre=有空吗|有空|有时间 ; Propose un film=看电影 ; Propose une heure=点 ; Propose un lieu=在…见|门口|在…
+# 35 | Bilan : raconter sa journée | Décrire une journée entière.
+A 你 的 一 天 怎么样 ? | Comment se passe ta journée ?
+B 我 早上 七 点 起床 。 | Je me lève à 7 heures du matin.
+B* 我 八 点 上课 , 四 点 下课 。 | Je commence les cours à 8 heures et je finis à 4 heures.
+A* 你 晚上 几 点 睡觉 ? | À quelle heure te couches-tu le soir ?
+B* 我 十 点 半 睡觉 。 | Je me couche à 10 heures et demie.
+A 你 每天 都 学 中文 吗 ? | Étudies-tu le chinois tous les jours ?
+B* 对 , 每天 学 三十 分钟 ! | Oui, 30 minutes par jour !
+A 真 棒 ! | Bravo !
+M 上课=commencer les cours ; 分钟=minute ; 小时=heure (durée) ; 早=tôt ; 晚=tard ; 睡觉=dormir
+S L'heure et la durée : Le moment se met avant le verbe : **wǒ qī diǎn qǐchuáng**. La durée se met après : **xué sānshí fēnzhōng**, étudier 30 minutes. **Diǎn** donne l'heure de l'horloge, **xiǎoshí** compte des heures.
+C 现在 几 点 ? | Quelle heure est-il ? | 点 | Donne l'heure
+C 你 每天 几 点 起床 ? | À quelle heure te lèves-tu ? | 点|起床 | Donne une heure
+C 你 今天 有 什么 课 ? | Quels cours as-tu aujourd'hui ? | 有…|课|没有 | Cite un cours, ou dis que tu n'en as pas
+C 你 晚上 做 什么 ? | Que fais-tu le soir ? | 我… | Dis une ou deux actions
+C 你 周末 有空[kong4] 吗 ? | Es-tu libre ce week-end ? | 有空|没空|可以|忙|没有 | Accepte ou refuse
+# 36 | Demander son chemin | Trouver le métro à pied.
+B* 请问 , 地铁站 在 哪里 ? | Excusez-moi, où est la station de métro ?
+A 在 前面 , 不 远 。 | Devant, ce n'est pas loin.
+B* 怎么 走 ? | Comment y va-t-on ?
+A 一直 走 , 然后 左 转[zhuan3] 。 | Tout droit, puis à gauche.
+B* 要 走 多 长[chang2] 时间 ? | Il faut marcher combien de temps ?
+A 五 分钟 就 到 了 。 | Vous y serez en cinq minutes.
+B* 太 谢谢 你 了 ! | Merci beaucoup !
+M 地铁站=station de métro ; 前面=devant ; 后面=derrière ; 左边=à gauche ; 右边=à droite ; 一直=tout droit
+S Les directions : **Zuǒ** est la gauche, **yòu** la droite : **zuǒ zhuǎn**, tourner à gauche. Ajoute **bian** ou **mian** pour nommer un côté : **zuǒbian, qiánmiàn**. **Jiù** veut dire que c'est rapide : **wǔ fēnzhōng jiù dào le**.
+E Aborde un passant=请问 ; Demande où est le métro=地铁站在哪里|地铁站在哪|地铁 ; Dis « tout droit »=一直走|一直 ; Dis « à gauche » ou « à droite »=左|右
+# 37 | Les transports | Dire comment tu te déplaces.
+A* 你 怎么 去 学校 ? | Comment vas-tu à l'école ?
+B* 我 坐 公共汽车 去 。 | J'y vais en bus.
+A 要 多 长[chang2] 时间 ? | Combien de temps faut-il ?
+B* 二十 分钟 左右 。 | Environ 20 minutes.
+A 我 骑 自行车 去 。 | Moi, j'y vais à vélo.
+B* 骑 车 很 方便 。 | Le vélo, c'est pratique.
+M 公共汽车=bus ; 自行车=vélo ; 地铁=métro ; 出租车=taxi ; 飞机=avion ; 火车=train ; 方便=pratique
+S Assis ou à cheval : On dit **zuò** (être assis) pour le bus, le train, l'avion, et **qí** (chevaucher) pour le vélo et la moto. Le moyen vient avant le verbe « aller » : **wǒ zuò dìtiě qù**. À pied se dit **zǒulù**.
+E Dis comment tu vas à l'école ou au travail=坐…|骑…|走路 ; Dis combien de temps il faut=分钟|小时 ; Demande « Comment y vas-tu ? »=你怎么去|怎么去 ; Dis que c'est pratique=很方便|方便
+# 38 | En taxi | Donner une destination et demander l'arrêt.
+A 你 好 ! 去 哪里 ? | Bonjour ! Où allez-vous ?
+B* 我 去 火车站 。 | Je vais à la gare.
+A 几 点 的 火车 ? | Votre train est à quelle heure ?
+B* 四 点 的 , 请 快 一点 。 | À 4 heures, un peu plus vite s'il vous plaît.
+A 没 问题 ! | Pas de problème !
+B* 请 在 这里 停车 。 | Arrêtez-vous ici, s'il vous plaît.
+A 到 了 , 三十 块 。 | Nous y sommes, 30 yuans.
+B* 给 你 , 不用 找 了 。 | Tenez, gardez la monnaie.
+M 火车站=gare ; 机场=aéroport ; 问题=problème, question ; 停车=s'arrêter ; 这里=ici ; 那里=là-bas
+S Comparer sans que : Un adjectif suivi de **yìdiǎn** veut dire « un peu plus » : **kuài yìdiǎn**, un peu plus vite ; **màn yìdiǎn**, plus lentement. **Búyòng** veut dire « pas la peine ». Le pourboire n'est pas l'usage dans les taxis en Chine.
+E Donne ta destination=我去…|去… ; Demande d'aller un peu plus vite=快一点|快点 ; Demande l'arrêt ici=停车|在这里停 ; Tends l'argent et remercie=给你|谢谢
+# 39 | À la gare | Acheter un billet de train.
+B* 我 要 买 一 张 去 上海 的 票 。 | Je voudrais un billet pour Shanghai.
+A 哪 天 的 ? | Pour quel jour ?
+B* 明天 上午 的 。 | Demain matin.
+A 九 点 有 一 趟 , 可以 吗 ? | Il y en a un à 9 heures, ça va ?
+B* 可以 。 要 坐 几 个 小时 ? | Ça va. Combien d'heures dure le trajet ?
+A 四 个 半 小时 。 | Quatre heures et demie.
+B* 在 几 号 站台 ? | C'est sur quel quai ?
+A 三 号 站台 。 | Quai numéro 3.
+M 车票=billet ; 站台=quai ; 小时=heure (durée) ; 护照=passeport ; 行李=bagages ; 宾馆=hôtel
+S Une longue phrase avec de : Tout ce qui décrit le nom vient avant lui, relié par **de** : **qù Shànghǎi de piào**, « aller Shanghai de billet ». Les objets plats se comptent avec **zhāng** : un billet, une photo, une table.
+E Demande un billet=买…票|票 ; Dis pour quel jour=明天|今天|星期 ; Demande la durée=几个小时|多长时间 ; Demande le quai=几号站台|站台
+# 40 | Bilan : je suis perdu | Te faire aider et répondre en route.
+B* 对不起 , 我 迷路 了 。 | Pardon, je suis perdu.
+A 你 要 去 哪里 ? | Où voulez-vous aller ?
+B* 我 要 去 宾馆 。 | Je veux aller à l'hôtel.
+A 宾馆 在 银行 旁边 。 | L'hôtel est à côté de la banque.
+B* 离 这里 远 吗 ? | C'est loin d'ici ?
+A 不 远 , 走路 十 分钟 。 | Non, dix minutes à pied.
+B* 你 可以 帮 我 吗 ? | Pouvez-vous m'aider ?
+A 可以 , 跟 我 来 ! | Oui, suivez-moi !
+M 迷路=se perdre ; 旁边=à côté ; 对面=en face ; 走路=marcher ; 帮忙=aider ; 远=loin ; 近=près
+S Loin de, près de : Avec une distance, utilise **lí** : **bīnguǎn lí zhèlǐ hěn jìn**, l'hôtel est près d'ici. Pour situer, le repère vient d'abord : **yínháng pángbiān**, « banque côté », à côté de la banque.
+C 你 好 ! 你 要 去 哪里 ? | Bonjour ! Où voulez-vous aller ? | 去… | Donne une destination
+C 你 怎么 去 学校 ? | Comment vas-tu à l'école ? | 坐…|骑…|走路|走 | Donne un moyen de transport
+C 要 多 长[chang2] 时间 ? | Combien de temps faut-il ? | 分钟|小时 | Donne une durée
+C 你 喜欢 坐 火车 吗 ? | Aimes-tu prendre le train ? | 喜欢 | Réponds oui ou non
+C 火车站 远 吗 ? | La gare est-elle loin ? | 远|近 | Dis si c'est loin
+# 41 | Les loisirs | Parler de ce que tu fais souvent.
+A* 你 有 什么 爱好 ? | Quels sont tes loisirs ?
+B* 我 喜欢 踢 足球 。 | J'aime jouer au football.
+A 你 常常 踢 吗 ? | Tu joues souvent ?
+B* 我 每个 星期 踢 两 次 。 | Je joue deux fois par semaine.
+A 我 喜欢 听 音乐 。 | Moi, j'aime écouter de la musique.
+B* 我 也 喜欢 音乐 ! | Moi aussi, j'aime la musique !
+M 爱好=loisir ; 足球=football ; 音乐=musique ; 游泳=nager ; 看 书=lire ; 画 画=dessiner ; 常常=souvent
+S À chaque sport son verbe : **Tī** (donner un coup de pied) pour le football, **dǎ** (frapper) pour les sports joués à la main : **dǎ lánqiú**. Pour la fréquence, le nombre de fois vient après le verbe : **tī liǎng cì**, jouer deux fois.
+E Dis ton loisir=我喜欢… ; Dis à quelle fréquence=常常|每天|次 ; Demande « Quels sont tes loisirs ? »=你有什么爱好|爱好 ; Dis « Moi aussi »=我也…
+# 42 | Dire ce qu'on a envie de faire | Exprimer un souhait et un projet.
+A* 你 想 做 什么 ? | Qu'as-tu envie de faire ?
+B* 我 想 去 海边 。 | J'ai envie d'aller à la mer.
+A 今天 天气 很 好 。 | Il fait beau aujourd'hui.
+B* 我 想 游泳 , 你 呢 ? | J'ai envie de nager, et toi ?
+A 我 不 想 游泳 , 我 想 睡觉 。 | Je n'ai pas envie de nager, j'ai envie de dormir.
+B 那 我们 一起 去 吧 ! | Alors, allons-y ensemble !
+A* 好 , 我 要 带 一 本 书 。 | D'accord, je vais emporter un livre.
+M 海边=bord de mer ; 天气=temps, météo ; 下雨=pleuvoir ; 太阳=soleil ; 旅行=voyager ; 带=emporter
+S Xiǎng ou yào ? : **Xiǎng** exprime une envie, encore douce : **wǒ xiǎng qù**. **Yào** exprime une volonté ou un projet décidé : **wǒ yào qù**. Pour refuser poliment, **bù xiǎng** est plus doux que **bú yào**.
+E Dis où tu as envie d'aller=想去… ; Dis ce que tu n'as pas envie de faire=不想… ; Parle du temps=天气|下雨|太阳 ; Propose d'y aller ensemble=一起去|一起
+# 43 | Savoir, pouvoir | Distinguer huì, néng et kěyǐ.
+A* 你 会 游泳 吗 ? | Sais-tu nager ?
+B* 会 , 我 游 得[de5] 很 快 。 | Oui, je nage très vite.
+A* 你 能 教[jiao1] 我 吗 ? | Peux-tu m'apprendre ?
+B* 当然 能 ! | Bien sûr !
+A 这里 可以 游泳 吗 ? | A-t-on le droit de nager ici ?
+B 不 可以 , 水 太 冷 了 。 | Non, l'eau est trop froide.
+M 开车=conduire ; 唱歌=chanter ; 跳舞=danser ; 冷=froid ; 热=chaud ; 当然=bien sûr
+S Trois façons de pouvoir : **Huì** : je sais le faire, je l'ai appris. **Néng** : j'en suis capable maintenant. **Kěyǐ** : c'est permis. On peut savoir nager (**huì**), mais ne pas pouvoir aujourd'hui (**bù néng**), ou ne pas en avoir le droit ici (**bù kěyǐ**).
+E Dis ce que tu sais faire=我会… ; Dis ce que tu ne sais pas faire=不会… ; Demande si l'autre peut t'apprendre=教我 ; Demande si c'est permis=可以…吗|可以
+# 44 | Donner son avis | Comparer deux choses.
+A* 你 觉得 这 本 书 怎么样 ? | Que penses-tu de ce livre ?
+B* 我 觉得 很 有意思 。 | Je le trouve très intéressant.
+A 电影 也 好看 吗 ? | Le film est bien aussi ?
+B* 书 比 电影 好看 。 | Le livre est mieux que le film.
+A 我 觉得 中文 很 难 。 | Je trouve le chinois difficile.
+B* 我 觉得 不 难 ! | Moi, je ne trouve pas !
+M 觉得=trouver, penser ; 有意思=intéressant ; 无聊=ennuyeux ; 好看=beau, bien à voir ; 难=difficile ; 容易=facile
+S Comparer avec bǐ : A **bǐ** B, puis l'adjectif : **shū bǐ diànyǐng hǎokàn**, « livre comparé film beau ». N'ajoute surtout pas **hěn** dans une comparaison. Pour une nuance, termine par **yìdiǎn** : un peu plus.
+E Donne ton avis=我觉得… ; Dis que c'est intéressant=有意思 ; Compare deux choses=比… ; Dis si le chinois est difficile=难|容易
+# 45 | Bilan : inviter un ami | Proposer, accepter, fixer une sortie.
+A 明天 你 想 做 什么 ? | Qu'as-tu envie de faire demain ?
+B* 我 想 去 打 篮球 。 | J'ai envie d'aller jouer au basket.
+A 我 不 会 打 篮球 。 | Je ne sais pas jouer au basket.
+B* 没 关系 , 我 可以 教[jiao1] 你 。 | Ce n'est pas grave, je peux t'apprendre.
+A* 太 好 了 ! 几 点 去 ? | Super ! On y va à quelle heure ?
+B 下午 两 点 , 好 吗 ? | À 2 heures de l'après-midi, d'accord ?
+A* 好 , 不见不散 ! | D'accord, sans faute !
+M 篮球=basket ; 游戏=jeu ; 公园=parc ; 运动=sport ; 有空[kong4]=être libre ; 不见不散=sans faute !
+S Une expression de quatre syllabes : **Bú jiàn bú sàn** : « tant qu'on ne s'est pas vus, on ne se sépare pas ». C'est la formule parfaite pour confirmer un rendez-vous. Beaucoup d'expressions chinoises ont ainsi quatre syllabes.
+C 你 有 什么 爱好 ? | Quels sont tes loisirs ? | 喜欢…|爱好 | Cite un loisir
+C 你 会 游泳 吗 ? | Sais-tu nager ? | 会 | Réponds huì ou bú huì
+C 周末 你 想 做 什么 ? | Qu'as-tu envie de faire ce week-end ? | 想… | Commence par wǒ xiǎng
+C 你 觉得 中文 难 吗 ? | Trouves-tu le chinois difficile ? | 难|觉得|容易 | Donne ton avis
+C 我们 一起 去 看 电影 , 好 吗 ? | On va voir un film ensemble, d'accord ? | 好|可以|对不起|不 | Accepte ou refuse poliment
+# 46 | Hier | Raconter une action terminée avec le.
+A* 你 昨天 做 了 什么 ? | Qu'as-tu fait hier ?
+B* 我 去 了 朋友 家 。 | Je suis allé chez un ami.
+A 你们 做 了 什么 ? | Qu'avez-vous fait ?
+B* 我们 看 了 一 个 电影 。 | Nous avons vu un film.
+A 好看 吗 ? | C'était bien ?
+B* 很 好看 , 我们 笑 了 很 久 。 | Très bien, nous avons ri longtemps.
+A 我 昨天 没有 出门 。 | Moi, hier, je ne suis pas sortie.
+M 昨天=hier ; 前天=avant-hier ; 昨天 晚上=hier soir ; 出门=sortir ; 回家=rentrer chez soi ; 笑=rire
+S Le passé sans conjugaison : Le verbe ne change jamais. **Le** juste après lui dit que l'action est accomplie : **kàn le**, avoir vu. À la forme négative, on met **méiyǒu** devant et **le** disparaît : **wǒ méiyǒu chūmén**.
+E Dis quand=昨天|前天 ; Dis où tu es allé=去了… ; Dis ce que tu as fait ou vu=看了…|做了…|吃了…|买了…|玩了… ; Dis ce que tu n'as pas fait=没有…|没…
+# 47 | L'as-tu déjà fait ? | Parler de tes expériences avec guo.
+A* 你 去 过[guo5] 中国 吗 ? | Es-tu déjà allé en Chine ?
+B* 没 去 过[guo5] , 可是 我 很 想 去 。 | Non, mais j'aimerais beaucoup y aller.
+A 你 吃 过[guo5] 中国 菜 吗 ? | As-tu déjà mangé chinois ?
+B* 吃 过[guo5] 很 多 次 ! | Oui, de nombreuses fois !
+A 你 最 喜欢 什么 菜 ? | Quel est ton plat préféré ?
+B* 我 最 喜欢 北京 烤鸭 。 | Je préfère le canard laqué de Pékin.
+A 下次 我 给 你 做 。 | La prochaine fois, je t'en ferai.
+M 去 过[guo5]=être déjà allé ; 吃 过[guo5]=avoir déjà mangé ; 看 过[guo5]=avoir déjà vu ; 烤鸭=canard laqué ; 下次=la prochaine fois ; 可是=mais
+S Le ou guo ? : **Le** raconte un fait : **wǒ qù le**, j'y suis allé (cette fois-là). **Guo** parle d'expérience : **wǒ qù guo**, j'y suis déjà allé (au moins une fois dans ma vie). Négation : **méi qù guo**, jamais allé.
+E Dis un pays où tu es déjà allé=去过… ; Dis ce que tu as déjà mangé=吃过… ; Dis ce que tu n'as jamais fait=没去过|没吃过|没看过|没有 ; Demande « Es-tu déjà allé en Chine ? »=你去过中国吗|去过中国吗
+# 48 | Raconter ses vacances | Enchaîner plusieurs événements.
+A* 你 的 假期[jia4,qi1] 怎么样 ? | Comment étaient tes vacances ?
+B* 非常 好 ! 我 跟 家人 去 了 海边 。 | Excellentes ! Je suis allé à la mer avec ma famille.
+A 你们 怎么 去 的 ? | Comment y êtes-vous allés ?
+B* 我们 坐 火车 去 的 。 | Nous y sommes allés en train.
+A 天气 好 吗 ? | Il a fait beau ?
+B 第一 天 下雨 , 后来 都 是 晴天 。 | Le premier jour il a plu, ensuite il a toujours fait beau.
+A 你们 吃 了 什么 ? | Qu'avez-vous mangé ?
+B* 我们 吃 了 很 多 鱼 。 | Nous avons mangé beaucoup de poisson.
+M 假期[jia4,qi1]=vacances ; 非常=extrêmement ; 后来=ensuite, plus tard ; 晴天=beau temps ; 第一 天=le premier jour ; 照相[zhao4,xiang4]=prendre des photos
+S Les mots pour enchaîner : **Ránhòu** (ensuite) relie des actions qui se suivent, **hòulái** (par la suite) ne sert que pour le passé. Pour insister sur la manière d'un fait connu, termine par **de** : **zuò huǒchē qù de**, c'est en train qu'on y est allés.
+E Dis où tu es allé, et avec qui=去了…|跟…去 ; Dis comment tu y es allé=坐…|开车|飞机|火车 ; Parle du temps qu'il a fait=天气|下雨|晴天 ; Dis ce que tu as mangé ou vu=吃了…|看了…
+# 49 | Projets, et phrases de secours | Parler de l'avenir et ne jamais rester bloqué.
+A* 学 完 五十 天 , 你 有 什么 打算 ? | Après ces 50 jours, quels sont tes projets ?
+B* 我 打算 继续 学习 。 | J'ai l'intention de continuer.
+A 你 想 去 中国 吗 ? | As-tu envie d'aller en Chine ?
+B* 想 , 我 明年 要 去 北京 。 | Oui, l'année prochaine je vais à Pékin.
+A 你 可以 跟 中国 人 聊天 了 ! | Tu pourras discuter avec des Chinois !
+B* 我 听 不[bu5] 懂 , 怎么 办 ? | Et si je ne comprends pas, que faire ?
+A 你 就 说 , 请 再 说 一 遍 。 | Dis simplement : répétez, s'il vous plaît.
+M 打算=avoir l'intention de ; 继续=continuer ; 明年=l'année prochaine ; 聊天=discuter ; 听 不[bu5] 懂=ne pas comprendre (à l'oral) ; 再 说 一 遍=répéter
+S Trois phrases qui sauvent : **Qǐng zài shuō yí biàn** : répétez, s'il vous plaît. **Qǐng shuō màn yìdiǎn** : parlez plus lentement, s'il vous plaît. **Zhè ge zěnme shuō?** : comment dit-on cela ? Avec elles, une conversation ne s'arrête jamais.
+E Dis ton projet=我打算…|打算… ; Dis ce que tu feras l'an prochain=明年… ; Dis que tu ne comprends pas=听不懂|不懂 ; Demande de répéter=再说一遍
+# 50 | Bilan final : deux minutes de conversation | Répondre à 9 questions sur tout le parcours.
+A 五十 天 了 ! 你 觉得 怎么样 ? | Cinquante jours ! Qu'en penses-tu ?
+B* 我 觉得 很 高兴 ! | Je suis très content !
+A 开始 的 时候 难 吗 ? | C'était difficile, au début ?
+B* 开始 很 难 , 现在 好 多 了 。 | Au début oui, maintenant ça va beaucoup mieux.
+A 你 学 了 多 长[chang2] 时间 ? | Combien de temps as-tu étudié ?
+B* 我 学 了 五十 天 , 每天 三十 分钟 。 | Cinquante jours, trente minutes par jour.
+A 你 的 中文 真 不错 ! | Ton chinois est vraiment bon !
+B* 谢谢 , 我 会 继续 加油 ! | Merci, je vais continuer mes efforts !
+M 时候=moment ; 现在=maintenant ; 不错=pas mal, bien ; 进步=progrès ; 恭喜=félicitations ; 继续=continuer
+S Et maintenant ? : Tu sais te présenter, compter, commander, acheter, te déplacer, inviter et raconter. Pour garder ce niveau, refais une journée bilan chaque semaine et parle avec quelqu'un dès que tu peux. **Gōngxǐ nǐ!**
+C 你 好 ! 请 介绍 一下 你 自己 。 | Bonjour ! Présente-toi, s'il te plaît. | 我叫…|我是… | Dis ton prénom, ton âge et ta ville
+C 你 家 有 几 口 人 ? | Combien êtes-vous dans ta famille ? | 口|个人|有… | Donne un nombre, puis cite tes proches
+C 你 每天 几 点 起床 ? | À quelle heure te lèves-tu ? | 点|起床 | Raconte ta matinée
+C 你 喜欢 吃 什么 ? | Qu'aimes-tu manger ? | 喜欢…|吃… | Cite deux choses
+C 你 怎么 去 学校 ? | Comment vas-tu à l'école ? | 坐…|骑…|走路|走|开车 | Dis le moyen et la durée
+C 你 有 什么 爱好 ? | Quels sont tes loisirs ? | 喜欢…|爱好 | Dis aussi à quelle fréquence
+C 你 昨天 做 了 什么 ? | Qu'as-tu fait hier ? | 了|昨天… | Raconte une ou deux actions
+C 你 去 过[guo5] 中国 吗 ? | Es-tu déjà allé en Chine ? | 去过|没有|没|想 | Réponds, et dis si tu en as envie
+C 你 为什么 学习 中文 ? | Pourquoi apprends-tu le chinois ? | 因为…|喜欢|想 | Donne ta raison
+# 51 | Parler de mathématiques | Lire un calcul et discuter de maths.
+A* 你 喜欢 数学 吗 ? | Aimes-tu les maths ?
+B* 喜欢 , 我 觉得 数学 很 美 。 | Oui, je trouve les maths très belles.
+A 三 加 五 等于 几 ? | Combien font 3 plus 5 ?
+B* 三 加 五 等于 八 。 | 3 plus 5 égale 8.
+A 你 会 解 这个 方程 吗 ? | Sais-tu résoudre cette équation ?
+B* 会 , 答案 是 二 。 | Oui, la réponse est 2.
+A 你 怎么 证明 ? | Comment le démontres-tu ?
+B 我 用 这个 公式 。 | J'utilise cette formule.
+M 加=plus ; 减=moins ; 乘=fois ; 除以=divisé par ; 等于=égale ; 方程=équation ; 公式=formule ; 证明=démontrer ; 答案=réponse, solution ; 代数=algèbre ; 几何=géométrie ; 数学=mathématiques
+S Lire un calcul : On lit de gauche à droite, comme en français : **èr chéng sān děngyú liù**, 2 fois 3 égale 6 ; **liù chúyǐ èr děngyú sān**, 6 divisé par 2 égale 3. Seules les fractions s'inversent, car on dit d'abord le dénominateur : trois quarts se dit **sì fēn zhī sān**, « de quatre parts, trois ».
+C 你 喜欢 数学 吗 ? | Aimes-tu les maths ? | 喜欢 | Réponds oui ou non
+C 二 加 三 等于 几 ? | Combien font 2 plus 3 ? | 五 | Calcule et réponds
+C 六 乘 七 等于 几 ? | Combien font 6 fois 7 ? | 四十二 | Calcule et réponds
+C 十 除以 二 等于 几 ? | Combien font 10 divisé par 2 ? | 五 | Calcule et réponds
+C 你 喜欢 代数 还是 几何 ? | Préfères-tu l'algèbre ou la géométrie ? | 代数|几何|都 | Choisis
+C 你 觉得 数学 难 吗 ? | Trouves-tu les maths difficiles ? | 难|容易|觉得 | Donne ton avis
+# 52 | Parler de physique quantique | Discuter d'ondes, de particules et de probabilités.
+A* 你 了解 量子 物理 吗 ? | Connais-tu la physique quantique ?
+B* 了解 一点 , 很 有意思 。 | Un peu, c'est très intéressant.
+A 电子 是 波 还是 粒子 ? | L'électron est-il une onde ou une particule ?
+B* 它 有 波 的 特点 , 也 有 粒子 的 特点 。 | Il a des propriétés d'onde, et aussi des propriétés de particule.
+A 那 薛定谔 的 猫 呢 ? | Et le chat de Schrödinger ?
+B* 那 是 一 个 思想 实验 。 | C'est une expérience de pensée.
+A 测量 以前 , 我们 知道 结果 吗 ? | Avant la mesure, connaît-on le résultat ?
+B 不 知道 , 我们 只[zhi3] 能 算 概率 。 | Non, on peut seulement calculer des probabilités.
+M 物理=physique ; 量子 物理=physique quantique ; 原子=atome ; 电子=électron ; 光子=photon ; 粒子=particule ; 波=onde ; 测量=mesurer ; 概率=probabilité ; 实验=expérience ; 结果=résultat ; 特点=propriété, caractéristique
+S Une onde ou une particule ? : Dans une question, « ou » se dit **háishi** : **bō háishi lìzǐ?** L'électron n'est ni une vague ni une petite bille : selon l'expérience, il montre des propriétés de l'une ou de l'autre. D'où la réponse avec **yě yǒu** (« a aussi »). Remarque le **zǐ** au 3ᵉ ton de **diànzǐ, yuánzǐ, guāngzǐ** : il se prononce nettement, contrairement au **zi** léger de **jiǎozi**.
+C 你 了解 量子 物理 吗 ? | Connais-tu la physique quantique ? | 了解|一点|不 | Réponds simplement
+C 电子 是 波 还是 粒子 ? | L'électron est-il une onde ou une particule ? | 波|粒子 | Parle de ses propriétés
+C 薛定谔 的 猫 是 真 的 实验 吗 ? | Le chat de Schrödinger est-il une vraie expérience ? | 不是|思想|不 | Dis que c'est une expérience de pensée
+C 测量 以前 , 我们 知道 结果 吗 ? | Avant la mesure, connaît-on le résultat ? | 不知道|概率|不 | Réponds, et parle de probabilités
+C 你 为什么 喜欢 物理 ? | Pourquoi aimes-tu la physique ? | 因为…|有意思|喜欢 | Commence par yīnwèi
+C 数学 和 物理 , 你 更 喜欢 哪 个 ? | Entre les maths et la physique, que préfères-tu ? | 数学|物理|都 | Choisis

@@ -1,4 +1,4 @@
-/* RoutineSite : les 8 scènes de l'accueil en 3D (SVG + petit moteur de projection, sans bibliothèque). */
+/* RoutineSite : les 10 scènes de l'accueil en 3D (SVG + petit moteur de projection, sans bibliothèque). */
 (function(){
 const F=600, D=600, NS='http://www.w3.org/2000/svg';
 const RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -207,6 +207,21 @@ function orateurDyn(t){
     const P=[],Q=[];for(let i=0;i<=14;i++){const a=-.9+1.8*i/14;P.push([M[0]+r*Math.sin(a),M[1],M[2]+r*Math.cos(a)]);Q.push([M[0],M[1]+r*Math.sin(a)*.8,M[2]+r*Math.cos(a)]);}
     o.push(...segs(P,{s:'#ff9b9b',o:op,w:1.6},2),...segs(Q,{s:'#ff9b9b',o:op*.7,w:1.2},2));}
   MOTS.forEach((s,i)=>{const b=t*.28+i/MOTS.length*2*Math.PI;o.push({t:'tx',p:[[Math.cos(b)*80,62+10*Math.sin(t*.8+i),-12+Math.sin(b)*60]],s,fs:12,fw:500,fill:'#ffd0d0',op:.85});});
+  return o;
+}
+
+/* ---------- 3 ter. Le chinois ---------- */
+/* Les 4 tons de « ma » : quatre rubans, une bille suit la mélodie de chacun à tour de rôle. */
+const TONS=[['mā','#4fd0e0',u=>.92],['má','#5fc98a',u=>.42-.12*Math.sin(Math.PI*Math.min(1,u*1.6))+.55*u*u],['mǎ','#ffd23f',u=>.5-.5*Math.sin(Math.PI*Math.min(1,u*1.12))+.12*u],['mà','#ff7d7d',u=>1-.95*Math.pow(u,1.35)]];
+function chinois(){return floor(118,'rFloorZ','#c3e86b');}
+function chinoisDyn(t){
+  const o=[],pas=1.7,n=Math.floor(t/pas),u=(t/pas)%1,ici=n%4,N=12;
+  TONS.forEach(([s,c,h],i)=>{const actif=i===ici,x0=-88+i*46,z=24-i*16,P=k=>[x0+38*k,-34+82*h(k),z],op=actif?1:.42;
+    for(let k=0;k<N;k++)o.push({t:'cap',p:[P(k/N),P((k+1)/N)],r:actif?6:4.6,c1:c,c2:c,o2:op,b:actif?200:0});
+    o.push({t:'l',p:[[x0,-46,z],[x0+38,-46,z]],s:c,o:.35,w:1.5});
+    o.push({t:'tx',p:[[x0+19,-66,z]],s,fs:actif?21:16,fw:700,fill:c,op:actif?1:.6,b:300});
+    if(actif){const v=Math.min(1,u/.8),q=P(v);o.push({t:'b',p:[q],r:8.5,fill:'url(#rVoix)',b:3000});
+      for(let w=0;w<3;w++){const r=12+((u*40+w*13)%39),op2=Math.max(0,.6*(1-(r-12)/39)),W=[];for(let a=0;a<=12;a++){const g=a/12*2*Math.PI;W.push([q[0]+r*Math.cos(g),q[1]+r*Math.sin(g),z]);}o.push(...segs(W,{s:c,o:op2,w:1.4},2));}}});
   return o;
 }
 
@@ -422,6 +437,8 @@ const DEFS={
 terminale:`<radialGradient id="rFloorT"><stop offset="0" stop-color="#7fe0c0" stop-opacity=".34"/><stop offset="1" stop-color="#7fe0c0" stop-opacity=".03"/></radialGradient>`,
 premiere:`<radialGradient id="rFloorP"><stop offset="0" stop-color="#ff8fb8" stop-opacity=".34"/><stop offset="1" stop-color="#ff8fb8" stop-opacity=".03"/></radialGradient>`,
 economie:`<radialGradient id="rFloorC"><stop offset="0" stop-color="#4fd0e0" stop-opacity=".34"/><stop offset="1" stop-color="#4fd0e0" stop-opacity=".03"/></radialGradient>`,
+chinois:`<radialGradient id="rFloorZ"><stop offset="0" stop-color="#c3e86b" stop-opacity=".32"/><stop offset="1" stop-color="#c3e86b" stop-opacity=".03"/></radialGradient>
+<radialGradient id="rVoix" cx=".35" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#e9ffc0"/><stop offset="1" stop-color="#6f8f2c"/></radialGradient>`,
 maximum:`<radialGradient id="rFloorY"><stop offset="0" stop-color="#ffd23f" stop-opacity=".32"/><stop offset="1" stop-color="#ffd23f" stop-opacity=".03"/></radialGradient>`,
 quantique:`<radialGradient id="rFloorV"><stop offset="0" stop-color="#b58cff" stop-opacity=".42"/><stop offset="1" stop-color="#b58cff" stop-opacity=".03"/></radialGradient>
 <radialGradient id="rAura"><stop offset="0" stop-color="#b58cff" stop-opacity=".55"/><stop offset=".55" stop-color="#60deff" stop-opacity=".14"/><stop offset="1" stop-color="#60deff" stop-opacity="0"/></radialGradient>
@@ -442,6 +459,7 @@ const CFG={
   probas:{build:probas,dyn:probasDyn,pitch:.36,cx:180,cy:168,yaw0:-.35,auto:t=>.45*Math.sin(t*.3)},
   techno:{build:techno,dyn:technoDyn,pitch:.36,cx:180,cy:172,yaw0:.3,auto:t=>.4*Math.sin(t*.27)},
   orateur:{build:orateur,dyn:orateurDyn,pitch:.34,cx:180,cy:172,auto:t=>.45*Math.sin(t*.25)},
+  chinois:{build:chinois,dyn:chinoisDyn,pitch:.2,cx:180,cy:180,auto:t=>.38*Math.sin(t*.25)},
   articulation:{build:articulation,dyn:articulationDyn,pitch:.16,cx:180,cy:178,auto:t=>.42*Math.sin(t*.26)},
   maximum:{build:maximum,dyn:maxDyn,pitch:.42,cx:180,cy:186,auto:t=>.5*Math.sin(t*.22)},
   quantique:{build:quantique,dyn:quantDyn,pitch:.34,cx:180,cy:180,auto:t=>.4*Math.sin(t*.23)}
