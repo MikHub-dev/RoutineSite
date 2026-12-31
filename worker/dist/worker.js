@@ -1951,9 +1951,153 @@ async function adminReinitialiser2(env, c, cors, h, request) {
   return h.json({ ok: true, supprimes: faits.length, seances: seances.length }, 200, cors);
 }
 
+// src/coreen.js
+var KO_JOURS = 50;
+var KO_TOTAL = 52;
+var KO_QUESTIONS = { 5: 5, 10: 5, 15: 5, 20: 5, 25: 5, 30: 5, 35: 5, 40: 5, 45: 5, 50: 9, 51: 6, 52: 6 };
+var suite2 = (l, n) => Array.from({ length: n }, (_, i) => l + (i + 1));
+var epreuvesDuJour2 = (j) => ["quiz", ...suite2("e", 4), ...suite2("p", 4), ...KO_QUESTIONS[j] ? suite2("c", KO_QUESTIONS[j]) : ["parler"]];
+var SANS_AUDIO = /^(?:quiz|e\d)$/;
+var MAX_SEANCES2 = 300;
+var MAX_AUDIO2 = 45e5;
+var CLE3 = /^coreen:[0-9a-f]{64}:\d{1,2}:\d{10,14}$/;
+var SEANCE3 = /^\d{10,14}$/;
+var FICHIER3 = /^\d{10,14}-(?:[pc][1-9]|parler)-\d{8}T\d{6}\.(webm|ogg|m4a|mp3)$/;
+var TYPES3 = { "audio/webm": "webm", "audio/ogg": "ogg", "audio/mp4": "m4a", "audio/mpeg": "mp3" };
+async function routeCoreen(chemin, env, request, c, cors, h) {
+  const R = {
+    "/coreen/enregistrer": enregistrer3,
+    "/coreen/etat": etat3,
+    "/coreen/audio": audio3,
+    "/admin/coreen": admin3,
+    "/admin/coreen/noter": adminNoter3,
+    "/admin/coreen/supprimer": adminSupprimer3,
+    "/admin/coreen/reinitialiser": adminReinitialiser3
+  };
+  const f = R[chemin];
+  return f ? await f(env, c, cors, h, request) : null;
+}
+var jourDe3 = (x) => {
+  const n = Number(x);
+  return Number.isInteger(n) && n >= 1 && n <= KO_TOTAL ? n : null;
+};
+var part2 = (x) => x === null || x === void 0 || x === "" || !Number.isFinite(Number(x)) ? null : Math.min(1, Math.max(0, Math.round(Number(x) * 1e3) / 1e3));
+var lire3 = async (env, cle) => JSON.parse(await env.SUIVI.get(cle) || "null");
+var complete2 = (v) => epreuvesDuJour2(v.jour).every((id) => v.reps[id]);
+function repValide3(r, id, seance, h) {
+  if (!r || typeof r !== "object") return null;
+  const s = { le: Number(r.le) > 0 ? Math.floor(Number(r.le)) : 0, essais: Math.min(99, Math.max(1, Math.floor(Number(r.essais) || 1))), ok: part2(r.ok), auto: r.auto === true };
+  if (r.texte) s.texte = h.texteBorne(String(r.texte), 600);
+  if (r.avis) s.avis = h.texteBorne(String(r.avis), 160);
+  if (Array.isArray(r.detail)) s.detail = r.detail.slice(0, 10).map((x) => x ? 1 : 0);
+  if (/^e\d$/.test(id) && typeof r.trace === "string" && r.trace.length <= 6e3 && /^[\d ,;|]*$/.test(r.trace)) s.trace = r.trace;
+  if (!SANS_AUDIO.test(id) && typeof r.audio === "string" && FICHIER3.test(r.audio) && r.audio.startsWith(`${seance}-${id}-`)) s.audio = r.audio;
+  return s;
+}
+async function verifier2(env, c, cors, h) {
+  const eleve = await h.identifier(env, c.classe, c.code);
+  if (!eleve) return { refus: h.json({ erreur: "Code inconnu" }, 403, cors) };
+  const jour = jourDe3(c.jour);
+  if (!jour) return { refus: h.json({ erreur: "Jour invalide" }, 400, cors) };
+  if (typeof c.seance !== "string" || !SEANCE3.test(c.seance)) return { refus: h.json({ erreur: "S\xE9ance invalide" }, 400, cors) };
+  return { eleve, jour };
+}
+async function enregistrer3(env, c, cors, h) {
+  const { eleve, jour, refus } = await verifier2(env, c, cors, h);
+  if (refus) return refus;
+  const attendues = epreuvesDuJour2(jour);
+  const recues = Object.entries(c.reps && typeof c.reps === "object" ? c.reps : {}).filter(([id]) => attendues.includes(id)).map(([id, r]) => [id, repValide3(r, id, c.seance, h)]).filter(([, r]) => r);
+  if (!recues.length) return h.json({ erreur: "Aucune \xE9preuve" }, 400, cors);
+  const cle = `coreen:${eleve.empreinte}:${jour}:${c.seance}`, ancien = await lire3(env, cle);
+  if (!ancien && (await h.toutesLesCles(env, `coreen:${eleve.empreinte}:`)).length >= MAX_SEANCES2) return h.json({ erreur: "Trop de s\xE9ances enregistr\xE9es" }, 429, cors);
+  const maintenant = (/* @__PURE__ */ new Date()).toISOString();
+  const v = ancien || { code: eleve.code, classe: c.classe, jour, seance: c.seance, date: maintenant, reps: {}, notes: {}, retour: "" };
+  for (const [id, r] of recues) {
+    const avant = v.reps[id];
+    if (avant && avant.le > r.le) continue;
+    if (avant && avant.le === r.le) {
+      if (!r.audio && avant.audio) r.audio = avant.audio;
+    } else delete v.notes[id];
+    v.reps[id] = r;
+  }
+  v.maj = maintenant;
+  await env.SUIVI.put(cle, JSON.stringify(v));
+  const complet = complete2(v);
+  if (complet && jour <= KO_JOURS) await h.marquerFait(env, eleve, c.classe, "coreen", jour);
+  return h.json({ ok: true, complet }, 200, cors);
+}
+async function seancesDe3(env, prefixe, h) {
+  const noms = await h.toutesLesCles(env, prefixe), valeurs = await Promise.all(noms.map((n) => env.SUIVI.get(n)));
+  return noms.map((n, i) => {
+    const v = JSON.parse(valeurs[i] || "null");
+    return v ? { cle: n, ...v, complet: complete2(v) } : null;
+  }).filter(Boolean).sort((a, b) => String(a.date).localeCompare(String(b.date)));
+}
+async function etat3(env, c, cors, h) {
+  const eleve = await h.identifier(env, c.classe, c.code);
+  if (!eleve) return h.json({ erreur: "Code inconnu" }, 403, cors);
+  const seances = (await seancesDe3(env, `coreen:${eleve.empreinte}:`, h)).map(({ cle, code, ...reste }) => reste);
+  return h.json({ ok: true, seances }, 200, cors);
+}
+async function audio3(env, c, cors, h) {
+  const { eleve, jour, refus } = await verifier2(env, c, cors, h);
+  if (refus) return refus;
+  if (typeof c.rep !== "string" || SANS_AUDIO.test(c.rep) || !epreuvesDuJour2(jour).includes(c.rep)) return h.json({ erreur: "\xC9preuve invalide" }, 400, cors);
+  const ext = TYPES3[String(c.mime || "").split(";")[0].trim().toLowerCase()];
+  if (!ext) return h.json({ erreur: "Format audio non accept\xE9" }, 400, cors);
+  if (typeof c.audio !== "string" || c.audio.length < 100 || !/^[A-Za-z0-9+/]+={0,2}$/.test(c.audio)) return h.json({ erreur: "Audio invalide" }, 400, cors);
+  if (c.audio.length > MAX_AUDIO2) return h.json({ erreur: "Enregistrement trop volumineux" }, 413, cors);
+  const a = await h.archiveUtilisable(env, cors);
+  if (a.refus) return a.refus;
+  const fichier = `${c.seance}-${c.rep}-${(/* @__PURE__ */ new Date()).toISOString().replace(/[-:]/g, "").slice(0, 15)}.${ext}`;
+  const r = await h.appelGitHub(env, "PUT", `/repos/${a.depot}/contents/coreen/${c.classe}/${eleve.code}/jour-${String(jour).padStart(3, "0")}/${fichier}`, {
+    message: `Cor\xE9en ${await h.nomAffiche(env, c.classe, eleve.code)} jour ${jour} ${c.rep}`,
+    content: c.audio,
+    ...env.AUDIO_BRANCH ? { branch: env.AUDIO_BRANCH } : {}
+  });
+  if (!r.ok) return h.json({ erreur: `D\xE9p\xF4t d'archive : refus de GitHub (${r.status})` }, 502, cors);
+  return h.json({ ok: true, fichier }, 200, cors);
+}
+async function admin3(env, c, cors, h, request) {
+  const refus = await h.verifierMotDePasse(env, request, c.motdepasse, cors);
+  if (refus) return refus;
+  return h.json({ ok: true, seances: await h.avecPrenoms(env, await seancesDe3(env, "coreen:", h)) }, 200, cors);
+}
+async function adminNoter3(env, c, cors, h, request) {
+  const refus = await h.verifierMotDePasse(env, request, c.motdepasse, cors);
+  if (refus) return refus;
+  if (typeof c.cle !== "string" || !CLE3.test(c.cle)) return h.json({ erreur: "S\xE9ance invalide" }, 400, cors);
+  const v = await lire3(env, c.cle);
+  if (!v) return h.json({ erreur: "S\xE9ance introuvable" }, 404, cors);
+  v.notes = {};
+  for (const [id, n] of Object.entries(c.notes && typeof c.notes === "object" ? c.notes : {})) if (id !== "quiz" && Object.hasOwn(v.reps, id) && part2(n) !== null) v.notes[id] = part2(n);
+  v.retour = h.texteBorne(c.retour, 4e3);
+  v.notesLe = (/* @__PURE__ */ new Date()).toISOString();
+  await env.SUIVI.put(c.cle, JSON.stringify(v));
+  return h.json({ ok: true, notes: v.notes }, 200, cors);
+}
+async function adminSupprimer3(env, c, cors, h, request) {
+  const refus = await h.verifierMotDePasse(env, request, c.motdepasse, cors);
+  if (refus) return refus;
+  if (typeof c.cle !== "string" || !CLE3.test(c.cle)) return h.json({ erreur: "S\xE9ance invalide" }, 400, cors);
+  await env.SUIVI.delete(c.cle);
+  return h.json({ ok: true }, 200, cors);
+}
+async function adminReinitialiser3(env, c, cors, h, request) {
+  const refus = await h.verifierMotDePasse(env, request, c.motdepasse, cors);
+  if (refus) return refus;
+  if (typeof c.empreinte !== "string" || !/^[0-9a-f]{64}$/.test(c.empreinte)) return h.json({ erreur: "\xC9l\xE8ve invalide" }, 400, cors);
+  const tous = c.jour === "tous", n = jourDe3(c.jour);
+  if (!tous && !n) return h.json({ erreur: "Jour invalide" }, 400, cors);
+  const faits = (await h.toutesLesCles(env, `fait:${c.empreinte}:coreen:`)).filter((k) => tous || k === `fait:${c.empreinte}:coreen:${n}`);
+  const seances = await h.toutesLesCles(env, tous ? `coreen:${c.empreinte}:` : `coreen:${c.empreinte}:${n}:`);
+  for (const k of [...seances, ...faits]) await env.SUIVI.delete(k);
+  return h.json({ ok: true, supprimes: faits.length, seances: seances.length }, 200, cors);
+}
+
 // src/index.js
-var ROUTINES = ["probabilites", "technologie", "quantique", "maximum", "ses", "parole", "articulation", "chinois", "premiere-maths", "premiere-pc", "premiere-hg", "premiere-fr", "terminale-maths", "terminale-pc", "terminale-hg", "terminale-philo"];
-var TOTAUX = { probabilites: 100, technologie: 50, quantique: 20, maximum: 50, ses: 50, parole: 100, articulation: 25, chinois: 50, "premiere-maths": 60, "premiere-pc": 60, "premiere-hg": 60, "premiere-fr": 60, "terminale-maths": 60, "terminale-pc": 60, "terminale-hg": 60, "terminale-philo": 60 };
+var ROUTINES = ["probabilites", "technologie", "quantique", "maximum", "ses", "parole", "articulation", "chinois", "coreen", "premiere-maths", "premiere-pc", "premiere-hg", "premiere-fr", "terminale-maths", "terminale-pc", "terminale-hg", "terminale-philo"];
+var TOTAUX = { probabilites: 100, technologie: 50, quantique: 20, maximum: 50, ses: 50, parole: 100, articulation: 25, chinois: 50, coreen: 50, "premiere-maths": 60, "premiere-pc": 60, "premiere-hg": 60, "premiere-fr": 60, "terminale-maths": 60, "terminale-pc": 60, "terminale-hg": 60, "terminale-philo": 60 };
 var CLASSES = ["5e", "seconde", "famille"];
 var MAX_ECHECS = 10;
 var BLOCAGE_SECONDES = 900;
@@ -1984,7 +2128,7 @@ var index_default = {
       if (chemin === "/valider") return await valider(env, corps, cors);
       if (chemin === "/etat") return await etatEleve(env, corps, cors);
       if (chemin === "/admin/etat") return await adminEtat(env, request, corps, cors);
-      if (chemin === "/admin/reinitialiser") return await adminReinitialiser3(env, request, corps, cors);
+      if (chemin === "/admin/reinitialiser") return await adminReinitialiser4(env, request, corps, cors);
       if (chemin === "/parole/enregistrer") return await paroleEnregistrer(env, ctx, corps, cors);
       if (chemin === "/parole/analyser") return await paroleAnalyser(env, ctx, corps, cors);
       if (chemin === "/parole/etat") return await paroleEtat(env, corps, cors);
@@ -2031,6 +2175,10 @@ var index_default = {
       }
       if (chemin.startsWith("/chinois/") || chemin.startsWith("/admin/chinois")) {
         const r = await routeChinois(chemin, env, request, corps, cors, OUTILS_EXAMEN);
+        if (r) return r;
+      }
+      if (chemin.startsWith("/coreen/") || chemin.startsWith("/admin/coreen")) {
+        const r = await routeCoreen(chemin, env, request, corps, cors, OUTILS_EXAMEN);
         if (r) return r;
       }
       if (chemin.startsWith("/examen/") || chemin.startsWith("/admin/examen")) {
@@ -2086,7 +2234,7 @@ async function valider(env, c, cors) {
   const n = Number(c.jour);
   if (!Number.isInteger(n) || n < 1 || n > TOTAUX[c.routine]) return json({ erreur: "Jour invalide" }, 400, cors);
   if (c.routine === "articulation") return json({ erreur: "Ce jour est valid\xE9 par le serveur quand les 12 r\xE9p\xE9titions sont enregistr\xE9es" }, 400, cors);
-  if (c.routine === "chinois") return json({ erreur: "Ce jour est valid\xE9 par le serveur quand toutes les \xE9preuves sont enregistr\xE9es" }, 400, cors);
+  if (c.routine === "chinois" || c.routine === "coreen") return json({ erreur: "Ce jour est valid\xE9 par le serveur quand toutes les \xE9preuves sont enregistr\xE9es" }, 400, cors);
   await marquerFait(env, eleve, c.classe, c.routine, n, c.quiz);
   return json({ ok: true, jours: await joursDe(env, eleve.empreinte) }, 200, cors);
 }
@@ -2199,14 +2347,14 @@ async function adminEtat(env, request, c, cors) {
   liste.forEach((e) => ROUTINES.forEach((r) => e.jours[r].sort((x, y) => x.n - y.n)));
   return json({ ok: true, eleves: liste }, 200, cors);
 }
-async function adminReinitialiser3(env, request, c, cors) {
+async function adminReinitialiser4(env, request, c, cors) {
   const refus = await verifierMotDePasse(env, request, c.motdepasse, cors);
   if (refus) return refus;
   if (typeof c.empreinte !== "string" || !/^[0-9a-f]{64}$/.test(c.empreinte)) return json({ erreur: "\xC9l\xE8ve invalide" }, 400, cors);
   if (!ROUTINES.includes(c.routine)) return json({ erreur: "Routine inconnue" }, 400, cors);
   if (c.routine === "parole") return json({ erreur: "Pour la fluidit\xE9 verbale, utilisez /admin/parole/reinitialiser (choix de conserver ou non les audios)" }, 400, cors);
   if (c.routine === "articulation") return json({ erreur: "Pour cette routine, utilisez /admin/articulation/reinitialiser" }, 400, cors);
-  if (c.routine === "chinois") return json({ erreur: "Pour cette routine, utilisez /admin/chinois/reinitialiser" }, 400, cors);
+  if (c.routine === "chinois" || c.routine === "coreen") return json({ erreur: `Pour cette routine, utilisez /admin/${c.routine}/reinitialiser` }, 400, cors);
   let supprimes = 0;
   if (c.jour === "tous") {
     for (const nom of await toutesLesCles(env, `fait:${c.empreinte}:${c.routine}:`)) {
@@ -2224,7 +2372,7 @@ async function adminReinitialiser3(env, request, c, cors) {
   }
   return json({ ok: true, supprimes }, 200, cors);
 }
-var MAX_SEANCES2 = 300;
+var MAX_SEANCES3 = 300;
 var CLE_SEANCE = /^parole:[0-9a-f]{64}:\d{1,3}:\d{10,14}$/;
 var texteBorne = (s, max) => typeof s === "string" ? s.slice(0, max) : "";
 var nombreOuNull = (x) => x === null || x === "" || x === void 0 || !Number.isFinite(Number(x)) ? null : Math.round(Number(x) * 100) / 100;
@@ -2261,7 +2409,7 @@ async function paroleEnregistrer(env, ctx, c, cors) {
   if (typeof c.seance !== "string" || !/^\d{10,14}$/.test(c.seance)) return json({ erreur: "S\xE9ance invalide" }, 400, cors);
   const cle = `parole:${eleve.empreinte}:${jour}:${c.seance}`;
   const ancien = JSON.parse(await env.SUIVI.get(cle) || "null");
-  if (!ancien && (await toutesLesCles(env, `parole:${eleve.empreinte}:`)).length >= MAX_SEANCES2) return json({ erreur: "Trop de s\xE9ances enregistr\xE9es" }, 429, cors);
+  if (!ancien && (await toutesLesCles(env, `parole:${eleve.empreinte}:`)).length >= MAX_SEANCES3) return json({ erreur: "Trop de s\xE9ances enregistr\xE9es" }, 429, cors);
   const maintenant = (/* @__PURE__ */ new Date()).toISOString();
   const valeur = {
     code: eleve.code,
@@ -2358,7 +2506,7 @@ async function paroleAudio(env, c, cors) {
   }
   return json({ ok: true, chemin }, 200, cors);
 }
-var CHEMIN_ARCHIVE = /^(?:audio|articulation|chinois)\/(5e|seconde|famille)\/[A-Z0-9]{6,20}\/jour-\d{3}\/[\w.-]+\.(webm|ogg|m4a|mp3|json)$/;
+var CHEMIN_ARCHIVE = /^(?:audio|articulation|chinois|coreen)\/(5e|seconde|famille)\/[A-Z0-9]{6,20}\/jour-\d{3}\/[\w.-]+\.(webm|ogg|m4a|mp3|json)$/;
 var TYPES_SERVIS = { webm: "audio/webm", ogg: "audio/ogg", m4a: "audio/mp4", mp3: "audio/mpeg", json: "application/json" };
 async function archiveUtilisable(env, cors) {
   const depot = env.AUDIO_REPO || "";
@@ -2496,7 +2644,7 @@ async function lancerAnalyse(env, cle) {
   const s0 = JSON.parse(await env.SUIVI.get(cle) || "null");
   if (!s0) return;
   const sig = signature(s0);
-  const historique = (await seancesDe3(env, `parole:${cle.split(":")[1]}:`)).filter((x) => x.cle !== cle && (x.ex1 || x.ex2)).sort((a, b) => String(a.date).localeCompare(String(b.date)));
+  const historique = (await seancesDe4(env, `parole:${cle.split(":")[1]}:`)).filter((x) => x.cle !== cle && (x.ex1 || x.ex2)).sort((a, b) => String(a.date).localeCompare(String(b.date)));
   let resultat;
   try {
     resultat = await analyserSeance(env, s0, historique);
@@ -2539,7 +2687,7 @@ async function adminParoleAnalyser(env, ctx, request, c, cors) {
   if (typeof c.cle !== "string" || !CLE_SEANCE.test(c.cle)) return json({ erreur: "S\xE9ance invalide" }, 400, cors);
   return relancer(env, ctx, c.cle, { force: true, cors });
 }
-async function seancesDe3(env, prefixe) {
+async function seancesDe4(env, prefixe) {
   const liste = [];
   for (const nom of await toutesLesCles(env, prefixe)) {
     const v = JSON.parse(await env.SUIVI.get(nom) || "null");
@@ -2550,9 +2698,9 @@ async function seancesDe3(env, prefixe) {
 async function paroleEtat(env, c, cors) {
   const eleve = await identifier(env, c.classe, c.code);
   if (!eleve) return json({ erreur: "Code inconnu" }, 403, cors);
-  const seances = (await seancesDe3(env, `parole:${eleve.empreinte}:`)).map(({ cle, bilan, audios, corrections, retoursAvantFusion, analyse, ...reste }) => {
+  const seances = (await seancesDe4(env, `parole:${eleve.empreinte}:`)).map(({ cle, bilan, audios, corrections, retoursAvantFusion, analyse, ...reste }) => {
     if (analyse) {
-      const { indices, erreurEmbeddings, erreur, verifier: verifier2, sig, ...visible } = analyse;
+      const { indices, erreurEmbeddings, erreur, verifier: verifier3, sig, ...visible } = analyse;
       reste.analyse = visible;
     }
     return reste;
@@ -2562,7 +2710,7 @@ async function paroleEtat(env, c, cors) {
 async function adminParole(env, request, c, cors) {
   const refus = await verifierMotDePasse(env, request, c.motdepasse, cors);
   if (refus) return refus;
-  return json({ ok: true, seances: await avecPrenoms(env, await seancesDe3(env, "parole:")) }, 200, cors);
+  return json({ ok: true, seances: await avecPrenoms(env, await seancesDe4(env, "parole:")) }, 200, cors);
 }
 async function adminParoleNoter(env, request, c, cors) {
   const refus = await verifierMotDePasse(env, request, c.motdepasse, cors);
@@ -3158,7 +3306,7 @@ var MUR_PLAGES = {
   "terminale-hg": [[1, 9], [10, 19], [20, 24], [25, 30], [31, 35], [36, 39], [40, 46], [47, 56], [57, 60]],
   "terminale-philo": [[1, 5], [6, 22], [23, 33], [34, 42], [43, 48], [49, 53], [54, 60]]
 };
-var MUR_ROUTINES = { probabilites: "Probabilit\xE9s en 100 jours", technologie: "Technologie num\xE9rique en 50 jours", parole: "Fluidit\xE9 verbale en 100 jours", quantique: "La quantique en 20 jours", maximum: "Le maximum avec le minimum en 50 jours", ses: "SES, finance et \xE9conomie en 50 jours", articulation: "Virelangues et articulation en 25 jours", chinois: "Parler chinois en 50 jours", premiere: "Se pr\xE9parer \xE0 la 1\xE8re en 60 jours", "premiere-maths": "Se pr\xE9parer \xE0 la 1\xE8re \xB7 Maths", "premiere-pc": "Se pr\xE9parer \xE0 la 1\xE8re \xB7 Physique-chimie", "premiere-hg": "Se pr\xE9parer \xE0 la 1\xE8re \xB7 Histoire-g\xE9o et EMC", "premiere-fr": "Se pr\xE9parer \xE0 la 1\xE8re \xB7 Fran\xE7ais", terminale: "Se pr\xE9parer \xE0 la Terminale en 60 jours", "terminale-maths": "Se pr\xE9parer \xE0 la Terminale \xB7 Maths", "terminale-pc": "Se pr\xE9parer \xE0 la Terminale \xB7 Physique-chimie", "terminale-hg": "Se pr\xE9parer \xE0 la Terminale \xB7 Histoire-g\xE9o et EMC", "terminale-philo": "Se pr\xE9parer \xE0 la Terminale \xB7 Philosophie" };
+var MUR_ROUTINES = { probabilites: "Probabilit\xE9s en 100 jours", technologie: "Technologie num\xE9rique en 50 jours", parole: "Fluidit\xE9 verbale en 100 jours", quantique: "La quantique en 20 jours", maximum: "Le maximum avec le minimum en 50 jours", ses: "SES, finance et \xE9conomie en 50 jours", articulation: "Virelangues et articulation en 25 jours", chinois: "Parler chinois en 50 jours", coreen: "Parler, lire et \xE9crire le cor\xE9en en 50 jours", premiere: "Se pr\xE9parer \xE0 la 1\xE8re en 60 jours", "premiere-maths": "Se pr\xE9parer \xE0 la 1\xE8re \xB7 Maths", "premiere-pc": "Se pr\xE9parer \xE0 la 1\xE8re \xB7 Physique-chimie", "premiere-hg": "Se pr\xE9parer \xE0 la 1\xE8re \xB7 Histoire-g\xE9o et EMC", "premiere-fr": "Se pr\xE9parer \xE0 la 1\xE8re \xB7 Fran\xE7ais", terminale: "Se pr\xE9parer \xE0 la Terminale en 60 jours", "terminale-maths": "Se pr\xE9parer \xE0 la Terminale \xB7 Maths", "terminale-pc": "Se pr\xE9parer \xE0 la Terminale \xB7 Physique-chimie", "terminale-hg": "Se pr\xE9parer \xE0 la Terminale \xB7 Histoire-g\xE9o et EMC", "terminale-philo": "Se pr\xE9parer \xE0 la Terminale \xB7 Philosophie" };
 var MUR_PALIERS_JOURS = [[1, "\u{1F331} Premier pas"], [10, "\u{1F949} 10 jours"], [30, "\u{1F948} 30 jours"], [50, "\u{1F947} Mi-parcours"], [100, "\u{1F3C6} 100 jours"]];
 var MATIERES_PREMIERE = ["premiere-maths", "premiere-pc", "premiere-hg", "premiere-fr"];
 var MATIERES_TERMINALE = ["terminale-maths", "terminale-pc", "terminale-hg", "terminale-philo"];

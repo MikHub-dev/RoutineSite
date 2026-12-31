@@ -213,3 +213,7 @@ Routes `/articulation/enregistrer`, `/articulation/etat`, `/articulation/audio` 
 ## Parler chinois (version 1.28)
 
 Routes `/chinois/enregistrer`, `/chinois/etat`, `/chinois/audio` (élève) et `/admin/chinois`, `/admin/chinois/noter`, `/admin/chinois/supprimer`, `/admin/chinois/reinitialiser` (enseignant, mot de passe). Clé KV : `chinois:<empreinte>:<jour>:<séance>`. Même principe que « Virelangues et articulation » : la page envoie toute la séance après chaque épreuve, le serveur garde la version la plus récente et marque lui-même le jour « fait » quand toutes les épreuves y sont (liste : `epreuvesDuJour`, la même que `ZH.epreuves` dans `chinois/mesures.js`, comparées par le test). Les jours 51 et 52 (bonus) sont gardés sans être comptés. Enregistrements : dossier `chinois/<classe>/<CODE>/jour-NNN/` du dépôt privé, écoutés par `/admin/parole/audio`. Test : `node worker/test/chinois.test.mjs`.
+
+## Parler, lire et écrire le coréen (version 1.29)
+
+Mêmes routes que le chinois, sous `/coreen/…` et `/admin/coreen…`. En plus, les épreuves `e1` à `e4` (dictée) gardent dans la séance le dessin de l'élève (`trace`, 6 000 caractères au plus, chiffres et séparateurs seulement), que l'espace enseignant redessine. Archive audio : `coreen/<classe>/<CODE>/jour-NNN/`.

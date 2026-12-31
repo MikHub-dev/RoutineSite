@@ -1,4 +1,4 @@
-/* RoutineSite : les 10 scènes de l'accueil en 3D (SVG + petit moteur de projection, sans bibliothèque). */
+/* RoutineSite : les 11 scènes de l'accueil en 3D (SVG + petit moteur de projection, sans bibliothèque). */
 (function(){
 const F=600, D=600, NS='http://www.w3.org/2000/svg';
 const RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -225,6 +225,25 @@ function chinoisDyn(t){
   return o;
 }
 
+/* ---------- 3 quater. Le coréen ---------- */
+/* Trois lettres, ㅎ, ㅏ et ㄴ, se tracent dans l'ordre des traits, puis s'assemblent en une syllabe : 한. */
+const ROND_KO=(x,y,r)=>ring(1,0,14,0,2*Math.PI,(_,a)=>[x-r*Math.sin(a),y+r*Math.cos(a)]);
+const LETTRES_KO=[{c:'#ff9d8a',de:[-62,20,10],a:[-24,24,0],t:[[[-9,30],[9,30]],[[-25,18],[25,18]],ROND_KO(0,-6,15)]},
+  {c:'#7fd4ff',de:[8,34,-18],a:[34,22,0],t:[[[0,38],[0,-34]],[[0,4],[20,4]]]},{c:'#ffe08a',de:[64,-14,14],a:[6,-42,0],t:[[[-28,16],[-28,-12],[32,-12]]]}];
+function coreen(){return floor(118,'rFloorH','#f0cf9a');}
+function coreenDyn(t){
+  const o=[],u=t===0?6:t%9,k=doux(Math.max(0,Math.min(1,(u-3.8)/1.1)))*(1-doux(Math.max(0,Math.min(1,(u-8.2)/.8))));
+  let rang=0;
+  LETTRES_KO.forEach((l,i)=>{const flot=(1-k)*6*Math.sin(t*1.3+i*2),d=l.de.map((v,j)=>v+(l.a[j]-v)*k);d[1]+=flot;
+    l.t.forEach(tr=>{const v=Math.max(0,Math.min(1,(u-rang*.55)/.5));rang++;if(!v)return;
+      const n=tr.length-1,m=v*n,P=tr.slice(0,Math.floor(m)+1);if(m<n){const q=Math.floor(m),f=m-q;P.push([tr[q][0]+(tr[q+1][0]-tr[q][0])*f,tr[q][1]+(tr[q+1][1]-tr[q][1])*f]);}
+      const Q=P.map(p=>[p[0]+d[0],p[1]+d[1]+8,d[2]]);
+      for(let j=0;j<Q.length-1;j++)o.push({t:'cap',p:[Q[j],Q[j+1]],r:5.4,c1:l.c,c2:l.c,o2:1});
+      if(v<1){const e=Q[Q.length-1];o.push({t:'b',p:[e],r:8,fill:'url(#rPinceau)',b:3000});}});});
+  if(k>.9)o.push({t:'tx',p:[[4,-88,0]],s:'han',fs:20,fw:700,fill:'#f0cf9a',op:(k-.9)*10,b:300});
+  return o;
+}
+
 /* ---------- 3 bis. L'articulation ---------- */
 /* Une grande bouche qui forme les sons un par un ; la langue suit, et chaque syllabe sort bien détachée. */
 const SONS=[['CHA',1,.0],['SSÉ',.35,.3],['TRI',.3,.9],['KO',.75,.2],['PA',1,.1],['PLU',.25,.6]];   // syllabe, ouverture de la bouche, langue levée
@@ -439,6 +458,8 @@ premiere:`<radialGradient id="rFloorP"><stop offset="0" stop-color="#ff8fb8" sto
 economie:`<radialGradient id="rFloorC"><stop offset="0" stop-color="#4fd0e0" stop-opacity=".34"/><stop offset="1" stop-color="#4fd0e0" stop-opacity=".03"/></radialGradient>`,
 chinois:`<radialGradient id="rFloorZ"><stop offset="0" stop-color="#c3e86b" stop-opacity=".32"/><stop offset="1" stop-color="#c3e86b" stop-opacity=".03"/></radialGradient>
 <radialGradient id="rVoix" cx=".35" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#e9ffc0"/><stop offset="1" stop-color="#6f8f2c"/></radialGradient>`,
+coreen:`<radialGradient id="rFloorH"><stop offset="0" stop-color="#f0cf9a" stop-opacity=".32"/><stop offset="1" stop-color="#f0cf9a" stop-opacity=".03"/></radialGradient>
+<radialGradient id="rPinceau" cx=".35" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#ffe9c8"/><stop offset="1" stop-color="#9a7440"/></radialGradient>`,
 maximum:`<radialGradient id="rFloorY"><stop offset="0" stop-color="#ffd23f" stop-opacity=".32"/><stop offset="1" stop-color="#ffd23f" stop-opacity=".03"/></radialGradient>`,
 quantique:`<radialGradient id="rFloorV"><stop offset="0" stop-color="#b58cff" stop-opacity=".42"/><stop offset="1" stop-color="#b58cff" stop-opacity=".03"/></radialGradient>
 <radialGradient id="rAura"><stop offset="0" stop-color="#b58cff" stop-opacity=".55"/><stop offset=".55" stop-color="#60deff" stop-opacity=".14"/><stop offset="1" stop-color="#60deff" stop-opacity="0"/></radialGradient>
@@ -460,6 +481,7 @@ const CFG={
   techno:{build:techno,dyn:technoDyn,pitch:.36,cx:180,cy:172,yaw0:.3,auto:t=>.4*Math.sin(t*.27)},
   orateur:{build:orateur,dyn:orateurDyn,pitch:.34,cx:180,cy:172,auto:t=>.45*Math.sin(t*.25)},
   chinois:{build:chinois,dyn:chinoisDyn,pitch:.2,cx:180,cy:180,auto:t=>.38*Math.sin(t*.25)},
+  coreen:{build:coreen,dyn:coreenDyn,pitch:.18,cx:180,cy:180,auto:t=>.36*Math.sin(t*.25)},
   articulation:{build:articulation,dyn:articulationDyn,pitch:.16,cx:180,cy:178,auto:t=>.42*Math.sin(t*.26)},
   maximum:{build:maximum,dyn:maxDyn,pitch:.42,cx:180,cy:186,auto:t=>.5*Math.sin(t*.22)},
   quantique:{build:quantique,dyn:quantDyn,pitch:.34,cx:180,cy:180,auto:t=>.4*Math.sin(t*.23)}

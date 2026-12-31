@@ -1,0 +1,466 @@
+{
+"modules": [
+{
+"id": 1,
+"titre": "L'alphabet, saluer"
+},
+{
+"id": 2,
+"titre": "Les sons difficiles, se présenter"
+},
+{
+"id": 3,
+"titre": "Nombres, âge et dates"
+},
+{
+"id": 4,
+"titre": "La famille"
+},
+{
+"id": 5,
+"titre": "Manger et commander"
+},
+{
+"id": 6,
+"titre": "Acheter, demander un prix"
+},
+{
+"id": 7,
+"titre": "L'heure et la journée"
+},
+{
+"id": 8,
+"titre": "Se déplacer"
+},
+{
+"id": 9,
+"titre": "Loisirs, envies, capacités"
+},
+{
+"id": 10,
+"titre": "Raconter, converser"
+},
+{
+"id": 11,
+"titre": "Bonus : séries, acteurs et actrices"
+}
+],
+"jours": [
+{
+"n": 1,
+"module": 1,
+"titre": "L'alphabet, saluer",
+"niveau": "L'alphabet, saluer",
+"objectif": "Lire les 6 premières voyelles et te présenter en 15 secondes.",
+"apprendre": "<p>안녕하세요! (annyeonghaseyo!) : Bonjour ! 안녕하세요! 저는 마르크예요. (annyeonghaseyo! jeoneun mareukeuyeyo.) : Bonjour ! Je suis Marc. 저는 수진이에요. (jeoneun sujinieyo.) : Je suis Sujin. 반가워요! (bangawoyo!) : Enchanté ! 네, 반가워요! (ne, bangawoyo!) : Oui, enchantée ! 안녕히 가세요! (annyeonghi gaseyo!) : Au revoir ! (à celui qui part) 안녕히 계세요! (annyeonghi gyeseyo!) : Au revoir ! (à celui qui reste)</p><p>한국 (hanguk) : la Corée ; 이름 (ireum) : nom, prénom ; 안녕 (annyeong) : salut (à un ami) ; 네 (ne) : oui</p><p>Une syllabe, un carré. Le coréen s'écrit avec un alphabet, le hangeul. Les lettres d'une même syllabe se rangent dans un carré. Une syllabe commence toujours par une consonne : s'il n'y en a pas, on écrit le rond <b lang=\"ko\">ㅇ</b>, qui reste muet. <b lang=\"ko\">ㅏ ㅓ ㅣ</b> se placent à droite du rond, <b lang=\"ko\">ㅗ ㅜ ㅡ</b> en dessous.</p><p>Être. Après le nom, ajoute <b lang=\"ko\">예요</b> s'il finit par une voyelle, <b lang=\"ko\">이에요</b> s'il finit par une consonne : <b lang=\"ko\">마르크예요</b>, <b lang=\"ko\">수진이에요</b>. <b lang=\"ko\">저는</b> veut dire « moi, je ». La fin en <b lang=\"ko\">요</b> rend la phrase polie : garde-la avec tout le monde, sauf tes amis proches.</p>"
+},
+{
+"n": 2,
+"module": 1,
+"titre": "Comment vas-tu ?",
+"niveau": "L'alphabet, saluer",
+"objectif": "Demander des nouvelles et répondre.",
+"apprendre": "<p>잘 지냈어요? (jal jinaesseoyo?) : Tu vas bien ? 네, 잘 지냈어요. 수진 씨는요? (ne, jal jinaesseoyo. sujin ssineunyo?) : Oui, je vais bien. Et toi, Sujin ? 저도 잘 지냈어요. (jeodo jal jinaesseoyo.) : Moi aussi, je vais bien. 요즘 바빠요? (yojeum bappayo?) : Tu es occupée en ce moment ? 아니요, 안 바빠요. (aniyo, an bappayo.) : Non, je ne suis pas occupée. 그럼, 안녕히 가세요! (geureom, annyeonghi gaseyo!) : Alors, au revoir ! 내일 봐요! (naeil bwayo!) : À demain !</p><p>잘 (jal) : bien ; 아니요 (aniyo) : non ; 내일 (naeil) : demain ; 요즘 (yojeum) : en ce moment ; 저 (jeo) : je, moi (poli) ; 나 (na) : je, moi (entre amis)</p><p>Tes premières consonnes. La forme montre la bouche : <b lang=\"ko\">ㄱ</b> dessine la langue qui touche le fond du palais, <b lang=\"ko\">ㄴ</b> la langue derrière les dents. <b lang=\"ko\">ㄷ</b> est un <b lang=\"ko\">ㄴ</b> avec un trait de plus, <b lang=\"ko\">ㄹ</b> en a encore plus. Écris de haut en bas et de gauche à droite : d'abord la consonne, puis la voyelle.</p><p>Dire non. Place <b lang=\"ko\">안</b> juste devant le verbe : <b lang=\"ko\">바빠요</b>, je suis occupé ; <b lang=\"ko\">안 바빠요</b>, je ne suis pas occupé. Pour poser une question, ne change rien à la phrase : fais seulement monter la voix à la fin.</p>"
+},
+{
+"n": 3,
+"module": 1,
+"titre": "Les mots de la politesse",
+"niveau": "L'alphabet, saluer",
+"objectif": "Saluer un professeur, remercier, répondre « de rien ».",
+"apprendre": "<p>어서 오세요! (eoseo oseyo!) : Bienvenue, entrez ! 선생님, 안녕하세요! (seonsaengnim, annyeonghaseyo!) : Bonjour, professeur ! 여기 앉으세요. (yeogi anjeuseyo.) : Asseyez-vous ici. 감사합니다! (gamsahamnida!) : Merci ! 아니에요. (anieyo.) : De rien. 물 드세요. (mul deuseyo.) : Voici de l'eau, servez-vous. 잘 마실게요. (jal masilgeyo.) : Merci, je vais boire avec plaisir.</p><p>선생님 (seonsaengnim) : professeur ; 감사합니다 (gamsahamnida) : merci (très poli) ; 고마워요 (gomawoyo) : merci ; 여기 (yeogi) : ici ; 물 (mul) : eau ; 아침 (achim) : le matin</p><p>Une voyelle à droite ou en dessous. <b lang=\"ko\">ㅁ</b> dessine la bouche fermée ; il se trace en 3 traits, comme une boîte. Avec <b lang=\"ko\">ㅏ ㅓ ㅣ</b>, la consonne est étroite et haute, à gauche. Avec <b lang=\"ko\">ㅗ ㅜ ㅡ</b>, elle s'élargit et se pose au-dessus : compare <b lang=\"ko\">나</b> et <b lang=\"ko\">무</b> dans <b lang=\"ko\">나무</b>.</p><p>La politesse est dans le verbe. La fin <b lang=\"ko\">세요</b> marque le respect pour la personne à qui tu parles : <b lang=\"ko\">앉으세요</b>, asseyez-vous ; <b lang=\"ko\">오세요</b>, venez. On appelle son professeur <b lang=\"ko\">선생님</b>, jamais par son prénom. Pour saluer, incline un peu la tête.</p>"
+},
+{
+"n": 4,
+"module": 1,
+"titre": "S'excuser, faire connaissance",
+"niveau": "L'alphabet, saluer",
+"objectif": "Dire pardon, dire qui tu es, dire « enchanté ».",
+"apprendre": "<p>죄송합니다! (joesonghamnida!) : Pardon ! 괜찮아요. (gwaenchanayo.) : Ce n'est pas grave. 이수진 선생님이세요? (isujin seonsaengnimiseyo?) : Vous êtes le professeur Lee Sujin ? 아니요, 저는 학생이에요. (aniyo, jeoneun haksaengieyo.) : Non, je suis élève. 이름이 뭐예요? (ireumi mwoyeyo?) : Comment t'appelles-tu ? 제 이름은 박수진이에요. (je ireumeun baksujinieyo.) : Je m'appelle Park Sujin. 만나서 반가워요! (mannaseo bangawoyo!) : Enchanté de te rencontrer !</p><p>죄송합니다 (joesonghamnida) : pardon (très poli) ; 미안해요 (mianhaeyo) : pardon ; 괜찮아요 (gwaenchanayo) : ce n'est pas grave ; 학생 (haksaeng) : élève ; 이름 (ireum) : nom, prénom ; 뭐 (mwo) : quoi</p><p>Un petit trait de plus. Ajoute un deuxième petit trait à une voyelle et elle prend un « y » : <b lang=\"ko\">ㅏ</b> a, <b lang=\"ko\">ㅑ</b> ya ; <b lang=\"ko\">ㅓ</b> ò, <b lang=\"ko\">ㅕ</b> yò ; <b lang=\"ko\">ㅗ</b> ô, <b lang=\"ko\">ㅛ</b> yô ; <b lang=\"ko\">ㅜ</b> ou, <b lang=\"ko\">ㅠ</b> you. <b lang=\"ko\">ㅎ</b> est un h vraiment soufflé.</p><p>Le nom de famille d'abord. On dit <b lang=\"ko\">박수진</b> : Park est le nom, Sujin le prénom. Après le prénom de quelqu'un, ajoute <b lang=\"ko\">씨</b> pour rester poli : <b lang=\"ko\">수진 씨</b>. N'ajoute jamais <b lang=\"ko\">씨</b> à ton propre prénom.</p>"
+},
+{
+"n": 5,
+"module": 1,
+"titre": "Bilan : première rencontre",
+"niveau": "L'alphabet, saluer",
+"objectif": "Répondre à 5 questions posées en coréen.",
+"apprendre": "<p>안녕하세요! 이름이 뭐예요? (annyeonghaseyo! ireumi mwoyeyo?) : Bonjour ! Comment t'appelles-tu ? 안녕하세요! 저는 마르크예요. (annyeonghaseyo! jeoneun mareukeuyeyo.) : Bonjour ! Je suis Marc. 만나서 반가워요! (mannaseo bangawoyo!) : Enchantée ! 저도 반가워요. (jeodo bangawoyo.) : Moi aussi. 학생이에요? (haksaengieyo?) : Es-tu élève ? 네, 저는 학생이에요. (ne, jeoneun haksaengieyo.) : Oui, je suis élève. 그럼, 내일 봐요! (geureom, naeil bwayo!) : Alors, à demain !</p><p>우리 (uri) : nous ; 여러분 (yeoreobun) : vous tous ; 친구 (chingu) : ami ; 사람 (saram) : personne ; 모두 (modu) : tous ; 학생 (haksaeng) : élève</p><p>Tu sais déjà lire. Tu connais 10 voyelles et 10 consonnes. Pour lire un mot nouveau, prends les syllabes une par une, de gauche à droite, et dans chaque carré commence en haut à gauche : <b lang=\"ko\">아버지</b> se lit a, bò, dji.</p><p>Le mot « tu » s'évite. En coréen poli, on ne dit presque jamais « tu » ou « vous » : le contexte suffit. <b lang=\"ko\">학생이에요?</b> veut dire « es-tu élève ? » sans aucun pronom. Si c'est nécessaire, on dit le prénom : <b lang=\"ko\">마르크 씨는요?</b>, et toi, Marc ?</p>"
+},
+{
+"n": 6,
+"module": 2,
+"titre": "Les consonnes soufflées ㅋ ㅌ ㅍ ㅊ",
+"niveau": "Les sons difficiles, se présenter",
+"objectif": "Dire ta nationalité.",
+"apprendre": "<p>어느 나라 사람이에요? (eoneu nara saramieyo?) : De quel pays es-tu ? 저는 프랑스 사람이에요. 수진 씨는요? (jeoneun peurangseu saramieyo. sujin ssineunyo?) : Je suis français. Et toi, Sujin ? 저는 한국 사람이에요. (jeoneun hanguk saramieyo.) : Je suis coréenne. 선생님이에요? (seonsaengnimieyo?) : Es-tu professeur ? 아니요, 저는 학생이에요. (aniyo, jeoneun haksaengieyo.) : Non, je suis élève. 저도 학생이에요. (jeodo haksaengieyo.) : Moi aussi, je suis élève. 정말 반가워요! (jeongmal bangawoyo!) : Vraiment ravie de te connaître !</p><p>프랑스 (peurangseu) : la France ; 한국 (hanguk) : la Corée ; 미국 (miguk) : les États-Unis ; 영국 (yeongguk) : l'Angleterre ; 일본 (ilbon) : le Japon ; 나라 (nara) : pays</p><p>Un trait ajoute un souffle. <b lang=\"ko\">ㅋ</b> est un <b lang=\"ko\">ㄱ</b> avec un trait de plus, <b lang=\"ko\">ㅌ</b> vient de <b lang=\"ko\">ㄷ</b>, <b lang=\"ko\">ㅊ</b> de <b lang=\"ko\">ㅈ</b>. Mets ta main devant la bouche : avec <b lang=\"ko\">ㅋ ㅌ ㅍ ㅊ</b>, tu dois sentir l'air. Avec <b lang=\"ko\">ㄱ ㄷ ㅂ ㅈ</b>, presque rien.</p><p>La nationalité. Dis le pays, puis <b lang=\"ko\">사람</b> (personne) : <b lang=\"ko\">프랑스 사람</b>, français ou française. <b lang=\"ko\">저는</b> met en avant celui dont on parle ; <b lang=\"ko\">저도</b> veut dire « moi aussi ».</p>"
+},
+{
+"n": 7,
+"module": 2,
+"titre": "Les consonnes tendues ㄲ ㄸ ㅃ ㅆ ㅉ",
+"niveau": "Les sons difficiles, se présenter",
+"objectif": "Dire quelles langues tu parles.",
+"apprendre": "<p>한국말 할 수 있어요? (hangungmal hal su isseoyo?) : Sais-tu parler coréen ? 네, 조금 할 수 있어요. (ne, jogeum hal su isseoyo.) : Oui, un peu. 한국말 정말 잘해요! (hangungmal jeongmal jalhaeyo!) : Tu parles vraiment bien coréen ! 고마워요! 프랑스어 할 수 있어요? (gomawoyo! peurangseueo hal su isseoyo?) : Merci ! Sais-tu parler français ? 아니요, 저는 영어를 배워요. (aniyo, jeoneun yeongeoreul baewoyo.) : Non, j'apprends l'anglais. 저는 한국어를 배워요. (jeoneun hangugeoreul baewoyo.) : J'apprends le coréen. 화이팅! (hwaiting!) : Courage !</p><p>한국어 (hangugeo) : le coréen ; 프랑스어 (peurangseueo) : le français ; 영어 (yeongeo) : l'anglais ; 배워요 (baewoyo) : j'apprends ; 조금 (jogeum) : un peu ; 화이팅 (hwaiting) : courage !</p><p>Deux fois la même lettre. Une consonne doublée est tendue : bloque la gorge un instant, puis lâche le son sans aucun souffle. <b lang=\"ko\">ㄲ</b> ressemble au k français de « cou ». Écris les deux moitiés côte à côte, plus étroites, l'une après l'autre.</p><p>Savoir faire. Verbe terminé par <b lang=\"ko\">ㄹ 수 있어요</b> : je peux, je sais. <b lang=\"ko\">할 수 있어요</b>, je sais faire. Le contraire : <b lang=\"ko\">할 수 없어요</b>. Le verbe se place toujours à la fin : <b lang=\"ko\">저는 한국어를 배워요</b>, « moi coréen apprends ».</p>"
+},
+{
+"n": 8,
+"module": 2,
+"titre": "Les voyelles ㅐ et ㅔ",
+"niveau": "Les sons difficiles, se présenter",
+"objectif": "Dire où tu habites.",
+"apprendre": "<p>어디에 살아요? (eodie sarayo?) : Où habites-tu ? 저는 파리에 살아요. (jeoneun parie sarayo.) : J'habite à Paris. 파리는 정말 예뻐요! (parineun jeongmal yeppeoyo!) : Paris est vraiment beau ! 네. 집이 어디예요? (ne. jibi eodiyeyo?) : Oui. Où est ta maison ? 우리 집은 서울이에요. (uri jibeun seourieyo.) : Ma maison est à Séoul. 서울은 커요? (seoureun keoyo?) : Séoul est grand ? 네, 아주 커요. 사람이 많아요. (ne, aju keoyo. sarami manayo.) : Oui, très grand. Il y a beaucoup de monde.</p><p>파리 (pari) : Paris ; 서울 (seoul) : Séoul ; 부산 (busan) : Busan ; 도시 (dosi) : ville ; 예뻐요 (yeppeoyo) : c'est beau ; 어디 (eodi) : où</p><p>Deux lettres, un seul son. <b lang=\"ko\">ㅐ</b> est fait de <b lang=\"ko\">ㅏ</b> et <b lang=\"ko\">ㅣ</b>, <b lang=\"ko\">ㅔ</b> de <b lang=\"ko\">ㅓ</b> et <b lang=\"ko\">ㅣ</b>. Aujourd'hui, les Coréens les disent presque pareil : « è ». C'est à l'écrit qu'il faut les retenir : <b lang=\"ko\">개</b> est le chien, <b lang=\"ko\">게</b> le crabe.</p><p>Le petit mot de lieu. <b lang=\"ko\">에</b> se colle au lieu : <b lang=\"ko\">파리에 살아요</b>, j'habite à Paris. <b lang=\"ko\">어디</b> veut dire « où ». On dit <b lang=\"ko\">우리 집</b>, « notre maison », même quand on parle de la sienne.</p>"
+},
+{
+"n": 9,
+"module": 2,
+"titre": "Les voyelles composées, parler de ce qu'on fait",
+"niveau": "Les sons difficiles, se présenter",
+"objectif": "Dire ton école ou ton métier.",
+"apprendre": "<p>무슨 일을 해요? (museun ireul haeyo?) : Que fais-tu dans la vie ? 저는 학생이에요. 고등학교에 다녀요. (jeoneun haksaengieyo. godeunghakgyoe danyeoyo.) : Je suis élève. Je vais au lycée. 학교가 좋아요? (hakgyoga joayo?) : L'école te plaît ? 네, 우리 선생님이 아주 좋아요. (ne, uri seonsaengnimi aju joayo.) : Oui, mon professeur est très bien. 수진 씨는요? (sujin ssineunyo?) : Et toi, Sujin ? 저는 의사예요. 병원에서 일해요. (jeoneun uisayeyo. byeongwoneseo ilhaeyo.) : Je suis médecin. Je travaille à l'hôpital. 정말 바빠요! (jeongmal bappayo!) : Je suis vraiment occupée !</p><p>일 (il) : travail ; 고등학교 (godeunghakgyo) : lycée ; 중학교 (junghakgyo) : collège ; 의사 (uisa) : médecin ; 병원 (byeongwon) : hôpital ; 회사원 (hoesawon) : employé de bureau</p><p>Glisse d'une voyelle à l'autre. Écris d'abord la voyelle du dessous, puis celle de droite : <b lang=\"ko\">ㅗ</b> puis <b lang=\"ko\">ㅏ</b> donnent <b lang=\"ko\">ㅘ</b>, « oua ». <b lang=\"ko\">ㅙ ㅞ ㅚ</b> se disent toutes les trois « ouè ». <b lang=\"ko\">ㅢ</b> part de « eu » et finit sur « i ».</p><p>에 ou 에서 ?. <b lang=\"ko\">에</b> dit où l'on va ou où l'on est : <b lang=\"ko\">학교에 다녀요</b>, je vais à l'école. <b lang=\"ko\">에서</b> dit où l'on fait une action : <b lang=\"ko\">병원에서 일해요</b>, je travaille à l'hôpital.</p>"
+},
+{
+"n": 10,
+"module": 2,
+"titre": "Bilan : se présenter",
+"niveau": "Les sons difficiles, se présenter",
+"objectif": "Tenir une présentation complète.",
+"apprendre": "<p>안녕하세요! 자기소개 좀 해 주세요. (annyeonghaseyo! jagisogae jom hae juseyo.) : Bonjour ! Présente-toi, s'il te plaît. 여러분, 안녕하세요! 저는 마르크예요. (yeoreobun, annyeonghaseyo! jeoneun mareukeuyeyo.) : Bonjour à tous ! Je suis Marc. 저는 프랑스 사람이에요. 파리에 살아요. (jeoneun peurangseu saramieyo. parie sarayo.) : Je suis français. J'habite à Paris. 저는 학생이에요. 한국어를 배워요. (jeoneun haksaengieyo. hangugeoreul baewoyo.) : Je suis élève. J'apprends le coréen. 왜 한국어를 배워요? (wae hangugeoreul baewoyo?) : Pourquoi apprends-tu le coréen ? 한국을 좋아해요. (hangugeul joahaeyo.) : J'aime la Corée. 정말 멋있어요! (jeongmal meosisseoyo!) : C'est vraiment super !</p><p>자기소개 (jagisogae) : présentation de soi ; 여러분 (yeoreobun) : vous tous ; 왜 (wae) : pourquoi ; 정말 (jeongmal) : vraiment ; 좋아해요 (joahaeyo) : j'aime ; 멋있어요 (meosisseoyo) : c'est super</p><p>Toutes les voyelles, toutes les consonnes. Tu connais les 40 lettres du hangeul. Le roi Sejong l'a fait publier en 1446 pour que tout le monde puisse apprendre à lire. À partir de demain, tu ajoutes une consonne sous la syllabe.</p><p>L'objet de l'action. Ce qu'on aime, mange ou apprend porte <b lang=\"ko\">를</b> après une voyelle, <b lang=\"ko\">을</b> après une consonne : <b lang=\"ko\">한국어를 배워요</b>, <b lang=\"ko\">한국을 좋아해요</b>. À l'oral, ce petit mot disparaît souvent.</p>"
+},
+{
+"n": 11,
+"module": 3,
+"titre": "Compter jusqu'à 10",
+"niveau": "Nombres, âge et dates",
+"objectif": "Dire un numéro de téléphone.",
+"apprendre": "<p>전화번호가 뭐예요? (jeonhwabeonhoga mwoyeyo?) : Quel est ton numéro de téléphone ? 제 번호는 육 이 팔 구 사예요. (je beonhoneun yuk i pal gu sayeyo.) : Mon numéro est le 6 2 8 9 4. 육 이 팔 칠 사요? (yuk i pal chil sayo?) : 6 2 8 7 4 ? 칠이 아니에요. 구예요. (chiri anieyo. guyeyo.) : Ce n'est pas 7. C'est 9. 육 이 팔 구 사, 맞아요? (yuk i pal gu sa, majayo?) : 6 2 8 9 4, c'est ça ? 네, 맞아요! (ne, majayo!) : Oui, c'est ça ! 고마워요. 전화할게요. (gomawoyo. jeonhwahalgeyo.) : Merci. Je t'appellerai.</p><p>일 (il) : un ; 이 (i) : deux ; 삼 (sam) : trois ; 사 (sa) : quatre ; 오 (o) : cinq ; 육 (yuk) : six ; 칠 (chil) : sept ; 팔 (pal) : huit ; 구 (gu) : neuf ; 십 (sip) : dix</p><p>La consonne du dessous. Une syllabe peut finir par une consonne. On l'écrit sous les autres, et on l'appelle <b lang=\"ko\">받침</b>, « support ». <b lang=\"ko\">ㄴ</b> se dit n, <b lang=\"ko\">ㅁ</b> se dit m. Et <b lang=\"ko\">ㅇ</b>, muet en haut, se dit « ng » en bas, comme dans « parking ».</p><p>Zéro se dit de deux façons. Dans un numéro de téléphone, 0 se dit <b lang=\"ko\">공</b> (« balle ») ; en maths, il se dit <b lang=\"ko\">영</b>. Les chiffres se lisent un par un. Pour dire « ce n'est pas », utilise <b lang=\"ko\">아니에요</b> : <b lang=\"ko\">칠이 아니에요</b>, ce n'est pas 7.</p>"
+},
+{
+"n": 12,
+"module": 3,
+"titre": "Une deuxième façon de compter, l'âge",
+"niveau": "Nombres, âge et dates",
+"objectif": "Dire et demander l'âge.",
+"apprendre": "<p>몇 살이에요? (myeot sarieyo?) : Quel âge as-tu ? 저는 열다섯 살이에요. (jeoneun yeoldaseot sarieyo.) : J'ai 15 ans. 친구는요? (chinguneunyo?) : Et ton ami ? 친구는 열여섯 살이에요. (chinguneun yeollyeoseot sarieyo.) : Mon ami a 16 ans. 선생님은 나이가 어떻게 되세요? (seonsaengnimeun naiga eotteoke doeseyo?) : Quel âge a ton professeur ? 마흔여덟 살이세요. (maheunnyeodeol sariseyo.) : Il a 48 ans. 저는 스물세 살이에요. (jeoneun seumulse sarieyo.) : J'ai 23 ans. 정말 젊어요! (jeongmal jeolmeoyo!) : Tu es vraiment jeune !</p><p>하나 (hana) : un ; 둘 (dul) : deux ; 셋 (set) : trois ; 넷 (net) : quatre ; 다섯 (daseot) : cinq ; 여섯 (yeoseot) : six ; 일곱 (ilgop) : sept ; 여덟 (yeodeol) : huit ; 아홉 (ahop) : neuf ; 열 (yeol) : dix</p><p>Le ㄹ du dessous. En bas, <b lang=\"ko\">ㄹ</b> se dit comme un l français, la langue bien collée au palais : <b lang=\"ko\">물</b> se dit « moul ». En haut, entre deux voyelles, c'est un r très bref. Écris-le en 3 traits : un angle, une barre, puis un second angle.</p><p>Deux séries de nombres. <b lang=\"ko\">일, 이, 삼</b> vient du chinois : dates, prix, numéros. <b lang=\"ko\">하나, 둘, 셋</b> est purement coréen : âge, heures, objets. Devant un mot, <b lang=\"ko\">하나</b> devient <b lang=\"ko\">한</b>, <b lang=\"ko\">둘</b> devient <b lang=\"ko\">두</b>, puis <b lang=\"ko\">세</b>, <b lang=\"ko\">네</b> : <b lang=\"ko\">스물세 살</b>, 23 ans.</p>"
+},
+{
+"n": 13,
+"module": 3,
+"titre": "Les jours et la date",
+"niveau": "Nombres, âge et dates",
+"objectif": "Dire quel jour on est.",
+"apprendre": "<p>오늘이 며칠이에요? (oneuri myeochirieyo?) : Le combien sommes-nous ? 오늘은 오월 삼일이에요. (oneureun owol samirieyo.) : Nous sommes le 3 mai. 오늘이 무슨 요일이에요? (oneuri museun nyoirieyo?) : Quel jour sommes-nous ? 오늘은 금요일이에요. (oneureun geumyoirieyo.) : Nous sommes vendredi. 내일은 토요일이에요! (naeireun toyoirieyo!) : Demain, c'est samedi ! 좋아요! 내일은 수업이 없어요. (joayo! naeireun sueobi eopsseoyo.) : Super ! Demain, il n'y a pas cours. 월요일에 봐요! (woryoire bwayo!) : À lundi !</p><p>오늘 (oneul) : aujourd'hui ; 내일 (naeil) : demain ; 어제 (eoje) : hier ; 월요일 (woryoil) : lundi ; 금요일 (geumyoil) : vendredi ; 일요일 (iryoil) : dimanche</p><p>Trois finales qui se coupent net. En bas, <b lang=\"ko\">ㄱ ㄷ ㅂ</b> s'arrêtent sans rien lâcher : place la bouche, coupe le son, et n'ajoute surtout pas de « e ». <b lang=\"ko\">밥</b> se termine lèvres fermées, comme « stop » dit très sèchement.</p><p>Du plus grand au plus petit. La date va du mois au jour, avec les nombres chinois : <b lang=\"ko\">오월 삼일</b>, « cinq mois trois jour ». Les jours de la semaine finissent tous par <b lang=\"ko\">요일</b>. Et « le combien » a son propre mot : <b lang=\"ko\">며칠</b>.</p>"
+},
+{
+"n": 14,
+"module": 3,
+"titre": "L'anniversaire",
+"niveau": "Nombres, âge et dates",
+"objectif": "Dire ta date de naissance, inviter, souhaiter.",
+"apprendre": "<p>생일이 언제예요? (saengiri eonjeyeyo?) : C'est quand, ton anniversaire ? 제 생일은 시월 이일이에요. (je saengireun siwol iirieyo.) : Mon anniversaire est le 2 octobre. 다음 주예요! (daeum juyeyo!) : C'est la semaine prochaine ! 네, 우리 집에 올래요? (ne, uri jibe ollaeyo?) : Oui, tu viens chez moi ? 좋아요! 꼭 갈게요. (joayo! kkok galgeyo.) : D'accord ! Je viendrai, c'est sûr. 같이 케이크를 먹어요. (gachi keikeureul meogeoyo.) : On mangera un gâteau ensemble. 생일 축하해요! (saengil chukahaeyo!) : Joyeux anniversaire !</p><p>생일 (saengil) : anniversaire ; 축하해요 (chukahaeyo) : félicitations ; 케이크 (keikeu) : gâteau ; 선물 (seonmul) : cadeau ; 같이 (gachi) : ensemble ; 언제 (eonje) : quand</p><p>Six lettres, un seul arrêt. En bas, <b lang=\"ko\">ㅅ ㅆ ㅈ ㅊ ㅌ</b> et <b lang=\"ko\">ㅎ</b> se disent tous comme un t coupé net, exactement comme <b lang=\"ko\">ㄷ</b>. <b lang=\"ko\">옷</b>, <b lang=\"ko\">꽃</b>, <b lang=\"ko\">끝</b> finissent donc sur le même son. Il faut retenir la lettre avec le mot.</p><p>Octobre est une exception. Un mois se dit nombre plus <b lang=\"ko\">월</b>. Deux mois perdent une lettre pour glisser mieux : juin est <b lang=\"ko\">유월</b> (et non « 육월 »), octobre est <b lang=\"ko\">시월</b> (et non « 십월 »). L'année se termine par <b lang=\"ko\">년</b>.</p>"
+},
+{
+"n": 15,
+"module": 3,
+"titre": "Bilan : nombres, âge et dates",
+"niveau": "Nombres, âge et dates",
+"objectif": "Répondre à des questions avec des nombres.",
+"apprendre": "<p>마르크 씨, 올해 몇 살이에요? (mareukeu ssi, olhae myeot sarieyo?) : Marc, quel âge as-tu cette année ? 저는 올해 열다섯 살이에요. (jeoneun olhae yeoldaseot sarieyo.) : J'ai 15 ans cette année. 몇 년에 태어났어요? (myeon nyeone taeeonasseoyo?) : En quelle année es-tu né ? 이천십일 년에 태어났어요. (icheonsibil nyeone taeeonasseoyo.) : Je suis né en 2011. 오늘이 며칠이에요? (oneuri myeochirieyo?) : Quelle est la date d'aujourd'hui ? 오늘은 유월 십일이에요. (oneureun yuwol sibirieyo.) : Nous sommes le 10 juin. 그럼 내일은 무슨 요일이에요? (geureom naeireun museun nyoirieyo?) : Alors, demain, c'est quel jour ? 내일은 목요일이에요. (naeireun mogyoirieyo.) : Demain, c'est jeudi.</p><p>올해 (olhae) : cette année ; 작년 (jangnyeon) : l'année dernière ; 내년 (naenyeon) : l'année prochaine ; 태어났어요 (taeeonasseoyo) : je suis né ; 일월 (irwol) : janvier ; 십이월 (sibiwol) : décembre</p><p>Le carré complet. Une syllabe peut contenir 4 lettres : consonne, voyelle, et deux consonnes en dessous. L'ordre ne change jamais : la consonne, la voyelle, puis le dessous. Regarde <b lang=\"ko\">한글</b> : ㅎ, ㅏ, ㄴ ; ㄱ, ㅡ, ㄹ.</p><p>Les années se lisent en entier. 2011 se dit « deux mille onze année » : <b lang=\"ko\">이천십일 년</b>. L'ordre complet est année, mois, jour, puis jour de la semaine. En Corée, on compte officiellement les âges comme en France depuis juin 2023.</p>"
+},
+{
+"n": 16,
+"module": 4,
+"titre": "Ma famille",
+"niveau": "La famille",
+"objectif": "Dire qui compose ta famille.",
+"apprendre": "<p>가족이 몇 명이에요? (gajogi myeon myeongieyo?) : Combien êtes-vous dans ta famille ? 우리 가족은 네 명이에요. (uri gajogeun ne myeongieyo.) : Nous sommes quatre. 누가 있어요? (nuga isseoyo?) : Qui y a-t-il ? 아버지, 어머니, 여동생, 그리고 저예요. (abeoji, eomeoni, yeodongsaeng, geurigo jeoyeyo.) : Mon père, ma mère, ma petite sœur et moi. 형이 있어요? (hyeongi isseoyo?) : As-tu un grand frère ? 아니요, 형이 없어요. (aniyo, hyeongi eopsseoyo.) : Non, je n'ai pas de grand frère. 저는 남동생이 한 명 있어요. (jeoneun namdongsaengi han myeong isseoyo.) : Moi, j'ai un petit frère.</p><p>가족 (gajok) : famille ; 형 (hyeong) : grand frère (d'un garçon) ; 오빠 (oppa) : grand frère (d'une fille) ; 누나 (nuna) : grande sœur (d'un garçon) ; 언니 (eonni) : grande sœur (d'une fille) ; 동생 (dongsaeng) : petit frère ou petite sœur</p><p>La finale glisse. Quand la syllabe suivante commence par le rond muet, la consonne du dessous passe devant elle : <b lang=\"ko\">음악</b> s'écrit eum-ak mais se dit « eu-mak ». L'écriture, elle, ne bouge pas. C'est la règle la plus utile pour bien lire.</p><p>Frère ou sœur de qui ?. Le mot change selon qui parle. Un garçon appelle son grand frère <b lang=\"ko\">형</b> et sa grande sœur <b lang=\"ko\">누나</b> ; une fille dit <b lang=\"ko\">오빠</b> et <b lang=\"ko\">언니</b>. Pour « avoir », on dit « il y a » : <b lang=\"ko\">있어요</b>, et le contraire <b lang=\"ko\">없어요</b>.</p>"
+},
+{
+"n": 17,
+"module": 4,
+"titre": "Décrire quelqu'un",
+"niveau": "La famille",
+"objectif": "Dire comment est une personne.",
+"apprendre": "<p>이 사람은 누구예요? (i sarameun nuguyeyo?) : Qui est cette personne ? 제 여동생이에요. (je yeodongsaengieyo.) : C'est ma petite sœur. 정말 귀여워요! (jeongmal gwiyeowoyo!) : Elle est vraiment mignonne ! 올해 여덟 살이에요. (olhae yeodeol sarieyo.) : Elle a 8 ans cette année. 키가 커요? (kiga keoyo?) : Est-elle grande ? 아니요, 그런데 아주 빨리 달려요. (aniyo, geureonde aju ppalli dallyeoyo.) : Non, mais elle court très vite. 머리가 길어요. (meoriga gireoyo.) : Elle a les cheveux longs.</p><p>귀여워요 (gwiyeowoyo) : mignon ; 머리 (meori) : tête, cheveux ; 눈 (nun) : œil, yeux ; 그런데 (geureonde) : mais ; 키가 커요 (kiga keoyo) : grand (de taille) ; 키가 작아요 (kiga jagayo) : petit (de taille)</p><p>Deux consonnes en dessous. Quelques mots ont deux consonnes dans le carré du bas. Devant une consonne ou à la fin, une seule s'entend : <b lang=\"ko\">닭</b> se dit « tak », <b lang=\"ko\">값</b> se dit « kap ». Devant le rond muet, les deux s'entendent : <b lang=\"ko\">없어요</b> se dit « òp-ssò-yo ».</p><p>Parler de quelqu'un. On n'utilise presque jamais « il » ou « elle » : <b lang=\"ko\">귀여워요</b> suffit pour « elle est mignonne ». Pour la taille, on dit « la taille est grande », <b lang=\"ko\">키가 커요</b> ; pour les cheveux, « la tête est longue », <b lang=\"ko\">머리가 길어요</b>.</p>"
+},
+{
+"n": 18,
+"module": 4,
+"titre": "Les métiers des parents",
+"niveau": "La famille",
+"objectif": "Dire où et comment ils travaillent.",
+"apprendre": "<p>아버지는 무슨 일을 하세요? (abeojineun museun ireul haseyo?) : Quel est le travail de ton père ? 우리 아버지는 엔지니어세요. (uri abeojineun enjinieoseyo.) : Mon père est ingénieur. 어머니도 일하세요? (eomeonido ilhaseyo?) : Ta mère travaille aussi ? 네, 은행에서 일하세요. (ne, eunhaengeseo ilhaseyo.) : Oui, elle travaille dans une banque. 바쁘세요? (bappeuseyo?) : Sont-ils occupés ? 네, 매일 일곱 시에 나가세요. (ne, maeil ilgop sie nagaseyo.) : Oui, ils partent tous les jours à 7 heures. 우리 아버지는 택시 기사세요. (uri abeojineun taeksi gisaseyo.) : Mon père est chauffeur de taxi.</p><p>엔지니어 (enjinieo) : ingénieur ; 은행 (eunhaeng) : banque ; 기사 (gisa) : chauffeur ; 간호사 (ganhosa) : infirmier ; 매일 (maeil) : tous les jours ; 요리사 (yorisa) : cuisinier</p><p>La finale change devant m et n. Devant <b lang=\"ko\">ㄴ</b> ou <b lang=\"ko\">ㅁ</b>, les finales <b lang=\"ko\">ㅂ ㄷ ㄱ</b> passent par le nez : <b lang=\"ko\">ㅂ</b> se dit m, <b lang=\"ko\">ㄷ</b> se dit n, <b lang=\"ko\">ㄱ</b> se dit ng. C'est pourquoi <b lang=\"ko\">감사합니다</b> se dit « kam-sa-ham-ni-da ». On écrit toujours la lettre d'origine.</p><p>Respecter les absents. Quand tu parles de tes parents, le verbe prend la marque de respect <b lang=\"ko\">세</b> : <b lang=\"ko\">일해요</b> devient <b lang=\"ko\">일하세요</b>. Mais ne l'utilise jamais pour toi : « je travaille » reste <b lang=\"ko\">일해요</b>.</p>"
+},
+{
+"n": 19,
+"module": 4,
+"titre": "Les animaux de la maison",
+"niveau": "La famille",
+"objectif": "Compter avec le bon petit mot.",
+"apprendre": "<p>집에 동물이 있어요? (jibe dongmuri isseoyo?) : As-tu un animal chez toi ? 네, 고양이 한 마리가 있어요. (ne, goyangi han mariga isseoyo.) : Oui, j'ai un chat. 이름이 뭐예요? (ireumi mwoyeyo?) : Comment s'appelle-t-il ? 이름은 나비예요. (ireumeun nabiyeyo.) : Il s'appelle Nabi. 우리 할머니는 개가 두 마리 있어요. (uri halmeonineun gaega du mari isseoyo.) : Ma grand-mère a deux chiens. 개를 보고 싶어요! (gaereul bogo sipeoyo!) : J'aimerais voir les chiens ! 주말에 우리 집에 오세요. (jumare uri jibe oseyo.) : Viens chez moi ce week-end.</p><p>고양이 (goyangi) : chat ; 강아지 (gangaji) : petit chien, chiot ; 동물 (dongmul) : animal ; 할아버지 (harabeoji) : grand-père ; 할머니 (halmeoni) : grand-mère ; 주말 (jumal) : week-end</p><p>Le ㅎ qui disparaît. Entre deux voyelles, le <b lang=\"ko\">ㅎ</b> du dessous ne se dit pas : <b lang=\"ko\">좋아요</b> se dit « tchô-a-yo ». Mais collé à <b lang=\"ko\">ㄱ ㄷ ㅂ ㅈ</b>, il les rend soufflés : <b lang=\"ko\">축하</b> se dit « tchou-ka », <b lang=\"ko\">좋다</b> se dit « tchô-ta ».</p><p>Les petits mots pour compter. Après le nombre, il faut un mot qui dit ce qu'on compte : <b lang=\"ko\">마리</b> pour les animaux, <b lang=\"ko\">명</b> pour les personnes, <b lang=\"ko\">개</b> pour les objets. L'ordre est nom, nombre, petit mot : <b lang=\"ko\">개 두 마리</b>, deux chiens. <b lang=\"ko\">나비</b>, « papillon », est un nom de chat très courant.</p>"
+},
+{
+"n": 20,
+"module": 4,
+"titre": "Bilan : parler de sa famille",
+"niveau": "La famille",
+"objectif": "Répondre à des questions sur tes proches.",
+"apprendre": "<p>가족사진 좀 보여 주세요. (gajoksajin jom boyeo juseyo.) : Montre-moi une photo de ta famille. 네, 우리 가족이에요. (ne, uri gajogieyo.) : Oui, voici ma famille. 이분이 아버지세요? (ibuni abeojiseyo?) : C'est ton père ? 네, 우리 아버지는 요리를 좋아하세요. (ne, uri abeojineun yorireul joahaseyo.) : Oui, mon père aime cuisiner. 누구를 닮았어요? (nugureul dalmasseoyo?) : À qui ressembles-tu ? 저는 어머니를 닮았어요. (jeoneun eomeonireul dalmasseoyo.) : Je ressemble à ma mère. 정말 행복한 가족이에요! (jeongmal haengbokan gajogieyo!) : C'est une famille vraiment heureuse !</p><p>사진 (sajin) : photo ; 가족 (gajok) : famille ; 요리 (yori) : cuisine ; 행복 (haengbok) : bonheur ; 부모님 (bumonim) : parents ; 닮았어요 (dalmasseoyo) : je ressemble</p><p>Lire sans l'alphabet latin. Tu connais maintenant toutes les lettres et les grandes règles de lecture. À partir du jour 21, la page cache l'écriture latine : essaie d'abord de lire le hangeul, et ne l'affiche que si tu es bloqué.</p><p>Demander gentiment. Verbe plus <b lang=\"ko\">주세요</b> : « fais-le pour moi, s'il te plaît ». <b lang=\"ko\">보여 주세요</b>, montre-moi. Ajoute <b lang=\"ko\">좀</b> pour adoucir encore. Pour désigner quelqu'un avec respect, dis <b lang=\"ko\">이분</b> et non <b lang=\"ko\">이 사람</b>.</p>"
+},
+{
+"n": 21,
+"module": 5,
+"titre": "Dire ce qu'on aime manger",
+"niveau": "Manger et commander",
+"objectif": "Parler de tes goûts.",
+"apprendre": "<p>무슨 음식을 좋아해요? (museun eumsigeul joahaeyo?) : Quel plat aimes-tu ? 저는 국수를 좋아해요. (jeoneun guksureul joahaeyo.) : J'aime les nouilles. 생선도 좋아해요? (saengseondo joahaeyo?) : Aimes-tu aussi le poisson ? 아니요, 별로 안 좋아해요. (aniyo, byeollo an joahaeyo.) : Non, pas trop. 그럼 뭐 마시고 싶어요? (geureom mwo masigo sipeoyo?) : Et que veux-tu boire ? 저는 차를 제일 좋아해요. (jeoneun chareul jeil joahaeyo.) : Ce que je préfère, c'est le thé. 저도요! (jeodoyo!) : Moi aussi !</p><p>국수 (guksu) : nouilles ; 밥 (bap) : riz cuit, repas ; 과일 (gwail) : fruits ; 채소 (chaeso) : légumes ; 닭고기 (dakgogi) : poulet ; 우유 (uyu) : lait</p><p>Où mettre les espaces ?. On sépare les mots, mais les petits mots de grammaire se collent au mot d'avant : <b lang=\"ko\">저는</b>, <b lang=\"ko\">국수를</b>, <b lang=\"ko\">집에</b>. Une espace mal placée peut changer le sens. En cas de doute, demande-toi si le petit mot peut vivre seul.</p><p>Aimer et préférer. <b lang=\"ko\">좋아해요</b> veut dire « j'aime ». Ajoute <b lang=\"ko\">제일</b> (le plus) devant pour « je préfère ». <b lang=\"ko\">별로</b> annonce toujours une phrase négative : <b lang=\"ko\">별로 안 좋아해요</b>, je n'aime pas trop.</p>"
+},
+{
+"n": 22,
+"module": 5,
+"titre": "J'ai faim !",
+"niveau": "Manger et commander",
+"objectif": "Proposer d'aller manger.",
+"apprendre": "<p>배고파요? (baegopayo?) : As-tu faim ? 네, 배고파요. 목도 말라요. (ne, baegopayo. mokdo mallayo.) : Oui, j'ai faim. Et soif aussi. 밥 먹으러 가요. (bam meogeureo gayo.) : Allons manger. 어디에서 먹을까요? (eodieseo meogeulkkayo?) : On mange où ? 저 식당이 맛있어요. (jeo sikdangi masisseoyo.) : Ce restaurant est bon. 좋아요, 빨리 가요! (joayo, ppalli gayo!) : D'accord, allons-y vite ! 오늘은 제가 살게요. (oneureun jega salgeyo.) : Aujourd'hui, c'est moi qui invite.</p><p>식당 (sikdang) : restaurant ; 맛있어요 (masisseoyo) : c'est bon ; 맛없어요 (madeopsseoyo) : ce n'est pas bon ; 아침 (achim) : matin, petit déjeuner ; 점심 (jeomsim) : déjeuner ; 저녁 (jeonyeok) : soir, dîner</p><p>이 ou 가 ?. Le sujet porte <b lang=\"ko\">이</b> après une consonne, <b lang=\"ko\">가</b> après une voyelle : <b lang=\"ko\">물이</b>, <b lang=\"ko\">배가</b>. Même principe pour <b lang=\"ko\">은</b> et <b lang=\"ko\">는</b>, <b lang=\"ko\">을</b> et <b lang=\"ko\">를</b>. Regarde la dernière lettre du carré : y a-t-il un support en dessous ?</p><p>Proposer avec 까요. <b lang=\"ko\">먹을까요?</b> : et si on mangeait ? La réponse la plus simple est <b lang=\"ko\">좋아요</b>. En Corée, on se demande souvent <b lang=\"ko\">밥 먹었어요?</b>, « as-tu mangé ? », juste pour prendre des nouvelles.</p>"
+},
+{
+"n": 23,
+"module": 5,
+"titre": "Commander au restaurant",
+"niveau": "Manger et commander",
+"objectif": "Appeler le serveur et passer commande.",
+"apprendre": "<p>저기요! (jeogiyo!) : S'il vous plaît ! 네, 뭐 드릴까요? (ne, mwo deurilkkayo?) : Oui, que désirez-vous ? 메뉴 좀 주세요. (menyu jom juseyo.) : La carte, s'il vous plaît. 네, 여기 있어요. (ne, yeogi isseoyo.) : Oui, voici. 비빔밥 하나 주세요. (bibimbap hana juseyo.) : Un bibimbap, s'il vous plaît. 음료수는요? (eumnyosuneunyo?) : Et comme boisson ? 녹차 한 잔 주세요. (nokcha han jan juseyo.) : Un thé vert, s'il vous plaît. 네, 잠깐만 기다리세요. (ne, jamkkanman gidariseyo.) : Très bien, un instant.</p><p>메뉴 (menyu) : la carte ; 비빔밥 (bibimbap) : riz mélangé aux légumes ; 불고기 (bulgogi) : bœuf mariné grillé ; 녹차 (nokcha) : thé vert ; 한 잔 (han jan) : un verre, une tasse ; 한 그릇 (han geureut) : un bol</p><p>Écrire ce qu'on n'entend pas. <b lang=\"ko\">비빔밥</b> s'écrit avec <b lang=\"ko\">ㅂ</b>, même si l'on entend un p tendu : on garde toujours l'écriture du mot d'origine, ici <b lang=\"ko\">밥</b>, le riz. Quand tu connais les mots courts, tu écris facilement les longs.</p><p>La phrase magique. Le nom, le nombre, puis <b lang=\"ko\">주세요</b> : <b lang=\"ko\">비빔밥 하나 주세요</b>. Tu peux tout commander avec ça. Pour appeler le serveur, dis <b lang=\"ko\">저기요!</b> à voix haute : en Corée, ce n'est pas impoli.</p>"
+},
+{
+"n": 24,
+"module": 5,
+"titre": "Le goût, l'addition",
+"niveau": "Manger et commander",
+"objectif": "Donner ton avis et payer.",
+"apprendre": "<p>맛이 어때요? (masi eottaeyo?) : C'est comment ? 아주 맛있어요! (aju masisseoyo!) : C'est délicieux ! 안 매워요? (an maewoyo?) : Ce n'est pas trop épicé ? 조금 매워요. 그런데 괜찮아요. (jogeum maewoyo. geureonde gwaenchanayo.) : Un peu épicé. Mais ça va. 더 드세요! (deo deuseyo!) : Reprenez-en ! 아니요, 배불러요. 계산해 주세요. (aniyo, baebulleoyo. gyesanhae juseyo.) : Non, je n'ai plus faim. L'addition, s'il vous plaît. 모두 만 오천 원이에요. (modu man ocheon wonieyo.) : Ça fait 15 000 wons en tout. 카드 돼요? (kadeu dwaeyo?) : Vous prenez la carte ?</p><p>맛 (mat) : goût ; 매워요 (maewoyo) : c'est épicé ; 달아요 (darayo) : c'est sucré ; 짜요 (jjayo) : c'est salé ; 배불러요 (baebulleoyo) : je n'ai plus faim ; 계산 (gyesan) : addition</p><p>Les verbes en 요. Le verbe garde sa racine et ajoute <b lang=\"ko\">아요</b> si sa dernière voyelle est <b lang=\"ko\">ㅏ</b> ou <b lang=\"ko\">ㅗ</b>, <b lang=\"ko\">어요</b> sinon : <b lang=\"ko\">살아요</b>, <b lang=\"ko\">먹어요</b>. Deux voyelles qui se touchent fusionnent : <b lang=\"ko\">가</b> et <b lang=\"ko\">아요</b> donnent <b lang=\"ko\">가요</b> ; <b lang=\"ko\">보</b> et <b lang=\"ko\">아요</b> donnent <b lang=\"ko\">봐요</b>.</p><p>Les prix en wons. On compte par paquets de dix mille : <b lang=\"ko\">만</b> vaut 10 000. <b lang=\"ko\">만 오천 원</b>, « dix mille cinq mille wons », fait 15 000. En Corée, on ne laisse pas de pourboire, et l'on paie souvent à la caisse près de la sortie.</p>"
+},
+{
+"n": 25,
+"module": 5,
+"titre": "Bilan : au restaurant",
+"niveau": "Manger et commander",
+"objectif": "Commander de l'arrivée à l'addition.",
+"apprendre": "<p>어서 오세요! 몇 분이세요? (eoseo oseyo! myeot buniseyo?) : Bienvenue ! Combien êtes-vous ? 두 명이에요. (du myeongieyo.) : Nous sommes deux. 여기 앉으세요. 뭐 드시겠어요? (yeogi anjeuseyo. mwo deusigesseoyo?) : Asseyez-vous ici. Que prendrez-vous ? 불고기하고 김밥 주세요. (bulgogihago gimbap juseyo.) : Du bulgogi et du gimbap, s'il vous plaît. 네. 맛있게 드세요! (ne. masitge deuseyo!) : Bien. Bon appétit ! 잘 먹겠습니다! (jal meokgetseumnida!) : Merci pour ce repas ! (avant de manger) 맛이 어때요? (masi eottaeyo?) : C'est bon ? 정말 맛있어요. 잘 먹었습니다! (jeongmal masisseoyo. jal meogeotseumnida!) : Vraiment bon. Merci, j'ai bien mangé !</p><p>만두 (mandu) : raviolis ; 김치 (gimchi) : chou fermenté épicé ; 젓가락 (jeogarak) : baguettes ; 숟가락 (sugarak) : cuillère ; 국 (guk) : soupe ; 반찬 (banchan) : petits plats à partager</p><p>Deux couverts, deux lettres. <b lang=\"ko\">숟가락</b>, la cuillère, prend <b lang=\"ko\">ㄷ</b> ; <b lang=\"ko\">젓가락</b>, les baguettes, prend <b lang=\"ko\">ㅅ</b>. On entend pourtant la même chose. Même les Coréens doivent l'apprendre par cœur.</p><p>Avant et après le repas. On dit <b lang=\"ko\">잘 먹겠습니다</b> (« je vais bien manger ») avant, <b lang=\"ko\">잘 먹었습니다</b> (« j'ai bien mangé ») après. On attend que la personne la plus âgée commence. Et on ne plante jamais ses baguettes debout dans le riz.</p>"
+},
+{
+"n": 26,
+"module": 6,
+"titre": "C'est combien ?",
+"niveau": "Acheter, demander un prix",
+"objectif": "Demander un prix et réagir.",
+"apprendre": "<p>이거 얼마예요? (igeo eolmayeyo?) : C'est combien, ça ? 삼만 원이에요. (samman wonieyo.) : 30 000 wons. 너무 비싸요! (neomu bissayo!) : C'est trop cher ! 그럼 이거는 어때요? (geureom igeoneun eottaeyo?) : Et celui-ci alors ? 이거는 싸요? (igeoneun ssayo?) : Celui-ci est bon marché ? 네, 만 원이에요. (ne, man wonieyo.) : Oui, 10 000 wons. 좋아요. 이거 주세요. (joayo. igeo juseyo.) : D'accord. Je prends celui-ci.</p><p>이거 (igeo) : ceci ; 그거 (geugeo) : cela (près de toi) ; 저거 (jeogeo) : cela (là-bas) ; 얼마 (eolma) : combien (prix) ; 비싸요 (bissayo) : c'est cher ; 싸요 (ssayo) : c'est bon marché</p><p>Écrit long, dit court. À l'écrit soigné, « ceci » est <b lang=\"ko\">이것</b> ; à l'oral et dans les messages, <b lang=\"ko\">이거</b>. Même raccourci pour <b lang=\"ko\">것은</b>, qui devient <b lang=\"ko\">건</b>. Tu peux écrire <b lang=\"ko\">이거</b> à tes amis, et <b lang=\"ko\">이것</b> dans un devoir.</p><p>Près de moi, près de toi, là-bas. <b lang=\"ko\">이</b> désigne ce qui est près de moi, <b lang=\"ko\">그</b> ce qui est près de toi, <b lang=\"ko\">저</b> ce qui est loin de nous deux. Ajoute <b lang=\"ko\">거</b> (chose) : <b lang=\"ko\">이거, 그거, 저거</b>.</p>"
+},
+{
+"n": 27,
+"module": 6,
+"titre": "Au marché",
+"niveau": "Acheter, demander un prix",
+"objectif": "Négocier et choisir une quantité.",
+"apprendre": "<p>사과 얼마예요? (sagwa eolmayeyo?) : Combien coûtent les pommes ? 세 개에 오천 원이에요. (se gaee ocheon wonieyo.) : 5 000 wons les trois. 좀 깎아 주세요. (jom kkakka juseyo.) : Faites-moi un petit prix, s'il vous plaît. 그럼 하나 더 드릴게요. (geureom hana deo deurilgeyo.) : Alors je vous en donne une de plus. 바나나도 있어요? (bananado isseoyo?) : Avez-vous aussi des bananes ? 네, 아주 달아요! (ne, aju darayo!) : Oui, elles sont très sucrées ! 사과 세 개하고 바나나 주세요. (sagwa se gaehago banana juseyo.) : Trois pommes et des bananes, s'il vous plaît.</p><p>사과 (sagwa) : pomme ; 바나나 (banana) : banane ; 수박 (subak) : pastèque ; 포도 (podo) : raisin ; 딸기 (ttalgi) : fraise ; 시장 (sijang) : marché</p><p>Écrire les quantités. On écrit une espace entre le nombre et le petit mot : <b lang=\"ko\">사과 세 개</b>. Avec un chiffre, on peut les coller : <b lang=\"ko\">사과 3개</b>. À l'oral, c'est pareil : <b lang=\"ko\">세 개</b>.</p><p>Un de plus. Au marché, on ne baisse pas toujours le prix, mais on ajoute souvent quelque chose : c'est le <b lang=\"ko\">덤</b>, le petit plus offert. <b lang=\"ko\">깎아 주세요</b> s'emploie au marché, pas dans les grands magasins.</p>"
+},
+{
+"n": 28,
+"module": 6,
+"titre": "Acheter un vêtement",
+"niveau": "Acheter, demander un prix",
+"objectif": "Parler des couleurs et des tailles.",
+"apprendre": "<p>뭐 찾으세요? (mwo chajeuseyo?) : Que cherchez-vous ? 옷을 사고 싶어요. (oseul sago sipeoyo.) : Je voudrais acheter un vêtement. 무슨 색을 좋아하세요? (museun saegeul joahaseyo?) : Quelle couleur aimez-vous ? 파란색을 좋아해요. (paransaegeul joahaeyo.) : J'aime le bleu. 이거는 어때요? (igeoneun eottaeyo?) : Que dites-vous de celui-ci ? 조금 커요. 작은 거 있어요? (jogeum keoyo. jageun geo isseoyo?) : Un peu grand. Vous avez plus petit ? 네, 입어 보세요. (ne, ibeo boseyo.) : Oui, essayez-le. 딱 맞아요! 이거 주세요. (ttak majayo! igeo juseyo.) : Il me va parfaitement ! Je le prends.</p><p>옷 (ot) : vêtement ; 색 (saek) : couleur ; 파란색 (paransaek) : bleu ; 빨간색 (ppalgansaek) : rouge ; 검은색 (geomeunsaek) : noir ; 하얀색 (hayansaek) : blanc ; 바지 (baji) : pantalon</p><p>Quand la deuxième consonne durcit. Après une finale <b lang=\"ko\">ㄱ ㄷ ㅂ</b>, la consonne suivante devient tendue : <b lang=\"ko\">학교</b> se dit « hak-kyo », <b lang=\"ko\">식당</b> se dit « chik-tang ». On n'écrit jamais ce durcissement : <b lang=\"ko\">학교</b>, pas « 학꾜 ».</p><p>Avoir envie de. Racine du verbe plus <b lang=\"ko\">고 싶어요</b> : <b lang=\"ko\">사고 싶어요</b>, je voudrais acheter ; <b lang=\"ko\">먹고 싶어요</b>, j'ai envie de manger. Pour essayer, verbe plus <b lang=\"ko\">어 보세요</b> : <b lang=\"ko\">입어 보세요</b>, essayez (un vêtement).</p>"
+},
+{
+"n": 29,
+"module": 6,
+"titre": "Chaussures et réductions",
+"niveau": "Acheter, demander un prix",
+"objectif": "Les nombres au-dessus de 100.",
+"apprendre": "<p>저기요, 운동화 있어요? (jeogiyo, undonghwa isseoyo?) : Excusez-moi, avez-vous des baskets ? 네, 사이즈가 어떻게 되세요? (ne, saijeuga eotteoke doeseyo?) : Oui, quelle est votre pointure ? 이백칠십이에요. (ibaekchilsibieyo.) : Du 270 (270 mm, soit du 42). 이거는 팔만 원이에요. (igeoneun palman wonieyo.) : Celles-ci sont à 80 000 wons. 할인돼요? (harindwaeyo?) : Vous faites une réduction ? 네, 오늘은 이십 퍼센트 할인이에요. (ne, oneureun isip peosenteu harinieyo.) : Oui, aujourd'hui, 20 % de réduction. 카드로 할게요. (kadeuro halgeyo.) : Je paie par carte. 네, 감사합니다. (ne, gamsahamnida.) : Très bien, merci.</p><p>운동화 (undonghwa) : baskets ; 신발 (sinbal) : chaussures ; 백 (baek) : cent ; 천 (cheon) : mille ; 만 (man) : dix mille ; 할인 (harin) : réduction ; 카드 (kadeu) : carte</p><p>Les mots venus de l'anglais. Beaucoup de mots modernes sont de l'anglais écrit en hangeul : <b lang=\"ko\">카드</b> (card), <b lang=\"ko\">사이즈</b> (size), <b lang=\"ko\">퍼센트</b> (percent), <b lang=\"ko\">티셔츠</b> (T-shirt). Lis-les à voix haute, lentement : tu les devineras souvent.</p><p>Les grands nombres. <b lang=\"ko\">백</b> cent, <b lang=\"ko\">천</b> mille, <b lang=\"ko\">만</b> dix mille. 80 000 se dit <b lang=\"ko\">팔만</b>, « huit dix-mille ». La pointure est la longueur du pied en millimètres : 270 correspond à peu près au 42 français.</p>"
+},
+{
+"n": 30,
+"module": 6,
+"titre": "Bilan : acheter un cadeau",
+"niveau": "Acheter, demander un prix",
+"objectif": "Mener un achat complet.",
+"apprendre": "<p>어서 오세요! (eoseo oseyo!) : Bienvenue ! 선물을 사고 싶어요. (seonmureul sago sipeoyo.) : Je voudrais acheter un cadeau. 누구한테 줄 거예요? (nuguhante jul geoyeyo?) : C'est pour qui ? 어머니한테 줄 거예요. (eomeonihante jul geoyeyo.) : Pour ma mère. 이 목도리가 예뻐요. (i mokdoriga yeppeoyo.) : Cette écharpe est jolie. 얼마예요? 빨간색도 있어요? (eolmayeyo? ppalgansaekdo isseoyo?) : Combien coûte-t-elle ? Vous l'avez aussi en rouge ? 네, 이만 원이에요. (ne, iman wonieyo.) : Oui, 20 000 wons. 좋아요. 빨간색으로 주세요. (joayo. ppalgansaegeuro juseyo.) : Très bien, je prends la rouge.</p><p>선물 (seonmul) : cadeau ; 목도리 (mokdori) : écharpe ; 가게 (gage) : magasin ; 백화점 (baekwajeom) : grand magasin ; 편의점 (pyeonijeom) : supérette ; 한테 (hante) : à (quelqu'un)</p><p>Un mot, ses morceaux. <b lang=\"ko\">편의점</b> se lit « pyò-ni-djòm ». <b lang=\"ko\">점</b> veut dire boutique : tu le retrouves dans <b lang=\"ko\">백화점</b>, « boutique aux cent marchandises », et <b lang=\"ko\">서점</b>, librairie. Reconnaître les morceaux aide à écrire.</p><p>Offrir à quelqu'un. <b lang=\"ko\">한테</b> se colle à la personne : <b lang=\"ko\">어머니한테</b>, à ma mère. On tend et on reçoit un cadeau à deux mains, en signe de respect. Celui qui le reçoit demande souvent la permission avant de l'ouvrir.</p>"
+},
+{
+"n": 31,
+"module": 7,
+"titre": "Quelle heure est-il ?",
+"niveau": "L'heure et la journée",
+"objectif": "Dire l'heure et presser quelqu'un.",
+"apprendre": "<p>지금 몇 시예요? (jigeum myeot siyeyo?) : Quelle heure est-il ? 지금 여덟 시 반이에요. (jigeum yeodeol si banieyo.) : Il est 8 heures et demie. 영화가 몇 시에 시작해요? (yeonghwaga myeot sie sijakaeyo?) : À quelle heure commence le film ? 아홉 시 십 분에 시작해요. (ahop si sip bune sijakaeyo.) : Il commence à 9 h 10. 아직 시간이 있어요. (ajik sigani isseoyo.) : Nous avons encore le temps. 빨리 가요! (ppalli gayo!) : Allons-y vite ! 걱정하지 마세요! (geokjeonghaji maseyo!) : Ne t'inquiète pas !</p><p>지금 (jigeum) : maintenant ; 시간 (sigan) : temps, heure (durée) ; 시작 (sijak) : début ; 두 시 (du si) : 2 heures ; 아홉 시 반 (ahop si ban) : 9 heures et demie ; 걱정 (geokjeong) : inquiétude</p><p>Écrire l'heure. L'heure prend les nombres coréens, les minutes les nombres chinois : <b lang=\"ko\">아홉 시 십 분</b>. En chiffres, on colle tout : <b lang=\"ko\">9시 10분</b>. Écris bien <b lang=\"ko\">한, 두, 세, 네</b> devant <b lang=\"ko\">시</b>, jamais 하나, 둘.</p><p>Ne fais pas ça. Racine du verbe plus <b lang=\"ko\">지 마세요</b> : <b lang=\"ko\">걱정하지 마세요</b>, ne vous inquiétez pas ; <b lang=\"ko\">가지 마세요</b>, ne partez pas. La demie se dit <b lang=\"ko\">반</b>. Et <b lang=\"ko\">에</b> marque aussi le moment : <b lang=\"ko\">아홉 시에</b>, à 9 heures.</p>"
+},
+{
+"n": 32,
+"module": 7,
+"titre": "Ma matinée",
+"niveau": "L'heure et la journée",
+"objectif": "Raconter tes habitudes dans l'ordre.",
+"apprendre": "<p>보통 몇 시에 일어나요? (botong myeot sie ireonayo?) : À quelle heure te lèves-tu d'habitude ? 여섯 시 반에 일어나요. (yeoseot si bane ireonayo.) : Je me lève à 6 heures et demie. 그다음에는요? (geudaeumeneunyo?) : Et ensuite ? 세수하고 아침을 먹어요. 그리고 이를 닦아요. (sesuhago achimeul meogeoyo. geurigo ireul dakkayo.) : Je me lave le visage et je déjeune. Puis je me brosse les dents. 학교에 몇 시에 가요? (hakgyoe myeot sie gayo?) : À quelle heure vas-tu à l'école ? 일곱 시 반에 가요. (ilgop si bane gayo.) : J'y vais à 7 heures et demie. 정말 일찍 일어나요! (jeongmal iljjik ireonayo!) : Tu te lèves vraiment tôt !</p><p>일어나요 (ireonayo) : je me lève ; 이를 닦아요 (ireul dakkayo) : je me brosse les dents ; 세수해요 (sesuhaeyo) : je me lave le visage ; 샤워해요 (syawohaeyo) : je me douche ; 자요 (jayo) : je dors ; 그리고 (geurigo) : et, puis</p><p>Le ㅡ qui s'efface. Si la racine finit par <b lang=\"ko\">ㅡ</b>, cette voyelle disparaît devant <b lang=\"ko\">아요</b> ou <b lang=\"ko\">어요</b> : <b lang=\"ko\">쓰다</b> donne <b lang=\"ko\">써요</b>, j'écris ; <b lang=\"ko\">바쁘다</b> donne <b lang=\"ko\">바빠요</b>, je suis occupé ; <b lang=\"ko\">크다</b> donne <b lang=\"ko\">커요</b>, c'est grand.</p><p>Enchaîner les actions. Racine plus <b lang=\"ko\">고</b> relie deux actions : <b lang=\"ko\">세수하고 아침을 먹어요</b>, je me lave et je déjeune. Le moment vient tôt dans la phrase, le verbe toujours à la fin : <b lang=\"ko\">여섯 시 반에 일어나요</b>.</p>"
+},
+{
+"n": 33,
+"module": 7,
+"titre": "Les cours de la journée",
+"niveau": "L'heure et la journée",
+"objectif": "Parler du matin, de l'après-midi et du soir.",
+"apprendre": "<p>오늘 무슨 수업이 있어요? (oneul museun sueobi isseoyo?) : Quels cours as-tu aujourd'hui ? 오전에 수학하고 영어가 있어요. (ojeone suhakago yeongeoga isseoyo.) : Le matin, j'ai maths et anglais. 오후에는요? (ohueneunyo?) : Et l'après-midi ? 오후에는 체육이 있어요. (ohueneun cheyugi isseoyo.) : L'après-midi, j'ai sport. 수업이 몇 시에 끝나요? (sueobi myeot sie kkeunnayo?) : À quelle heure finissent les cours ? 다섯 시에 끝나요. (daseot sie kkeunnayo.) : Ils finissent à 5 heures. 저녁에는 뭐 해요? (jeonyeogeneun mwo haeyo?) : Que fais-tu le soir ? 저녁에는 숙제를 해요. (jeonyeogeneun sukjereul haeyo.) : Le soir, je fais mes devoirs.</p><p>오전 (ojeon) : matinée ; 오후 (ohu) : après-midi ; 수학 (suhak) : mathématiques ; 체육 (cheyuk) : sport (cours) ; 숙제 (sukje) : devoirs ; 끝나요 (kkeunnayo) : ça finit</p><p>La famille de 학. <b lang=\"ko\">학</b> veut dire « étude ». On le retrouve dans <b lang=\"ko\">학교</b> (école), <b lang=\"ko\">학생</b> (élève), <b lang=\"ko\">수학</b> (mathématiques), <b lang=\"ko\">대학교</b> (université), <b lang=\"ko\">과학</b> (sciences). Apprends le morceau, tu sauras écrire toute la famille.</p><p>Et, avec. <b lang=\"ko\">하고</b> relie deux noms : <b lang=\"ko\">수학하고 영어</b>, maths et anglais. <b lang=\"ko\">오</b> est midi : <b lang=\"ko\">오전</b>, avant midi ; <b lang=\"ko\">오후</b>, après midi. On les place devant l'heure : <b lang=\"ko\">오후 세 시</b>, 15 heures.</p>"
+},
+{
+"n": 34,
+"module": 7,
+"titre": "Prendre rendez-vous",
+"niveau": "L'heure et la journée",
+"objectif": "Proposer un jour, une heure et un lieu.",
+"apprendre": "<p>주말에 시간 있어요? (jumare sigan isseoyo?) : Es-tu libre ce week-end ? 토요일은 바빠요. 일요일은 괜찮아요. (toyoireun bappayo. iryoireun gwaenchanayo.) : Samedi je suis occupé. Dimanche, ça va. 우리 영화 볼까요? (uri yeonghwa bolkkayo?) : Et si on allait voir un film ? 좋아요! 몇 시에 만날까요? (joayo! myeot sie mannalkkayo?) : D'accord ! On se retrouve à quelle heure ? 오후 세 시 어때요? (ohu se si eottaeyo?) : À 3 heures de l'après-midi, ça te va ? 좋아요. 어디에서 만나요? (joayo. eodieseo mannayo?) : Ça va. On se voit où ? 영화관 앞에서 만나요. (yeonghwagwan apeseo mannayo.) : On se retrouve devant le cinéma.</p><p>만나요 (mannayo) : on se retrouve ; 영화 (yeonghwa) : film ; 영화관 (yeonghwagwan) : cinéma ; 앞 (ap) : devant ; 토요일 (toyoil) : samedi ; 약속 (yaksok) : rendez-vous, promesse</p><p>Les sept jours. <b lang=\"ko\">월</b> lune, <b lang=\"ko\">화</b> feu, <b lang=\"ko\">수</b> eau, <b lang=\"ko\">목</b> arbre, <b lang=\"ko\">금</b> or, <b lang=\"ko\">토</b> terre, <b lang=\"ko\">일</b> soleil, puis <b lang=\"ko\">요일</b>. Écris-les dans l'ordre : c'est un très bon exercice, car tu répètes <b lang=\"ko\">요일</b> sept fois.</p><p>어때요 ?. Placé après un nom, <b lang=\"ko\">어때요?</b> demande l'avis de l'autre : <b lang=\"ko\">세 시 어때요?</b>, 3 heures, ça te va ? Un rendez-vous complet suit l'ordre jour, heure, lieu, puis le verbe : <b lang=\"ko\">일요일 세 시에 영화관 앞에서 만나요</b>.</p>"
+},
+{
+"n": 35,
+"module": 7,
+"titre": "Bilan : raconter sa journée",
+"niveau": "L'heure et la journée",
+"objectif": "Décrire une journée entière.",
+"apprendre": "<p>하루를 어떻게 보내요? (harureul eotteoke bonaeyo?) : Comment se passe ta journée ? 아침 일곱 시에 일어나요. (achim ilgop sie ireonayo.) : Je me lève à 7 heures du matin. 수업은 여덟 시에 시작하고 네 시에 끝나요. (sueobeun yeodeol sie sijakago ne sie kkeunnayo.) : Les cours commencent à 8 heures et finissent à 4 heures. 밤 몇 시에 자요? (bam myeot sie jayo?) : À quelle heure te couches-tu le soir ? 열 시 반에 자요. (yeol si bane jayo.) : Je me couche à 10 heures et demie. 매일 한국어를 공부해요? (maeil hangugeoreul gongbuhaeyo?) : Étudies-tu le coréen tous les jours ? 네, 매일 삼십 분 공부해요! (ne, maeil samsip bun gongbuhaeyo!) : Oui, 30 minutes par jour ! 정말 대단해요! (jeongmal daedanhaeyo!) : C'est vraiment impressionnant !</p><p>하루 (haru) : une journée ; 분 (bun) : minute ; 시간 (sigan) : heure (durée) ; 일찍 (iljjik) : tôt ; 늦게 (neutge) : tard ; 공부해요 (gongbuhaeyo) : j'étudie</p><p>Un journal en trois lignes. Écris chaque soir une ligne avec l'heure et un verbe : <b lang=\"ko\">일곱 시에 일어나요.</b> La phrase se termine par un point, comme en français, et l'on ne met pas de majuscule : le hangeul n'en a pas.</p><p>시 ou 시간 ?. <b lang=\"ko\">시</b> donne l'heure de l'horloge, <b lang=\"ko\">시간</b> compte des heures : <b lang=\"ko\">세 시</b>, 3 heures pile ; <b lang=\"ko\">세 시간</b>, pendant trois heures. Pour les minutes, le même mot <b lang=\"ko\">분</b> sert aux deux.</p>"
+},
+{
+"n": 36,
+"module": 8,
+"titre": "Demander son chemin",
+"niveau": "Se déplacer",
+"objectif": "Trouver le métro à pied.",
+"apprendre": "<p>저기요, 지하철역이 어디예요? (jeogiyo, jihacheollyeogi eodiyeyo?) : Excusez-moi, où est la station de métro ? 저기 앞에 있어요. 안 멀어요. (jeogi ape isseoyo. an meoreoyo.) : Elle est là, devant. Ce n'est pas loin. 어떻게 가요? (eotteoke gayo?) : Comment y va-t-on ? 쭉 가세요. 그리고 왼쪽으로 가세요. (jjuk gaseyo. geurigo oenjjogeuro gaseyo.) : Allez tout droit. Puis à gauche. 얼마나 걸려요? (eolmana geollyeoyo?) : Ça prend combien de temps ? 걸어서 오 분 걸려요. (georeoseo o bun geollyeoyo.) : Cinq minutes à pied. 정말 감사합니다! (jeongmal gamsahamnida!) : Merci beaucoup !</p><p>지하철역 (jihacheollyeok) : station de métro ; 앞 (ap) : devant ; 뒤 (dwi) : derrière ; 왼쪽 (oenjjok) : à gauche ; 오른쪽 (oreunjjok) : à droite ; 쭉 (jjuk) : tout droit</p><p>Lire les panneaux. Les panneaux donnent des noms sans grammaire : <b lang=\"ko\">서울역</b>, gare de Séoul ; <b lang=\"ko\">출구</b>, sortie ; <b lang=\"ko\">입구</b>, entrée. <b lang=\"ko\">역</b> veut dire gare ou station : quand tu le vois à la fin d'un mot, tu as trouvé ton métro.</p><p>Aller vers. <b lang=\"ko\">으로</b> ou <b lang=\"ko\">로</b> indique la direction : <b lang=\"ko\">왼쪽으로 가세요</b>, allez à gauche. Pour situer une chose, le repère vient d'abord : <b lang=\"ko\">은행 앞에</b>, « banque devant », devant la banque.</p>"
+},
+{
+"n": 37,
+"module": 8,
+"titre": "Les transports",
+"niveau": "Se déplacer",
+"objectif": "Dire comment tu te déplaces.",
+"apprendre": "<p>학교에 어떻게 가요? (hakgyoe eotteoke gayo?) : Comment vas-tu à l'école ? 버스를 타고 가요. (beoseureul tago gayo.) : J'y vais en bus. 얼마나 걸려요? (eolmana geollyeoyo?) : Combien de temps faut-il ? 이십 분쯤 걸려요. (isip bunjjeum geollyeoyo.) : Environ 20 minutes. 저는 자전거를 타고 가요. (jeoneun jajeongeoreul tago gayo.) : Moi, j'y vais à vélo. 자전거는 정말 편해요. (jajeongeoneun jeongmal pyeonhaeyo.) : Le vélo, c'est vraiment pratique.</p><p>버스 (beoseu) : bus ; 자전거 (jajeongeo) : vélo ; 지하철 (jihacheol) : métro ; 택시 (taeksi) : taxi ; 비행기 (bihaenggi) : avion ; 기차 (gicha) : train ; 편해요 (pyeonhaeyo) : c'est pratique</p><p>ㅓ ou ㅗ ?. Dans <b lang=\"ko\">자전거</b> et <b lang=\"ko\">버스</b>, c'est <b lang=\"ko\">ㅓ</b>, bouche ouverte ; dans <b lang=\"ko\">도로</b> (route), c'est <b lang=\"ko\">ㅗ</b>, lèvres rondes. À la dictée, regarde la bouche de celui qui parle : si les lèvres avancent, écris <b lang=\"ko\">ㅗ</b>.</p><p>Monter dans. <b lang=\"ko\">타요</b> veut dire monter dans un véhicule ou sur un vélo : <b lang=\"ko\">버스를 타고 가요</b>, « bus monter et aller ». À pied se dit <b lang=\"ko\">걸어서 가요</b>. <b lang=\"ko\">쯤</b> après une durée veut dire « environ ».</p>"
+},
+{
+"n": 38,
+"module": 8,
+"titre": "En taxi",
+"niveau": "Se déplacer",
+"objectif": "Donner une destination et demander l'arrêt.",
+"apprendre": "<p>안녕하세요! 어디로 가세요? (annyeonghaseyo! eodiro gaseyo?) : Bonjour ! Où allez-vous ? 서울역으로 가 주세요. (seoullyeogeuro ga juseyo.) : À la gare de Séoul, s'il vous plaît. 기차가 몇 시예요? (gichaga myeot siyeyo?) : Votre train est à quelle heure ? 네 시예요. 조금 빨리 가 주세요. (ne siyeyo. jogeum ppalli ga juseyo.) : À 4 heures. Un peu plus vite, s'il vous plaît. 걱정하지 마세요! (geokjeonghaji maseyo!) : Ne vous inquiétez pas ! 여기에서 세워 주세요. (yeogieseo sewo juseyo.) : Arrêtez-vous ici, s'il vous plaît. 네, 만 이천 원이에요. (ne, man icheon wonieyo.) : Voilà, 12 000 wons. 여기 있어요. 감사합니다! (yeogi isseoyo. gamsahamnida!) : Tenez. Merci !</p><p>기차역 (gichayeok) : gare ; 공항 (gonghang) : aéroport ; 빨리 (ppalli) : vite ; 천천히 (cheoncheonhi) : lentement ; 여기 (yeogi) : ici ; 저기 (jeogi) : là-bas</p><p>Bien placer trois lettres larges. Dans <b lang=\"ko\">공</b> ou <b lang=\"ko\">총</b>, tout s'empile : consonne, voyelle, finale. Fais chaque étage plat, un tiers de la hauteur chacun, sinon le carré déborde. Le secret d'une belle écriture coréenne : des carrés de même taille.</p><p>Demander un service. Verbe plus <b lang=\"ko\">아 주세요</b> ou <b lang=\"ko\">어 주세요</b> : <b lang=\"ko\">세워 주세요</b>, arrêtez-vous pour moi ; <b lang=\"ko\">가 주세요</b>, conduisez-moi. C'est la même construction que <b lang=\"ko\">보여 주세요</b>, montrez-moi.</p>"
+},
+{
+"n": 39,
+"module": 8,
+"titre": "À la gare",
+"niveau": "Se déplacer",
+"objectif": "Acheter un billet de train.",
+"apprendre": "<p>부산 가는 표 한 장 주세요. (busan ganeun pyo han jang juseyo.) : Un billet pour Busan, s'il vous plaît. 언제 가세요? (eonje gaseyo?) : Quand partez-vous ? 내일 오전에 가요. (naeil ojeone gayo.) : Je pars demain matin. 아홉 시 기차 괜찮으세요? (ahop si gicha gwaenchaneuseyo?) : Le train de 9 heures vous convient ? 네, 좋아요. 몇 시간 걸려요? (ne, joayo. myeot sigan geollyeoyo?) : Oui, très bien. Combien d'heures dure le trajet ? 두 시간 반 걸려요. (du sigan ban geollyeoyo.) : Deux heures et demie. 몇 번 승강장이에요? (myeot beon seunggangjangieyo?) : C'est sur quel quai ? 삼 번 승강장이에요. (sam beon seunggangjangieyo.) : Quai numéro 3.</p><p>표 (pyo) : billet ; 승강장 (seunggangjang) : quai ; 시간 (sigan) : heure (durée) ; 여권 (yeogwon) : passeport ; 짐 (jim) : bagages ; 호텔 (hotel) : hôtel</p><p>Le ㅇ deux fois. Dans <b lang=\"ko\">승강장</b>, chaque carré finit par <b lang=\"ko\">ㅇ</b>, dit « ng ». Dans <b lang=\"ko\">오이</b>, il est en haut et muet. Même dessin, deux rôles : tout dépend de sa place. Trace-le toujours en un seul rond, en partant du haut, vers la gauche.</p><p>Une description avant le nom. Ce qui décrit vient toujours avant : <b lang=\"ko\">부산 가는 표</b>, « Busan allant billet ». Les objets plats se comptent avec <b lang=\"ko\">장</b> : un billet, une photo, une feuille. <b lang=\"ko\">번</b> sert pour les numéros.</p>"
+},
+{
+"n": 40,
+"module": 8,
+"titre": "Bilan : je suis perdu",
+"niveau": "Se déplacer",
+"objectif": "Te faire aider et répondre en route.",
+"apprendre": "<p>저기요, 길을 잃었어요. (jeogiyo, gireul ireosseoyo.) : Excusez-moi, je suis perdu. 어디에 가세요? (eodie gaseyo?) : Où allez-vous ? 한국 호텔에 가고 싶어요. (hanguk hotere gago sipeoyo.) : Je voudrais aller à l'hôtel Hanguk. 호텔은 은행 옆에 있어요. (hotereun eunhaeng yeope isseoyo.) : L'hôtel est à côté de la banque. 여기에서 멀어요? (yeogieseo meoreoyo?) : C'est loin d'ici ? 아니요, 걸어서 십 분 걸려요. (aniyo, georeoseo sip bun geollyeoyo.) : Non, dix minutes à pied. 좀 도와주세요. (jom dowajuseyo.) : Aidez-moi, s'il vous plaît. 네, 저를 따라오세요! (ne, jeoreul ttaraoseyo!) : Oui, suivez-moi !</p><p>길 (gil) : chemin, rue ; 옆 (yeop) : à côté ; 건너편 (geonneopyeon) : en face ; 걸어서 (georeoseo) : à pied ; 멀어요 (meoreoyo) : c'est loin ; 가까워요 (gakkawoyo) : c'est près</p><p>Une adresse coréenne. Une adresse va du plus grand au plus petit : ville, arrondissement (<b lang=\"ko\">구</b>), rue (<b lang=\"ko\">길</b> ou <b lang=\"ko\">로</b>), numéro. C'est l'inverse de la France. Entraîne-toi à lire : <b lang=\"ko\">서울 종로구</b>.</p><p>Les mots de position. Le repère, le mot de position, puis <b lang=\"ko\">에</b> : <b lang=\"ko\">은행 옆에</b>, à côté de la banque ; <b lang=\"ko\">학교 뒤에</b>, derrière l'école ; <b lang=\"ko\">집 안에</b>, dans la maison. Deux mots à retenir par paires : <b lang=\"ko\">멀어요</b> et <b lang=\"ko\">가까워요</b>.</p>"
+},
+{
+"n": 41,
+"module": 9,
+"titre": "Les loisirs",
+"niveau": "Loisirs, envies, capacités",
+"objectif": "Parler de ce que tu fais souvent.",
+"apprendre": "<p>취미가 뭐예요? (chwimiga mwoyeyo?) : Quels sont tes loisirs ? 저는 축구를 좋아해요. (jeoneun chukgureul joahaeyo.) : J'aime le football. 축구를 자주 해요? (chukgureul jaju haeyo?) : Tu joues souvent ? 일주일에 두 번 해요. (iljuire du beon haeyo.) : Je joue deux fois par semaine. 저는 음악을 자주 들어요. (jeoneun eumageul jaju deureoyo.) : Moi, j'écoute souvent de la musique. 저도 음악을 좋아해요! (jeodo eumageul joahaeyo!) : Moi aussi, j'aime la musique !</p><p>취미 (chwimi) : loisir ; 축구 (chukgu) : football ; 음악 (eumak) : musique ; 수영 (suyeong) : natation ; 책을 읽어요 (chaegeul ilgeoyo) : je lis (un livre) ; 그림을 그려요 (geurimeul geuryeoyo) : je dessine ; 자주 (jaju) : souvent</p><p>Un ㄷ qui devient ㄹ. Quelques verbes changent de lettre devant une voyelle : <b lang=\"ko\">듣다</b> (écouter) donne <b lang=\"ko\">들어요</b> ; <b lang=\"ko\">걷다</b> (marcher) donne <b lang=\"ko\">걸어요</b>. Mais <b lang=\"ko\">받다</b> (recevoir) reste régulier : <b lang=\"ko\">받아요</b>. Il y en a peu, apprends-les un par un.</p><p>Combien de fois ?. La période avec <b lang=\"ko\">에</b>, puis le nombre et <b lang=\"ko\">번</b> (fois) : <b lang=\"ko\">일주일에 두 번</b>, deux fois par semaine ; <b lang=\"ko\">하루에 한 번</b>, une fois par jour. Pour un sport, le verbe est simplement <b lang=\"ko\">해요</b> : <b lang=\"ko\">축구를 해요</b>.</p>"
+},
+{
+"n": 42,
+"module": 9,
+"titre": "Dire ce qu'on a envie de faire",
+"niveau": "Loisirs, envies, capacités",
+"objectif": "Exprimer un souhait et un projet.",
+"apprendre": "<p>뭐 하고 싶어요? (mwo hago sipeoyo?) : Qu'as-tu envie de faire ? 바다에 가고 싶어요. (badae gago sipeoyo.) : J'ai envie d'aller à la mer. 오늘 날씨가 좋아요. (oneul nalssiga joayo.) : Il fait beau aujourd'hui. 수영하고 싶어요. 수진 씨는요? (suyeonghago sipeoyo. sujin ssineunyo?) : J'ai envie de nager. Et toi, Sujin ? 저는 수영하기 싫어요. 자고 싶어요. (jeoneun suyeonghagi sireoyo. jago sipeoyo.) : Moi, je n'ai pas envie de nager. J'ai envie de dormir. 그럼 같이 가요! (geureom gachi gayo!) : Alors, allons-y ensemble ! 좋아요. 책을 가져갈게요. (joayo. chaegeul gajyeogalgeyo.) : D'accord. J'emporterai un livre.</p><p>바다 (bada) : mer ; 날씨 (nalssi) : temps, météo ; 비가 와요 (biga wayo) : il pleut ; 눈이 와요 (nuni wayo) : il neige ; 여행 (yeohaeng) : voyage ; 가져가요 (gajyeogayo) : j'emporte</p><p>Écrire 고 싶어요. Il faut une espace : <b lang=\"ko\">가고 싶어요</b>. Et <b lang=\"ko\">싶</b> prend un <b lang=\"ko\">ㅍ</b> en dessous, qu'on entend dès que la syllabe suivante commence par le rond muet : « chi-pò-yo ». C'est une des phrases les plus utiles à savoir écrire.</p><p>Envie ou projet ?. <b lang=\"ko\">고 싶어요</b> exprime une envie : <b lang=\"ko\">가고 싶어요</b>, j'ai envie d'y aller. <b lang=\"ko\">ㄹ 거예요</b> annonce un projet : <b lang=\"ko\">갈 거예요</b>, je vais y aller. <b lang=\"ko\">ㄹ게요</b> est une promesse faite à l'autre : <b lang=\"ko\">갈게요</b>, j'y vais, d'accord.</p>"
+},
+{
+"n": 43,
+"module": 9,
+"titre": "Savoir, pouvoir",
+"niveau": "Loisirs, envies, capacités",
+"objectif": "Dire ce qu'on sait faire, et demander la permission.",
+"apprendre": "<p>수영할 수 있어요? (suyeonghal su isseoyo?) : Sais-tu nager ? 네, 수영을 아주 잘해요. (ne, suyeongeul aju jalhaeyo.) : Oui, je nage très bien. 저한테 가르쳐 줄 수 있어요? (jeohante gareuchyeo jul su isseoyo?) : Peux-tu m'apprendre ? 물론이에요! (mullonieyo!) : Bien sûr ! 여기에서 수영해도 돼요? (yeogieseo suyeonghaedo dwaeyo?) : A-t-on le droit de nager ici ? 아니요, 안 돼요. 물이 너무 차가워요. (aniyo, an dwaeyo. muri neomu chagawoyo.) : Non. L'eau est trop froide.</p><p>운전해요 (unjeonhaeyo) : je conduis ; 노래해요 (noraehaeyo) : je chante ; 춤을 춰요 (chumeul chwoyo) : je danse ; 추워요 (chuwoyo) : il fait froid ; 더워요 (deowoyo) : il fait chaud ; 물론 (mullon) : bien sûr</p><p>Le ㅂ qui devient « ou ». Beaucoup d'adjectifs en <b lang=\"ko\">ㅂ</b> changent devant une voyelle : <b lang=\"ko\">춥다</b> donne <b lang=\"ko\">추워요</b>, il fait froid ; <b lang=\"ko\">덥다</b> donne <b lang=\"ko\">더워요</b> ; <b lang=\"ko\">맵다</b> donne <b lang=\"ko\">매워요</b> ; <b lang=\"ko\">어렵다</b> donne <b lang=\"ko\">어려워요</b>. L'écriture suit le son.</p><p>Pouvoir, ne pas pouvoir, avoir le droit. <b lang=\"ko\">ㄹ 수 있어요</b> : je peux, je sais. <b lang=\"ko\">못</b> devant le verbe : je n'y arrive pas, <b lang=\"ko\">못 가요</b>. <b lang=\"ko\">아도 돼요</b> ou <b lang=\"ko\">어도 돼요</b> : c'est permis. Pour refuser une permission, dis <b lang=\"ko\">안 돼요</b>.</p>"
+},
+{
+"n": 44,
+"module": 9,
+"titre": "Donner son avis",
+"niveau": "Loisirs, envies, capacités",
+"objectif": "Comparer deux choses.",
+"apprendre": "<p>이 책 어때요? (i chaek eottaeyo?) : Que penses-tu de ce livre ? 아주 재미있어요. (aju jaemiisseoyo.) : Il est très intéressant. 영화도 재미있어요? (yeonghwado jaemiisseoyo?) : Le film est bien aussi ? 책이 영화보다 더 재미있어요. (chaegi yeonghwaboda deo jaemiisseoyo.) : Le livre est mieux que le film. 저는 한국어가 어려워요. (jeoneun hangugeoga eoryeowoyo.) : Moi, je trouve le coréen difficile. 저는 쉬워요! (jeoneun swiwoyo!) : Moi, je le trouve facile !</p><p>재미있어요 (jaemiisseoyo) : c'est intéressant ; 재미없어요 (jaemieopsseoyo) : c'est ennuyeux ; 어려워요 (eoryeowoyo) : c'est difficile ; 쉬워요 (swiwoyo) : c'est facile ; 더 (deo) : plus ; 생각 (saenggak) : pensée, avis</p><p>ㅐ ou ㅔ ? L'oreille ne suffit pas. <b lang=\"ko\">재미</b> s'écrit avec <b lang=\"ko\">ㅐ</b>, <b lang=\"ko\">제일</b> avec <b lang=\"ko\">ㅔ</b>. Quelques repères : <b lang=\"ko\">내</b> (mon, ma) et <b lang=\"ko\">네</b> (ton, ta) ne s'écrivent pas pareil et se disent presque pareil. À l'oral, beaucoup disent « ni » pour <b lang=\"ko\">네</b>.</p><p>Comparer avec 보다. <b lang=\"ko\">A가 B보다 더</b> et l'adjectif : <b lang=\"ko\">책이 영화보다 더 재미있어요</b>, « livre film-que plus intéressant ». <b lang=\"ko\">보다</b> se colle à ce qui sert de comparaison. Pour dire « je pense que », tu peux ajouter <b lang=\"ko\">제 생각에는</b> au début.</p>"
+},
+{
+"n": 45,
+"module": 9,
+"titre": "Bilan : inviter un ami",
+"niveau": "Loisirs, envies, capacités",
+"objectif": "Proposer, accepter, fixer une sortie.",
+"apprendre": "<p>내일 뭐 하고 싶어요? (naeil mwo hago sipeoyo?) : Qu'as-tu envie de faire demain ? 농구하고 싶어요. (nongguhago sipeoyo.) : J'ai envie de jouer au basket. 저는 농구를 못해요. (jeoneun nonggureul motaeyo.) : Je ne sais pas jouer au basket. 괜찮아요. 제가 가르쳐 줄게요. (gwaenchanayo. jega gareuchyeo julgeyo.) : Ce n'est pas grave. Je vais t'apprendre. 좋아요! 몇 시에 만날까요? (joayo! myeot sie mannalkkayo?) : Super ! On se retrouve à quelle heure ? 오후 두 시 어때요? (ohu du si eottaeyo?) : À 2 heures de l'après-midi, ça te va ? 네, 공원에서 만나요! (ne, gongwoneseo mannayo!) : Oui, on se retrouve au parc !</p><p>농구 (nonggu) : basket ; 게임 (geim) : jeu ; 공원 (gongwon) : parc ; 운동 (undong) : sport ; 같이 (gachi) : ensemble ; 약속해요 (yaksokaeyo) : c'est promis</p><p>Le cas de 같이. <b lang=\"ko\">ㅌ</b> devant <b lang=\"ko\">이</b> se dit « tch » : <b lang=\"ko\">같이</b>, ensemble, se dit « ka-tchi ». De même, <b lang=\"ko\">ㄷ</b> devant <b lang=\"ko\">이</b> se dit « dj » : <b lang=\"ko\">굳이</b> se dit « kou-dji ». L'écriture garde la lettre d'origine.</p><p>Promis !. Pour confirmer, on dit <b lang=\"ko\">약속해요</b>, et l'on croise parfois les petits doigts. <b lang=\"ko\">제가 할게요</b>, « je m'en occupe », est la façon la plus gentille de proposer ton aide.</p>"
+},
+{
+"n": 46,
+"module": 10,
+"titre": "Hier",
+"niveau": "Raconter, converser",
+"objectif": "Raconter une action terminée.",
+"apprendre": "<p>어제 뭐 했어요? (eoje mwo haesseoyo?) : Qu'as-tu fait hier ? 친구 집에 갔어요. (chingu jibe gasseoyo.) : Je suis allé chez un ami. 친구하고 뭐 했어요? (chinguhago mwo haesseoyo?) : Qu'as-tu fait avec ton ami ? 같이 영화를 봤어요. (gachi yeonghwareul bwasseoyo.) : Nous avons vu un film ensemble. 재미있었어요? (jaemiisseosseoyo?) : C'était bien ? 네, 정말 많이 웃었어요. (ne, jeongmal mani useosseoyo.) : Oui, nous avons vraiment beaucoup ri. 저는 어제 집에 있었어요. (jeoneun eoje jibe isseosseoyo.) : Moi, hier, je suis restée à la maison.</p><p>어제 (eoje) : hier ; 그저께 (geujeokke) : avant-hier ; 어젯밤 (eojetbam) : hier soir ; 나갔어요 (nagasseoyo) : je suis sorti ; 집에 왔어요 (jibe wasseoyo) : je suis rentré ; 웃었어요 (useosseoyo) : j'ai ri</p><p>Le passé tient dans ㅆ. Le passé, c'est <b lang=\"ko\">ㅆ</b> sous la dernière voyelle, puis <b lang=\"ko\">어요</b> : <b lang=\"ko\">가요</b> donne <b lang=\"ko\">갔어요</b>, <b lang=\"ko\">봐요</b> donne <b lang=\"ko\">봤어요</b>, <b lang=\"ko\">해요</b> donne <b lang=\"ko\">했어요</b>. Un seul carré change. Écris bien les deux <b lang=\"ko\">ㅅ</b> côte à côte.</p><p>Un passé facile. Pars toujours de la forme en <b lang=\"ko\">요</b> que tu connais, et glisse <b lang=\"ko\">ㅆ어</b> : <b lang=\"ko\">먹어요</b>, <b lang=\"ko\">먹었어요</b>. Pour la négation, garde <b lang=\"ko\">안</b> devant : <b lang=\"ko\">안 갔어요</b>, je n'y suis pas allé.</p>"
+},
+{
+"n": 47,
+"module": 10,
+"titre": "L'as-tu déjà fait ?",
+"niveau": "Raconter, converser",
+"objectif": "Parler de tes expériences.",
+"apprendre": "<p>한국에 가 봤어요? (hanguge ga bwasseoyo?) : Es-tu déjà allé en Corée ? 아니요, 그런데 꼭 가고 싶어요. (aniyo, geureonde kkok gago sipeoyo.) : Non, mais j'aimerais vraiment y aller. 한국 음식 먹어 봤어요? (hanguk eumsik meogeo bwasseoyo?) : As-tu déjà mangé coréen ? 네, 많이 먹어 봤어요! (ne, mani meogeo bwasseoyo!) : Oui, de nombreuses fois ! 제일 좋아하는 음식이 뭐예요? (jeil joahaneun eumsigi mwoyeyo?) : Quel est ton plat préféré ? 저는 떡볶이를 제일 좋아해요. (jeoneun tteokbokkireul jeil joahaeyo.) : Je préfère le tteokbokki. 다음에 제가 만들어 줄게요. (daeume jega mandeureo julgeyo.) : La prochaine fois, je t'en ferai.</p><p>가 봤어요 (ga bwasseoyo) : je suis déjà allé ; 먹어 봤어요 (meogeo bwasseoyo) : j'ai déjà mangé ; 해 봤어요 (hae bwasseoyo) : j'ai déjà essayé ; 떡볶이 (tteokbokki) : gâteaux de riz épicés ; 다음에 (daeume) : la prochaine fois ; 한 번 (han beon) : une fois</p><p>Le mot le plus chargé. <b lang=\"ko\">떡볶이</b> réunit presque tout : une consonne double en haut (<b lang=\"ko\">ㄸ</b>), une double en dessous (<b lang=\"ko\">ㄲ</b> dans <b lang=\"ko\">볶</b>), et une liaison : on dit « ttòk-ppo-kki ». Si tu sais l'écrire de mémoire, tu sais écrire le coréen.</p><p>Essayer, avoir déjà fait. Verbe plus <b lang=\"ko\">어 봤어요</b> : je l'ai déjà fait, j'ai testé. <b lang=\"ko\">먹어 봤어요</b>, j'y ai déjà goûté. Pour « jamais », ajoute <b lang=\"ko\">한 번도 안</b> : <b lang=\"ko\">한 번도 안 가 봤어요</b>, je n'y suis jamais allé.</p>"
+},
+{
+"n": 48,
+"module": 10,
+"titre": "Raconter ses vacances",
+"niveau": "Raconter, converser",
+"objectif": "Enchaîner plusieurs événements.",
+"apprendre": "<p>방학은 어땠어요? (banghageun eottaesseoyo?) : Comment étaient tes vacances ? 정말 좋았어요! 가족하고 바다에 갔어요. (jeongmal joasseoyo! gajokago badae gasseoyo.) : Vraiment bien ! Je suis allé à la mer avec ma famille. 어떻게 갔어요? (eotteoke gasseoyo?) : Comment y êtes-vous allés ? 기차를 타고 갔어요. (gichareul tago gasseoyo.) : Nous y sommes allés en train. 날씨가 좋았어요? (nalssiga joasseoyo?) : Il a fait beau ? 첫날에는 비가 왔어요. 그다음에는 맑았어요. (cheonnareneun biga wasseoyo. geudaeumeneun malgasseoyo.) : Le premier jour, il a plu. Ensuite, il a fait beau. 뭐 먹었어요? (mwo meogeosseoyo?) : Qu'avez-vous mangé ? 생선을 많이 먹었어요. (saengseoneul mani meogeosseoyo.) : Nous avons mangé beaucoup de poisson.</p><p>방학 (banghak) : vacances scolaires ; 어땠어요 (eottaesseoyo) : c'était comment ? ; 첫날 (cheonnal) : le premier jour ; 맑아요 (malgayo) : il fait beau, clair ; 그다음 (geudaeum) : ensuite ; 사진을 찍어요 (sajineul jjigeoyo) : je prends des photos</p><p>Écris une carte postale. Trois phrases suffisent : où tu es, le temps qu'il fait, ce que tu manges. Commence par <b lang=\"ko\">안녕하세요</b> ou, à un ami, <b lang=\"ko\">안녕!</b>, et finis par ton prénom suivi de <b lang=\"ko\">드림</b> (poli) ou <b lang=\"ko\">가</b> ou <b lang=\"ko\">이</b> (à un ami).</p><p>Les mots pour enchaîner. <b lang=\"ko\">먼저</b> d'abord, <b lang=\"ko\">그다음에</b> ensuite, <b lang=\"ko\">그리고</b> et, <b lang=\"ko\">그런데</b> mais, <b lang=\"ko\">그래서</b> donc. Avec ces cinq mots au début de tes phrases, tu peux raconter n'importe quelle histoire, même avec des phrases courtes.</p>"
+},
+{
+"n": 49,
+"module": 10,
+"titre": "Projets, et phrases de secours",
+"niveau": "Raconter, converser",
+"objectif": "Parler de l'avenir et ne jamais rester bloqué.",
+"apprendre": "<p>오십 일 후에 뭐 할 거예요? (osip il hue mwo hal geoyeyo?) : Après ces 50 jours, que feras-tu ? 한국어를 계속 공부할 거예요. (hangugeoreul gyesok gongbuhal geoyeyo.) : Je vais continuer à étudier le coréen. 한국에 가고 싶어요? (hanguge gago sipeoyo?) : As-tu envie d'aller en Corée ? 네, 내년에 서울에 갈 거예요. (ne, naenyeone seoure gal geoyeyo.) : Oui, l'année prochaine j'irai à Séoul. 한국 사람하고 이야기할 수 있어요! (hanguk saramhago iyagihal su isseoyo!) : Tu pourras discuter avec des Coréens ! 잘 모르겠어요. 어떻게 해요? (jal moreugesseoyo. eotteoke haeyo?) : Et si je ne comprends pas, que faire ? 이렇게 말하세요. 다시 한 번 말해 주세요. (ireoke malhaseyo. dasi han beon malhae juseyo.) : Dites ceci : répétez encore une fois, s'il vous plaît.</p><p>계획 (gyehoek) : projet ; 계속 (gyesok) : en continuant ; 내년 (naenyeon) : l'année prochaine ; 이야기해요 (iyagihaeyo) : je discute ; 모르겠어요 (moreugesseoyo) : je ne sais pas ; 다시 (dasi) : de nouveau</p><p>Trois phrases à garder sur toi. Recopie-les sur un petit papier : <b lang=\"ko\">다시 말해 주세요</b> (répétez), <b lang=\"ko\">천천히 말해 주세요</b> (parlez lentement), <b lang=\"ko\">이거 한국어로 뭐예요?</b> (comment dit-on ceci en coréen ?).</p><p>Le futur. Racine plus <b lang=\"ko\">ㄹ 거예요</b> ou <b lang=\"ko\">을 거예요</b> : <b lang=\"ko\">갈 거예요</b>, j'irai ; <b lang=\"ko\">먹을 거예요</b>, je mangerai. <b lang=\"ko\">모르겠어요</b> est la réponse polie quand on ne sait pas ou qu'on n'a pas compris.</p>"
+},
+{
+"n": 50,
+"module": 10,
+"titre": "Bilan final : deux minutes de conversation",
+"niveau": "Raconter, converser",
+"objectif": "Répondre à 9 questions sur tout le parcours.",
+"apprendre": "<p>벌써 오십 일이에요! 기분이 어때요? (beolsseo osip irieyo! gibuni eottaeyo?) : Déjà cinquante jours ! Comment te sens-tu ? 정말 기뻐요! (jeongmal gippeoyo!) : Je suis vraiment content ! 처음에는 어려웠어요? (cheoeumeneun eoryeowosseoyo?) : C'était difficile, au début ? 네, 그런데 지금은 재미있어요. (ne, geureonde jigeumeun jaemiisseoyo.) : Oui, mais maintenant c'est intéressant. 매일 얼마나 공부했어요? (maeil eolmana gongbuhaesseoyo?) : Combien de temps as-tu étudié chaque jour ? 매일 삼십 분 공부했어요. (maeil samsip bun gongbuhaesseoyo.) : J'ai étudié trente minutes par jour. 한국어를 정말 잘해요! (hangugeoreul jeongmal jalhaeyo!) : Tu parles vraiment bien coréen ! 고마워요. 계속 열심히 할게요! (gomawoyo. gyesok yeolsimhi halgeyo!) : Merci. Je vais continuer à m'appliquer !</p><p>처음 (cheoeum) : le début ; 벌써 (beolsseo) : déjà ; 기뻐요 (gippeoyo) : je suis content ; 열심히 (yeolsimhi) : avec application ; 축하해요 (chukahaeyo) : félicitations ; 기분 (gibun) : humeur</p><p>Ta première lettre. Écris cinq lignes : ton prénom, ton âge, ta ville, ce que tu aimes, ce que tu feras l'an prochain. Tu en sais assez pour tout écrire sans modèle. Date-la et garde-la : tu la reliras dans un an.</p><p>Et maintenant ?. Tu sais lire et écrire le hangeul, te présenter, commander, acheter, te déplacer, inviter et raconter. Pour garder ce niveau, refais une journée bilan chaque semaine et lis à voix haute tout ce que tu trouves en coréen. <b lang=\"ko\">축하해요!</b></p>"
+},
+{
+"n": 51,
+"module": 11,
+"titre": "Les séries coréennes",
+"niveau": "Bonus : séries, acteurs et actrices",
+"objectif": "Dire ce que tu regardes et raconter une série.",
+"apprendre": "<p>한국 드라마 좋아해요? (hanguk deurama joahaeyo?) : Aimes-tu les séries coréennes ? 네, 아주 좋아해요. 자주 봐요. (ne, aju joahaeyo. jaju bwayo.) : Oui, beaucoup. J'en regarde souvent. 요즘 무슨 드라마 봐요? (yojeum museun deurama bwayo?) : Quelle série regardes-tu en ce moment ? 사랑의 불시착을 봐요. (sarangi bulsichageul bwayo.) : Je regarde « Crash Landing on You ». 무슨 이야기예요? (museun iyagiyeyo?) : Ça raconte quoi ? 한국 여자가 북한에 떨어져요. 그리고 북한 군인을 만나요. (hanguk yeojaga bukane tteoreojyeoyo. geurigo bukan gunineul mannayo.) : Une Coréenne du Sud atterrit en Corée du Nord. Et elle rencontre un soldat nord-coréen. 와, 재미있어요? (wa, jaemiisseoyo?) : Waouh, c'est bien ? 네, 정말 재미있어요. 같이 볼까요? (ne, jeongmal jaemiisseoyo. gachi bolkkayo?) : Oui, vraiment bien. On la regarde ensemble ?</p><p>드라마 (deurama) : série ; 사랑의 불시착 (sarangi bulsichak) : Crash Landing on You (2019) ; 도깨비 (dokkaebi) : Goblin (2016) ; 이상한 변호사 우영우 (isanghan byeonhosa uyeongu) : Extraordinary Attorney Woo (2022) ; 응답하라 일구팔팔 (eungdapara ilgupalpal) : Reply 1988 (2015) ; 오징어 게임 (ojingeo geim) : Squid Game (2021, violent, pas pour les enfants) ; 주인공 (juingong) : personnage principal ; 자막 (jamak) : sous-titres ; 첫 회 (cheot hoe) : premier épisode ; 다음 회 (daeum hoe) : épisode suivant ; 줄거리 (julgeori) : l'intrigue ; 결말 (gyeolmal) : la fin de l'histoire</p><p>Lire un titre. Regarde l'affiche avant de lire le titre français. <b lang=\"ko\">사랑의 불시착</b> : <b lang=\"ko\">사랑</b> amour, <b lang=\"ko\">의</b> de, <b lang=\"ko\">불시착</b> atterrissage forcé. Le petit <b lang=\"ko\">의</b> relie deux noms et se dit alors « è ». <b lang=\"ko\">도깨비</b> est un esprit des contes coréens.</p><p>Parler d'une série. <b lang=\"ko\">드라마</b> désigne toutes les séries, drôles ou tristes. Pour dire de quoi ça parle, réponds avec un nom et <b lang=\"ko\">이야기예요</b> : <b lang=\"ko\">사랑 이야기예요</b>, c'est une histoire d'amour. Beaucoup de séries coréennes ne durent qu'une saison, souvent 16 épisodes : on connaît donc la fin.</p>"
+},
+{
+"n": 52,
+"module": 11,
+"titre": "Les acteurs et actrices coréens",
+"niveau": "Bonus : séries, acteurs et actrices",
+"objectif": "Dire qui tu aimes et pourquoi.",
+"apprendre": "<p>좋아하는 배우가 누구예요? (joahaneun baeuga nuguyeyo?) : Quel est ton acteur préféré ? 저는 공유를 좋아해요. (jeoneun gongyureul joahaeyo.) : J'aime Gong Yoo. 왜 좋아해요? (wae joahaeyo?) : Pourquoi ? 연기를 정말 잘해요. (yeongireul jeongmal jalhaeyo.) : Il joue vraiment bien. 저는 박은빈을 좋아해요. 우영우 역이에요. (jeoneun bageunbineul joahaeyo. uyeongu yeogieyo.) : Moi, j'aime Park Eun-bin. C'est elle qui joue Woo Young-woo. 저도 알아요! 목소리도 예뻐요. (jeodo arayo! moksorido yeppeoyo.) : Je la connais aussi ! Elle a aussi une belle voix. 어느 드라마에 나와요? (eoneu deuramae nawayo?) : Dans quelle série joue-t-il ? 공유는 도깨비에 나와요. (gongyuneun dokkaebie nawayo.) : Gong Yoo joue dans « Goblin ».</p><p>배우 (baeu) : acteur, actrice ; 연기 (yeongi) : jeu d'acteur ; 역 (yeok) : rôle ; 공유 (gongyu) : Gong Yoo (Goblin) ; 김고은 (gimgoeun) : Kim Go-eun (Goblin) ; 현빈 (hyeonbin) : Hyun Bin (Crash Landing on You) ; 손예진 (sonejin) : Son Ye-jin (Crash Landing on You) ; 박은빈 (bageunbin) : Park Eun-bin (Woo Young-woo) ; 박보검 (bakbogeom) : Park Bo-gum (Reply 1988) ; 아이유 (aiyu) : IU, chanteuse et actrice ; 목소리 (moksori) : voix ; 팬 (paen) : fan</p><p>Écrire un nom d'acteur. Le nom de famille tient presque toujours en un carré, le prénom en deux : <b lang=\"ko\">박은빈</b>, <b lang=\"ko\">손예진</b>, <b lang=\"ko\">김고은</b>. <b lang=\"ko\">김</b>, <b lang=\"ko\">이</b> et <b lang=\"ko\">박</b> sont les trois noms les plus répandus du pays. Certains prennent un nom de scène : <b lang=\"ko\">공유</b>, <b lang=\"ko\">현빈</b>, <b lang=\"ko\">아이유</b>.</p><p>Jouer dans, jouer bien. <b lang=\"ko\">나와요</b> veut dire « sortir » et aussi « apparaître » à l'écran : <b lang=\"ko\">도깨비에 나와요</b>, il joue dans Goblin. Pour le talent, on dit <b lang=\"ko\">연기를 잘해요</b>, « il fait bien le jeu ». Entre fans, on appelle souvent un acteur <b lang=\"ko\">배우님</b>.</p>"
+}
+]
+}
