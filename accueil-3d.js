@@ -1,4 +1,4 @@
-/* RoutineSite : les 11 scènes de l'accueil en 3D (SVG + petit moteur de projection, sans bibliothèque). */
+/* RoutineSite : les 12 scènes de l'accueil en 3D (SVG + petit moteur de projection, sans bibliothèque). */
 (function(){
 const F=600, D=600, NS='http://www.w3.org/2000/svg';
 const RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -244,6 +244,24 @@ function coreenDyn(t){
   return o;
 }
 
+/* ---------- 3 quinquies. La géopolitique ---------- */
+/* Un globe va et vient, des Amériques à l'Asie : les terres en points, et des flux entre de grands passages et de grandes capitales. */
+const TERRES=[-71,-45,-67,-36,146,-36,-65,-27,-55,-27,25,-27,115,-27,125,-27,135,-27,145,-27,-66,-18,-57,-18,-47,-18,19,-18,28,-18,47,-18,123,-18,133,-18,142,-18,-76,-9,-67,-9,-58,-9,-49,-9,-40,-9,14,-9,23,-9,32,-9,-72,0,-63,0,-54,0,18,0,27,0,36,0,117,0,-76,9,-67,9,-13,9,-4,9,5,9,14,9,23,9,32,9,41,9,50,9,77,9,-95,18,-66,18,-9,18,0,18,9,18,19,18,28,18,38,18,47,18,76,18,95,18,104,18,-105,27,-5,27,5,27,15,27,25,27,45,27,55,27,65,27,75,27,85,27,95,27,105,27,115,27,-112,36,-101,36,-90,36,-79,36,45,36,56,36,68,36,79,36,90,36,101,36,113,36,-122,45,-109,45,-96,45,-84,45,-71,45,6,45,19,45,45,45,58,45,71,45,84,45,96,45,109,45,122,45,135,45,-120,54,-105,54,-90,54,-75,54,-60,54,15,54,30,54,45,54,60,54,75,54,90,54,105,54,120,54,135,54,-150,63,-130,63,-110,63,-70,63,-50,63,10,63,30,63,50,63,70,63,90,63,110,63,130,63,150,63,170,63,-90,72,-30,72,90,72,120,72];   // longitude, latitude (Natural Earth)
+const VILLES=[[-77,39],[2,49],[56,26],[116,40],[104,1],[37,56],[-48,-16],[77,28],[-80,9],[32,30]],FLUX=[[2,3],[0,1],[3,4],[8,0],[9,1],[6,1],[5,3],[7,2],[4,9]];
+const surG=(lo,la,r,a)=>{const f=la*Math.PI/180,l=lo*Math.PI/180+a;return [r*Math.cos(f)*Math.sin(l),r*Math.sin(f),r*Math.cos(f)*Math.cos(l)];};
+function geopolitique(){return [{t:'b',p:[[0,0,0]],r:102,fill:'url(#rGlobe)',b:-900}];}
+function geopolitiqueDyn(t){
+  const o=[],a=-.45+1.05*Math.sin(t*.16),R=102,vu=p=>Math.max(0,Math.min(1,(p[2]+12)/40));
+  for(let i=0;i<TERRES.length;i+=2){const p=surG(TERRES[i],TERRES[i+1],R,a),v=vu(p);if(v>0)o.push({t:'b',p:[p],r:4.6,fill:'#e58bd6',op:.25+.6*v});}
+  VILLES.forEach(([x,y])=>{const p=surG(x,y,R+2,a),v=vu(p);if(v>0)o.push({t:'b',p:[p],r:5.4,fill:'#fff',op:v,b:60});});
+  FLUX.forEach(([i,j],k)=>{const A=surG(...VILLES[i],1,a),B=surG(...VILLES[j],1,a),N=14,P=[];
+    for(let q=0;q<=N;q++){const u=q/N,m=[0,1,2].map(d=>A[d]+(B[d]-A[d])*u),n=Math.hypot(...m)||1,h=R+2+26*Math.sin(Math.PI*u);P.push(m.map(v=>v/n*h));}
+    const v=Math.min(vu(P[0]),vu(P[N]));if(v<=0)return;
+    o.push(...segs(P,{s:'#ffd98a',o:.55*v,w:1.8,b:80},1));
+    const u=((t*.35+k*.37)%1)*N,q=Math.min(N-1,Math.floor(u)),f=u-q;o.push({t:'b',p:[[0,1,2].map(d=>P[q][d]+(P[q+1][d]-P[q][d])*f)],r:5,fill:'#ffe9b8',op:v,b:120});});
+  return o;
+}
+
 /* ---------- 3 bis. L'articulation ---------- */
 /* Une grande bouche qui forme les sons un par un ; la langue suit, et chaque syllabe sort bien détachée. */
 const SONS=[['CHA',1,.0],['SSÉ',.35,.3],['TRI',.3,.9],['KO',.75,.2],['PA',1,.1],['PLU',.25,.6]];   // syllabe, ouverture de la bouche, langue levée
@@ -460,6 +478,7 @@ chinois:`<radialGradient id="rFloorZ"><stop offset="0" stop-color="#c3e86b" stop
 <radialGradient id="rVoix" cx=".35" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#e9ffc0"/><stop offset="1" stop-color="#6f8f2c"/></radialGradient>`,
 coreen:`<radialGradient id="rFloorH"><stop offset="0" stop-color="#f0cf9a" stop-opacity=".32"/><stop offset="1" stop-color="#f0cf9a" stop-opacity=".03"/></radialGradient>
 <radialGradient id="rPinceau" cx=".35" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#ffe9c8"/><stop offset="1" stop-color="#9a7440"/></radialGradient>`,
+geopolitique:`<radialGradient id="rGlobe" cx=".36" cy=".3"><stop offset="0" stop-color="#3a3f7a"/><stop offset=".65" stop-color="#1c1f45"/><stop offset="1" stop-color="#0e1028"/></radialGradient>`,
 maximum:`<radialGradient id="rFloorY"><stop offset="0" stop-color="#ffd23f" stop-opacity=".32"/><stop offset="1" stop-color="#ffd23f" stop-opacity=".03"/></radialGradient>`,
 quantique:`<radialGradient id="rFloorV"><stop offset="0" stop-color="#b58cff" stop-opacity=".42"/><stop offset="1" stop-color="#b58cff" stop-opacity=".03"/></radialGradient>
 <radialGradient id="rAura"><stop offset="0" stop-color="#b58cff" stop-opacity=".55"/><stop offset=".55" stop-color="#60deff" stop-opacity=".14"/><stop offset="1" stop-color="#60deff" stop-opacity="0"/></radialGradient>
@@ -482,6 +501,7 @@ const CFG={
   orateur:{build:orateur,dyn:orateurDyn,pitch:.34,cx:180,cy:172,auto:t=>.45*Math.sin(t*.25)},
   chinois:{build:chinois,dyn:chinoisDyn,pitch:.2,cx:180,cy:180,auto:t=>.38*Math.sin(t*.25)},
   coreen:{build:coreen,dyn:coreenDyn,pitch:.18,cx:180,cy:180,auto:t=>.36*Math.sin(t*.25)},
+  geopolitique:{build:geopolitique,dyn:geopolitiqueDyn,pitch:.3,cx:180,cy:182,auto:t=>.12*Math.sin(t*.3)},
   articulation:{build:articulation,dyn:articulationDyn,pitch:.16,cx:180,cy:178,auto:t=>.42*Math.sin(t*.26)},
   maximum:{build:maximum,dyn:maxDyn,pitch:.42,cx:180,cy:186,auto:t=>.5*Math.sin(t*.22)},
   quantique:{build:quantique,dyn:quantDyn,pitch:.34,cx:180,cy:180,auto:t=>.4*Math.sin(t*.23)}

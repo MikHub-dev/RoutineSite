@@ -1,5 +1,5 @@
 /* espace-enseignant.js — espace enseignant de FamZakSites, en arborescence : élève > site > activité.
-   Version : 1.8 (31/12/2026 : routine « Parler, lire et écrire le coréen », voir coreen/enseignant.js ; 1.7 : 31/12/2026 : routine « Parler chinois », voir chinois/enseignant.js ; 1.6 : 28/12/2026 : routine « Virelangues et articulation », voir articulation-enseignant.js ; 1.5 : 28/12/2026 : routine « SES, finance et économie » ; 1.4 : 27/12/2026 : routine « Le maximum avec le minimum » : jours faits, notes, corrigés ; 1.3 : 05/12/2026 : outil « Examen FFJM : sujets et corrigés » ; 1.2 : MathSite > Concours · Quiz des patterns, route /admin/pat ; 1.1 : outil des évaluations MathSite intégré). Remplace l'ancienne page enseignant.html de RoutineSite (qui renvoie ici).
+   Version : 1.9 (31/12/2026 : routine « Géopolitique en 50 jours », réponses corrigées par Claude ; 1.8 : 31/12/2026 : routine « Parler, lire et écrire le coréen », voir coreen/enseignant.js ; 1.7 : 31/12/2026 : routine « Parler chinois », voir chinois/enseignant.js ; 1.6 : 28/12/2026 : routine « Virelangues et articulation », voir articulation-enseignant.js ; 1.5 : 28/12/2026 : routine « SES, finance et économie » ; 1.4 : 27/12/2026 : routine « Le maximum avec le minimum » : jours faits, notes, corrigés ; 1.3 : 05/12/2026 : outil « Examen FFJM : sujets et corrigés » ; 1.2 : MathSite > Concours · Quiz des patterns, route /admin/pat ; 1.1 : outil des évaluations MathSite intégré). Remplace l'ancienne page enseignant.html de RoutineSite (qui renvoie ici).
    Un seul lien y mène : « Espace enseignant » dans le menu du portail https://famzak.github.io/.
 
    Données (toutes derrière le mot de passe enseignant, sauf les notes publiques de MathSite) :
@@ -12,10 +12,10 @@
    Le code ZF n'est jamais affiché : on montre le prénom. */
 
 const CLE_ADMIN = "routinesite:admin";
-const NOMS = { probabilites: "Probabilités en 100 jours", technologie: "Technologie numérique en 50 jours", quantique: "La quantique en 20 jours", maximum: "Le maximum avec le minimum en 50 jours", ses: "SES, finance et économie en 50 jours" };
+const NOMS = { probabilites: "Probabilités en 100 jours", technologie: "Technologie numérique en 50 jours", quantique: "La quantique en 20 jours", maximum: "Le maximum avec le minimum en 50 jours", ses: "SES, finance et économie en 50 jours", geopolitique: "Géopolitique en 50 jours" };
 MATIERES_PARCOURS.forEach(m => { NOMS[m.cle] = `${m.parcours.nom} · ${m.nom}`; });
 const NOMS_ALL = { ...NOMS, parole: "Fluidité verbale en 100 jours", articulation: "Virelangues et articulation en 25 jours", chinois: "Parler chinois en 50 jours", coreen: "Parler, lire et écrire le coréen en 50 jours" };
-const FICHIERS = { probabilites: "data/probabilites.json", technologie: "data/technologie.json", quantique: "data/quantique.json", maximum: "data/maximum.json", ses: "data/ses.json" };
+const FICHIERS = { probabilites: "data/probabilites.json", technologie: "data/technologie.json", quantique: "data/quantique.json", maximum: "data/maximum.json", ses: "data/ses.json", geopolitique: "data/geopolitique.json" };
 MATIERES_PARCOURS.forEach(m => { FICHIERS[m.cle] = `data/${m.cle}.json`; });
 const ORDRE_ELEVES = ["MARC", "MIKAEL", "PAPA", "VIKA", "MAXIME"];
 const COULEURS_ELEVES = { MARC: "#7fe0c0", MIKAEL: "#7aa2ff", PAPA: "#6fd6ee", VIKA: "#ff8fb8", MAXIME: "#ffb26b" };
@@ -31,6 +31,7 @@ const SITES = [
     { id: "quantique", nom: "Routine · Quantique", ico: "◷" },
     { id: "maximum", nom: "Routine · Maximum avec le minimum", ico: "◷" },
     { id: "ses", nom: "Routine · SES, finance et économie", ico: "◷" },
+    { id: "geopolitique", nom: "Routine · Géopolitique", ico: "◷" },
     ...MATIERES_PARCOURS.map(m => ({ id: m.cle, nom: `${m.parcours.court} · ${m.court}`, ico: "◷" })),
     { id: "parole", nom: "Routine · Fluidité verbale", ico: "◷" },
     { id: "articulation", nom: "Routine · Virelangues et articulation", ico: "◷" },
@@ -500,6 +501,7 @@ function activiteHtml(e, s, a) {
     "routinesite/technologie": () => routineHtml(e, "technologie"),
     "routinesite/quantique": () => routineHtml(e, "quantique"),
     "routinesite/ses": () => routineHtml(e, "ses"),
+    "routinesite/geopolitique": () => routineHtml(e, "geopolitique"),
     ...Object.fromEntries(MATIERES_PARCOURS.map(m => ["routinesite/" + m.cle, () => routineHtml(e, m.cle)])),
     "routinesite/maximum": () => maximumHtml(e),
     "routinesite/parole": () => paroleHtml(e),

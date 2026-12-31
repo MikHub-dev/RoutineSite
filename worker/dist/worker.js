@@ -2096,8 +2096,8 @@ async function adminReinitialiser3(env, c, cors, h, request) {
 }
 
 // src/index.js
-var ROUTINES = ["probabilites", "technologie", "quantique", "maximum", "ses", "parole", "articulation", "chinois", "coreen", "premiere-maths", "premiere-pc", "premiere-hg", "premiere-fr", "terminale-maths", "terminale-pc", "terminale-hg", "terminale-philo"];
-var TOTAUX = { probabilites: 100, technologie: 50, quantique: 20, maximum: 50, ses: 50, parole: 100, articulation: 25, chinois: 50, coreen: 50, "premiere-maths": 60, "premiere-pc": 60, "premiere-hg": 60, "premiere-fr": 60, "terminale-maths": 60, "terminale-pc": 60, "terminale-hg": 60, "terminale-philo": 60 };
+var ROUTINES = ["probabilites", "technologie", "quantique", "maximum", "ses", "parole", "articulation", "chinois", "coreen", "geopolitique", "premiere-maths", "premiere-pc", "premiere-hg", "premiere-fr", "terminale-maths", "terminale-pc", "terminale-hg", "terminale-philo"];
+var TOTAUX = { probabilites: 100, technologie: 50, quantique: 20, maximum: 50, ses: 50, parole: 100, articulation: 25, chinois: 50, coreen: 50, geopolitique: 50, "premiere-maths": 60, "premiere-pc": 60, "premiere-hg": 60, "premiere-fr": 60, "terminale-maths": 60, "terminale-pc": 60, "terminale-hg": 60, "terminale-philo": 60 };
 var CLASSES = ["5e", "seconde", "famille"];
 var MAX_ECHECS = 10;
 var BLOCAGE_SECONDES = 900;
@@ -2917,7 +2917,7 @@ async function adminParoleFusionner(env, request, c, cors) {
   return json({ ok: true, cle: apres.cle, supprimee: avant.cle, jourFait }, 200, cors);
 }
 var reserveeLycee = (routine, classe) => /^(premiere|terminale)-/.test(String(routine)) && classe === "5e";
-var ROUTINES_ECRITES = ["probabilites", "technologie", "quantique", "ses", "premiere-maths", "premiere-pc", "premiere-hg", "premiere-fr", "terminale-maths", "terminale-pc", "terminale-hg", "terminale-philo"];
+var ROUTINES_ECRITES = ["probabilites", "technologie", "quantique", "ses", "geopolitique", "premiere-maths", "premiere-pc", "premiere-hg", "premiere-fr", "terminale-maths", "terminale-pc", "terminale-hg", "terminale-philo"];
 var CLE_REPONSE = /^rep:[0-9a-f]{64}:(probabilites|technologie|quantique|ses|premiere-(?:maths|pc|hg|fr)|terminale-(?:maths|pc|hg|philo)):\d{1,3}:\d{10,14}$/;
 var MAX_ENVOIS_JOUR = 20;
 var MAX_REPONSE = 3e3;
@@ -3280,6 +3280,7 @@ var MUR_MODULES = {
     "Vie quotidienne et projet"
   ],
   ses: ["Science \xE9conomique", "Sociologie", "Science politique", "Finance personnelle", "Entreprise et entrepreneuriat", "March\xE9s et \xE9conomie appliqu\xE9e", "Lire les comptes d'une entreprise"],
+  geopolitique: ["Lire le monde", "Les acteurs", "La puissance", "Un si\xE8cle de conflits", "R\xE9gimes et id\xE9es", "Conflits d'aujourd'hui", "Mers, p\xF4les et espace", "\xC9conomie et ressources", "Information et technologie", "Les d\xE9fis de demain"],
   "premiere-maths": ["Second degr\xE9 et logique", "Suites", "D\xE9rivation", "Variations des fonctions", "Fonction exponentielle", "Trigonom\xE9trie", "Produit scalaire et g\xE9om\xE9trie rep\xE9r\xE9e", "Probabilit\xE9s et variables al\xE9atoires"],
   "premiere-pc": ["Mesurer et compter la mati\xE8re", "R\xE9actions et titrages", "Structure et coh\xE9sion", "Chimie organique et \xE9nergie", "Interactions, fluides et mouvement", "\xC9nergie", "Ondes et lumi\xE8re"],
   "premiere-hg": ["L'Europe face aux r\xE9volutions", "La France dans l'Europe des nationalit\xE9s", "La Troisi\xE8me R\xE9publique", "La Premi\xE8re Guerre mondiale", "La m\xE9tropolisation", "Les espaces de production", "Les espaces ruraux", "La Chine", "Enseignement moral et civique"],
@@ -3297,6 +3298,7 @@ var MUR_PLAGES = {
   quantique: [[1, 5], [6, 10], [11, 14], [15, 20]],
   maximum: cinqJours,
   ses: [[1, 4], [5, 9], [10, 14], [15, 22], [23, 29], [30, 36], [37, 50]],
+  geopolitique: cinqJours,
   "premiere-maths": [[1, 8], [9, 18], [19, 28], [29, 35], [36, 41], [42, 46], [47, 53], [54, 60]],
   "premiere-pc": [[1, 7], [8, 16], [17, 24], [25, 33], [34, 43], [44, 52], [53, 60]],
   "premiere-hg": [[1, 8], [9, 16], [17, 25], [26, 33], [34, 38], [39, 42], [43, 46], [47, 50], [51, 60]],
@@ -3306,7 +3308,7 @@ var MUR_PLAGES = {
   "terminale-hg": [[1, 9], [10, 19], [20, 24], [25, 30], [31, 35], [36, 39], [40, 46], [47, 56], [57, 60]],
   "terminale-philo": [[1, 5], [6, 22], [23, 33], [34, 42], [43, 48], [49, 53], [54, 60]]
 };
-var MUR_ROUTINES = { probabilites: "Probabilit\xE9s en 100 jours", technologie: "Technologie num\xE9rique en 50 jours", parole: "Fluidit\xE9 verbale en 100 jours", quantique: "La quantique en 20 jours", maximum: "Le maximum avec le minimum en 50 jours", ses: "SES, finance et \xE9conomie en 50 jours", articulation: "Virelangues et articulation en 25 jours", chinois: "Parler chinois en 50 jours", coreen: "Parler, lire et \xE9crire le cor\xE9en en 50 jours", premiere: "Se pr\xE9parer \xE0 la 1\xE8re en 60 jours", "premiere-maths": "Se pr\xE9parer \xE0 la 1\xE8re \xB7 Maths", "premiere-pc": "Se pr\xE9parer \xE0 la 1\xE8re \xB7 Physique-chimie", "premiere-hg": "Se pr\xE9parer \xE0 la 1\xE8re \xB7 Histoire-g\xE9o et EMC", "premiere-fr": "Se pr\xE9parer \xE0 la 1\xE8re \xB7 Fran\xE7ais", terminale: "Se pr\xE9parer \xE0 la Terminale en 60 jours", "terminale-maths": "Se pr\xE9parer \xE0 la Terminale \xB7 Maths", "terminale-pc": "Se pr\xE9parer \xE0 la Terminale \xB7 Physique-chimie", "terminale-hg": "Se pr\xE9parer \xE0 la Terminale \xB7 Histoire-g\xE9o et EMC", "terminale-philo": "Se pr\xE9parer \xE0 la Terminale \xB7 Philosophie" };
+var MUR_ROUTINES = { probabilites: "Probabilit\xE9s en 100 jours", technologie: "Technologie num\xE9rique en 50 jours", parole: "Fluidit\xE9 verbale en 100 jours", quantique: "La quantique en 20 jours", maximum: "Le maximum avec le minimum en 50 jours", ses: "SES, finance et \xE9conomie en 50 jours", articulation: "Virelangues et articulation en 25 jours", chinois: "Parler chinois en 50 jours", coreen: "Parler, lire et \xE9crire le cor\xE9en en 50 jours", geopolitique: "G\xE9opolitique en 50 jours", premiere: "Se pr\xE9parer \xE0 la 1\xE8re en 60 jours", "premiere-maths": "Se pr\xE9parer \xE0 la 1\xE8re \xB7 Maths", "premiere-pc": "Se pr\xE9parer \xE0 la 1\xE8re \xB7 Physique-chimie", "premiere-hg": "Se pr\xE9parer \xE0 la 1\xE8re \xB7 Histoire-g\xE9o et EMC", "premiere-fr": "Se pr\xE9parer \xE0 la 1\xE8re \xB7 Fran\xE7ais", terminale: "Se pr\xE9parer \xE0 la Terminale en 60 jours", "terminale-maths": "Se pr\xE9parer \xE0 la Terminale \xB7 Maths", "terminale-pc": "Se pr\xE9parer \xE0 la Terminale \xB7 Physique-chimie", "terminale-hg": "Se pr\xE9parer \xE0 la Terminale \xB7 Histoire-g\xE9o et EMC", "terminale-philo": "Se pr\xE9parer \xE0 la Terminale \xB7 Philosophie" };
 var MUR_PALIERS_JOURS = [[1, "\u{1F331} Premier pas"], [10, "\u{1F949} 10 jours"], [30, "\u{1F948} 30 jours"], [50, "\u{1F947} Mi-parcours"], [100, "\u{1F3C6} 100 jours"]];
 var MATIERES_PREMIERE = ["premiere-maths", "premiere-pc", "premiere-hg", "premiere-fr"];
 var MATIERES_TERMINALE = ["terminale-maths", "terminale-pc", "terminale-hg", "terminale-philo"];

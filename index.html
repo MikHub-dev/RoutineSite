@@ -7,8 +7,8 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RoutineSite · 30 minutes par jour</title>
-<meta name="description" content="Un rituel de 30 minutes par jour : Probabilités et fluidité verbale en 100 jours, Technologie numérique en 50 jours, la quantique en 20 jours, le maximum avec le minimum en 50 jours, SES, finance et économie en 50 jours, parler chinois en 50 jours, parler, lire et écrire le coréen en 50 jours, virelangues et articulation en 25 jours, se préparer à la 1ère ou à la Terminale en 60 jours.">
-<link rel="stylesheet" href="style.css?v=12">
+<meta name="description" content="Un rituel de 30 minutes par jour : Probabilités et fluidité verbale en 100 jours, Technologie numérique en 50 jours, la quantique en 20 jours, le maximum avec le minimum en 50 jours, SES, finance et économie en 50 jours, géopolitique en 50 jours, parler chinois en 50 jours, parler, lire et écrire le coréen en 50 jours, virelangues et articulation en 25 jours, se préparer à la 1ère ou à la Terminale en 60 jours.">
+<link rel="stylesheet" href="style.css?v=13">
 </head>
 <body>
 
@@ -26,7 +26,7 @@
   </nav>
 </header>
 
-<section class="s3d" aria-label="Onze routines : se préparer à la 1ère, se préparer à la Terminale, probabilités, fluidité verbale, articulation, chinois, coréen, technologie, quantique, maximum avec le minimum, économie">
+<section class="s3d" aria-label="Douze routines : se préparer à la 1ère, se préparer à la Terminale, probabilités, fluidité verbale, articulation, chinois, coréen, technologie, quantique, maximum avec le minimum, économie, géopolitique">
 <h1 class="s3d-cache">RoutineSite</h1>
 <div class="s3d-scenes">
 <a class="s3d-scene s3d-p" href="#carte-premiere" draggable="false"><svg viewBox="0 0 360 360" data-3d="premiere" role="img" aria-label="Un élève devant un escalier de quatre marches, une par matière, qui s’allument une à une jusqu’au drapeau"><defs><filter id="rGlow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
@@ -74,13 +74,17 @@
 <circle cx="180" cy="180" r="150" fill="rgba(79,208,224,.06)" stroke="#4fd0e0" stroke-width="3" filter="url(#rGlow)"/>
 <circle cx="180" cy="180" r="138" fill="none" stroke="#4fd0e0" stroke-opacity=".3" stroke-dasharray="2 6"/>
 <g font-family="ui-monospace,Menlo,monospace" font-size="10.5" fill="#4fd0e0" opacity=".8"><text x="48" y="70" transform="rotate(-40 48 70)">VA = CA − CI</text><text x="262" y="62" transform="rotate(38 262 62)">offre = demande</text><text x="318" y="214" transform="rotate(82 318 214)">PIB + 1,5 %</text><text x="22" y="214" transform="rotate(-82 22 214)">actif = passif</text></g></svg><div class="s3d-k">L'ÉCONOMIE</div><span class="s3d-dot"></span><div class="s3d-v">éclaire nos choix.</div></a>
+<a class="s3d-scene s3d-w" href="#carte-geopolitique" draggable="false"><svg viewBox="0 0 360 360" data-3d="geopolitique" role="img" aria-label="Un globe qui tourne, avec des flux entre de grandes capitales et de grands passages maritimes">
+<circle cx="180" cy="180" r="150" fill="rgba(229,139,214,.05)" stroke="#e58bd6" stroke-width="3" filter="url(#rGlow)"/>
+<circle cx="180" cy="180" r="138" fill="none" stroke="#e58bd6" stroke-opacity=".3" stroke-dasharray="2 6"/>
+<g font-family="ui-monospace,Menlo,monospace" font-size="10.5" fill="#e58bd6" opacity=".8"><text x="40" y="80" transform="rotate(-42 40 80)">Où ? Qui ?</text><text x="262" y="62" transform="rotate(38 262 62)">200 milles</text><text x="320" y="190" transform="rotate(82 320 190)">Ormuz, 39 km</text><text x="22" y="226" transform="rotate(-82 22 226)">193 États</text></g></svg><div class="s3d-k">LA GÉOPOLITIQUE</div><span class="s3d-dot"></span><div class="s3d-v">explique le monde.</div></a>
 </div>
 </section>
 
 <main class="page" id="contenu"></main>
 
-<script src="commun.js?v=8"></script>
-<script src="accueil-3d.js?v=9" defer></script>
+<script src="commun.js?v=9"></script>
+<script src="accueil-3d.js?v=10" defer></script>
 <script>
 const ROUTINES = [
   {
@@ -127,6 +131,14 @@ const ROUTINES = [
     stats: [["50", "séances"], ["7", "modules"], ["Lycée", "niveau"]],
     modules: ["Science économique", "Sociologie", "Science politique", "Finance personnelle", "Entreprise et entrepreneuriat", "Marchés et économie appliquée", "Lire les comptes d'une entreprise"],
     texteLien: "ses-50-jours-progression.md"
+  },
+  {
+    cle: "geopolitique",
+    titre: "Géopolitique en 50 jours",
+    texte: "Territoires, ressources et flux : chaque jour des cartes à manipuler, un cours, des lieux à placer, 10 questions et une réponse écrite.",
+    stats: [["50", "séances"], ["10", "modules"], ["Lycée", "niveau"]],
+    modules: ["Lire le monde", "Les acteurs", "La puissance", "Un siècle de conflits", "Régimes et idées", "Conflits d'aujourd'hui", "Mers, pôles et espace", "Économie et ressources", "Information et technologie", "Les défis de demain"],
+    texteLien: "geopolitique-50-jours-progression.md"
   }
 ];
 
@@ -290,7 +302,7 @@ async function afficher() {
   quitter.hidden = !s;
   const lycee = !s || accesLycee(s.classe);   // « Se préparer à la 1ère » et « à la Terminale » : lycée seulement
   document.querySelectorAll(".s3d-p, .s3d-t").forEach(a => { a.hidden = !lycee; });
-  document.querySelector(".s3d-scenes").style.setProperty("--total", lycee ? 12 : 10);   // une place libre pour la prochaine routine
+  document.querySelector(".s3d-scenes").style.setProperty("--total", lycee ? 12 : 10);
   if (s) await synchroniserJours(s);
   if (s) {
     c.innerHTML = `<p class="sous-titre">Un rituel de 30 minutes par jour : ≈ 12 min d'apprentissage, puis des exercices corrigés.</p>
@@ -300,10 +312,10 @@ async function afficher() {
             <h2>Mon espace · ${esc(nomClasse(s.classe))}</h2>
             <button type="button" class="lien" onclick="sortir()">Changer de code ZF</button>
           </div>
-          <p class="niveau">${lycee ? "Se préparer à la 1ère ou à la Terminale en 60 jours ; p" : "P"}robabilités et fluidité verbale en 100 séances ; technologie numérique, maximum avec le minimum, SES, finance et économie, chinois parlé et coréen parlé, lu et écrit en 50 ; virelangues et articulation en 25 ; la quantique en 20.</p>
+          <p class="niveau">${lycee ? "Se préparer à la 1ère ou à la Terminale en 60 jours ; p" : "P"}robabilités et fluidité verbale en 100 séances ; technologie numérique, maximum avec le minimum, SES, finance et économie, géopolitique, chinois parlé et coréen parlé, lu et écrit en 50 ; virelangues et articulation en 25 ; la quantique en 20.</p>
           ${serieHtml(s.code)}
           <div class="recherche" role="search">
-            <input class="input input--recherche" id="recherche" type="search" placeholder="Chercher dans les ${lycee ? 854 : 374} séances : loi binomiale, Python, photon, crédit…" aria-label="Chercher dans les séances" autocomplete="off" spellcheck="false">
+            <input class="input input--recherche" id="recherche" type="search" placeholder="Chercher dans les ${lycee ? 904 : 424} séances : loi binomiale, Python, photon, crédit…" aria-label="Chercher dans les séances" autocomplete="off" spellcheck="false">
             <div class="resultats" id="resultats" hidden aria-live="polite"></div>
           </div>
           <div class="routines">${lycee ? PARCOURS.map(p => parcoursHtml(p, s)).join("") : ""}${ROUTINES.map(r => routineHtml(r, s) + (r.cle === "probabilites" ? paroleHtml(s) + articulationHtml(s) + chinoisHtml(s) + coreenHtml(s) : "")).join("")}</div>

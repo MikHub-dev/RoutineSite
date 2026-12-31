@@ -252,17 +252,17 @@ function ia(depot) {
   return l;
 }
 
-/* ---------- RoutineSite : les 854 séances (sans corrigés ni « À retenir ») ---------- */
+/* ---------- RoutineSite : les 904 séances (sans corrigés ni « À retenir ») ---------- */
 function routine(depot) {
   const l = [];
-  const ROUTINES = [["probabilites", "Probabilités"], ["technologie", "Technologie numérique"], ["quantique", "Quantique"], ["maximum", "Le maximum avec le minimum"], ["ses", "SES, finance et économie"], ["chinois", "Parler chinois"], ["coreen", "Parler, lire et écrire le coréen"],
+  const ROUTINES = [["probabilites", "Probabilités"], ["technologie", "Technologie numérique"], ["quantique", "Quantique"], ["maximum", "Le maximum avec le minimum"], ["ses", "SES, finance et économie"], ["geopolitique", "Géopolitique"], ["chinois", "Parler chinois"], ["coreen", "Parler, lire et écrire le coréen"],
     ["premiere-maths", "1ère · Maths"], ["premiere-pc", "1ère · Physique-chimie"], ["premiere-hg", "1ère · Histoire-géo et EMC"], ["premiere-fr", "1ère · Français"],
     ["terminale-maths", "Terminale · Maths"], ["terminale-pc", "Terminale · Physique-chimie"], ["terminale-hg", "Terminale · Histoire-géo et EMC"], ["terminale-philo", "Terminale · Philosophie"]];
   ROUTINES.forEach(([cle, nom]) => {
     const brut = lire(depot, "data/" + cle + ".json");
     if (!brut) return;
     JSON.parse(brut).jours.forEach((j) => {
-      const u = (cle === "maximum" || cle === "chinois" || cle === "coreen" ? cle + ".html?j=" : "jour.html?r=" + cle + "&j=") + j.n;
+      const u = (cle === "maximum" || cle === "chinois" || cle === "coreen" || cle === "geopolitique" ? cle + ".html?j=" : "jour.html?r=" + cle + "&j=") + j.n;
       const titre = ((cle === "chinois" || cle === "coreen") && j.n > 50 ? "Bonus " + (j.n - 50) : "Jour " + j.n) + " · " + (j.titreTxt || texteHtml(j.titre));
       pousser(l, entree(titre, nom + " · " + (j.niveau || "Séance"), u, texteHtml(j.objectif)));
       if (j.apprendre) pousser(l, entree(titre, nom + " · Apprendre", u + "#apprendre", texteHtml(j.apprendre)));

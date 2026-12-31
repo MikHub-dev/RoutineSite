@@ -135,4 +135,13 @@ r = await appel("/admin/reponses", { motdepasse: "secret-test" }); assert.equal(
 r = await appel("/admin/reponses/modifier", { motdepasse: "secret-test", cle: r.corps.envois[0].cle, texte: "Bien" }); assert.equal(r.statut, 200);
 r = await appel("/valider", { classe: "5e", code: "essaic", routine: "quantique", jour: 21 }); assert.equal(r.statut, 400);
 
+// Routine « geopolitique » : 50 jours, une réponse écrite, score du quiz joint à l'envoi
+kv.clear();
+const g = { classe: "5e", code: "essaic", routine: "geopolitique", jour: 50, envoi: "1795600000000", reponses: ["Le détroit d'Ormuz…"], quiz: "9/10" };
+r = await appel("/reponses/envoyer", { ...g, jour: 51 }); assert.equal(r.statut, 400, "la géopolitique s'arrête au jour 50");
+r = await appel("/reponses/envoyer", g); assert.equal(r.statut, 200); assert.equal(r.corps.envoi.statut, "en_cours");
+assert.ok(puts.includes("reponses/5e/ESSAIC/geopolitique/jour-050/1795600000000.json"));
+r = await appel("/etat", { classe: "5e", code: "ESSAIC" }); assert.deepEqual(r.corps.jours.geopolitique, [50]);
+r = await appel("/admin/reponses", { motdepasse: "secret-test" }); assert.equal(r.corps.envois[0].quiz, "9/10");
+
 console.log("Réponses écrites : tous les tests passent.");

@@ -74,7 +74,7 @@ async function classeDuCode(code) {
 const nomClasse = key => (CLASSES.find(k => k.key === key) || {}).nom || key;
 
 // Nombre de séances de chaque routine.
-const TOTAUX = { probabilites: 100, technologie: 50, quantique: 20, maximum: 50, ses: 50, parole: 100, articulation: 25, chinois: 50, coreen: 50,
+const TOTAUX = { probabilites: 100, technologie: 50, quantique: 20, maximum: 50, ses: 50, parole: 100, articulation: 25, chinois: 50, coreen: 50, geopolitique: 50,
   premiere: 60, "premiere-maths": 60, "premiere-pc": 60, "premiere-hg": 60, "premiere-fr": 60,
   terminale: 60, "terminale-maths": 60, "terminale-pc": 60, "terminale-hg": 60, "terminale-philo": 60 };
 // Routine « Se préparer à la 1ère » : une page par jour (premiere.html) et 4 matières de 30 minutes, à faire quand on veut
@@ -102,8 +102,8 @@ const MATIERES_PARCOURS = PARCOURS.flatMap(p => p.matieres.map(m => ({ ...m, par
 const accesLycee = classe => (CLASSES.find(c => c.key === classe) || {}).niveau !== "Collège";
 // Parcours auquel appartient une matière, ou undefined pour une autre routine.
 const parcoursDe = routine => PARCOURS.find(p => p.matieres.some(m => m.cle === routine));
-// Adresse de la séance d'un jour : « parole », « articulation », « chinois », « coreen », « maximum », « premiere » et « terminale » ont leur propre page.
-const adresseJour = (routine, n) => ["parole", "articulation", "chinois", "coreen", "maximum", "premiere", "terminale"].includes(routine) ? `${routine}.html?j=${n}` : `jour.html?r=${routine}&j=${n}`;
+// Adresse de la séance d'un jour : « parole », « articulation », « chinois », « coreen », « maximum », « geopolitique », « premiere » et « terminale » ont leur propre page.
+const adresseJour = (routine, n) => ["parole", "articulation", "chinois", "coreen", "maximum", "geopolitique", "premiere", "terminale"].includes(routine) ? `${routine}.html?j=${n}` : `jour.html?r=${routine}&j=${n}`;
 
 // Figures animées des cours (routine « quantique ») : les dégradés communs sont ajoutés une fois à la page,
 // un appui sur une figure la met en pause, et elles démarrent en pause si l'appareil demande moins de mouvement.
@@ -220,7 +220,7 @@ const PALIERS_BADGES_COURTS = [
   { n: 20, icone: "🏆", nom: "20 jours" }
 ];
 const PALIERS_SERIE = [{ n: 3, icone: "🔥", nom: "3 jours d'affilée" }, { n: 7, icone: "⚡", nom: "7 jours d'affilée" }, { n: 30, icone: "💎", nom: "30 jours d'affilée" }];
-// Parcours de 50 jours (technologie, maximum, ses, chinois, coreen).
+// Parcours de 50 jours (technologie, maximum, ses, chinois, coreen, géopolitique).
 const PALIERS_BADGES_50 = [
   { n: 1, icone: "🌱", nom: "Premier pas" },
   { n: 5, icone: "🥉", nom: "5 jours" },

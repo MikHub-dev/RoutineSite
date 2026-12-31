@@ -178,7 +178,7 @@ details li { padding: 2px 0; break-inside: avoid; }
 .s3d-k { letter-spacing: .04em; font-weight: 600; font-size: min(.76rem, 9.6cqi); margin-top: 4px; white-space: nowrap; }
 .s3d-dot { display: block; width: 40px; height: 1px; margin: 4px auto; background: linear-gradient(90deg, transparent, currentColor, transparent); opacity: .7; }
 .s3d-v { font-size: min(.9rem, 9.5cqi); font-weight: 300; white-space: nowrap; }
-.s3d-b { color: var(--bleu); } .s3d-g { color: var(--vert); } .s3d-r { color: var(--rouge); } .s3d-q { color: #b58cff; } .s3d-y { color: #ffd23f; } .s3d-c { color: #4fd0e0; } .s3d-o { color: #ff9f5a; } .s3d-p { color: #ff8fb8; } .s3d-t { color: #7fe0c0; } .s3d-z { color: #c3e86b; } .s3d-h { color: #f0cf9a; }
+.s3d-b { color: var(--bleu); } .s3d-g { color: var(--vert); } .s3d-r { color: var(--rouge); } .s3d-q { color: #b58cff; } .s3d-y { color: #ffd23f; } .s3d-c { color: #4fd0e0; } .s3d-o { color: #ff9f5a; } .s3d-p { color: #ff8fb8; } .s3d-t { color: #7fe0c0; } .s3d-z { color: #c3e86b; } .s3d-h { color: #f0cf9a; } .s3d-w { color: #e58bd6; }
 @media (min-width: 901px) and (max-width: 1399px) { .s3d-scenes { --n: 6; max-width: 1000px; row-gap: 14px; } }
 @media (max-width: 900px) { .s3d-scenes { --n: 3; max-width: 560px; row-gap: 14px; } }
 @media (max-width: 520px) { .s3d { padding: 14px 12px 4px; } .s3d-scenes { --e: 8px; row-gap: 12px; } .s3d-scene svg { max-width: 92px; } }
