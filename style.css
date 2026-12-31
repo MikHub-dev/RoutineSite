@@ -198,3 +198,6 @@ details li { padding: 2px 0; break-inside: avoid; }
 .matiere p { margin: 0 0 16px; color: var(--doux); font-size: 16px; }
 .matiere .btn { margin-top: auto; align-self: flex-start; }
 @media (max-width: 720px) { .matieres { grid-template-columns: 1fr; } }
+
+/* Une formule dans un titre en capitales garde ses minuscules (x n’est pas X). */
+.katex { text-transform: none; letter-spacing: normal; }
