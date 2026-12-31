@@ -285,20 +285,28 @@ Chaque jour : 4 matières de 30 minutes, à faire quand on veut dans la journée
 ### L'existence humaine et la culture (jours 6 à 22)
 
 - **Jour 6** · La conscience : le problème et les grandes réponses : Définir la conscience et se demander si elle nous fait vraiment connaître qui nous sommes.
+- **Jour 7** · La conscience : expliquer un texte de Descartes : Lire un passage de Descartes et montrer comment il découvre une première certitude.
 - **Jour 8** · L’inconscient : le problème et les grandes réponses : Comprendre l’hypothèse de l’inconscient et la question de responsabilité qu’elle pose.
 - **Jour 10** · Le temps : le problème et les grandes réponses : Distinguer le temps mesuré et le temps vécu, et réfléchir à ce que le temps nous retire et nous donne.
+- **Jour 11** · Le temps : expliquer un texte d’Augustin : Lire un passage des Confessions et comprendre l’idée de triple présent.
 - **Jour 12** · Le langage : le problème et les grandes réponses : Se demander si le langage traduit fidèlement la pensée, ou s’il la façonne.
+- **Jour 13** · Le langage : expliquer Descartes et Rousseau : Comprendre pourquoi Descartes fait du langage la marque de la pensée, et ce que Rousseau y ajoute.
 - **Jour 14** · L’art : le problème et les grandes réponses : Distinguer l’art de l’artisanat et réfléchir à ce qu’une œuvre nous apporte.
+- **Jour 15** · L’art : expliquer un texte de Kant : Distinguer l’agréable et le beau à partir d’un texte de Kant.
 - **Jour 16** · Le travail : le problème et les grandes réponses : Se demander si le travail nous rabaisse ou nous réalise.
 - **Jour 18** · La technique : le problème et les grandes réponses : Se demander si la technique est un simple outil ou si elle nous transforme.
+- **Jour 19** · La technique : expliquer un texte de Bergson : Comprendre pourquoi Bergson définit l’homme par la fabrication, et confronter cette idée à Aristote.
 - **Jour 20** · La religion : le problème et les grandes réponses : Distinguer croyance, foi et savoir, et comprendre plusieurs interprétations de la religion.
+- **Jour 21** · La religion : expliquer Pascal et Feuerbach : Comparer deux regards opposés sur la foi, sans prendre parti à la place des textes.
 - **Jour 22** · Bilan : l’existence humaine et la culture : Relier les huit premières notions et vérifier qu’on sait s’en servir.
 
 ### La morale et la politique (jours 23 à 33)
 
 - **Jour 23** · La liberté : le problème et les grandes réponses : Distinguer plusieurs sens de la liberté et affronter la question du déterminisme.
 - **Jour 25** · Le devoir : le problème et les grandes réponses : Comprendre ce qu’est un devoir moral et comparer la morale de l’intention et celle des conséquences.
+- **Jour 26** · Le devoir : expliquer un texte de Kant : Distinguer agir par devoir et agir conformément au devoir à partir de l’exemple du marchand.
 - **Jour 27** · Le bonheur : le problème et les grandes réponses : Distinguer plaisir, joie et bonheur, et se demander si le bonheur dépend de nous.
+- **Jour 28** · Le bonheur : expliquer Épicure et Épictète : Comparer deux sagesses antiques à partir de deux textes courts.
 - **Jour 29** · La justice : le problème et les grandes réponses : Distinguer égalité et équité, justice et droit, et se demander ce qui fonde une loi juste.
 - **Jour 31** · L’État : le problème et les grandes réponses : Comprendre pourquoi les hommes acceptent un pouvoir commun, et à quelles limites il doit se tenir.
 - **Jour 33** · Bilan : la morale et la politique : Relier liberté, devoir, bonheur, justice et État, et s’entraîner sur un cas complet.
@@ -306,9 +314,12 @@ Chaque jour : 4 matières de 30 minutes, à faire quand on veut dans la journée
 ### La connaissance (jours 34 à 42)
 
 - **Jour 34** · La vérité : le problème et les grandes réponses : Définir la vérité et se demander si nous pouvons l’atteindre.
+- **Jour 35** · La vérité : expliquer un texte de Platon : Lire l’allégorie de la caverne et comprendre pourquoi il est difficile de quitter ses illusions.
 - **Jour 36** · La raison : le problème et les grandes réponses : Comprendre ce que peut la raison, par rapport à l’expérience et aux passions.
+- **Jour 37** · La raison : expliquer Kant, et Hume avant lui : Comprendre ce que l’expérience apporte à la connaissance et ce que l’esprit y ajoute.
 - **Jour 38** · La science : le problème et les grandes réponses : Comprendre ce qui rend un savoir scientifique et quelles sont ses limites.
 - **Jour 40** · La nature : le problème et les grandes réponses : Distinguer les sens du mot nature et réfléchir à notre place en elle.
+- **Jour 41** · La nature : expliquer Descartes et Rousseau : Expliquer deux textes célèbres sur la nature et la différence entre l’homme et l’animal.
 - **Jour 42** · Bilan : la connaissance : Relier vérité, raison, science et nature, et contrôler toutes les notions du programme.
 
 ### La dissertation (jours 43 à 48)
