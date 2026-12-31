@@ -1,0 +1,811 @@
+# 1 | L'alphabet, saluer | Lire les 6 premières voyelles et te présenter en 15 secondes.
+A* 안녕하세요! | Bonjour !
+B* 안녕하세요! 저는 마르크예요. | Bonjour ! Je suis Marc.
+A 저는 수진이에요. | Je suis Sujin.
+B* 반가워요! | Enchanté !
+A 네, 반가워요! | Oui, enchantée !
+A* 안녕히 가세요! | Au revoir ! (à celui qui part)
+B 안녕히 계세요! | Au revoir ! (à celui qui reste)
+M 한국=la Corée ; 이름=nom, prénom ; 안녕=salut (à un ami) ; 네=oui
+L ㅇ ㅏ ㅓ ㅗ ㅜ ㅡ ㅣ
+H Une syllabe, un carré : Le coréen s'écrit avec un alphabet, le hangeul. Les lettres d'une même syllabe se rangent dans un carré. Une syllabe commence toujours par une consonne : s'il n'y en a pas, on écrit le rond **ㅇ**, qui reste muet. **ㅏ ㅓ ㅣ** se placent à droite du rond, **ㅗ ㅜ ㅡ** en dessous.
+X 아이=enfant ; 오이=concombre ; 우=syllabe « ou » ; 어=syllabe « ò » ; 으=syllabe « eu »
+D 아이=enfant ; 오이=concombre ; 우=la syllabe « ou » ; 어=la syllabe « ò »
+S Être : Après le nom, ajoute **예요** s'il finit par une voyelle, **이에요** s'il finit par une consonne : **마르크예요**, **수진이에요**. **저는** veut dire « moi, je ». La fin en **요** rend la phrase polie : garde-la avec tout le monde, sauf tes amis proches.
+E Dis bonjour=안녕하세요 ; Dis ton prénom=저는…|이름은… ; Dis « Enchanté »=반가워|반갑 ; Dis au revoir=안녕히
+# 2 | Comment vas-tu ? | Demander des nouvelles et répondre.
+A* 잘 지냈어요? | Tu vas bien ?
+B* 네, 잘 지냈어요. 수진 씨는요? | Oui, je vais bien. Et toi, Sujin ?
+A 저도 잘 지냈어요. | Moi aussi, je vais bien.
+B 요즘 바빠요? | Tu es occupée en ce moment ?
+A* 아니요, 안 바빠요. | Non, je ne suis pas occupée.
+B 그럼, 안녕히 가세요! | Alors, au revoir !
+A* 내일 봐요! | À demain !
+M 잘=bien ; 아니요=non ; 내일=demain ; 요즘=en ce moment ; 저=je, moi (poli) ; 나=je, moi (entre amis)
+L ㄱ ㄴ ㄷ ㄹ
+H Tes premières consonnes : La forme montre la bouche : **ㄱ** dessine la langue qui touche le fond du palais, **ㄴ** la langue derrière les dents. **ㄷ** est un **ㄴ** avec un trait de plus, **ㄹ** en a encore plus. Écris de haut en bas et de gauche à droite : d'abord la consonne, puis la voyelle.
+X 나=je, moi (entre amis) ; 나라=pays ; 다리=jambe, pont ; 누나=grande sœur (d'un garçon) ; 구두=chaussures de ville
+D 나=je, moi (entre amis) ; 나라=pays ; 다리=jambe, pont ; 누나=grande sœur (d'un garçon)
+S Dire non : Place **안** juste devant le verbe : **바빠요**, je suis occupé ; **안 바빠요**, je ne suis pas occupé. Pour poser une question, ne change rien à la phrase : fais seulement monter la voix à la fin.
+E Demande « Tu vas bien ? »=잘지냈어요 ; Dis que tu vas bien=잘지냈|잘지내 ; Dis que tu n'es pas occupé=안바빠|안바쁘 ; Dis « à demain »=내일봐요|내일만나
+# 3 | Les mots de la politesse | Saluer un professeur, remercier, répondre « de rien ».
+A* 어서 오세요! | Bienvenue, entrez !
+B* 선생님, 안녕하세요! | Bonjour, professeur !
+A 여기 앉으세요. | Asseyez-vous ici.
+B* 감사합니다! | Merci !
+A* 아니에요. | De rien.
+A 물 드세요. | Voici de l'eau, servez-vous.
+B 잘 마실게요[마실께요]. | Merci, je vais boire avec plaisir.
+M 선생님=professeur ; 감사합니다=merci (très poli) ; 고마워요=merci ; 여기=ici ; 물=eau ; 아침=le matin
+L ㅁ ㅂ ㅅ ㅈ
+H Une voyelle à droite ou en dessous : **ㅁ** dessine la bouche fermée ; il se trace en 3 traits, comme une boîte. Avec **ㅏ ㅓ ㅣ**, la consonne est étroite et haute, à gauche. Avec **ㅗ ㅜ ㅡ**, elle s'élargit et se pose au-dessus : compare **나** et **무** dans **나무**.
+X 나무=arbre ; 바다=mer ; 버스=bus ; 모자=chapeau ; 비누=savon
+D 나무=arbre ; 바다=mer ; 버스=bus ; 모자=chapeau
+S La politesse est dans le verbe : La fin **세요** marque le respect pour la personne à qui tu parles : **앉으세요**, asseyez-vous ; **오세요**, venez. On appelle son professeur **선생님**, jamais par son prénom. Pour saluer, incline un peu la tête.
+E Salue ton professeur=선생님안녕|안녕하세요선생님 ; Dis merci=감사|고마 ; Réponds « de rien »=아니에요|아니예요|천만에요 ; Accueille quelqu'un=어서오세요
+# 4 | S'excuser, faire connaissance | Dire pardon, dire qui tu es, dire « enchanté ».
+B* 죄송합니다! | Pardon !
+A* 괜찮아요. | Ce n'est pas grave.
+B 이수진 선생님이세요? | Vous êtes le professeur Lee Sujin ?
+A* 아니요, 저는 학생이에요. | Non, je suis élève.
+B 이름이 뭐예요? | Comment t'appelles-tu ?
+A 제 이름은 박수진이에요. | Je m'appelle Park Sujin.
+B* 만나서 반가워요! | Enchanté de te rencontrer !
+M 죄송합니다=pardon (très poli) ; 미안해요=pardon ; 괜찮아요=ce n'est pas grave ; 학생=élève ; 이름=nom, prénom ; 뭐=quoi
+L ㅎ ㅑ ㅕ ㅛ ㅠ
+H Un petit trait de plus : Ajoute un deuxième petit trait à une voyelle et elle prend un « y » : **ㅏ** a, **ㅑ** ya ; **ㅓ** ò, **ㅕ** yò ; **ㅗ** ô, **ㅛ** yô ; **ㅜ** ou, **ㅠ** you. **ㅎ** est un h vraiment soufflé.
+X 우유=lait ; 여자=femme ; 요리=cuisine, plat ; 하나=un ; 휴지=mouchoir en papier
+D 우유=lait ; 여자=femme ; 하나=un ; 요리=cuisine, plat
+S Le nom de famille d'abord : On dit **박수진** : Park est le nom, Sujin le prénom. Après le prénom de quelqu'un, ajoute **씨** pour rester poli : **수진 씨**. N'ajoute jamais **씨** à ton propre prénom.
+E Dis pardon=죄송|미안 ; Dis que ce n'est pas grave=괜찮아 ; Dis que tu es élève=학생이에요|학생이예요|학생입니다 ; Dis « enchanté »=만나서반가|반가워
+# 5 | Bilan : première rencontre | Répondre à 5 questions posées en coréen.
+A 안녕하세요! 이름이 뭐예요? | Bonjour ! Comment t'appelles-tu ?
+B 안녕하세요! 저는 마르크예요. | Bonjour ! Je suis Marc.
+A* 만나서 반가워요! | Enchantée !
+B* 저도 반가워요. | Moi aussi.
+A* 학생이에요? | Es-tu élève ?
+B* 네, 저는 학생이에요. | Oui, je suis élève.
+A 그럼, 내일 봐요! | Alors, à demain !
+M 우리=nous ; 여러분=vous tous ; 친구=ami ; 사람=personne ; 모두=tous ; 학생=élève
+H Tu sais déjà lire : Tu connais 10 voyelles et 10 consonnes. Pour lire un mot nouveau, prends les syllabes une par une, de gauche à droite, et dans chaque carré commence en haut à gauche : **아버지** se lit a, bò, dji.
+X 아버지=père ; 어머니=mère ; 여기=ici ; 두부=tofu ; 하루=une journée
+D 아버지=père ; 어머니=mère ; 여기=ici ; 두부=tofu
+S Le mot « tu » s'évite : En coréen poli, on ne dit presque jamais « tu » ou « vous » : le contexte suffit. **학생이에요?** veut dire « es-tu élève ? » sans aucun pronom. Si c'est nécessaire, on dit le prénom : **마르크 씨는요?**, et toi, Marc ?
+C 안녕하세요! 잘 지냈어요? | Bonjour ! Tu vas bien ? | 네|잘 | Dis que tu vas bien
+C 이름이 뭐예요? | Comment t'appelles-tu ? | 저는…|이름은…|예요|이에요 | Donne ton prénom
+C 학생이에요? | Es-tu élève ? | 네|학생|아니 | Dis oui, tu es élève
+C 요즘 바빠요? | Es-tu occupé en ce moment ? | 바빠|바쁘|아니 | Réponds oui ou non
+C 그럼, 안녕히 가세요! | Alors, au revoir ! | 안녕|내일봐 | Dis au revoir
+# 6 | Les consonnes soufflées ㅋ ㅌ ㅍ ㅊ | Dire ta nationalité.
+A* 어느 나라 사람이에요? | De quel pays es-tu ?
+B* 저는 프랑스 사람이에요. 수진 씨는요? | Je suis français. Et toi, Sujin ?
+A* 저는 한국 사람이에요. | Je suis coréenne.
+B 선생님이에요? | Es-tu professeur ?
+A 아니요, 저는 학생이에요. | Non, je suis élève.
+B* 저도 학생이에요. | Moi aussi, je suis élève.
+A 정말 반가워요! | Vraiment ravie de te connaître !
+M 프랑스=la France ; 한국=la Corée ; 미국=les États-Unis ; 영국=l'Angleterre ; 일본=le Japon ; 나라=pays
+L ㅋ ㅌ ㅍ ㅊ
+K 가 카 ; 달 탈 ; 불 풀 ; 자 차
+H Un trait ajoute un souffle : **ㅋ** est un **ㄱ** avec un trait de plus, **ㅌ** vient de **ㄷ**, **ㅊ** de **ㅈ**. Mets ta main devant la bouche : avec **ㅋ ㅌ ㅍ ㅊ**, tu dois sentir l'air. Avec **ㄱ ㄷ ㅂ ㅈ**, presque rien.
+X 커피=café ; 토마토=tomate ; 포도=raisin ; 기차=train ; 치마=jupe
+D 커피=café ; 토마토=tomate ; 포도=raisin ; 기차=train
+S La nationalité : Dis le pays, puis **사람** (personne) : **프랑스 사람**, français ou française. **저는** met en avant celui dont on parle ; **저도** veut dire « moi aussi ».
+E Dis bonjour=안녕하세요 ; Dis que tu es français (ou autre)=사람이에요|사람이예요|사람입니다 ; Demande « De quel pays es-tu ? »=어느나라 ; Dis « Moi aussi, je suis élève »=저도학생
+# 7 | Les consonnes tendues ㄲ ㄸ ㅃ ㅆ ㅉ | Dire quelles langues tu parles.
+A* 한국말 할 수[쑤] 있어요? | Sais-tu parler coréen ?
+B* 네, 조금 할 수[쑤] 있어요. | Oui, un peu.
+A 한국말 정말 잘해요! | Tu parles vraiment bien coréen !
+B 고마워요! 프랑스어 할 수[쑤] 있어요? | Merci ! Sais-tu parler français ?
+A* 아니요, 저는 영어를 배워요. | Non, j'apprends l'anglais.
+B* 저는 한국어를 배워요. | J'apprends le coréen.
+A 화이팅! | Courage !
+M 한국어=le coréen ; 프랑스어=le français ; 영어=l'anglais ; 배워요=j'apprends ; 조금=un peu ; 화이팅=courage !
+L ㄲ ㄸ ㅃ ㅆ ㅉ
+K 가 카 까 ; 달 탈 딸 ; 불 풀 뿔 ; 자 차 짜 ; 살 쌀
+H Deux fois la même lettre : Une consonne doublée est tendue : bloque la gorge un instant, puis lâche le son sans aucun souffle. **ㄲ** ressemble au k français de « cou ». Écris les deux moitiés côte à côte, plus étroites, l'une après l'autre.
+X 아빠=papa ; 오빠=grand frère (d'une fille) ; 토끼=lapin ; 꼬리=queue ; 쓰다=écrire ; 짜다=être salé
+D 아빠=papa ; 오빠=grand frère (d'une fille) ; 토끼=lapin ; 꼬리=queue
+S Savoir faire : Verbe terminé par **ㄹ 수 있어요** : je peux, je sais. **할 수 있어요**, je sais faire. Le contraire : **할 수 없어요**. Le verbe se place toujours à la fin : **저는 한국어를 배워요**, « moi coréen apprends ».
+E Dis que tu parles un peu coréen=조금할수|한국말조금|한국어조금|한국어를조금 ; Dis que tu parles français=프랑스어|프랑스말|불어 ; Demande « Sais-tu parler anglais ? »=영어할수있|영어를할수있|영어 ; Dis « Courage ! »=화이팅|파이팅
+# 8 | Les voyelles ㅐ et ㅔ | Dire où tu habites.
+A* 어디에 살아요? | Où habites-tu ?
+B* 저는 파리에 살아요. | J'habite à Paris.
+A 파리는 정말 예뻐요! | Paris est vraiment beau !
+B 네. 집이 어디예요? | Oui. Où est ta maison ?
+A* 우리 집은 서울이에요. | Ma maison est à Séoul.
+B 서울은 커요? | Séoul est grand ?
+A* 네, 아주 커요. 사람이 많아요. | Oui, très grand. Il y a beaucoup de monde.
+M 파리=Paris ; 서울=Séoul ; 부산=Busan ; 도시=ville ; 예뻐요=c'est beau ; 어디=où
+L ㅐ ㅔ ㅒ ㅖ
+K 어 에 ; 오 어 ; 우 으 ; 개 게
+H Deux lettres, un seul son : **ㅐ** est fait de **ㅏ** et **ㅣ**, **ㅔ** de **ㅓ** et **ㅣ**. Aujourd'hui, les Coréens les disent presque pareil : « è ». C'est à l'écrit qu'il faut les retenir : **개** est le chien, **게** le crabe.
+X 개=chien ; 가게=magasin ; 노래=chanson ; 시계=montre, horloge ; 얘기=histoire, discussion
+D 개=chien ; 가게=magasin ; 노래=chanson ; 시계=montre, horloge
+S Le petit mot de lieu : **에** se colle au lieu : **파리에 살아요**, j'habite à Paris. **어디** veut dire « où ». On dit **우리 집**, « notre maison », même quand on parle de la sienne.
+E Dis où tu habites=에살아|에삽 ; Dis que ta ville est belle=예뻐|예쁘|아름다 ; Demande « Où habites-tu ? »=어디에살|어디살 ; Dis que Séoul est grand=커요|큽니다|서울…커
+# 9 | Les voyelles composées, parler de ce qu'on fait | Dire ton école ou ton métier.
+A* 무슨 일을 해요? | Que fais-tu dans la vie ?
+B* 저는 학생이에요. 고등학교에 다녀요. | Je suis élève. Je vais au lycée.
+A 학교가 좋아요? | L'école te plaît ?
+B* 네, 우리 선생님이 아주 좋아요. | Oui, mon professeur est très bien.
+B 수진 씨는요? | Et toi, Sujin ?
+A* 저는 의사예요. 병원에서 일해요. | Je suis médecin. Je travaille à l'hôpital.
+A 정말 바빠요! | Je suis vraiment occupée !
+M 일=travail ; 고등학교=lycée ; 중학교=collège ; 의사=médecin ; 병원=hôpital ; 회사원=employé de bureau
+L ㅘ ㅝ ㅙ ㅞ ㅚ ㅟ ㅢ
+K 위 의 ; 와 워 ; 외 위 ; 오 와
+H Glisse d'une voyelle à l'autre : Écris d'abord la voyelle du dessous, puis celle de droite : **ㅗ** puis **ㅏ** donnent **ㅘ**, « oua ». **ㅙ ㅞ ㅚ** se disent toutes les trois « ouè ». **ㅢ** part de « eu » et finit sur « i ».
+X 사과=pomme ; 의자=chaise ; 회사=entreprise ; 귀=oreille ; 돼지=cochon ; 스웨터=pull
+D 사과=pomme ; 의자=chaise ; 회사=entreprise ; 귀=oreille
+S 에 ou 에서 ? : **에** dit où l'on va ou où l'on est : **학교에 다녀요**, je vais à l'école. **에서** dit où l'on fait une action : **병원에서 일해요**, je travaille à l'hôpital.
+E Dis que tu es élève (ou ton métier)=저는…|학생 ; Dis où tu étudies ou travailles=에다녀|에서일|학교|회사 ; Dis que ton école te plaît=좋아 ; Demande « Que fais-tu dans la vie ? »=무슨일
+# 10 | Bilan : se présenter | Tenir une présentation complète.
+A 안녕하세요! 자기소개 좀 해 주세요. | Bonjour ! Présente-toi, s'il te plaît.
+B* 여러분, 안녕하세요! 저는 마르크예요. | Bonjour à tous ! Je suis Marc.
+B* 저는 프랑스 사람이에요. 파리에 살아요. | Je suis français. J'habite à Paris.
+B* 저는 학생이에요. 한국어를 배워요. | Je suis élève. J'apprends le coréen.
+A 왜 한국어를 배워요? | Pourquoi apprends-tu le coréen ?
+B* 한국을 좋아해요. | J'aime la Corée.
+A 정말 멋있어요[머시써요]! | C'est vraiment super !
+M 자기소개=présentation de soi ; 여러분=vous tous ; 왜=pourquoi ; 정말=vraiment ; 좋아해요=j'aime ; 멋있어요[머시써요]=c'est super
+H Toutes les voyelles, toutes les consonnes : Tu connais les 40 lettres du hangeul. Le roi Sejong l'a fait publier en 1446 pour que tout le monde puisse apprendre à lire. À partir de demain, tu ajoutes une consonne sous la syllabe.
+X 피아노=piano ; 돼지=cochon ; 카메라=appareil photo ; 아파트=appartement ; 교과서=manuel scolaire
+D 피아노=piano ; 돼지=cochon ; 카메라=appareil photo ; 아파트=appartement
+S L'objet de l'action : Ce qu'on aime, mange ou apprend porte **를** après une voyelle, **을** après une consonne : **한국어를 배워요**, **한국을 좋아해요**. À l'oral, ce petit mot disparaît souvent.
+C 안녕하세요! 이름이 뭐예요? | Bonjour ! Comment t'appelles-tu ? | 저는…|이름은…|예요|이에요 | Donne ton prénom
+C 어느 나라 사람이에요? | De quel pays es-tu ? | 사람|프랑스 | Dis ta nationalité
+C 어디에 살아요? | Où habites-tu ? | 살아|삽니다|에… | Dis ta ville
+C 한국말 할 수[쑤] 있어요? | Sais-tu parler coréen ? | 조금|네|할수 | Dis que tu parles un peu
+C 왜 한국어를 배워요? | Pourquoi apprends-tu le coréen ? | 좋아|재미|싶어|때문 | Dis que tu aimes la Corée
+# 11 | Compter jusqu'à 10 | Dire un numéro de téléphone.
+A* 전화번호가 뭐예요? | Quel est ton numéro de téléphone ?
+B* 제 번호는 육 이 팔 구 사예요. | Mon numéro est le 6 2 8 9 4.
+A 육 이 팔 칠 사요? | 6 2 8 7 4 ?
+B* 칠이 아니에요. 구예요. | Ce n'est pas 7. C'est 9.
+A 육 이 팔 구 사, 맞아요? | 6 2 8 9 4, c'est ça ?
+B* 네, 맞아요! | Oui, c'est ça !
+A 고마워요. 전화할게요[전화할께요]. | Merci. Je t'appellerai.
+M 일=un ; 이=deux ; 삼=trois ; 사=quatre ; 오=cinq ; 육=six ; 칠=sept ; 팔=huit ; 구=neuf ; 십=dix
+K 사 자 ; 산 상 ; 밤 방 ; 삼 상
+H La consonne du dessous : Une syllabe peut finir par une consonne. On l'écrit sous les autres, et on l'appelle **받침**, « support ». **ㄴ** se dit n, **ㅁ** se dit m. Et **ㅇ**, muet en haut, se dit « ng » en bas, comme dans « parking ».
+X 산=montagne ; 방=chambre ; 강=fleuve ; 엄마=maman ; 친구=ami
+D 산=montagne ; 방=chambre ; 엄마=maman ; 친구=ami
+S Zéro se dit de deux façons : Dans un numéro de téléphone, 0 se dit **공** (« balle ») ; en maths, il se dit **영**. Les chiffres se lisent un par un. Pour dire « ce n'est pas », utilise **아니에요** : **칠이 아니에요**, ce n'est pas 7.
+E Compte de 1 à 5=일이삼사오 ; Compte de 6 à 10=육칠팔구십 ; Demande un numéro de téléphone=전화번호|번호 ; Dis « C'est ça »=맞아
+# 12 | Une deuxième façon de compter, l'âge | Dire et demander l'âge.
+A* 몇 살이에요? | Quel âge as-tu ?
+B* 저는 열다섯 살이에요. | J'ai 15 ans.
+A 친구는요? | Et ton ami ?
+B 친구는 열여섯[열려섣] 살이에요. | Mon ami a 16 ans.
+A* 선생님은 나이가 어떻게 되세요? | Quel âge a ton professeur ?
+B 마흔여덟[마흔녀덜] 살이세요. | Il a 48 ans.
+A 저는 스물세 살이에요. | J'ai 23 ans.
+B* 정말 젊어요! | Tu es vraiment jeune !
+M 하나=un ; 둘=deux ; 셋=trois ; 넷=quatre ; 다섯=cinq ; 여섯=six ; 일곱=sept ; 여덟=huit ; 아홉=neuf ; 열=dix
+K 달 단 ; 물 문 ; 말 만 ; 발 밤
+H Le ㄹ du dessous : En bas, **ㄹ** se dit comme un l français, la langue bien collée au palais : **물** se dit « moul ». En haut, entre deux voyelles, c'est un r très bref. Écris-le en 3 traits : un angle, une barre, puis un second angle.
+X 물=eau ; 서울=Séoul ; 딸기=fraise ; 얼굴=visage ; 달=lune
+D 물=eau ; 서울=Séoul ; 딸기=fraise ; 얼굴=visage
+S Deux séries de nombres : **일, 이, 삼** vient du chinois : dates, prix, numéros. **하나, 둘, 셋** est purement coréen : âge, heures, objets. Devant un mot, **하나** devient **한**, **둘** devient **두**, puis **세**, **네** : **스물세 살**, 23 ans.
+E Dis ton âge=살이에요|살이예요|살입니다|살 ; Demande l'âge de quelqu'un=몇살 ; Compte de 1 à 5=하나둘셋넷다섯 ; Compte de 6 à 10=여섯일곱여덟아홉열
+# 13 | Les jours et la date | Dire quel jour on est.
+A* 오늘이 며칠이에요? | Le combien sommes-nous ?
+B* 오늘은 오월 삼일이에요. | Nous sommes le 3 mai.
+A 오늘이 무슨 요일이에요[뇨이리에요]? | Quel jour sommes-nous ?
+B* 오늘은 금요일이에요. | Nous sommes vendredi.
+A 내일은 토요일이에요! | Demain, c'est samedi !
+B* 좋아요! 내일은 수업이 없어요. | Super ! Demain, il n'y a pas cours.
+A 월요일에 봐요! | À lundi !
+M 오늘=aujourd'hui ; 내일=demain ; 어제=hier ; 월요일=lundi ; 금요일=vendredi ; 일요일=dimanche
+K 박 밭 밥 ; 각 간 ; 집 짐 ; 곧 곡
+H Trois finales qui se coupent net : En bas, **ㄱ ㄷ ㅂ** s'arrêtent sans rien lâcher : place la bouche, coupe le son, et n'ajoute surtout pas de « e ». **밥** se termine lèvres fermées, comme « stop » dit très sèchement.
+X 책=livre ; 밥=riz cuit, repas ; 집=maison ; 한국=la Corée ; 곧=bientôt
+D 책=livre ; 밥=riz cuit, repas ; 집=maison ; 한국=la Corée
+S Du plus grand au plus petit : La date va du mois au jour, avec les nombres chinois : **오월 삼일**, « cinq mois trois jour ». Les jours de la semaine finissent tous par **요일**. Et « le combien » a son propre mot : **며칠**.
+E Dis quel jour on est=요일이에요|요일이예요|요일 ; Dis la date=월…일 ; Demande « Quel jour sommes-nous ? »=무슨요일 ; Dis « À lundi »=월요일에봐|월요일에만나
+# 14 | L'anniversaire | Dire ta date de naissance, inviter, souhaiter.
+A* 생일이 언제예요? | C'est quand, ton anniversaire ?
+B* 제 생일은 시월 이일이에요. | Mon anniversaire est le 2 octobre.
+A 다음 주예요! | C'est la semaine prochaine !
+B* 네, 우리 집에 올래요? | Oui, tu viens chez moi ?
+A 좋아요! 꼭 갈게요[갈께요]. | D'accord ! Je viendrai, c'est sûr.
+B 같이 케이크를 먹어요. | On mangera un gâteau ensemble.
+A* 생일 축하해요! | Joyeux anniversaire !
+M 생일=anniversaire ; 축하해요=félicitations ; 케이크=gâteau ; 선물=cadeau ; 같이=ensemble ; 언제=quand
+K 낮 낫 ; 꽃 꼴 ; 맛 말 ; 옷 온
+H Six lettres, un seul arrêt : En bas, **ㅅ ㅆ ㅈ ㅊ ㅌ** et **ㅎ** se disent tous comme un t coupé net, exactement comme **ㄷ**. **옷**, **꽃**, **끝** finissent donc sur le même son. Il faut retenir la lettre avec le mot.
+X 옷=vêtement ; 꽃=fleur ; 끝=fin ; 맛=goût ; 낮=la journée (contraire de la nuit)
+D 옷=vêtement ; 꽃=fleur ; 끝=fin ; 맛=goût
+S Octobre est une exception : Un mois se dit nombre plus **월**. Deux mois perdent une lettre pour glisser mieux : juin est **유월** (et non « 육월 »), octobre est **시월** (et non « 십월 »). L'année se termine par **년**.
+E Dis la date de ton anniversaire=생일은…|월…일 ; Demande la date de l'anniversaire de l'autre=생일이언제|언제 ; Invite chez toi=집에올|집에오 ; Souhaite un joyeux anniversaire=생일축하
+# 15 | Bilan : nombres, âge et dates | Répondre à des questions avec des nombres.
+A 마르크 씨, 올해 몇 살이에요? | Marc, quel âge as-tu cette année ?
+B* 저는 올해 열다섯 살이에요. | J'ai 15 ans cette année.
+A 몇[면] 년에 태어났어요? | En quelle année es-tu né ?
+B* 이천십일 년에 태어났어요. | Je suis né en 2011.
+A 오늘이 며칠이에요? | Quelle est la date d'aujourd'hui ?
+B* 오늘은 유월 십일이에요. | Nous sommes le 10 juin.
+A* 그럼 내일은 무슨 요일이에요[뇨이리에요]? | Alors, demain, c'est quel jour ?
+B 내일은 목요일이에요. | Demain, c'est jeudi.
+M 올해=cette année ; 작년=l'année dernière ; 내년=l'année prochaine ; 태어났어요=je suis né ; 일월=janvier ; 십이월[시비월]=décembre
+H Le carré complet : Une syllabe peut contenir 4 lettres : consonne, voyelle, et deux consonnes en dessous. L'ordre ne change jamais : la consonne, la voyelle, puis le dessous. Regarde **한글** : ㅎ, ㅏ, ㄴ ; ㄱ, ㅡ, ㄹ.
+X 생일=anniversaire ; 선물=cadeau ; 학생=élève ; 한글=l'alphabet coréen ; 월요일=lundi
+D 생일=anniversaire ; 선물=cadeau ; 학생=élève ; 한글=l'alphabet coréen
+S Les années se lisent en entier : 2011 se dit « deux mille onze année » : **이천십일 년**. L'ordre complet est année, mois, jour, puis jour de la semaine. En Corée, on compte officiellement les âges comme en France depuis juin 2023.
+C 몇 살이에요? | Quel âge as-tu ? | 살 | Dis ton âge
+C 생일이 언제예요? | C'est quand, ton anniversaire ? | 월 | Dis le mois, puis le jour
+C 오늘이 무슨 요일이에요[뇨이리에요]? | Quel jour sommes-nous ? | 요일 | Dis le jour
+C 내일은 며칠이에요? | Demain, c'est le combien ? | 월|일 | Dis la date
+C 전화번호가 뭐예요? | Quel est ton numéro de téléphone ? | 일|이|삼|사|오|육|칠|팔|구|공|영 | Invente un numéro
+# 16 | Ma famille | Dire qui compose ta famille.
+A* 가족이 몇[면] 명이에요? | Combien êtes-vous dans ta famille ?
+B* 우리 가족은 네 명이에요. | Nous sommes quatre.
+A 누가 있어요? | Qui y a-t-il ?
+B* 아버지, 어머니, 여동생, 그리고 저예요. | Mon père, ma mère, ma petite sœur et moi.
+A* 형이 있어요? | As-tu un grand frère ?
+B 아니요, 형이 없어요. | Non, je n'ai pas de grand frère.
+A 저는 남동생이 한 명 있어요. | Moi, j'ai un petit frère.
+M 가족=famille ; 형=grand frère (d'un garçon) ; 오빠=grand frère (d'une fille) ; 누나=grande sœur (d'un garçon) ; 언니=grande sœur (d'une fille) ; 동생=petit frère ou petite sœur
+H La finale glisse : Quand la syllabe suivante commence par le rond muet, la consonne du dessous passe devant elle : **음악** s'écrit eum-ak mais se dit « eu-mak ». L'écriture, elle, ne bouge pas. C'est la règle la plus utile pour bien lire.
+X 음악=musique ; 단어=mot ; 한국어=la langue coréenne ; 일요일=dimanche ; 목요일=jeudi
+D 음악=musique ; 단어=mot ; 한국어=la langue coréenne ; 일요일=dimanche
+S Frère ou sœur de qui ? : Le mot change selon qui parle. Un garçon appelle son grand frère **형** et sa grande sœur **누나** ; une fille dit **오빠** et **언니**. Pour « avoir », on dit « il y a » : **있어요**, et le contraire **없어요**.
+E Dis combien vous êtes=명 ; Cite deux personnes de ta famille=아버지|어머니|엄마|아빠|동생|형|누나|오빠|언니 ; Dis ce que tu n'as pas=없어 ; Demande « As-tu un grand frère ? »=형이있|형있|오빠가있|오빠있
+# 17 | Décrire quelqu'un | Dire comment est une personne.
+A* 이 사람은 누구예요? | Qui est cette personne ?
+B* 제 여동생이에요. | C'est ma petite sœur.
+A 정말 귀여워요! | Elle est vraiment mignonne !
+B 올해 여덟 살이에요. | Elle a 8 ans cette année.
+A* 키가 커요? | Est-elle grande ?
+B* 아니요, 그런데 아주 빨리 달려요. | Non, mais elle court très vite.
+A 머리가 길어요. | Elle a les cheveux longs.
+M 귀여워요=mignon ; 머리=tête, cheveux ; 눈=œil, yeux ; 그런데=mais ; 키가 커요=grand (de taille) ; 키가 작아요=petit (de taille)
+H Deux consonnes en dessous : Quelques mots ont deux consonnes dans le carré du bas. Devant une consonne ou à la fin, une seule s'entend : **닭** se dit « tak », **값** se dit « kap ». Devant le rond muet, les deux s'entendent : **없어요** se dit « òp-ssò-yo ».
+X 닭=poule, poulet ; 값=prix ; 여덟=huit ; 없어요=il n'y a pas ; 읽어요=je lis
+D 닭=poule, poulet ; 값=prix ; 여덟=huit ; 없어요=il n'y a pas
+S Parler de quelqu'un : On n'utilise presque jamais « il » ou « elle » : **귀여워요** suffit pour « elle est mignonne ». Pour la taille, on dit « la taille est grande », **키가 커요** ; pour les cheveux, « la tête est longue », **머리가 길어요**.
+E Dis « C'est ma petite sœur » (ou une autre personne)=동생이에요|동생이예요|제… ; Dis son âge=살 ; Dis si elle est grande=키 ; Parle de ses cheveux ou de ses yeux=머리|눈
+# 18 | Les métiers des parents | Dire où et comment ils travaillent.
+A* 아버지는 무슨 일을 하세요? | Quel est le travail de ton père ?
+B* 우리 아버지는 엔지니어세요. | Mon père est ingénieur.
+A 어머니도 일하세요? | Ta mère travaille aussi ?
+B* 네, 은행에서 일하세요. | Oui, elle travaille dans une banque.
+A 바쁘세요? | Sont-ils occupés ?
+B 네, 매일 일곱 시에 나가세요. | Oui, ils partent tous les jours à 7 heures.
+A* 우리 아버지는 택시 기사세요. | Mon père est chauffeur de taxi.
+M 엔지니어=ingénieur ; 은행=banque ; 기사=chauffeur ; 간호사=infirmier ; 매일=tous les jours ; 요리사=cuisinier
+H La finale change devant m et n : Devant **ㄴ** ou **ㅁ**, les finales **ㅂ ㄷ ㄱ** passent par le nez : **ㅂ** se dit m, **ㄷ** se dit n, **ㄱ** se dit ng. C'est pourquoi **감사합니다** se dit « kam-sa-ham-ni-da ». On écrit toujours la lettre d'origine.
+X 합니다=je fais (très poli) ; 입니다=c'est (très poli) ; 작년=l'année dernière ; 한국말=le coréen parlé ; 십만=cent mille
+D 합니다=je fais (très poli) ; 입니다=c'est (très poli) ; 작년=l'année dernière ; 한국말=le coréen parlé
+S Respecter les absents : Quand tu parles de tes parents, le verbe prend la marque de respect **세** : **일해요** devient **일하세요**. Mais ne l'utilise jamais pour toi : « je travaille » reste **일해요**.
+E Dis le métier de ton père ou de ta mère=아버지는…|어머니는…|아빠는…|엄마는… ; Dis où il ou elle travaille=에서일 ; Dis s'il ou elle est occupé=바쁘|바빠 ; Demande « Quel est le travail de ton père ? »=무슨일
+# 19 | Les animaux de la maison | Compter avec le bon petit mot.
+A* 집에 동물이 있어요? | As-tu un animal chez toi ?
+B* 네, 고양이 한 마리가 있어요. | Oui, j'ai un chat.
+A 이름이 뭐예요? | Comment s'appelle-t-il ?
+B 이름은 나비예요. | Il s'appelle Nabi.
+A* 우리 할머니는 개가 두 마리 있어요. | Ma grand-mère a deux chiens.
+B* 개를 보고 싶어요! | J'aimerais voir les chiens !
+A 주말에 우리 집에 오세요. | Viens chez moi ce week-end.
+M 고양이=chat ; 강아지=petit chien, chiot ; 동물=animal ; 할아버지=grand-père ; 할머니=grand-mère ; 주말=week-end
+H Le ㅎ qui disparaît : Entre deux voyelles, le **ㅎ** du dessous ne se dit pas : **좋아요** se dit « tchô-a-yo ». Mais collé à **ㄱ ㄷ ㅂ ㅈ**, il les rend soufflés : **축하** se dit « tchou-ka », **좋다** se dit « tchô-ta ».
+X 좋아요=c'est bien ; 많이=beaucoup ; 축하=félicitations ; 싫어요=je n'aime pas ; 좋다=être bon
+D 좋아요=c'est bien ; 많이=beaucoup ; 축하=félicitations ; 싫어요=je n'aime pas
+S Les petits mots pour compter : Après le nombre, il faut un mot qui dit ce qu'on compte : **마리** pour les animaux, **명** pour les personnes, **개** pour les objets. L'ordre est nom, nombre, petit mot : **개 두 마리**, deux chiens. **나비**, « papillon », est un nom de chat très courant.
+E Dis si tu as un animal=있어|없어 ; Dis « deux chiens »=개두마리|두마리 ; Dis « Comment s'appelle-t-il ? »=이름이뭐 ; Invite pour le week-end=주말에
+# 20 | Bilan : parler de sa famille | Répondre à des questions sur tes proches.
+A* 가족사진 좀 보여 주세요. | Montre-moi une photo de ta famille.
+B 네, 우리 가족이에요. | Oui, voici ma famille.
+A 이분이 아버지세요? | C'est ton père ?
+B* 네, 우리 아버지는 요리를 좋아하세요. | Oui, mon père aime cuisiner.
+A 누구를 닮았어요? | À qui ressembles-tu ?
+B* 저는 어머니를 닮았어요. | Je ressemble à ma mère.
+A* 정말 행복한 가족이에요! | C'est une famille vraiment heureuse !
+M 사진=photo ; 가족=famille ; 요리=cuisine ; 행복=bonheur ; 부모님=parents ; 닮았어요=je ressemble
+H Lire sans l'alphabet latin : Tu connais maintenant toutes les lettres et les grandes règles de lecture. À partir du jour 21, la page cache l'écriture latine : essaie d'abord de lire le hangeul, et ne l'affiche que si tu es bloqué.
+X 가족=famille ; 할머니=grand-mère ; 고양이=chat ; 사진=photo ; 부모님=parents
+D 가족=famille ; 할머니=grand-mère ; 고양이=chat ; 사진=photo
+S Demander gentiment : Verbe plus **주세요** : « fais-le pour moi, s'il te plaît ». **보여 주세요**, montre-moi. Ajoute **좀** pour adoucir encore. Pour désigner quelqu'un avec respect, dis **이분** et non **이 사람**.
+C 가족이 몇[면] 명이에요? | Combien êtes-vous dans ta famille ? | 명 | Donne un nombre, puis 명
+C 동생이 있어요? | As-tu un petit frère ou une petite sœur ? | 있어|없어|네|아니 | Réponds 있어요 ou 없어요
+C 어머니는 무슨 일을 하세요? | Quel est le travail de ta mère ? | 세요|일|에서|예요|이에요 | Dis son métier ou son lieu de travail
+C 아버지는 키가 크세요? | Ton père est-il grand ? | 네|아니|크세|커|작 | Réponds oui ou non
+C 집에 동물이 있어요? | As-tu un animal chez toi ? | 있어|없어|네|아니 | Réponds, et dis lequel
+# 21 | Dire ce qu'on aime manger | Parler de tes goûts.
+A* 무슨 음식을 좋아해요? | Quel plat aimes-tu ?
+B* 저는 국수를 좋아해요. | J'aime les nouilles.
+A 생선도 좋아해요? | Aimes-tu aussi le poisson ?
+B* 아니요, 별로 안 좋아해요. | Non, pas trop.
+A 그럼 뭐 마시고 싶어요? | Et que veux-tu boire ?
+B* 저는 차를 제일 좋아해요. | Ce que je préfère, c'est le thé.
+A 저도요! | Moi aussi !
+M 국수=nouilles ; 밥=riz cuit, repas ; 과일=fruits ; 채소=légumes ; 닭고기[닥꼬기]=poulet ; 우유=lait
+H Où mettre les espaces ? : On sépare les mots, mais les petits mots de grammaire se collent au mot d'avant : **저는**, **국수를**, **집에**. Une espace mal placée peut changer le sens. En cas de doute, demande-toi si le petit mot peut vivre seul.
+X 국수=nouilles ; 과일=fruits ; 저는 밥을 먹어요=je mange du riz ; 음식=plat, nourriture
+D 국수=nouilles ; 과일=fruits ; 음식=plat, nourriture ; 밥을 먹어요=je mange du riz
+S Aimer et préférer : **좋아해요** veut dire « j'aime ». Ajoute **제일** (le plus) devant pour « je préfère ». **별로** annonce toujours une phrase négative : **별로 안 좋아해요**, je n'aime pas trop.
+E Dis ce que tu aimes manger=좋아해 ; Dis ce que tu n'aimes pas trop=안좋아|싫어|별로 ; Dis ta boisson préférée=제일좋아|차|우유|물|주스|커피|콜라 ; Demande « Quel plat aimes-tu ? »=무슨음식
+# 22 | J'ai faim ! | Proposer d'aller manger.
+A* 배고파요? | As-tu faim ?
+B* 네, 배고파요. 목도 말라요. | Oui, j'ai faim. Et soif aussi.
+A 밥[밤] 먹으러 가요. | Allons manger.
+B* 어디에서 먹을까요? | On mange où ?
+A 저 식당이 맛있어요[마시써요]. | Ce restaurant est bon.
+B* 좋아요, 빨리 가요! | D'accord, allons-y vite !
+A 오늘은 제가 살게요[살께요]. | Aujourd'hui, c'est moi qui invite.
+M 식당=restaurant ; 맛있어요[마시써요]=c'est bon ; 맛없어요[마덥써요]=ce n'est pas bon ; 아침=matin, petit déjeuner ; 점심=déjeuner ; 저녁=soir, dîner
+H 이 ou 가 ? : Le sujet porte **이** après une consonne, **가** après une voyelle : **물이**, **배가**. Même principe pour **은** et **는**, **을** et **를**. Regarde la dernière lettre du carré : y a-t-il un support en dessous ?
+X 식당=restaurant ; 물이 있어요=il y a de l'eau ; 배가 고파요=j'ai faim ; 점심=déjeuner
+D 식당=restaurant ; 점심=déjeuner ; 배고파요=j'ai faim ; 물이 있어요=il y a de l'eau
+S Proposer avec 까요 : **먹을까요?** : et si on mangeait ? La réponse la plus simple est **좋아요**. En Corée, on se demande souvent **밥 먹었어요?**, « as-tu mangé ? », juste pour prendre des nouvelles.
+E Demande « As-tu faim ? »=배고파 ; Dis que tu as soif=목말라|목도말라|목이말라 ; Demande où manger=어디에서먹|어디서먹 ; Dis « Allons-y vite »=빨리가|갑시다|가요
+# 23 | Commander au restaurant | Appeler le serveur et passer commande.
+B* 저기요! | S'il vous plaît !
+A 네, 뭐 드릴까요? | Oui, que désirez-vous ?
+B* 메뉴 좀 주세요. | La carte, s'il vous plaît.
+A 네, 여기 있어요. | Oui, voici.
+B* 비빔밥[비빔빱] 하나 주세요. | Un bibimbap, s'il vous plaît.
+A 음료수는요? | Et comme boisson ?
+B* 녹차 한 잔 주세요. | Un thé vert, s'il vous plaît.
+A 네, 잠깐만 기다리세요. | Très bien, un instant.
+M 메뉴=la carte ; 비빔밥[비빔빱]=riz mélangé aux légumes ; 불고기=bœuf mariné grillé ; 녹차=thé vert ; 한 잔=un verre, une tasse ; 한 그릇=un bol
+H Écrire ce qu'on n'entend pas : **비빔밥** s'écrit avec **ㅂ**, même si l'on entend un p tendu : on garde toujours l'écriture du mot d'origine, ici **밥**, le riz. Quand tu connais les mots courts, tu écris facilement les longs.
+X 비빔밥[비빔빱]=riz mélangé aux légumes ; 김밥=rouleau de riz ; 메뉴=la carte ; 녹차=thé vert
+D 김밥=rouleau de riz ; 메뉴=la carte ; 녹차=thé vert ; 주세요=s'il vous plaît, donnez-moi
+S La phrase magique : Le nom, le nombre, puis **주세요** : **비빔밥 하나 주세요**. Tu peux tout commander avec ça. Pour appeler le serveur, dis **저기요!** à voix haute : en Corée, ce n'est pas impoli.
+E Appelle le serveur=저기요|여기요 ; Demande la carte=메뉴 ; Commande un plat=하나주세요|밥|불고기|국수|주세요 ; Commande une boisson=차|물|잔|주스|콜라|커피
+# 24 | Le goût, l'addition | Donner ton avis et payer.
+A* 맛이 어때요? | C'est comment ?
+B* 아주 맛있어요[마시써요]! | C'est délicieux !
+A 안 매워요? | Ce n'est pas trop épicé ?
+B* 조금 매워요. 그런데 괜찮아요. | Un peu épicé. Mais ça va.
+A 더 드세요! | Reprenez-en !
+B* 아니요, 배불러요. 계산해 주세요. | Non, je n'ai plus faim. L'addition, s'il vous plaît.
+A 모두 만 오천 원이에요. | Ça fait 15 000 wons en tout.
+B 카드 돼요? | Vous prenez la carte ?
+M 맛=goût ; 매워요=c'est épicé ; 달아요=c'est sucré ; 짜요=c'est salé ; 배불러요=je n'ai plus faim ; 계산=addition
+H Les verbes en 요 : Le verbe garde sa racine et ajoute **아요** si sa dernière voyelle est **ㅏ** ou **ㅗ**, **어요** sinon : **살아요**, **먹어요**. Deux voyelles qui se touchent fusionnent : **가** et **아요** donnent **가요** ; **보** et **아요** donnent **봐요**.
+X 가요=je vais ; 봐요=je regarde ; 먹어요=je mange ; 매워요=c'est épicé ; 맛있어요[마시써요]=c'est bon
+D 가요=je vais ; 봐요=je regarde ; 먹어요=je mange ; 매워요=c'est épicé
+S Les prix en wons : On compte par paquets de dix mille : **만** vaut 10 000. **만 오천 원**, « dix mille cinq mille wons », fait 15 000. En Corée, on ne laisse pas de pourboire, et l'on paie souvent à la caisse près de la sortie.
+E Dis que c'est bon=맛있어 ; Dis que c'est un peu épicé=매워 ; Dis que tu n'as plus faim=배불러 ; Demande l'addition=계산
+# 25 | Bilan : au restaurant | Commander de l'arrivée à l'addition.
+A* 어서 오세요! 몇 분이세요? | Bienvenue ! Combien êtes-vous ?
+B* 두 명이에요. | Nous sommes deux.
+A 여기 앉으세요. 뭐 드시겠어요? | Asseyez-vous ici. Que prendrez-vous ?
+B* 불고기하고 김밥 주세요. | Du bulgogi et du gimbap, s'il vous plaît.
+A 네. 맛있게[마싣께] 드세요! | Bien. Bon appétit !
+B* 잘 먹겠습니다! | Merci pour ce repas ! (avant de manger)
+A 맛이 어때요? | C'est bon ?
+B 정말 맛있어요[마시써요]. 잘 먹었습니다! | Vraiment bon. Merci, j'ai bien mangé !
+M 만두=raviolis ; 김치=chou fermenté épicé ; 젓가락[저까락]=baguettes ; 숟가락[수까락]=cuillère ; 국=soupe ; 반찬=petits plats à partager
+H Deux couverts, deux lettres : **숟가락**, la cuillère, prend **ㄷ** ; **젓가락**, les baguettes, prend **ㅅ**. On entend pourtant la même chose. Même les Coréens doivent l'apprendre par cœur.
+X 만두=raviolis ; 김치=chou fermenté ; 젓가락[저까락]=baguettes ; 숟가락[수까락]=cuillère ; 불고기=bœuf grillé
+D 만두=raviolis ; 김치=chou fermenté ; 불고기=bœuf grillé ; 숟가락[수까락]=cuillère
+S Avant et après le repas : On dit **잘 먹겠습니다** (« je vais bien manger ») avant, **잘 먹었습니다** (« j'ai bien mangé ») après. On attend que la personne la plus âgée commence. Et on ne plante jamais ses baguettes debout dans le riz.
+C 어서 오세요! 몇 분이세요? | Bienvenue ! Combien êtes-vous ? | 명|혼자|사람 | Donne un nombre de personnes
+C 뭐 드시겠어요? | Que prendrez-vous ? | 주세요|먹 | Commande un plat
+C 음료수는요? | Et comme boisson ? | 주세요|물|차|커피|콜라|주스|괜찮 | Commande une boisson
+C 맛이 어때요? | C'est comment ? | 맛있|매워|좋아|달아|짜|맛없 | Donne ton avis
+C 더 드릴까요? | Je vous en ressers ? | 배불러|아니|네|주세요|괜찮 | Accepte ou refuse poliment
+# 26 | C'est combien ? | Demander un prix et réagir.
+B* 이거 얼마예요? | C'est combien, ça ?
+A 삼만 원이에요. | 30 000 wons.
+B* 너무 비싸요! | C'est trop cher !
+A 그럼 이거는 어때요? | Et celui-ci alors ?
+B* 이거는 싸요? | Celui-ci est bon marché ?
+A 네, 만 원이에요. | Oui, 10 000 wons.
+B* 좋아요. 이거 주세요. | D'accord. Je prends celui-ci.
+M 이거=ceci ; 그거=cela (près de toi) ; 저거=cela (là-bas) ; 얼마=combien (prix) ; 비싸요=c'est cher ; 싸요=c'est bon marché
+H Écrit long, dit court : À l'écrit soigné, « ceci » est **이것** ; à l'oral et dans les messages, **이거**. Même raccourci pour **것은**, qui devient **건**. Tu peux écrire **이거** à tes amis, et **이것** dans un devoir.
+X 이거=ceci ; 이것=ceci (écrit soigné) ; 비싸요=c'est cher ; 싸요=c'est bon marché ; 얼마예요=c'est combien ?
+D 이거=ceci ; 비싸요=c'est cher ; 싸요=c'est bon marché ; 얼마예요=c'est combien ?
+S Près de moi, près de toi, là-bas : **이** désigne ce qui est près de moi, **그** ce qui est près de toi, **저** ce qui est loin de nous deux. Ajoute **거** (chose) : **이거, 그거, 저거**.
+E Demande le prix=얼마 ; Dis que c'est trop cher=비싸 ; Demande si c'est bon marché=싸요 ; Dis « Je prends celui-ci »=이거주세요|이걸로|이거…주세요
+# 27 | Au marché | Négocier et choisir une quantité.
+B* 사과 얼마예요? | Combien coûtent les pommes ?
+A 세 개에 오천 원이에요. | 5 000 wons les trois.
+B* 좀 깎아 주세요. | Faites-moi un petit prix, s'il vous plaît.
+A 그럼 하나 더 드릴게요[드릴께요]. | Alors je vous en donne une de plus.
+B* 바나나도 있어요? | Avez-vous aussi des bananes ?
+A 네, 아주 달아요! | Oui, elles sont très sucrées !
+B* 사과 세 개하고 바나나 주세요. | Trois pommes et des bananes, s'il vous plaît.
+M 사과=pomme ; 바나나=banane ; 수박=pastèque ; 포도=raisin ; 딸기=fraise ; 시장=marché
+H Écrire les quantités : On écrit une espace entre le nombre et le petit mot : **사과 세 개**. Avec un chiffre, on peut les coller : **사과 3개**. À l'oral, c'est pareil : **세 개**.
+X 시장=marché ; 수박=pastèque ; 바나나=banane ; 사과 세 개=trois pommes
+D 시장=marché ; 수박=pastèque ; 바나나=banane ; 사과 세 개=trois pommes
+S Un de plus : Au marché, on ne baisse pas toujours le prix, mais on ajoute souvent quelque chose : c'est le **덤**, le petit plus offert. **깎아 주세요** s'emploie au marché, pas dans les grands magasins.
+E Demande le prix des pommes=사과얼마|사과…얼마 ; Demande une baisse=깎아 ; Dis « trois pommes »=사과세개|세개 ; Ajoute des bananes=바나나
+# 28 | Acheter un vêtement | Parler des couleurs et des tailles.
+A 뭐 찾으세요? | Que cherchez-vous ?
+B* 옷을 사고 싶어요. | Je voudrais acheter un vêtement.
+A 무슨 색을 좋아하세요? | Quelle couleur aimez-vous ?
+B* 파란색을 좋아해요. | J'aime le bleu.
+A 이거는 어때요? | Que dites-vous de celui-ci ?
+B* 조금 커요. 작은 거 있어요? | Un peu grand. Vous avez plus petit ?
+A 네, 입어 보세요. | Oui, essayez-le.
+B* 딱 맞아요! 이거 주세요. | Il me va parfaitement ! Je le prends.
+M 옷=vêtement ; 색=couleur ; 파란색=bleu ; 빨간색=rouge ; 검은색=noir ; 하얀색=blanc ; 바지=pantalon
+H Quand la deuxième consonne durcit : Après une finale **ㄱ ㄷ ㅂ**, la consonne suivante devient tendue : **학교** se dit « hak-kyo », **식당** se dit « chik-tang ». On n'écrit jamais ce durcissement : **학교**, pas « 학꾜 ».
+X 옷=vêtement ; 파란색=bleu ; 빨간색=rouge ; 검은색=noir ; 학교=école
+D 바지=pantalon ; 파란색=bleu ; 빨간색=rouge ; 검은색=noir
+S Avoir envie de : Racine du verbe plus **고 싶어요** : **사고 싶어요**, je voudrais acheter ; **먹고 싶어요**, j'ai envie de manger. Pour essayer, verbe plus **어 보세요** : **입어 보세요**, essayez (un vêtement).
+E Dis ce que tu veux acheter=사고싶어 ; Dis ta couleur préférée=색 ; Demande plus petit ou plus grand=작은거|큰거|작은|큰 ; Dis que ça te va=맞아
+# 29 | Chaussures et réductions | Les nombres au-dessus de 100.
+B* 저기요, 운동화 있어요? | Excusez-moi, avez-vous des baskets ?
+A 네, 사이즈가 어떻게 되세요? | Oui, quelle est votre pointure ?
+B* 이백칠십이에요. | Du 270 (270 mm, soit du 42).
+A 이거는 팔만 원이에요. | Celles-ci sont à 80 000 wons.
+B* 할인돼요? | Vous faites une réduction ?
+A 네, 오늘은 이십 퍼센트 할인이에요. | Oui, aujourd'hui, 20 % de réduction.
+B* 카드로 할게요[할께요]. | Je paie par carte.
+A 네, 감사합니다. | Très bien, merci.
+M 운동화=baskets ; 신발=chaussures ; 백=cent ; 천=mille ; 만=dix mille ; 할인=réduction ; 카드=carte
+H Les mots venus de l'anglais : Beaucoup de mots modernes sont de l'anglais écrit en hangeul : **카드** (card), **사이즈** (size), **퍼센트** (percent), **티셔츠** (T-shirt). Lis-les à voix haute, lentement : tu les devineras souvent.
+X 신발=chaussures ; 운동화=baskets ; 카드=carte ; 티셔츠=T-shirt ; 할인=réduction
+D 신발=chaussures ; 운동화=baskets ; 카드=carte ; 티셔츠=T-shirt
+S Les grands nombres : **백** cent, **천** mille, **만** dix mille. 80 000 se dit **팔만**, « huit dix-mille ». La pointure est la longueur du pied en millimètres : 270 correspond à peu près au 42 français.
+E Aborde le vendeur=저기요|여기요 ; Demande s'il y a des baskets=운동화|신발 ; Demande une réduction=할인 ; Dis que tu paies par carte=카드
+# 30 | Bilan : acheter un cadeau | Mener un achat complet.
+A 어서 오세요! | Bienvenue !
+B* 선물을 사고 싶어요. | Je voudrais acheter un cadeau.
+A 누구한테 줄 거예요[꺼예요]? | C'est pour qui ?
+B* 어머니한테 줄 거예요[꺼예요]. | Pour ma mère.
+A 이 목도리가 예뻐요. | Cette écharpe est jolie.
+B* 얼마예요? 빨간색도 있어요? | Combien coûte-t-elle ? Vous l'avez aussi en rouge ?
+A 네, 이만 원이에요. | Oui, 20 000 wons.
+B* 좋아요. 빨간색으로 주세요. | Très bien, je prends la rouge.
+M 선물=cadeau ; 목도리=écharpe ; 가게=magasin ; 백화점=grand magasin ; 편의점=supérette ; 한테=à (quelqu'un)
+H Un mot, ses morceaux : **편의점** se lit « pyò-ni-djòm ». **점** veut dire boutique : tu le retrouves dans **백화점**, « boutique aux cent marchandises », et **서점**, librairie. Reconnaître les morceaux aide à écrire.
+X 목도리=écharpe ; 가게=magasin ; 백화점=grand magasin ; 서점=librairie ; 선물=cadeau
+D 목도리=écharpe ; 서점=librairie ; 백화점=grand magasin ; 편의점=supérette
+S Offrir à quelqu'un : **한테** se colle à la personne : **어머니한테**, à ma mère. On tend et on reçoit un cadeau à deux mains, en signe de respect. Celui qui le reçoit demande souvent la permission avant de l'ouvrir.
+C 안녕하세요! 뭐 찾으세요? | Bonjour ! Que cherchez-vous ? | 싶어|주세요|찾|있어 | Dis ce que tu cherches
+C 무슨 색을 좋아하세요? | Quelle couleur aimez-vous ? | 색|파란|빨간|검은|하얀 | Donne une couleur
+C 이거는 오만 원이에요. 괜찮아요? | Celui-ci est à 50 000 wons, ça va ? | 비싸|싸|괜찮|좋아|깎아|네 | Accepte ou négocie
+C 몇 개 드릴까요? | Combien en voulez-vous ? | 개|하나|둘|셋 | Donne une quantité
+C 더 필요한 거 있으세요? | Désirez-vous autre chose ? | 아니|없어|네|괜찮|주세요 | Termine poliment
+# 31 | Quelle heure est-il ? | Dire l'heure et presser quelqu'un.
+A* 지금 몇 시예요? | Quelle heure est-il ?
+B* 지금 여덟 시 반이에요. | Il est 8 heures et demie.
+A 영화가 몇 시에 시작해요? | À quelle heure commence le film ?
+B* 아홉 시 십 분에 시작해요. | Il commence à 9 h 10.
+A 아직 시간이 있어요. | Nous avons encore le temps.
+B* 빨리 가요! | Allons-y vite !
+A 걱정하지 마세요! | Ne t'inquiète pas !
+M 지금=maintenant ; 시간=temps, heure (durée) ; 시작=début ; 두 시=2 heures ; 아홉 시 반=9 heures et demie ; 걱정=inquiétude
+H Écrire l'heure : L'heure prend les nombres coréens, les minutes les nombres chinois : **아홉 시 십 분**. En chiffres, on colle tout : **9시 10분**. Écris bien **한, 두, 세, 네** devant **시**, jamais 하나, 둘.
+X 지금=maintenant ; 시간=temps ; 두 시=2 heures ; 세 시 반=3 heures et demie
+D 지금=maintenant ; 시간=temps ; 두 시=2 heures ; 세 시 반=3 heures et demie
+S Ne fais pas ça : Racine du verbe plus **지 마세요** : **걱정하지 마세요**, ne vous inquiétez pas ; **가지 마세요**, ne partez pas. La demie se dit **반**. Et **에** marque aussi le moment : **아홉 시에**, à 9 heures.
+E Demande l'heure=몇시 ; Dis qu'il est 8 heures et demie=여덟시반 ; Dis « 2 heures »=두시 ; Dis « Allons-y vite »=빨리가
+# 32 | Ma matinée | Raconter tes habitudes dans l'ordre.
+A* 보통 몇 시에 일어나요? | À quelle heure te lèves-tu d'habitude ?
+B* 여섯 시 반에 일어나요. | Je me lève à 6 heures et demie.
+A 그다음에는요? | Et ensuite ?
+B 세수하고 아침을 먹어요. 그리고 이를 닦아요. | Je me lave le visage et je déjeune. Puis je me brosse les dents.
+A* 학교에 몇 시에 가요? | À quelle heure vas-tu à l'école ?
+B* 일곱 시 반에 가요. | J'y vais à 7 heures et demie.
+A 정말 일찍 일어나요! | Tu te lèves vraiment tôt !
+M 일어나요=je me lève ; 이를 닦아요=je me brosse les dents ; 세수해요=je me lave le visage ; 샤워해요=je me douche ; 자요=je dors ; 그리고=et, puis
+H Le ㅡ qui s'efface : Si la racine finit par **ㅡ**, cette voyelle disparaît devant **아요** ou **어요** : **쓰다** donne **써요**, j'écris ; **바쁘다** donne **바빠요**, je suis occupé ; **크다** donne **커요**, c'est grand.
+X 써요=j'écris ; 아침=matin ; 일어나요=je me lève ; 자요=je dors ; 닦아요=je brosse
+D 써요=j'écris ; 아침=matin ; 자요=je dors ; 일어나요=je me lève
+S Enchaîner les actions : Racine plus **고** relie deux actions : **세수하고 아침을 먹어요**, je me lave et je déjeune. Le moment vient tôt dans la phrase, le verbe toujours à la fin : **여섯 시 반에 일어나요**.
+E Dis à quelle heure tu te lèves=시에일어나|반에일어나|일어나 ; Dis « Ensuite… » ou « Et… »=그다음|그리고 ; Dis que tu prends ton petit déjeuner=아침을먹|아침먹 ; Dis à quelle heure tu vas à l'école ou au travail=학교에가|에가요|출근
+# 33 | Les cours de la journée | Parler du matin, de l'après-midi et du soir.
+A* 오늘 무슨 수업이 있어요? | Quels cours as-tu aujourd'hui ?
+B* 오전에 수학하고 영어가 있어요. | Le matin, j'ai maths et anglais.
+A 오후에는요? | Et l'après-midi ?
+B 오후에는 체육이 있어요. | L'après-midi, j'ai sport.
+A* 수업이 몇 시에 끝나요? | À quelle heure finissent les cours ?
+B* 다섯 시에 끝나요. | Ils finissent à 5 heures.
+A 저녁에는 뭐 해요? | Que fais-tu le soir ?
+B 저녁에는 숙제를 해요. | Le soir, je fais mes devoirs.
+M 오전=matinée ; 오후=après-midi ; 수학=mathématiques ; 체육=sport (cours) ; 숙제=devoirs ; 끝나요=ça finit
+H La famille de 학 : **학** veut dire « étude ». On le retrouve dans **학교** (école), **학생** (élève), **수학** (mathématiques), **대학교** (université), **과학** (sciences). Apprends le morceau, tu sauras écrire toute la famille.
+X 수학=mathématiques ; 과학=sciences ; 오전=matinée ; 오후=après-midi ; 숙제=devoirs
+D 수학=mathématiques ; 과학=sciences ; 오후=après-midi ; 숙제=devoirs
+S Et, avec : **하고** relie deux noms : **수학하고 영어**, maths et anglais. **오** est midi : **오전**, avant midi ; **오후**, après midi. On les place devant l'heure : **오후 세 시**, 15 heures.
+E Cite deux cours=수학|영어|프랑스어|과학|체육|역사|한국어 ; Dis à quel moment=오전|오후 ; Dis à quelle heure tu finis=끝나 ; Dis ce que tu fais le soir=저녁
+# 34 | Prendre rendez-vous | Proposer un jour, une heure et un lieu.
+A* 주말에 시간 있어요? | Es-tu libre ce week-end ?
+B* 토요일은 바빠요. 일요일은 괜찮아요. | Samedi je suis occupé. Dimanche, ça va.
+A 우리 영화 볼까요? | Et si on allait voir un film ?
+B* 좋아요! 몇 시에 만날까요? | D'accord ! On se retrouve à quelle heure ?
+A 오후 세 시 어때요? | À 3 heures de l'après-midi, ça te va ?
+B 좋아요. 어디에서 만나요? | Ça va. On se voit où ?
+A* 영화관 앞에서 만나요. | On se retrouve devant le cinéma.
+M 만나요=on se retrouve ; 영화=film ; 영화관=cinéma ; 앞=devant ; 토요일=samedi ; 약속=rendez-vous, promesse
+H Les sept jours : **월** lune, **화** feu, **수** eau, **목** arbre, **금** or, **토** terre, **일** soleil, puis **요일**. Écris-les dans l'ordre : c'est un très bon exercice, car tu répètes **요일** sept fois.
+X 토요일=samedi ; 영화관=cinéma ; 주말=week-end ; 만나요=on se retrouve ; 약속=rendez-vous
+D 주말=week-end ; 토요일=samedi ; 영화관=cinéma ; 약속=rendez-vous
+S 어때요 ? : Placé après un nom, **어때요?** demande l'avis de l'autre : **세 시 어때요?**, 3 heures, ça te va ? Un rendez-vous complet suit l'ordre jour, heure, lieu, puis le verbe : **일요일 세 시에 영화관 앞에서 만나요**.
+E Demande si l'autre est libre=시간있|시간이있 ; Propose un film=영화 ; Propose une heure=시 ; Propose un lieu=에서만나|앞에서
+# 35 | Bilan : raconter sa journée | Décrire une journée entière.
+A 하루를 어떻게 보내요? | Comment se passe ta journée ?
+B 아침 일곱 시에 일어나요. | Je me lève à 7 heures du matin.
+B* 수업은 여덟 시에 시작하고 네 시에 끝나요. | Les cours commencent à 8 heures et finissent à 4 heures.
+A* 밤 몇 시에 자요? | À quelle heure te couches-tu le soir ?
+B* 열 시 반에 자요. | Je me couche à 10 heures et demie.
+A 매일 한국어를 공부해요? | Étudies-tu le coréen tous les jours ?
+B* 네, 매일 삼십 분 공부해요! | Oui, 30 minutes par jour !
+A 정말 대단해요! | C'est vraiment impressionnant !
+M 하루=une journée ; 분=minute ; 시간=heure (durée) ; 일찍=tôt ; 늦게[늗께]=tard ; 공부해요=j'étudie
+H Un journal en trois lignes : Écris chaque soir une ligne avec l'heure et un verbe : **일곱 시에 일어나요.** La phrase se termine par un point, comme en français, et l'on ne met pas de majuscule : le hangeul n'en a pas.
+X 하루=une journée ; 매일=tous les jours ; 저녁=soir ; 수업=cours ; 공부해요=j'étudie
+D 하루=une journée ; 매일=tous les jours ; 저녁=soir ; 공부해요=j'étudie
+S 시 ou 시간 ? : **시** donne l'heure de l'horloge, **시간** compte des heures : **세 시**, 3 heures pile ; **세 시간**, pendant trois heures. Pour les minutes, le même mot **분** sert aux deux.
+C 지금 몇 시예요? | Quelle heure est-il ? | 시 | Donne l'heure
+C 보통 몇 시에 일어나요? | À quelle heure te lèves-tu d'habitude ? | 시|일어나 | Donne une heure
+C 오늘 무슨 수업이 있어요? | Quels cours as-tu aujourd'hui ? | 있어|없어|수업 | Cite un cours, ou dis que tu n'en as pas
+C 저녁에는 뭐 해요? | Que fais-tu le soir ? | 해요|봐요|먹|숙제|자요|요 | Dis une ou deux actions
+C 주말에 시간 있어요? | Es-tu libre ce week-end ? | 있어|없어|바빠|괜찮|네|아니 | Accepte ou refuse
+# 36 | Demander son chemin | Trouver le métro à pied.
+B* 저기요, 지하철역[지하철력]이 어디예요? | Excusez-moi, où est la station de métro ?
+A 저기 앞에 있어요. 안 멀어요. | Elle est là, devant. Ce n'est pas loin.
+B* 어떻게 가요? | Comment y va-t-on ?
+A 쭉 가세요. 그리고 왼쪽으로 가세요. | Allez tout droit. Puis à gauche.
+B* 얼마나 걸려요? | Ça prend combien de temps ?
+A 걸어서 오 분 걸려요. | Cinq minutes à pied.
+B* 정말 감사합니다! | Merci beaucoup !
+M 지하철역[지하철력]=station de métro ; 앞=devant ; 뒤=derrière ; 왼쪽=à gauche ; 오른쪽=à droite ; 쭉=tout droit
+H Lire les panneaux : Les panneaux donnent des noms sans grammaire : **서울역**, gare de Séoul ; **출구**, sortie ; **입구**, entrée. **역** veut dire gare ou station : quand tu le vois à la fin d'un mot, tu as trouvé ton métro.
+X 왼쪽=à gauche ; 오른쪽=à droite ; 출구=sortie ; 입구=entrée ; 역=gare, station
+D 왼쪽=à gauche ; 오른쪽=à droite ; 출구=sortie ; 역=gare, station
+S Aller vers : **으로** ou **로** indique la direction : **왼쪽으로 가세요**, allez à gauche. Pour situer une chose, le repère vient d'abord : **은행 앞에**, « banque devant », devant la banque.
+E Aborde un passant=저기요 ; Demande où est le métro=지하철 ; Dis « tout droit »=쭉|똑바로 ; Dis « à gauche » ou « à droite »=왼쪽|오른쪽
+# 37 | Les transports | Dire comment tu te déplaces.
+A* 학교에 어떻게 가요? | Comment vas-tu à l'école ?
+B* 버스를 타고 가요. | J'y vais en bus.
+A 얼마나 걸려요? | Combien de temps faut-il ?
+B* 이십 분쯤 걸려요. | Environ 20 minutes.
+A 저는 자전거를 타고 가요. | Moi, j'y vais à vélo.
+B* 자전거는 정말 편해요. | Le vélo, c'est vraiment pratique.
+M 버스=bus ; 자전거=vélo ; 지하철=métro ; 택시=taxi ; 비행기=avion ; 기차=train ; 편해요=c'est pratique
+H ㅓ ou ㅗ ? : Dans **자전거** et **버스**, c'est **ㅓ**, bouche ouverte ; dans **도로** (route), c'est **ㅗ**, lèvres rondes. À la dictée, regarde la bouche de celui qui parle : si les lèvres avancent, écris **ㅗ**.
+X 자전거=vélo ; 비행기=avion ; 택시=taxi ; 지하철=métro ; 도로=route
+D 자전거=vélo ; 비행기=avion ; 택시=taxi ; 지하철=métro
+S Monter dans : **타요** veut dire monter dans un véhicule ou sur un vélo : **버스를 타고 가요**, « bus monter et aller ». À pied se dit **걸어서 가요**. **쯤** après une durée veut dire « environ ».
+E Dis comment tu vas à l'école ou au travail=타고|걸어서|버스|지하철 ; Dis combien de temps il faut=걸려|분 ; Demande « Comment y vas-tu ? »=어떻게가 ; Dis que c'est pratique=편해|편리
+# 38 | En taxi | Donner une destination et demander l'arrêt.
+A 안녕하세요! 어디로 가세요? | Bonjour ! Où allez-vous ?
+B* 서울역[서울력]으로 가 주세요. | À la gare de Séoul, s'il vous plaît.
+A 기차가 몇 시예요? | Votre train est à quelle heure ?
+B* 네 시예요. 조금 빨리 가 주세요. | À 4 heures. Un peu plus vite, s'il vous plaît.
+A 걱정하지 마세요! | Ne vous inquiétez pas !
+B* 여기에서 세워 주세요. | Arrêtez-vous ici, s'il vous plaît.
+A 네, 만 이천 원이에요. | Voilà, 12 000 wons.
+B* 여기 있어요. 감사합니다! | Tenez. Merci !
+M 기차역[기차역]=gare ; 공항=aéroport ; 빨리=vite ; 천천히=lentement ; 여기=ici ; 저기=là-bas
+H Bien placer trois lettres larges : Dans **공** ou **총**, tout s'empile : consonne, voyelle, finale. Fais chaque étage plat, un tiers de la hauteur chacun, sinon le carré déborde. Le secret d'une belle écriture coréenne : des carrés de même taille.
+X 공항=aéroport ; 빨리=vite ; 천천히=lentement ; 저기=là-bas ; 기차역[기차역]=gare
+D 공항=aéroport ; 빨리=vite ; 저기=là-bas ; 천천히=lentement
+S Demander un service : Verbe plus **아 주세요** ou **어 주세요** : **세워 주세요**, arrêtez-vous pour moi ; **가 주세요**, conduisez-moi. C'est la même construction que **보여 주세요**, montrez-moi.
+E Donne ta destination=으로가|로가 ; Demande d'aller un peu plus vite=빨리 ; Demande l'arrêt ici=세워 ; Tends l'argent et remercie=여기있|감사|고마
+# 39 | À la gare | Acheter un billet de train.
+B* 부산 가는 표 한 장 주세요. | Un billet pour Busan, s'il vous plaît.
+A 언제 가세요? | Quand partez-vous ?
+B* 내일 오전에 가요. | Je pars demain matin.
+A 아홉 시 기차 괜찮으세요? | Le train de 9 heures vous convient ?
+B* 네, 좋아요. 몇 시간 걸려요? | Oui, très bien. Combien d'heures dure le trajet ?
+A 두 시간 반 걸려요. | Deux heures et demie.
+B* 몇 번 승강장이에요? | C'est sur quel quai ?
+A 삼 번 승강장이에요. | Quai numéro 3.
+M 표=billet ; 승강장=quai ; 시간=heure (durée) ; 여권[여꿘]=passeport ; 짐=bagages ; 호텔=hôtel
+H Le ㅇ deux fois : Dans **승강장**, chaque carré finit par **ㅇ**, dit « ng ». Dans **오이**, il est en haut et muet. Même dessin, deux rôles : tout dépend de sa place. Trace-le toujours en un seul rond, en partant du haut, vers la gauche.
+X 표=billet ; 짐=bagages ; 호텔=hôtel ; 여권[여꿘]=passeport ; 승강장=quai
+D 표=billet ; 짐=bagages ; 호텔=hôtel ; 여권[여꿘]=passeport
+S Une description avant le nom : Ce qui décrit vient toujours avant : **부산 가는 표**, « Busan allant billet ». Les objets plats se comptent avec **장** : un billet, une photo, une feuille. **번** sert pour les numéros.
+E Demande un billet=표 ; Dis pour quel jour=내일|오늘|요일 ; Demande la durée=몇시간|얼마나걸 ; Demande le quai=승강장|몇번
+# 40 | Bilan : je suis perdu | Te faire aider et répondre en route.
+B* 저기요, 길을 잃었어요. | Excusez-moi, je suis perdu.
+A 어디에 가세요? | Où allez-vous ?
+B* 한국 호텔에 가고 싶어요. | Je voudrais aller à l'hôtel Hanguk.
+A 호텔은 은행 옆에 있어요. | L'hôtel est à côté de la banque.
+B* 여기에서 멀어요? | C'est loin d'ici ?
+A 아니요, 걸어서 십 분 걸려요. | Non, dix minutes à pied.
+B* 좀 도와주세요. | Aidez-moi, s'il vous plaît.
+A 네, 저를 따라오세요! | Oui, suivez-moi !
+M 길=chemin, rue ; 옆=à côté ; 건너편=en face ; 걸어서=à pied ; 멀어요=c'est loin ; 가까워요=c'est près
+H Une adresse coréenne : Une adresse va du plus grand au plus petit : ville, arrondissement (**구**), rue (**길** ou **로**), numéro. C'est l'inverse de la France. Entraîne-toi à lire : **서울 종로구**.
+X 길=chemin, rue ; 옆=à côté ; 은행=banque ; 멀어요=c'est loin ; 도와주세요=aidez-moi
+D 길=chemin, rue ; 옆=à côté ; 은행=banque ; 도와주세요=aidez-moi
+S Les mots de position : Le repère, le mot de position, puis **에** : **은행 옆에**, à côté de la banque ; **학교 뒤에**, derrière l'école ; **집 안에**, dans la maison. Deux mots à retenir par paires : **멀어요** et **가까워요**.
+C 안녕하세요! 어디에 가세요? | Bonjour ! Où allez-vous ? | 에|가 | Donne une destination
+C 학교에 어떻게 가요? | Comment vas-tu à l'école ? | 타고|걸어|버스|지하철|기차|자전거|차 | Donne un moyen de transport
+C 얼마나 걸려요? | Combien de temps faut-il ? | 분|시간 | Donne une durée
+C 기차 타는 거 좋아해요? | Aimes-tu prendre le train ? | 좋아|네|아니|싫어 | Réponds oui ou non
+C 기차역[기차역]이 멀어요? | La gare est-elle loin ? | 멀|가까|네|아니 | Dis si c'est loin
+# 41 | Les loisirs | Parler de ce que tu fais souvent.
+A* 취미가 뭐예요? | Quels sont tes loisirs ?
+B* 저는 축구를 좋아해요. | J'aime le football.
+A 축구를 자주 해요? | Tu joues souvent ?
+B* 일주일[일쭈일]에 두 번 해요. | Je joue deux fois par semaine.
+A 저는 음악을 자주 들어요. | Moi, j'écoute souvent de la musique.
+B* 저도 음악을 좋아해요! | Moi aussi, j'aime la musique !
+M 취미=loisir ; 축구=football ; 음악=musique ; 수영=natation ; 책을 읽어요=je lis (un livre) ; 그림을 그려요=je dessine ; 자주=souvent
+H Un ㄷ qui devient ㄹ : Quelques verbes changent de lettre devant une voyelle : **듣다** (écouter) donne **들어요** ; **걷다** (marcher) donne **걸어요**. Mais **받다** (recevoir) reste régulier : **받아요**. Il y en a peu, apprends-les un par un.
+X 취미=loisir ; 축구=football ; 수영=natation ; 들어요=j'écoute ; 읽어요=je lis
+D 취미=loisir ; 축구=football ; 수영=natation ; 들어요=j'écoute
+S Combien de fois ? : La période avec **에**, puis le nombre et **번** (fois) : **일주일에 두 번**, deux fois par semaine ; **하루에 한 번**, une fois par jour. Pour un sport, le verbe est simplement **해요** : **축구를 해요**.
+E Dis ton loisir=좋아해|취미 ; Dis à quelle fréquence=자주|매일|번|가끔 ; Demande « Quels sont tes loisirs ? »=취미가뭐|취미 ; Dis « Moi aussi »=저도
+# 42 | Dire ce qu'on a envie de faire | Exprimer un souhait et un projet.
+A* 뭐 하고 싶어요? | Qu'as-tu envie de faire ?
+B* 바다에 가고 싶어요. | J'ai envie d'aller à la mer.
+A 오늘 날씨가 좋아요. | Il fait beau aujourd'hui.
+B* 수영하고 싶어요. 수진 씨는요? | J'ai envie de nager. Et toi, Sujin ?
+A 저는 수영하기 싫어요. 자고 싶어요. | Moi, je n'ai pas envie de nager. J'ai envie de dormir.
+B 그럼 같이 가요! | Alors, allons-y ensemble !
+A* 좋아요. 책을 가져갈게요[가져갈께요]. | D'accord. J'emporterai un livre.
+M 바다=mer ; 날씨=temps, météo ; 비가 와요=il pleut ; 눈이 와요=il neige ; 여행=voyage ; 가져가요=j'emporte
+H Écrire 고 싶어요 : Il faut une espace : **가고 싶어요**. Et **싶** prend un **ㅍ** en dessous, qu'on entend dès que la syllabe suivante commence par le rond muet : « chi-pò-yo ». C'est une des phrases les plus utiles à savoir écrire.
+X 바다=mer ; 날씨=temps, météo ; 여행=voyage ; 가고 싶어요=j'ai envie d'y aller
+D 날씨=temps, météo ; 여행=voyage ; 자고 싶어요=j'ai envie de dormir ; 가고 싶어요=j'ai envie d'y aller
+S Envie ou projet ? : **고 싶어요** exprime une envie : **가고 싶어요**, j'ai envie d'y aller. **ㄹ 거예요** annonce un projet : **갈 거예요**, je vais y aller. **ㄹ게요** est une promesse faite à l'autre : **갈게요**, j'y vais, d'accord.
+E Dis où tu as envie d'aller=가고싶어 ; Dis ce que tu n'as pas envie de faire=싫어|안하고싶|고싶지않 ; Parle du temps=날씨|비가|눈이 ; Propose d'y aller ensemble=같이
+# 43 | Savoir, pouvoir | Dire ce qu'on sait faire, et demander la permission.
+A* 수영할 수[쑤] 있어요? | Sais-tu nager ?
+B* 네, 수영을 아주 잘해요. | Oui, je nage très bien.
+A* 저한테 가르쳐 줄 수[쑤] 있어요? | Peux-tu m'apprendre ?
+B* 물론이에요! | Bien sûr !
+A 여기에서 수영해도 돼요? | A-t-on le droit de nager ici ?
+B 아니요, 안 돼요. 물이 너무 차가워요. | Non. L'eau est trop froide.
+M 운전해요=je conduis ; 노래해요=je chante ; 춤을 춰요=je danse ; 추워요=il fait froid ; 더워요=il fait chaud ; 물론=bien sûr
+H Le ㅂ qui devient « ou » : Beaucoup d'adjectifs en **ㅂ** changent devant une voyelle : **춥다** donne **추워요**, il fait froid ; **덥다** donne **더워요** ; **맵다** donne **매워요** ; **어렵다** donne **어려워요**. L'écriture suit le son.
+X 추워요=il fait froid ; 더워요=il fait chaud ; 노래=chanson ; 물론=bien sûr ; 춤=danse
+D 추워요=il fait froid ; 더워요=il fait chaud ; 물론=bien sûr ; 춤=danse
+S Pouvoir, ne pas pouvoir, avoir le droit : **ㄹ 수 있어요** : je peux, je sais. **못** devant le verbe : je n'y arrive pas, **못 가요**. **아도 돼요** ou **어도 돼요** : c'est permis. Pour refuser une permission, dis **안 돼요**.
+E Dis ce que tu sais faire=할수있|수있|잘해 ; Dis ce que tu ne sais pas faire=못|수없 ; Demande si l'autre peut t'apprendre=가르쳐 ; Demande si c'est permis=도돼|돼요
+# 44 | Donner son avis | Comparer deux choses.
+A* 이 책 어때요? | Que penses-tu de ce livre ?
+B* 아주 재미있어요. | Il est très intéressant.
+A 영화도 재미있어요? | Le film est bien aussi ?
+B* 책이 영화보다 더 재미있어요. | Le livre est mieux que le film.
+A 저는 한국어가 어려워요. | Moi, je trouve le coréen difficile.
+B* 저는 쉬워요! | Moi, je le trouve facile !
+M 재미있어요=c'est intéressant ; 재미없어요=c'est ennuyeux ; 어려워요=c'est difficile ; 쉬워요=c'est facile ; 더=plus ; 생각=pensée, avis
+H ㅐ ou ㅔ ? L'oreille ne suffit pas : **재미** s'écrit avec **ㅐ**, **제일** avec **ㅔ**. Quelques repères : **내** (mon, ma) et **네** (ton, ta) ne s'écrivent pas pareil et se disent presque pareil. À l'oral, beaucoup disent « ni » pour **네**.
+X 재미있어요=c'est intéressant ; 책=livre ; 어려워요=c'est difficile ; 쉬워요=c'est facile ; 생각=pensée, avis
+D 생각=pensée, avis ; 쉬워요=c'est facile ; 어려워요=c'est difficile ; 재미있어요=c'est intéressant
+S Comparer avec 보다 : **A가 B보다 더** et l'adjectif : **책이 영화보다 더 재미있어요**, « livre film-que plus intéressant ». **보다** se colle à ce qui sert de comparaison. Pour dire « je pense que », tu peux ajouter **제 생각에는** au début.
+E Donne ton avis=재미|좋아|생각|어려|쉬워 ; Dis que c'est intéressant=재미있 ; Compare deux choses=보다 ; Dis si le coréen est difficile=어려|쉬워
+# 45 | Bilan : inviter un ami | Proposer, accepter, fixer une sortie.
+A 내일 뭐 하고 싶어요? | Qu'as-tu envie de faire demain ?
+B* 농구하고 싶어요. | J'ai envie de jouer au basket.
+A 저는 농구를 못해요. | Je ne sais pas jouer au basket.
+B* 괜찮아요. 제가 가르쳐 줄게요[줄께요]. | Ce n'est pas grave. Je vais t'apprendre.
+A* 좋아요! 몇 시에 만날까요? | Super ! On se retrouve à quelle heure ?
+B 오후 두 시 어때요? | À 2 heures de l'après-midi, ça te va ?
+A* 네, 공원에서 만나요! | Oui, on se retrouve au parc !
+M 농구=basket ; 게임=jeu ; 공원=parc ; 운동=sport ; 같이=ensemble ; 약속해요=c'est promis
+H Le cas de 같이 : **ㅌ** devant **이** se dit « tch » : **같이**, ensemble, se dit « ka-tchi ». De même, **ㄷ** devant **이** se dit « dj » : **굳이** se dit « kou-dji ». L'écriture garde la lettre d'origine.
+X 같이=ensemble ; 농구=basket ; 공원=parc ; 운동=sport ; 내일 만나요=on se voit demain
+D 같이=ensemble ; 농구=basket ; 공원=parc ; 내일 만나요=on se voit demain
+S Promis ! : Pour confirmer, on dit **약속해요**, et l'on croise parfois les petits doigts. **제가 할게요**, « je m'en occupe », est la façon la plus gentille de proposer ton aide.
+C 취미가 뭐예요? | Quels sont tes loisirs ? | 좋아|취미|해요|예요|이에요 | Cite un loisir
+C 수영할 수[쑤] 있어요? | Sais-tu nager ? | 있어|없어|못|네|아니|잘 | Réponds oui ou non
+C 주말에 뭐 하고 싶어요? | Qu'as-tu envie de faire ce week-end ? | 싶어 | Termine par 고 싶어요
+C 한국어가 어려워요? | Le coréen est-il difficile ? | 어려|쉬워|네|아니|재미 | Donne ton avis
+C 같이 영화 볼까요? | On va voir un film ensemble ? | 좋아|네|미안|바빠|아니|볼 | Accepte ou refuse poliment
+# 46 | Hier | Raconter une action terminée.
+A* 어제 뭐 했어요? | Qu'as-tu fait hier ?
+B* 친구 집에 갔어요. | Je suis allé chez un ami.
+A 친구하고 뭐 했어요? | Qu'as-tu fait avec ton ami ?
+B* 같이 영화를 봤어요. | Nous avons vu un film ensemble.
+A 재미있었어요? | C'était bien ?
+B* 네, 정말 많이 웃었어요. | Oui, nous avons vraiment beaucoup ri.
+A 저는 어제 집에 있었어요. | Moi, hier, je suis restée à la maison.
+M 어제=hier ; 그저께=avant-hier ; 어젯밤[어젣빰]=hier soir ; 나갔어요=je suis sorti ; 집에 왔어요=je suis rentré ; 웃었어요=j'ai ri
+H Le passé tient dans ㅆ : Le passé, c'est **ㅆ** sous la dernière voyelle, puis **어요** : **가요** donne **갔어요**, **봐요** donne **봤어요**, **해요** donne **했어요**. Un seul carré change. Écris bien les deux **ㅅ** côte à côte.
+X 어제=hier ; 갔어요=je suis allé ; 봤어요=j'ai vu ; 했어요=j'ai fait ; 먹었어요=j'ai mangé
+D 어제=hier ; 갔어요=je suis allé ; 봤어요=j'ai vu ; 먹었어요=j'ai mangé
+S Un passé facile : Pars toujours de la forme en **요** que tu connais, et glisse **ㅆ어** : **먹어요**, **먹었어요**. Pour la négation, garde **안** devant : **안 갔어요**, je n'y suis pas allé.
+E Dis quand=어제|그저께|지난 ; Dis où tu es allé=갔어 ; Dis ce que tu as fait ou vu=했어|봤어|먹었어|샀어 ; Dis ce que tu n'as pas fait=안…|못…
+# 47 | L'as-tu déjà fait ? | Parler de tes expériences.
+A* 한국에 가 봤어요? | Es-tu déjà allé en Corée ?
+B* 아니요, 그런데 꼭 가고 싶어요. | Non, mais j'aimerais vraiment y aller.
+A 한국 음식 먹어 봤어요? | As-tu déjà mangé coréen ?
+B* 네, 많이 먹어 봤어요! | Oui, de nombreuses fois !
+A 제일 좋아하는 음식이 뭐예요? | Quel est ton plat préféré ?
+B* 저는 떡볶이를 제일 좋아해요. | Je préfère le tteokbokki.
+A 다음에 제가 만들어 줄게요[줄께요]. | La prochaine fois, je t'en ferai.
+M 가 봤어요=je suis déjà allé ; 먹어 봤어요=j'ai déjà mangé ; 해 봤어요=j'ai déjà essayé ; 떡볶이=gâteaux de riz épicés ; 다음에=la prochaine fois ; 한 번=une fois
+H Le mot le plus chargé : **떡볶이** réunit presque tout : une consonne double en haut (**ㄸ**), une double en dessous (**ㄲ** dans **볶**), et une liaison : on dit « ttòk-ppo-kki ». Si tu sais l'écrire de mémoire, tu sais écrire le coréen.
+X 떡볶이=gâteaux de riz épicés ; 떡=gâteau de riz ; 다음=prochain ; 가 봤어요=je suis déjà allé
+D 떡=gâteau de riz ; 다음=prochain ; 떡볶이=gâteaux de riz épicés ; 가 봤어요=je suis déjà allé
+S Essayer, avoir déjà fait : Verbe plus **어 봤어요** : je l'ai déjà fait, j'ai testé. **먹어 봤어요**, j'y ai déjà goûté. Pour « jamais », ajoute **한 번도 안** : **한 번도 안 가 봤어요**, je n'y suis jamais allé.
+E Dis un pays où tu es déjà allé=가봤어|갔어 ; Dis ce que tu as déjà mangé=먹어봤|먹었어 ; Dis ce que tu n'as jamais fait=안…봤|못…봤|안… ; Demande « Es-tu déjà allé en Corée ? »=한국에가봤
+# 48 | Raconter ses vacances | Enchaîner plusieurs événements.
+A* 방학은 어땠어요? | Comment étaient tes vacances ?
+B* 정말 좋았어요! 가족하고 바다에 갔어요. | Vraiment bien ! Je suis allé à la mer avec ma famille.
+A 어떻게 갔어요? | Comment y êtes-vous allés ?
+B* 기차를 타고 갔어요. | Nous y sommes allés en train.
+A 날씨가 좋았어요? | Il a fait beau ?
+B 첫날에는 비가 왔어요. 그다음에는 맑았어요. | Le premier jour, il a plu. Ensuite, il a fait beau.
+A 뭐 먹었어요? | Qu'avez-vous mangé ?
+B* 생선을 많이 먹었어요. | Nous avons mangé beaucoup de poisson.
+M 방학=vacances scolaires ; 어땠어요=c'était comment ? ; 첫날=le premier jour ; 맑아요=il fait beau, clair ; 그다음=ensuite ; 사진을 찍어요=je prends des photos
+H Écris une carte postale : Trois phrases suffisent : où tu es, le temps qu'il fait, ce que tu manges. Commence par **안녕하세요** ou, à un ami, **안녕!**, et finis par ton prénom suivi de **드림** (poli) ou **가** ou **이** (à un ami).
+X 방학=vacances scolaires ; 첫날=le premier jour ; 사진=photo ; 바다에 갔어요=je suis allé à la mer
+D 방학=vacances scolaires ; 첫날=le premier jour ; 비가 왔어요=il a plu ; 바다에 갔어요=je suis allé à la mer
+S Les mots pour enchaîner : **먼저** d'abord, **그다음에** ensuite, **그리고** et, **그런데** mais, **그래서** donc. Avec ces cinq mots au début de tes phrases, tu peux raconter n'importe quelle histoire, même avec des phrases courtes.
+E Dis où tu es allé, et avec qui=갔어 ; Dis comment tu y es allé=타고|걸어서|기차|비행기|차 ; Parle du temps qu'il a fait=날씨|비가|맑 ; Dis ce que tu as mangé ou vu=먹었|봤어
+# 49 | Projets, et phrases de secours | Parler de l'avenir et ne jamais rester bloqué.
+A* 오십 일 후에 뭐 할 거예요[꺼예요]? | Après ces 50 jours, que feras-tu ?
+B* 한국어를 계속 공부할 거예요[꺼예요]. | Je vais continuer à étudier le coréen.
+A 한국에 가고 싶어요? | As-tu envie d'aller en Corée ?
+B* 네, 내년에 서울에 갈 거예요[꺼예요]. | Oui, l'année prochaine j'irai à Séoul.
+A 한국 사람하고 이야기할 수[쑤] 있어요! | Tu pourras discuter avec des Coréens !
+B* 잘 모르겠어요. 어떻게 해요? | Et si je ne comprends pas, que faire ?
+A 이렇게 말하세요. 다시 한 번 말해 주세요. | Dites ceci : répétez encore une fois, s'il vous plaît.
+M 계획=projet ; 계속=en continuant ; 내년=l'année prochaine ; 이야기해요=je discute ; 모르겠어요=je ne sais pas ; 다시=de nouveau
+H Trois phrases à garder sur toi : Recopie-les sur un petit papier : **다시 말해 주세요** (répétez), **천천히 말해 주세요** (parlez lentement), **이거 한국어로 뭐예요?** (comment dit-on ceci en coréen ?).
+X 내년=l'année prochaine ; 계획=projet ; 다시=de nouveau ; 몰라요=je ne sais pas ; 말해 주세요=dites-le-moi
+D 계획=projet ; 내년=l'année prochaine ; 다시=de nouveau ; 말해 주세요=dites-le-moi
+S Le futur : Racine plus **ㄹ 거예요** ou **을 거예요** : **갈 거예요**, j'irai ; **먹을 거예요**, je mangerai. **모르겠어요** est la réponse polie quand on ne sait pas ou qu'on n'a pas compris.
+E Dis ton projet=거예요|계획 ; Dis ce que tu feras l'an prochain=내년 ; Dis que tu ne comprends pas=모르겠|몰라|못알아 ; Demande de répéter=다시
+# 50 | Bilan final : deux minutes de conversation | Répondre à 9 questions sur tout le parcours.
+A 벌써 오십 일이에요! 기분이 어때요? | Déjà cinquante jours ! Comment te sens-tu ?
+B* 정말 기뻐요! | Je suis vraiment content !
+A 처음에는 어려웠어요? | C'était difficile, au début ?
+B* 네, 그런데 지금은 재미있어요. | Oui, mais maintenant c'est intéressant.
+A 매일 얼마나 공부했어요? | Combien de temps as-tu étudié chaque jour ?
+B* 매일 삼십 분 공부했어요. | J'ai étudié trente minutes par jour.
+A 한국어를 정말 잘해요! | Tu parles vraiment bien coréen !
+B* 고마워요. 계속 열심히 할게요[할께요]! | Merci. Je vais continuer à m'appliquer !
+M 처음=le début ; 벌써=déjà ; 기뻐요=je suis content ; 열심히=avec application ; 축하해요=félicitations ; 기분=humeur
+H Ta première lettre : Écris cinq lignes : ton prénom, ton âge, ta ville, ce que tu aimes, ce que tu feras l'an prochain. Tu en sais assez pour tout écrire sans modèle. Date-la et garde-la : tu la reliras dans un an.
+X 처음=le début ; 축하해요=félicitations ; 한국어=la langue coréenne ; 감사합니다=merci
+D 처음=le début ; 한국어=la langue coréenne ; 축하해요=félicitations ; 감사합니다=merci
+S Et maintenant ? : Tu sais lire et écrire le hangeul, te présenter, commander, acheter, te déplacer, inviter et raconter. Pour garder ce niveau, refais une journée bilan chaque semaine et lis à voix haute tout ce que tu trouves en coréen. **축하해요!**
+C 안녕하세요! 자기소개 좀 해 주세요. | Bonjour ! Présente-toi, s'il te plaît. | 저는…|이름은… | Dis ton prénom, ton âge et ta ville
+C 가족이 몇[면] 명이에요? | Combien êtes-vous dans ta famille ? | 명 | Donne un nombre, puis cite tes proches
+C 보통 몇 시에 일어나요? | À quelle heure te lèves-tu d'habitude ? | 시|일어나 | Raconte ta matinée
+C 무슨 음식을 좋아해요? | Quel plat aimes-tu ? | 좋아 | Cite deux choses
+C 학교에 어떻게 가요? | Comment vas-tu à l'école ? | 타고|걸어|버스|지하철|기차|자전거|차 | Dis le moyen et la durée
+C 취미가 뭐예요? | Quels sont tes loisirs ? | 좋아|취미|해요|예요|이에요 | Dis aussi à quelle fréquence
+C 어제 뭐 했어요? | Qu'as-tu fait hier ? | 었어|았어|했어|갔어|봤어|어제 | Raconte une ou deux actions
+C 한국에 가 봤어요? | Es-tu déjà allé en Corée ? | 가봤|네|아니|싶어 | Réponds, et dis si tu en as envie
+C 왜 한국어를 배워요? | Pourquoi apprends-tu le coréen ? | 좋아|재미|싶어|때문|드라마 | Donne ta raison
+# 51 | Les séries coréennes | Dire ce que tu regardes et raconter une série.
+A* 한국 드라마 좋아해요? | Aimes-tu les séries coréennes ?
+B* 네, 아주 좋아해요. 자주 봐요. | Oui, beaucoup. J'en regarde souvent.
+A 요즘 무슨 드라마 봐요? | Quelle série regardes-tu en ce moment ?
+B* 사랑의 불시착을 봐요. | Je regarde « Crash Landing on You ».
+A 무슨 이야기예요? | Ça raconte quoi ?
+B 한국 여자가 북한에 떨어져요. 그리고 북한 군인을 만나요. | Une Coréenne du Sud atterrit en Corée du Nord. Et elle rencontre un soldat nord-coréen.
+A 와, 재미있어요? | Waouh, c'est bien ?
+B* 네, 정말 재미있어요. 같이 볼까요? | Oui, vraiment bien. On la regarde ensemble ?
+M 드라마=série ; 사랑의 불시착[불씨착]=Crash Landing on You (2019) ; 도깨비=Goblin (2016) ; 이상한 변호사 우영우=Extraordinary Attorney Woo (2022) ; 응답하라 일구팔팔=Reply 1988 (2015) ; 오징어 게임=Squid Game (2021, violent, pas pour les enfants) ; 주인공=personnage principal ; 자막=sous-titres ; 첫 회=premier épisode ; 다음 회=épisode suivant ; 줄거리=l'intrigue ; 결말=la fin de l'histoire
+H Lire un titre : Regarde l'affiche avant de lire le titre français. **사랑의 불시착** : **사랑** amour, **의** de, **불시착** atterrissage forcé. Le petit **의** relie deux noms et se dit alors « è ». **도깨비** est un esprit des contes coréens.
+X 드라마=série ; 사랑=amour ; 도깨비=esprit des contes, et titre de série ; 주인공=personnage principal ; 자막=sous-titres
+D 드라마=série ; 사랑=amour ; 자막=sous-titres ; 주인공=personnage principal
+S Parler d'une série : **드라마** désigne toutes les séries, drôles ou tristes. Pour dire de quoi ça parle, réponds avec un nom et **이야기예요** : **사랑 이야기예요**, c'est une histoire d'amour. Beaucoup de séries coréennes ne durent qu'une saison, souvent 16 épisodes : on connaît donc la fin.
+C 한국 드라마 좋아해요? | Aimes-tu les séries coréennes ? | 좋아|네|아니 | Réponds oui ou non
+C 요즘 무슨 드라마 봐요? | Quelle série regardes-tu en ce moment ? | 봐요|안봐|드라마|없어 | Cite un titre, ou dis que tu n'en regardes pas
+C 무슨 이야기예요? | Ça raconte quoi ? | 이야기|예요|이에요|사랑|가족|만나 | Dis si c'est une histoire d'amour, de famille…
+C 자막으로 봐요? | Tu regardes avec les sous-titres ? | 네|아니|자막|봐요 | Réponds, et dis en quelle langue
+C 드라마가 영화보다 더 재미있어요? | Les séries sont-elles mieux que les films ? | 재미|네|아니|더|좋아 | Donne ton avis
+C 같이 드라마 볼까요? | On regarde une série ensemble ? | 좋아|네|미안|바빠|아니 | Accepte ou refuse poliment
+# 52 | Les acteurs et actrices coréens | Dire qui tu aimes et pourquoi.
+A* 좋아하는 배우가 누구예요? | Quel est ton acteur préféré ?
+B* 저는 공유를 좋아해요. | J'aime Gong Yoo.
+A 왜 좋아해요? | Pourquoi ?
+B* 연기를 정말 잘해요. | Il joue vraiment bien.
+A 저는 박은빈을 좋아해요. 우영우 역이에요. | Moi, j'aime Park Eun-bin. C'est elle qui joue Woo Young-woo.
+B 저도 알아요! 목소리도 예뻐요. | Je la connais aussi ! Elle a aussi une belle voix.
+A 어느 드라마에 나와요? | Dans quelle série joue-t-il ?
+B* 공유는 도깨비에 나와요. | Gong Yoo joue dans « Goblin ».
+M 배우=acteur, actrice ; 연기=jeu d'acteur ; 역=rôle ; 공유=Gong Yoo (Goblin) ; 김고은=Kim Go-eun (Goblin) ; 현빈=Hyun Bin (Crash Landing on You) ; 손예진=Son Ye-jin (Crash Landing on You) ; 박은빈=Park Eun-bin (Woo Young-woo) ; 박보검=Park Bo-gum (Reply 1988) ; 아이유=IU, chanteuse et actrice ; 목소리=voix ; 팬=fan
+H Écrire un nom d'acteur : Le nom de famille tient presque toujours en un carré, le prénom en deux : **박은빈**, **손예진**, **김고은**. **김**, **이** et **박** sont les trois noms les plus répandus du pays. Certains prennent un nom de scène : **공유**, **현빈**, **아이유**.
+X 배우=acteur, actrice ; 공유=Gong Yoo ; 현빈=Hyun Bin ; 손예진=Son Ye-jin ; 박은빈=Park Eun-bin
+D 배우=acteur, actrice ; 공유=Gong Yoo ; 현빈=Hyun Bin ; 박은빈=Park Eun-bin
+S Jouer dans, jouer bien : **나와요** veut dire « sortir » et aussi « apparaître » à l'écran : **도깨비에 나와요**, il joue dans Goblin. Pour le talent, on dit **연기를 잘해요**, « il fait bien le jeu ». Entre fans, on appelle souvent un acteur **배우님**.
+C 좋아하는 배우가 누구예요? | Quel est ton acteur préféré ? | 좋아|예요|이에요|없어 | Donne un nom
+C 왜 좋아해요? | Pourquoi ? | 잘해|멋있|예뻐|재미|좋아|귀여|목소리|연기 | Donne une raison
+C 어느 드라마에 나와요? | Dans quelle série joue-t-il ? | 나와|에|드라마|몰라|모르 | Cite une série ou un film
+C 키가 커요? | Est-il grand ? | 커|작|네|아니|몰라|모르 | Décris-le
+C 배우가 되고 싶어요? | As-tu envie de devenir acteur ? | 싶어|네|아니|싫어 | Réponds oui ou non
+C 만나면 뭐라고 할 거예요[꺼예요]? | Si tu le rencontres, que lui diras-tu ? | 안녕|팬|좋아|반가|사랑 | Salue-le et dis que tu es fan

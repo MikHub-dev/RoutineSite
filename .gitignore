@@ -1,5 +1,7 @@
 .wrangler/
 node_modules/
+outils/coreen/wav/
+outils/coreen/modeles/
 outils/chinois/wav/
 outils/chinois/modeles/
 outils/chinois/lex-*.txt
