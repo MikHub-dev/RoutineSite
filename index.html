@@ -8,7 +8,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RoutineSite · 30 minutes par jour</title>
 <meta name="description" content="Un rituel de 30 minutes par jour : Probabilités et fluidité verbale en 100 jours, Technologie numérique en 50 jours, la quantique en 20 jours, le maximum avec le minimum en 50 jours, SES, finance et économie en 50 jours, parler chinois en 50 jours, parler, lire et écrire le coréen en 50 jours, virelangues et articulation en 25 jours, se préparer à la 1ère ou à la Terminale en 60 jours.">
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 
@@ -290,7 +290,7 @@ async function afficher() {
   quitter.hidden = !s;
   const lycee = !s || accesLycee(s.classe);   // « Se préparer à la 1ère » et « à la Terminale » : lycée seulement
   document.querySelectorAll(".s3d-p, .s3d-t").forEach(a => { a.hidden = !lycee; });
-  document.querySelector(".s3d-scenes").style.setProperty("--total", lycee ? 11 : 9);
+  document.querySelector(".s3d-scenes").style.setProperty("--total", lycee ? 12 : 10);   // une place libre pour la prochaine routine
   if (s) await synchroniserJours(s);
   if (s) {
     c.innerHTML = `<p class="sous-titre">Un rituel de 30 minutes par jour : ≈ 12 min d'apprentissage, puis des exercices corrigés.</p>

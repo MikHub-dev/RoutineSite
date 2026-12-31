@@ -164,22 +164,24 @@ details li { padding: 2px 0; break-inside: avoid; }
 @media (max-width: 520px) { .serie { flex-direction: column; align-items: stretch; } }
 
 /* ---------- Accueil : les scènes en 3D (accueil-3d.js), en petit sur une ligne ---------- */
-.s3d { padding: 16px 24px 4px; background: radial-gradient(800px 500px at 20% 20%, rgba(122,162,255,.10), transparent 70%), radial-gradient(700px 500px at 85% 70%, rgba(255,107,107,.08), transparent 70%); }
+.s3d { padding: 16px 12px 8px; background: radial-gradient(800px 500px at 20% 20%, rgba(122,162,255,.10), transparent 70%), radial-gradient(700px 500px at 85% 70%, rgba(255,107,107,.08), transparent 70%); }
 .s3d-cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-/* Chaque illustration mène à la carte de sa routine (cartes affichées une fois le code ZF entré). */
-.s3d-scenes { --n: var(--total, 11); --e: 12px; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--e); max-width: 1200px; margin: 0 auto; }
+/* Chaque illustration mène à la carte de sa routine (cartes affichées une fois le code ZF entré).
+   --total = nombre de places sur la ligne (12). Le texte tient en 2 lignes, titre puis phrase :
+   sa taille suit la largeur de la vignette (unité cqi), sans jamais aller à la ligne. */
+.s3d-scenes { --n: var(--total, 12); --e: 6px; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--e); max-width: 1640px; margin: 0 auto; }
 .s3d-scene[hidden] { display: none; }
-.s3d-scene { flex: 0 0 calc((100% - (var(--n) - 1) * var(--e)) / var(--n) - .1px); min-width: 0; text-align: center; text-decoration: none; }
+.s3d-scene { flex: 0 0 calc((100% - (var(--n) - 1) * var(--e)) / var(--n) - .1px); min-width: 0; text-align: center; text-decoration: none; container-type: inline-size; }
 .routine { scroll-margin-top: 84px; }
 .routine:target { border-color: var(--bleu); box-shadow: 0 0 0 2px var(--bleu); }
 .s3d-scene svg { width: 100%; max-width: 125px; height: auto; user-select: none; overflow: visible; }
-.s3d-k { letter-spacing: 1.5px; font-weight: 600; font-size: .72rem; margin-top: 4px; }
+.s3d-k { letter-spacing: .04em; font-weight: 600; font-size: min(.76rem, 9.6cqi); margin-top: 4px; white-space: nowrap; }
 .s3d-dot { display: block; width: 40px; height: 1px; margin: 4px auto; background: linear-gradient(90deg, transparent, currentColor, transparent); opacity: .7; }
-.s3d-v { font-size: .9rem; font-weight: 300; }
+.s3d-v { font-size: min(.9rem, 9.5cqi); font-weight: 300; white-space: nowrap; }
 .s3d-b { color: var(--bleu); } .s3d-g { color: var(--vert); } .s3d-r { color: var(--rouge); } .s3d-q { color: #b58cff; } .s3d-y { color: #ffd23f; } .s3d-c { color: #4fd0e0; } .s3d-o { color: #ff9f5a; } .s3d-p { color: #ff8fb8; } .s3d-t { color: #7fe0c0; } .s3d-z { color: #c3e86b; } .s3d-h { color: #f0cf9a; }
-@media (min-width: 901px) and (max-width: 1360px) { .s3d-k { letter-spacing: .4px; font-size: .66rem; } }
+@media (min-width: 901px) and (max-width: 1399px) { .s3d-scenes { --n: 6; max-width: 1000px; row-gap: 14px; } }
 @media (max-width: 900px) { .s3d-scenes { --n: 3; max-width: 560px; row-gap: 14px; } }
-@media (max-width: 520px) { .s3d { padding: 14px 12px 4px; } .s3d-scenes { --e: 8px; row-gap: 12px; } .s3d-scene svg { max-width: 92px; } .s3d-k { letter-spacing: .5px; font-size: .66rem; } .s3d-v { font-size: .82rem; } }
+@media (max-width: 520px) { .s3d { padding: 14px 12px 4px; } .s3d-scenes { --e: 8px; row-gap: 12px; } .s3d-scene svg { max-width: 92px; } }
 
 /* Parcours « Se préparer à la 1ère » et « à la Terminale » : avancée par matière (accueil), page du jour (premiere.html, terminale.html) */
 .avancee-matieres { list-style: none; margin: 4px 0 16px; padding: 0; display: grid; gap: 8px; }
