@@ -180,11 +180,11 @@ $$\vec u\cdot\vec v=xx'+yy'+zz'\qquad\|\vec u\|=\sqrt{x^2+y^2+z^2}$$
 - $\vec u\perp\vec v\iff\vec u\cdot\vec v=0$
 - $\vec u\cdot\vec v=\vec v\cdot\vec u$ et $\vec u\cdot(a\vec v+b\vec w)=a\,\vec u\cdot\vec v+b\,\vec u\cdot\vec w$
 - $\|\vec u+\vec v\|^2=\|\vec u\|^2+2\,\vec u\cdot\vec v+\|\vec v\|^2$
-- Polarisation : $\vec u\cdot\vec v=\dfrac12\left(\|\vec u+\vec v\|^2-\|\vec u\|^2-\|\vec v\|^2\right)$
+- Polarisation : $2\,\vec u\cdot\vec v=\|\vec u+\vec v\|^2-\|\vec u\|^2-\|\vec v\|^2$
 :::
 
 :::prop Distance
-$AB=\sqrt{(x_B-x_A)^2+(y_B-y_A)^2+(z_B-z_A)^2}$ : c'est Pythagore, utilisé deux fois.
+$AB^2=(x_B-x_A)^2+(y_B-y_A)^2+(z_B-z_A)^2$ : c'est Pythagore, utilisé deux fois.
 :::
 
 :::methode Trouver un angle

@@ -181,4 +181,11 @@ assert.equal(badges1ere(), 0, "jamais 4 matières le même jour : pas de badge")
 await appel("/valider", { ...B, routine: "premiere-fr", jour: 5 });
 assert.ok(badges1ere() > 0, "4 matières faites : badge");
 
+// Même règle pour « Se préparer à la Terminale ».
+const badgesTle = () => [...kv].filter(([, v]) => String(v).includes("Se préparer à la Terminale")).length;
+for (const m of ["maths", "pc", "hg"]) await appel("/valider", { ...B, routine: "terminale-" + m, jour: 7 });
+assert.equal(badgesTle(), 0, "3 matières sur 4 : pas de badge");
+await appel("/valider", { ...B, routine: "terminale-philo", jour: 7 });
+assert.ok(badgesTle() > 0, "4 matières faites : badge");
+
 console.log("mur.test.mjs : OK");

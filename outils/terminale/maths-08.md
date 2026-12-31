@@ -281,7 +281,9 @@ $$\int_a^b\big(f(x)-g(x)\big)\,dx$$
 
 :::exemple La figure ci-dessus
 $4-x^2=x+2\iff x^2+x-2=0$ : $x=1$ ou $x=-2$. Entre les deux, $4-x^2$ est au-dessus.
-$$\int_{-2}^1(2-x-x^2)\,dx=\left[2x-\dfrac{x^2}2-\dfrac{x^3}3\right]_{-2}^1=\dfrac76-\left(-\dfrac{10}3\right)=\dfrac92$$
+$$\int_{-2}^1(2-x-x^2)\,dx=\left[2x-\dfrac{x^2}2-\dfrac{x^3}3\right]_{-2}^1$$
+
+$$=\dfrac76-\left(-\dfrac{10}3\right)=\dfrac92$$
 :::
 %% abs((2-0.5-1/3)-(-4-2+8/3)-4.5)<1e-9
 

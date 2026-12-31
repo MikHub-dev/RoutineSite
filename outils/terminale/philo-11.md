@@ -83,7 +83,7 @@ Une interprétation possible n'est pas une preuve.
 
 > Comprendre ce qui distingue le travail humain de l'activité animale, puis l'idée d'aliénation.
 
-Une ruche est un chef-d'œuvre : des cellules régulières, à peine un gramme de cire perdu. Aucun architecte ne fait mieux. Et pourtant, Marx préfère le **plus mauvais** architecte.
+Une ruche est un chef-d'œuvre : des cellules régulières, solides, économes en cire. Bien des architectes l'admirent. Et pourtant, Marx préfère le **plus mauvais** architecte.
 
 :::info D'où vient ce texte
 *Le Capital*, livre I (1867), traduction de Joseph Roy, relue par Marx (1872-1875). Marx décrit le travail **en général**, avant d'étudier l'usine de son époque.

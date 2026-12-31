@@ -280,7 +280,11 @@ Si $X$ et $Y$ sont définies sur la même expérience, $X+Y$ est la variable qui
 :::
 
 :::prop Linéarité de l'espérance
-$$E(X+Y)=E(X)+E(Y)\qquad E(aX)=aE(X)\qquad E(aX+b)=aE(X)+b$$
+$$E(X+Y)=E(X)+E(Y)$$
+
+$$E(aX)=aE(X)$$
+
+$$E(aX+b)=aE(X)+b$$
 C'est vrai **toujours**, même si $X$ et $Y$ ne sont pas indépendantes.
 :::
 
