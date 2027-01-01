@@ -40,7 +40,7 @@
 
 <main class="page" id="contenu"><p class="sous-titre">Chargement…</p></main>
 
-<script src="commun.js?v=9"></script>
+<script src="commun.js?v=10"></script>
 <script src="articulation-phrases.js"></script>
 <script src="chinois/jours.js?v=1"></script>
 <script src="coreen/jours.js?v=1"></script>
@@ -52,6 +52,7 @@ const ROUTINES = {
   maximum: { nom: "Le maximum avec le minimum en 50 jours", fichier: "data/maximum.json" },
   ses: { nom: "SES, finance et économie en 50 jours", fichier: "data/ses.json" },
   geopolitique: { nom: "Géopolitique en 50 jours", fichier: "data/geopolitique.json" },
+  ia: { nom: "Créer une IA de zéro en 60 jours", fichier: "data/ia.json" },
   parole: { nom: "Fluidité verbale en 100 jours", fichier: null },
   articulation: { nom: "Virelangues et articulation en 25 jours", fichier: null },
   chinois: { nom: "Parler chinois en 50 jours", fichier: null },
@@ -101,7 +102,7 @@ MATIERES_PARCOURS.forEach(m => { ROUTINES[m.cle] = { nom: `${m.parcours.nom} · 
 
   await synchroniserJours(session);
   const faits = lireJours(cle, session.code);
-  const total = TOTAUX[cle], pas = total === 100 ? 10 : cle === "technologie" || cle === "chinois" || cle === "coreen" || cle === "geopolitique" ? 5 : cle === "ses" ? 7 : 0, bilan = n => pas > 0 && (n % pas === 0 || n === total);
+  const total = TOTAUX[cle], pas = total === 100 ? 10 : cle === "technologie" || cle === "chinois" || cle === "coreen" || cle === "geopolitique" || cle === "ia" ? 5 : cle === "ses" ? 7 : 0, bilan = n => pas > 0 && (n % pas === 0 || n === total);
   let prochain = 1;
   while (faits.includes(prochain) && prochain < total) prochain++;
 

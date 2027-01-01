@@ -193,6 +193,10 @@ Le seuil de parole est calibré pendant les 3 secondes de silence avant l'exerci
 
 Même circuit que la quantique et les SES : une réponse par jour, envoyée par `/reponses/envoyer`, corrigée par Claude à partir de `data/geopolitique.json` (cinq critères, un point chacun), score du quiz joint. Le dépôt privé de correction n'a rien à changer. Tant que cette version du Worker n'est pas publiée, l'envoi est refusé (« Routine inconnue »).
 
+### Routine « Créer une IA de zéro en 60 jours » (version 1.31)
+
+Même circuit que la géopolitique : une réponse par jour, envoyée par `/reponses/envoyer`, corrigée par Claude à partir de `data/ia.json` (trois critères, un point chacun), score du quiz joint. Le dépôt privé de correction n'a rien à changer. Tant que cette version du Worker n'est pas publiée, l'envoi est refusé (« Routine inconnue »).
+
 ### Routine « SES, finance et économie » (version 1.24)
 
 Même circuit que la quantique : envoi par `/reponses/envoyer`, correction par Claude à partir de `data/ses.json`, score du quiz joint. Le dépôt privé de correction n'a rien à changer. La routine a besoin de cette version du Worker : tant qu'elle n'est pas publiée, l'envoi est refusé (« Routine inconnue »).

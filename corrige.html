@@ -47,7 +47,7 @@
 
 <main class="page seance" id="contenu"><p class="sous-titre">Chargement…</p></main>
 
-<script src="commun.js?v=9"></script>
+<script src="commun.js?v=10"></script>
 <script src="vendor/katex/katex.min.js"></script>
 <script>
 // Page réservée à l'enseignant : exercices d'un jour avec leurs corrigés, sans rien enregistrer dans le suivi.
@@ -58,7 +58,8 @@ const ROUTINES = {
   quantique: { nom: "La quantique en 20 jours", court: "Quantique", fichier: "data/quantique.json" },
   maximum: { nom: "Le maximum avec le minimum en 50 jours", court: "Maximum avec le minimum", fichier: "data/maximum.json" },
   ses: { nom: "SES, finance et économie en 50 jours", court: "SES, finance et économie", fichier: "data/ses.json" },
-  geopolitique: { nom: "Géopolitique en 50 jours", court: "Géopolitique", fichier: "data/geopolitique.json" }
+  geopolitique: { nom: "Géopolitique en 50 jours", court: "Géopolitique", fichier: "data/geopolitique.json" },
+  ia: { nom: "Créer une IA de zéro en 60 jours", court: "Créer une IA", fichier: "data/ia.json" }
 };
 MATIERES_PARCOURS.forEach(m => { ROUTINES[m.cle] = { nom: `${m.parcours.nom} · ${m.nom}`, court: `${m.parcours.court} · ${m.court}`, fichier: `data/${m.cle}.json` }; });
 
