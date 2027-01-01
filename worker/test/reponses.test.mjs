@@ -143,5 +143,16 @@ r = await appel("/reponses/envoyer", g); assert.equal(r.statut, 200); assert.equ
 assert.ok(puts.includes("reponses/5e/ESSAIC/geopolitique/jour-050/1795600000000.json"));
 r = await appel("/etat", { classe: "5e", code: "ESSAIC" }); assert.deepEqual(r.corps.jours.geopolitique, [50]);
 r = await appel("/admin/reponses", { motdepasse: "secret-test" }); assert.equal(r.corps.envois[0].quiz, "9/10");
+r = await appel("/admin/reponses/modifier", { motdepasse: "secret-test", cle: r.corps.envois[0].cle, texte: "Bien" }); assert.equal(r.statut, 200, "correction de géopolitique modifiable");
+
+// Routine « ia » : 60 jours, une réponse écrite, score du quiz joint à l'envoi
+kv.clear();
+const ia = { classe: "seconde", code: "essais", routine: "ia", jour: 60, envoi: "1798900000000", reponses: ["Une IA qui écrit, c'est…"], quiz: "4/5" };
+r = await appel("/reponses/envoyer", { ...ia, jour: 61 }); assert.equal(r.statut, 400, "la routine IA s'arrête au jour 60");
+r = await appel("/reponses/envoyer", ia); assert.equal(r.statut, 200); assert.equal(r.corps.envoi.statut, "en_cours");
+assert.ok(puts.includes("reponses/seconde/ESSAIS/ia/jour-060/1798900000000.json"));
+r = await appel("/etat", { classe: "seconde", code: "ESSAIS" }); assert.deepEqual(r.corps.jours.ia, [60]);
+r = await appel("/admin/reponses", { motdepasse: "secret-test" }); assert.equal(r.corps.envois[0].quiz, "4/5");
+r = await appel("/admin/reponses/modifier", { motdepasse: "secret-test", cle: r.corps.envois[0].cle, texte: "Bien" }); assert.equal(r.statut, 200);
 
 console.log("Réponses écrites : tous les tests passent.");

@@ -264,6 +264,21 @@ function geopolitiqueDyn(t){
   return o;
 }
 
+/* ---------- 3 sexies. Créer une IA ---------- */
+/* Un réseau de neurones à quatre couches : toutes les 6 secondes, des signaux le traversent et l'une des réponses s'allume. */
+const COUCHES=[4,5,5,3].map((n,c,C)=>Array.from({length:n},(_,i)=>[(c-(C.length-1)/2)*58,(i-(n-1)/2)*36,24*Math.sin(i*2.1+c*1.3)]));
+function reseauIA(){const o=[];for(let c=1;c<4;c++)COUCHES[c-1].forEach(a=>COUCHES[c].forEach(b=>o.push({t:'l',p:[a,b],s:'#a0d8ff',o:.5,w:1.4,b:-500})));return o;}
+function reseauIADyn(t){
+  const o=[],T=6,u=(t%T)/T*4.4,gagne=Math.floor(t/T)%3;   // u : 0 à 3, le signal avance d'une couche à l'autre ; ensuite, la réponse reste allumée
+  COUCHES.forEach((L,c)=>L.forEach((p,i)=>{
+    const ici=Math.max(0,1-Math.abs(u-c)*1.5),fin=c===3&&i===gagne?Math.max(0,Math.min(1,(u-2.8)*3))*Math.max(0,Math.min(1,(4.4-u)*3)):0,k=Math.max(ici*(.5+.5*Math.abs(Math.sin(i*3+c+gagne))),fin);
+    if(k>.05)o.push({t:'b',p:[p],r:9+9*k,fill:fin>.05?'#ffd98a':'#a0d8ff',op:.22*k,b:20});
+    o.push({t:'b',p:[p],r:9,fill:fin>.5?'url(#rReponse)':'url(#rNeurone)',op:.75+.25*k,b:60});}));
+  const c=Math.floor(u);
+  if(c<3)COUCHES[c].forEach((a,i)=>COUCHES[c+1].forEach((b,j)=>{if((i*2+j+gagne)%3)return;const v=u-c;o.push({t:'b',p:[[0,1,2].map(d=>a[d]+(b[d]-a[d])*v)],r:2.8,fill:'#eaf7ff',op:Math.min(1,4*v,4*(1-v)),b:90});}));
+  return o;
+}
+
 /* ---------- 3 bis. L'articulation ---------- */
 /* Une grande bouche qui forme les sons un par un ; la langue suit, et chaque syllabe sort bien détachée. */
 const SONS=[['CHA',1,.0],['SSÉ',.35,.3],['TRI',.3,.9],['KO',.75,.2],['PA',1,.1],['PLU',.25,.6]];   // syllabe, ouverture de la bouche, langue levée
@@ -480,6 +495,8 @@ chinois:`<radialGradient id="rFloorZ"><stop offset="0" stop-color="#c3e86b" stop
 <radialGradient id="rVoix" cx=".35" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#e9ffc0"/><stop offset="1" stop-color="#6f8f2c"/></radialGradient>`,
 coreen:`<radialGradient id="rFloorH"><stop offset="0" stop-color="#f0cf9a" stop-opacity=".32"/><stop offset="1" stop-color="#f0cf9a" stop-opacity=".03"/></radialGradient>
 <radialGradient id="rPinceau" cx=".35" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#ffe9c8"/><stop offset="1" stop-color="#9a7440"/></radialGradient>`,
+ia:`<radialGradient id="rNeurone" cx=".35" cy=".3"><stop offset="0" stop-color="#f2fbff"/><stop offset=".5" stop-color="#a0d8ff"/><stop offset="1" stop-color="#2b5f86"/></radialGradient>
+<radialGradient id="rReponse" cx=".35" cy=".3"><stop offset="0" stop-color="#fffaf0"/><stop offset=".5" stop-color="#ffd98a"/><stop offset="1" stop-color="#8a6420"/></radialGradient>`,
 geopolitique:`<radialGradient id="rGlobe" cx=".36" cy=".3"><stop offset="0" stop-color="#3a3f7a"/><stop offset=".65" stop-color="#1c1f45"/><stop offset="1" stop-color="#0e1028"/></radialGradient>`,
 maximum:`<radialGradient id="rFloorY"><stop offset="0" stop-color="#ffd23f" stop-opacity=".32"/><stop offset="1" stop-color="#ffd23f" stop-opacity=".03"/></radialGradient>`,
 quantique:`<radialGradient id="rFloorV"><stop offset="0" stop-color="#b58cff" stop-opacity=".42"/><stop offset="1" stop-color="#b58cff" stop-opacity=".03"/></radialGradient>
@@ -503,6 +520,7 @@ const CFG={
   orateur:{build:orateur,dyn:orateurDyn,pitch:.34,cx:180,cy:172,auto:t=>.45*Math.sin(t*.25)},
   chinois:{build:chinois,dyn:chinoisDyn,pitch:.2,cx:180,cy:180,auto:t=>.38*Math.sin(t*.25)},
   coreen:{build:coreen,dyn:coreenDyn,pitch:.18,cx:180,cy:180,auto:t=>.36*Math.sin(t*.25)},
+  ia:{build:reseauIA,dyn:reseauIADyn,pitch:.16,cx:180,cy:180,yaw0:-.2,auto:t=>.38*Math.sin(t*.25)},
   geopolitique:{build:geopolitique,dyn:geopolitiqueDyn,pitch:.3,cx:180,cy:182,auto:t=>.12*Math.sin(t*.3)},
   articulation:{build:articulation,dyn:articulationDyn,pitch:.16,cx:180,cy:178,auto:t=>.42*Math.sin(t*.26)},
   maximum:{build:maximum,dyn:maxDyn,pitch:.42,cx:180,cy:186,auto:t=>.5*Math.sin(t*.22)},

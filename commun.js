@@ -74,7 +74,7 @@ async function classeDuCode(code) {
 const nomClasse = key => (CLASSES.find(k => k.key === key) || {}).nom || key;
 
 // Nombre de séances de chaque routine.
-const TOTAUX = { probabilites: 100, technologie: 50, quantique: 20, maximum: 50, ses: 50, parole: 100, articulation: 25, chinois: 50, coreen: 50, geopolitique: 50,
+const TOTAUX = { probabilites: 100, technologie: 50, quantique: 20, maximum: 50, ses: 50, parole: 100, articulation: 25, chinois: 50, coreen: 50, geopolitique: 50, ia: 60,
   premiere: 60, "premiere-maths": 60, "premiere-pc": 60, "premiere-hg": 60, "premiere-fr": 60,
   terminale: 60, "terminale-maths": 60, "terminale-pc": 60, "terminale-hg": 60, "terminale-philo": 60 };
 // Routine « Se préparer à la 1ère » : une page par jour (premiere.html) et 4 matières de 30 minutes, à faire quand on veut
@@ -102,8 +102,8 @@ const MATIERES_PARCOURS = PARCOURS.flatMap(p => p.matieres.map(m => ({ ...m, par
 const accesLycee = classe => (CLASSES.find(c => c.key === classe) || {}).niveau !== "Collège";
 // Parcours auquel appartient une matière, ou undefined pour une autre routine.
 const parcoursDe = routine => PARCOURS.find(p => p.matieres.some(m => m.cle === routine));
-// Adresse de la séance d'un jour : « parole », « articulation », « chinois », « coreen », « maximum », « geopolitique », « premiere » et « terminale » ont leur propre page.
-const adresseJour = (routine, n) => ["parole", "articulation", "chinois", "coreen", "maximum", "geopolitique", "premiere", "terminale"].includes(routine) ? `${routine}.html?j=${n}` : `jour.html?r=${routine}&j=${n}`;
+// Adresse de la séance d'un jour : « parole », « articulation », « chinois », « coreen », « maximum », « geopolitique », « ia », « premiere » et « terminale » ont leur propre page.
+const adresseJour = (routine, n) => ["parole", "articulation", "chinois", "coreen", "maximum", "geopolitique", "ia", "premiere", "terminale"].includes(routine) ? `${routine}.html?j=${n}` : `jour.html?r=${routine}&j=${n}`;
 
 // Figures animées des cours (routine « quantique ») : les dégradés communs sont ajoutés une fois à la page,
 // un appui sur une figure la met en pause, et elles démarrent en pause si l'appareil demande moins de mouvement.
@@ -235,7 +235,7 @@ const PALIERS_BADGES_25 = [
   { n: 12, icone: "🥈", nom: "Mi-parcours" },
   { n: 25, icone: "🏆", nom: "25 jours" }
 ];
-// Parcours de 60 jours (se préparer à la 1ère).
+// Parcours de 60 jours (se préparer à la 1ère ou à la Terminale, créer une IA).
 const PALIERS_BADGES_60 = [
   { n: 1, icone: "🌱", nom: "Premier pas" },
   { n: 10, icone: "🥉", nom: "10 jours" },
